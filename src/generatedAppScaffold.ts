@@ -63,7 +63,11 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         : []),
       {
         relativePath: 'src/generated/runtimeShell.tsx',
-        source: createGeneratedRuntimeShellSource(manifest, runtimePlan?.providers ?? []),
+        source: createGeneratedRuntimeShellSource(
+          manifest,
+          runtimePlan?.providers ?? [],
+          runtimePlan?.runtimeAdapters ?? [],
+        ),
       },
     ],
   };

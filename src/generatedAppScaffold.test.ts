@@ -63,6 +63,8 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[3]?.source).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
+  expect(result.files[3]?.source).not.toContain("from '@ankhorage/expo-runtime';");
+  expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
   expect(result.files[3]?.source).toContain(`    <ResponsiveProvider>
       <ZoraProvider>
         <ExpoRuntimeProviders providers={["permissions"]}>
@@ -70,6 +72,23 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
         </ExpoRuntimeProviders>
       </ZoraProvider>
     </ResponsiveProvider>`);
+});
+
+test('imports adapter-backed components only through their declared public subpaths', () => {
+  const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, {
+    ...PLAN,
+    runtimeAdapters: ['ExpoBarcodeScannerAdapter'],
+    usesExpoRuntimeRegistry: true,
+  });
+
+  const shell = result.files.at(-1)?.source ?? '';
+  expect(shell).toContain(
+    "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';",
+  );
+  expect(shell).toContain(
+    'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
+  );
+  expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
 });
 
 function expectGeneratedFilePaths(

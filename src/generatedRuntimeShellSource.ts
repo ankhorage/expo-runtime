@@ -4,14 +4,28 @@ import type { AppManifest } from '@ankhorage/contracts';
 export function createGeneratedRuntimeShellSource(
   manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
   providers: readonly string[],
+  runtimeAdapters: readonly string[],
 ): string {
   const authEnabled = hasSupabaseAuth(manifest);
   const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
+  const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const authTransport = authEnabled
     ? 'createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)'
     : 'createUnavailableRuntimeOperationTransport()';
 
   return GENERATED_RUNTIME_SHELL_SOURCE.replace('__AUTH_IMPORTS__', authImports)
+    .replace(
+      '__RUNTIME_ADAPTER_IMPORTS__',
+      barcodeScannerEnabled
+        ? "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';\n"
+        : '',
+    )
+    .replace(
+      '__RUNTIME_COMPONENT_REGISTRY__',
+      barcodeScannerEnabled
+        ? 'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })'
+        : 'createZoraComponentRegistry()',
+    )
     .replace('__AUTH_TRANSPORT__', authTransport)
     .replace('__AUTH_TRANSPORT_SOURCE__', authEnabled ? createAuthenticatedTransportSource() : '')
     .replace('__PROVIDERS__', JSON.stringify(providers));
@@ -20,17 +34,15 @@ export function createGeneratedRuntimeShellSource(
 const GENERATED_RUNTIME_SHELL_SOURCE = `import type { ReactNode } from 'react';
 import { useMemo } from 'react';
 import { RuntimeRendererConfigProvider, createComponentRegistry, createRuntimeApiCapabilityExecutor, composeRuntimeCapabilityExecutor, type RuntimeApiOperationTransport } from '@ankhorage/runtime';
-import { createExpoRuntimeRegistry } from '@ankhorage/expo-runtime';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import { ResponsiveProvider } from '@ankhorage/surface';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
+__RUNTIME_ADAPTER_IMPORTS__
 
 import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
-const runtimeComponentRegistry = createComponentRegistry(
-  createExpoRuntimeRegistry(createZoraComponentRegistry()),
-);
+const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
 
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
