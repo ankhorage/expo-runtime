@@ -13,6 +13,8 @@ import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
 export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
+  '@ankhorage/contracts': '^26.19.0',
+  '@ankhorage/permissions': '^0.2.64',
   '@ankhorage/runtime': '^5.6.4',
   '@ankhorage/surface': '^9.7.2',
   '@ankhorage/zora': '^27.2.0',
@@ -178,6 +180,11 @@ function getManifestScreenExportName(index: number): string {
   return `ManifestScreen${index}`;
 }
 
+/*** Render one validated generator value as a Prettier-stable TypeScript string literal. */
+function toSingleQuotedSourceLiteral(value: string): string {
+  return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
+}
+
 /*** Render the one Runtime-owned module whose exports bind Navigator routes to actual manifest screens. */
 function createRuntimeManifestScreensSource(
   manifest: AppManifest,
@@ -187,19 +194,20 @@ function createRuntimeManifestScreensSource(
   const exports = screenIds
     .map(
       (screenId, index) =>
-        `export const ${getManifestScreenExportName(index)} = createManifestScreen(${JSON.stringify(screenId)});`,
+        `export const ${getManifestScreenExportName(index)} = createManifestScreen(${toSingleQuotedSourceLiteral(screenId)});`,
     )
     .join('\n');
   return `import type { AppManifest } from '@ankhorage/contracts';
 import { RuntimeScreen } from '@ankhorage/runtime';
 import { createZoraComponentRegistry } from '@ankhorage/zora';
-import runtimeManifest from ${JSON.stringify(manifestModuleSpecifier)};
 
-const manifest = runtimeManifest as AppManifest;
+import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};
+
+const manifest = runtimeManifest as unknown as AppManifest;
 const registry = createZoraComponentRegistry();
 
 function createManifestScreen(screenId: string) {
-  const screen = manifest.screens[screenId];
+  const screen = Object.entries(manifest.screens).find(([id]) => id === screenId)?.[1];
   if (screen === undefined) {
     throw new Error(\`Generated Runtime screen binding is missing manifest screen '\${screenId}'.\`);
   }

@@ -35,28 +35,10 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
 
   expect(result).toEqual(resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN));
-  expect(result.files).toEqual([
-    expect.objectContaining({ relativePath: 'package.json' }),
-    expect.objectContaining({ relativePath: 'app.config.ts' }),
-    expect.objectContaining({ relativePath: 'tsconfig.json' }),
-    expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),
-  ]);
-  expect(result.files[0]?.source).toContain('"main": "expo-router/entry"');
-  expect(result.files[0]?.source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
-  expect(result.files[0]?.source).toContain(
-    `"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`,
-  );
-  expect(result.files[0]?.source).toContain(
-    `"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`,
-  );
-  expect(result.files[0]?.source).toContain('"@ankhorage/expo-runtime": "^7.3.0"');
-  expect(result.files[0]?.source).toContain('"@ankhorage/runtime": "^5.6.4"');
-  expect(result.files[0]?.source).toContain('"@ankhorage/surface": "^9.7.2"');
-  expect(result.files[0]?.source).toContain('"@ankhorage/zora": "^27.2.0"');
-  expect(result.files[1]?.source).toContain('"expo-camera"');
-  expect(result.files[1]?.source).toContain('name: "Generated App"');
-  expect(result.files[1]?.source).toContain('slug: "generated-app"');
-  expect(result.files[3]?.source).toContain(
+  expectGeneratedFilePaths(result.files);
+  expectGeneratedPackageSource(result.files[0]?.source ?? '');
+  expectGeneratedExpoConfigSource(result.files[1]?.source ?? '');
+  expect(result.files[3]?.source ?? '').toContain(
     "import { ResponsiveProvider } from '@ankhorage/surface';",
   );
   expect(result.files[3]?.source).toContain("import { ZoraProvider } from '@ankhorage/zora';");
@@ -66,6 +48,36 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
       </ZoraProvider>
     </ResponsiveProvider>`);
 });
+
+function expectGeneratedFilePaths(
+  files: ReturnType<typeof resolveExpoRuntimeGeneratedAppScaffold>['files'],
+) {
+  expect(files).toEqual([
+    expect.objectContaining({ relativePath: 'package.json' }),
+    expect.objectContaining({ relativePath: 'app.config.ts' }),
+    expect.objectContaining({ relativePath: 'tsconfig.json' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),
+  ]);
+}
+
+function expectGeneratedPackageSource(source: string) {
+  expect(source).toContain('"main": "expo-router/entry"');
+  expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
+  expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
+  expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
+  expect(source).toContain('"@ankhorage/expo-runtime": "^7.3.0"');
+  expect(source).toContain('"@ankhorage/contracts": "^26.19.0"');
+  expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
+  expect(source).toContain('"@ankhorage/runtime": "^5.6.4"');
+  expect(source).toContain('"@ankhorage/surface": "^9.7.2"');
+  expect(source).toContain('"@ankhorage/zora": "^27.2.0"');
+}
+
+function expectGeneratedExpoConfigSource(source: string) {
+  expect(source).toContain('"expo-camera"');
+  expect(source).toContain('name: "Generated App"');
+  expect(source).toContain('slug: "generated-app"');
+}
 
 test('emits the Expo Router TypeScript configuration and generated-source alias', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);

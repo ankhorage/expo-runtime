@@ -18,6 +18,8 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
   expect(first).toEqual(second);
   expect(first.diagnostics).toEqual([]);
   expect(first.dependencies['@ankhorage/runtime']).toMatch(/^\^5\./u);
+  expect(first.dependencies['@ankhorage/contracts']).toMatch(/^\^26\./u);
+  expect(first.dependencies['@ankhorage/permissions']).toMatch(/^\^0\.2\./u);
   expect(first.dependencies['@ankhorage/surface']).toMatch(/^\^9\./u);
   expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^27\./u);
   expect(first.navigatorBindings).toEqual({
@@ -37,8 +39,8 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
     expect.objectContaining({ relativePath: 'src/generated/runtimeManifestScreens.tsx' }),
   ]);
   expect(first.files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
-  expect(first.files[0]?.source).toContain('createManifestScreen("detail")');
-  expect(first.files[0]?.source).toContain('createManifestScreen("home")');
+  expect(first.files[0]?.source).toContain("createManifestScreen('detail')");
+  expect(first.files[0]?.source).toContain("createManifestScreen('home')");
 });
 
 test('fails closed with deterministic diagnostics when Navigator references no manifest screen', () => {
