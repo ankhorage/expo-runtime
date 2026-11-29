@@ -342,7 +342,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:14:1`
+Source: `src/generatedAppScaffold.ts:22:1`
 
 ### Members
 
@@ -354,13 +354,13 @@ Source: `src/generatedAppScaffold.ts:14:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:8:1`
+Source: `src/generatedAppScaffold.ts:12:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"package.json" \| "app.config.ts" \| "tsconfig.json" \| "src/generated/runtimeShell.tsx"` | yes |  |
+| relativePath | property | `"package.json" \| "app.config.ts" \| "tsconfig.json" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeShell.tsx"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimeGeneratedAppSourceDiagnostic
@@ -650,14 +650,14 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:19:1`
+Source: `src/generatedAppScaffold.ts:27:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
 ### Signatures
 
-- `(manifest: Pick<AppManifest, "metadata">, runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeGeneratedAppScaffold`
-  - manifest: `Pick<AppManifest, "metadata">`
+- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>, runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeGeneratedAppScaffold`
+  - manifest: `Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>`
   - runtimePlan: `ExpoRuntimePlan | undefined`
   - returns: `ExpoRuntimeGeneratedAppScaffold`
 

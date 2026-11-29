@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.7.4
+
+### Patch Changes
+
+- 6b69311: Compose standalone Runtime API capability shells and align generated Permissions metadata with the published Expo exports.
+
 ## 7.7.3
 
 ### Patch Changes

@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.7.3",
+      "value": "v7.7.4",
       "color": "cb3837"
     },
     {
@@ -460,6 +460,7 @@
       "dependencies": [
         "src/generatedAppOutput.ts",
         "src/generatedAppSources.ts",
+        "src/generatedRuntimeShellSource.ts",
         "src/platform.ts",
         "src/resolveExpoRuntimePlan.ts"
       ],
@@ -483,6 +484,15 @@
         "GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES",
         "resolveExpoRuntimeGeneratedAppSources",
         "ResolveExpoRuntimeGeneratedAppSourcesOptions"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeShellSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeAuthSource",
+        "createGeneratedRuntimeShellSource"
       ]
     },
     {
@@ -1939,7 +1949,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 14,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
@@ -1971,7 +1981,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 8,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -1983,7 +1993,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"package.json\" | \"app.config.ts\" | \"tsconfig.json\" | \"src/generated/runtimeShell.tsx\"",
+          "type": "\"package.json\" | \"app.config.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
           "required": true,
           "description": null
         },
@@ -2920,7 +2930,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 19,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -2932,11 +2942,11 @@
       ],
       "signatures": [
         {
-          "label": "(manifest: Pick<AppManifest, \"metadata\">, runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeGeneratedAppScaffold",
+          "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>, runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeGeneratedAppScaffold",
           "parameters": [
             {
               "name": "manifest",
-              "type": "Pick<AppManifest, \"metadata\">",
+              "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>",
               "required": true,
               "description": null
             },
@@ -3980,7 +3990,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 19,
+        "line": 27,
         "column": 1
       }
     },
@@ -3991,7 +4001,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 51,
+        "line": 77,
         "column": 1
       }
     },
@@ -4002,7 +4012,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 69,
+        "line": 95,
         "column": 1
       }
     },
@@ -4013,18 +4023,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 100,
+        "line": 126,
         "column": 1
       }
     },
     {
-      "name": "createRuntimeShellSource",
-      "description": "Render the canonical Runtime provider shell while leaving application composition to the caller.",
+      "name": "hasSupabaseAuth",
+      "description": "Detect the one released standalone Auth adapter that this generator can compose.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 116,
+        "line": 142,
         "column": 1
       }
     },
@@ -4124,6 +4134,50 @@
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
         "line": 189,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRuntimeShellSource",
+      "description": "Render the one standalone Runtime composition root used by generated Expo applications.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthenticatedTransportSource",
+      "description": "Render the authenticated host-only transport without disclosing upstream API details to clients.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 96,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRuntimeAuthSource",
+      "description": "Render the public Supabase Auth adapter only for manifests that explicitly configure it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasSupabaseAuth",
+      "description": "Detect an explicitly configured released Supabase Auth provider without requiring full manifest input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 145,
         "column": 1
       }
     },
@@ -4804,6 +4858,11 @@
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/generatedRuntimeShellSource.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/platform.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
@@ -5192,6 +5251,12 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "hasSupabaseAuth",
+        "callExpression": "hasSupabaseAuth",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toSymbol": "createExpoConfigSource",
         "callExpression": "createExpoConfigSource",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -5204,8 +5269,14 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
-        "toSymbol": "createRuntimeShellSource",
-        "callExpression": "createRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeAuthSource",
+        "callExpression": "createGeneratedRuntimeAuthSource",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "createGeneratedRuntimeShellSource",
+        "callExpression": "createGeneratedRuntimeShellSource",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
@@ -5285,6 +5356,18 @@
         "toSymbol": "toSingleQuotedSourceLiteral",
         "callExpression": "toSingleQuotedSourceLiteral",
         "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "hasSupabaseAuth",
+        "callExpression": "hasSupabaseAuth",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createAuthenticatedTransportSource",
+        "callExpression": "createAuthenticatedTransportSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
         "fromSymbol": "resolveExpoOAuthBrowserRuntimeReadiness",
@@ -5951,6 +6034,11 @@
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toType": "ExpoRuntimePlan",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toType": "Partial",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
