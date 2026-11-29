@@ -26,6 +26,7 @@ export function createGeneratedRuntimeShellSource(
         ? 'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })'
         : 'createZoraComponentRegistry()',
     )
+    .replace('__COMPONENT_REGISTRY_IMPORT__', barcodeScannerEnabled ? 'createComponentRegistry, ' : '')
     .replace('__AUTH_TRANSPORT__', authTransport)
     .replace('__AUTH_TRANSPORT_SOURCE__', authEnabled ? createAuthenticatedTransportSource() : '')
     .replace('__PROVIDERS__', JSON.stringify(providers));
@@ -33,7 +34,7 @@ export function createGeneratedRuntimeShellSource(
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `import type { ReactNode } from 'react';
 import { useMemo } from 'react';
-import { RuntimeRendererConfigProvider, createComponentRegistry, createRuntimeApiCapabilityExecutor, composeRuntimeCapabilityExecutor, type RuntimeApiOperationTransport } from '@ankhorage/runtime';
+import { RuntimeRendererConfigProvider, __COMPONENT_REGISTRY_IMPORT__createRuntimeApiCapabilityExecutor, composeRuntimeCapabilityExecutor, type RuntimeApiOperationTransport } from '@ankhorage/runtime';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import { ResponsiveProvider } from '@ankhorage/surface';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
