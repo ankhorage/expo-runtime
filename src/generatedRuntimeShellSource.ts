@@ -1,0 +1,151 @@
+import type { AppManifest } from '@ankhorage/contracts';
+
+/*** Render the one standalone Runtime composition root used by generated Expo applications. */
+export function createGeneratedRuntimeShellSource(
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+  providers: readonly string[],
+  runtimeAdapters: readonly string[],
+): string {
+  const authEnabled = hasSupabaseAuth(manifest);
+  const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
+  const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
+  const authTransport = authEnabled
+    ? 'createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)'
+    : 'createUnavailableRuntimeOperationTransport()';
+
+  return GENERATED_RUNTIME_SHELL_SOURCE.replace('__AUTH_IMPORTS__', authImports)
+    .replace(
+      '__RUNTIME_ADAPTER_IMPORTS__',
+      barcodeScannerEnabled
+        ? "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';\n\n"
+        : '',
+    )
+    .replace(
+      '__RUNTIME_COMPONENT_REGISTRY__',
+      barcodeScannerEnabled
+        ? 'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })'
+        : 'createZoraComponentRegistry()',
+    )
+    .replace(
+      '__COMPONENT_REGISTRY_IMPORT__',
+      barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
+    )
+    .replace('__AUTH_TRANSPORT__', authTransport)
+    .replace('__AUTH_TRANSPORT_SOURCE__', authEnabled ? createAuthenticatedTransportSource() : '')
+    .replace('__PROVIDERS__', JSON.stringify(providers));
+}
+
+const GENERATED_RUNTIME_SHELL_SOURCE = `import type { ReactNode } from 'react';
+import { useMemo } from 'react';
+import { RuntimeRendererConfigProvider, __COMPONENT_REGISTRY_IMPORT__createRuntimeApiCapabilityExecutor, composeRuntimeCapabilityExecutor, type RuntimeApiOperationTransport } from '@ankhorage/runtime';
+import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
+import { ResponsiveProvider } from '@ankhorage/surface';
+import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
+__RUNTIME_ADAPTER_IMPORTS__
+import runtimeManifest from '../ankh.manifest';
+__AUTH_IMPORTS__
+const manifest = runtimeManifest;
+const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
+
+/** Fail closed when a generated application has no configured trusted broker. */
+function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
+  return () =>
+    Promise.resolve({
+      diagnostics: [{ code: 'adapter-error', message: 'The API operation is unavailable.', severity: 'error' }],
+      ok: false,
+    });
+}
+
+__AUTH_TRANSPORT_SOURCE__
+
+export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
+  const apiCapabilityExecutor = useMemo(
+    () =>
+      createRuntimeApiCapabilityExecutor({
+        apis: manifest.infra.apis ?? {},
+        operationTransport: __AUTH_TRANSPORT__,
+      }),
+    [],
+  );
+  const executeCapability = useMemo(
+    () => composeRuntimeCapabilityExecutor({ apiCapabilityExecutor }),
+    [apiCapabilityExecutor],
+  );
+  const runtimeConfig = useMemo(
+    () => ({
+      executeCapability,
+      mediaAssets: manifest.media?.assets,
+      registry: runtimeComponentRegistry,
+    }),
+    [executeCapability],
+  );
+
+  return (
+    <ResponsiveProvider>
+      <ZoraProvider>
+        <ExpoRuntimeProviders providers={__PROVIDERS__}>
+          <RuntimeRendererConfigProvider value={runtimeConfig}>{children}</RuntimeRendererConfigProvider>
+        </ExpoRuntimeProviders>
+      </ZoraProvider>
+    </ResponsiveProvider>
+  );
+}
+`;
+
+/*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
+function createAuthenticatedTransportSource(): string {
+  return `/** Execute only declared operation identity and binding input against the configured trusted host. */
+function createAuthenticatedRuntimeOperationTransport(
+  auth: Pick<typeof runtimeAuthPort, 'getSession'>,
+): RuntimeApiOperationTransport {
+  return async ({ apiId, endpointId, input, operationId }) => {
+    const session = await auth.getSession().catch(() => undefined);
+    const accessToken = session?.ok ? session.data?.accessToken?.trim() : undefined;
+    const host = process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim();
+    if (!accessToken || !host) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+
+    try {
+      const response = await fetch(
+        new URL(
+          \`/api/runtime/external/\${encodeURIComponent(apiId)}/\${encodeURIComponent(endpointId)}/\${encodeURIComponent(operationId)}\`,
+          host,
+        ),
+        {
+          body: JSON.stringify({ input }),
+          headers: { authorization: \`Bearer \${accessToken}\`, 'content-type': 'application/json' },
+          method: 'POST',
+        },
+      );
+      if (!response.ok) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+      return { data: await response.json(), diagnostics: [], ok: true };
+    } catch {
+      return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+    }
+  };
+}
+`;
+}
+
+/*** Render the public Supabase Auth adapter only for manifests that explicitly configure it. */
+export function createGeneratedRuntimeAuthSource(): string {
+  return `import type { AuthPort } from '@ankhorage/auth';
+import { createSupabaseAuthAdapter } from '@ankhorage/auth-supabase';
+
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() ?? '';
+const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
+
+export const runtimeAuthPort: Pick<AuthPort, 'getSession'> =
+  url.length > 0 && anonKey.length > 0
+    ? createSupabaseAuthAdapter({ anonKey, url })
+    : { getSession: () => Promise.resolve({ error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' }, ok: false }) };
+`;
+}
+
+/*** Detect an explicitly configured released Supabase Auth provider without requiring full manifest input. */
+function hasSupabaseAuth(
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+): boolean {
+  return Object.values(manifest.infra?.environments ?? {}).some(
+    (environment) => environment.auth?.provider === 'supabase',
+  );
+}

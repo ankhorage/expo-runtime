@@ -2,12 +2,20 @@ import type { AppManifest } from '@ankhorage/contracts';
 
 import { resolveExpoRuntimeGeneratedAppOutput } from './generatedAppOutput';
 import { GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES } from './generatedAppSources';
+import {
+  createGeneratedRuntimeAuthSource,
+  createGeneratedRuntimeShellSource,
+} from './generatedRuntimeShellSource';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly relativePath:
-    'package.json' | 'app.config.ts' | 'tsconfig.json' | 'src/generated/runtimeShell.tsx';
+    | 'package.json'
+    | 'app.config.ts'
+    | 'tsconfig.json'
+    | 'src/generated/runtimeAuth.ts'
+    | 'src/generated/runtimeShell.tsx';
   readonly source: string;
 }
 
@@ -17,7 +25,7 @@ export interface ExpoRuntimeGeneratedAppScaffold {
 
 /*** Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk. */
 export function resolveExpoRuntimeGeneratedAppScaffold(
-  manifest: Pick<AppManifest, 'metadata'>,
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
 ): ExpoRuntimeGeneratedAppScaffold {
   const output = resolveExpoRuntimeGeneratedAppOutput(runtimePlan);
@@ -29,6 +37,12 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         source: createPackageSource(manifest, {
           ...output.dependencies,
           ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
+          ...(hasSupabaseAuth(manifest)
+            ? {
+                '@ankhorage/auth': '^0.3.0',
+                '@ankhorage/auth-supabase': '^2.1.1',
+              }
+            : {}),
         }),
       },
       {
@@ -39,9 +53,21 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         relativePath: 'tsconfig.json',
         source: createTypeScriptConfigSource(),
       },
+      ...(hasSupabaseAuth(manifest)
+        ? [
+            {
+              relativePath: 'src/generated/runtimeAuth.ts' as const,
+              source: createGeneratedRuntimeAuthSource(),
+            },
+          ]
+        : []),
       {
         relativePath: 'src/generated/runtimeShell.tsx',
-        source: createRuntimeShellSource(runtimePlan?.providers ?? []),
+        source: createGeneratedRuntimeShellSource(
+          manifest,
+          runtimePlan?.providers ?? [],
+          runtimePlan?.runtimeAdapters ?? [],
+        ),
       },
     ],
   };
@@ -112,21 +138,11 @@ function createExpoConfigSource(
 } as const;\n`;
 }
 
-/*** Render the canonical Runtime provider shell while leaving application composition to the caller. */
-function createRuntimeShellSource(providers: readonly string[]): string {
-  return `import type { ReactNode } from 'react';
-import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
-import { ResponsiveProvider } from '@ankhorage/surface';
-import { ZoraProvider } from '@ankhorage/zora';
-
-export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
-  return (
-    <ResponsiveProvider>
-      <ZoraProvider>
-        <ExpoRuntimeProviders providers={${JSON.stringify(providers)}}>{children}</ExpoRuntimeProviders>
-      </ZoraProvider>
-    </ResponsiveProvider>
+/*** Detect the one released standalone Auth adapter that this generator can compose. */
+function hasSupabaseAuth(
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+): boolean {
+  return Object.values(manifest.infra?.environments ?? {}).some(
+    (environment) => environment.auth?.provider === 'supabase',
   );
-}
-`;
 }

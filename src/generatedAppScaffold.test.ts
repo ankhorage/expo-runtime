@@ -1,16 +1,35 @@
+import type { AppManifest } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
 
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
-const MANIFEST = {
+const MANIFEST: AppManifest = {
+  activeThemeId: 'default',
+  infra: {
+    environments: {
+      local: { deployment: { compute: { provider: 'local' }, runtime: { provider: 'minikube' } } },
+    },
+    modules: {},
+  },
   metadata: {
     category: 'utilities_tools',
     name: 'Generated App',
     slug: 'generated-app',
     themeId: 'default',
     version: '1.2.3',
+  },
+  navigator: { routes: [], type: 'stack' },
+  screens: {},
+  settings: { localization: { defaultLocale: 'en', locales: ['en'] } },
+  themes: {
+    default: {
+      dark: { harmony: 'analogous', primaryColor: '#000000' },
+      id: 'default',
+      light: { harmony: 'analogous', primaryColor: '#ffffff' },
+      name: 'Default',
+    },
   },
 };
 
@@ -41,12 +60,37 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[3]?.source ?? '').toContain(
     "import { ResponsiveProvider } from '@ankhorage/surface';",
   );
-  expect(result.files[3]?.source).toContain("import { ZoraProvider } from '@ankhorage/zora';");
+  expect(result.files[3]?.source).toContain(
+    "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
+  );
+  expect(result.files[3]?.source).not.toContain("from '@ankhorage/expo-runtime';");
+  expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
+  expect(result.files[3]?.source).not.toContain('createComponentRegistry');
+  expect(result.files[3]?.source).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
   expect(result.files[3]?.source).toContain(`    <ResponsiveProvider>
       <ZoraProvider>
-        <ExpoRuntimeProviders providers={["permissions"]}>{children}</ExpoRuntimeProviders>
+        <ExpoRuntimeProviders providers={["permissions"]}>
+          <RuntimeRendererConfigProvider value={runtimeConfig}>{children}</RuntimeRendererConfigProvider>
+        </ExpoRuntimeProviders>
       </ZoraProvider>
     </ResponsiveProvider>`);
+});
+
+test('imports adapter-backed components only through their declared public subpaths', () => {
+  const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, {
+    ...PLAN,
+    runtimeAdapters: ['ExpoBarcodeScannerAdapter'],
+    usesExpoRuntimeRegistry: true,
+  });
+
+  const shell = result.files.at(-1)?.source ?? '';
+  expect(shell).toContain(
+    "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';",
+  );
+  expect(shell).toContain(
+    'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
+  );
+  expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
 });
 
 function expectGeneratedFilePaths(
@@ -84,4 +128,32 @@ test('emits the Expo Router TypeScript configuration and generated-source alias'
 
   expect(result.files[2]?.source).toContain('"extends": "expo/tsconfig.base"');
   expect(result.files[2]?.source).toContain('"@/*": [');
+});
+
+test('emits the Auth adapter only for a manifest that explicitly configures Supabase Auth', () => {
+  const result = resolveExpoRuntimeGeneratedAppScaffold(
+    {
+      ...MANIFEST,
+      infra: {
+        ...MANIFEST.infra,
+        environments: {
+          local: {
+            ...MANIFEST.infra.environments.local,
+            auth: { provider: 'supabase' },
+          },
+        },
+      },
+    },
+    PLAN,
+  );
+
+  expect(
+    result.files.some(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts'),
+  ).toBe(true);
+  expect(result.files.at(-1)?.source).toContain('createAuthenticatedRuntimeOperationTransport');
+  expect(result.files.at(-1)?.source).toContain('EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL');
+  expect(result.files.at(-1)?.source).toContain('/api/runtime/external/');
+  expect(result.files.at(-1)?.source).not.toContain('zefix-credentials');
+  expect(result.files[0]?.source).toContain('"@ankhorage/auth": "^0.3.0"');
+  expect(result.files[3]?.source).toContain('createSupabaseAuthAdapter');
 });
