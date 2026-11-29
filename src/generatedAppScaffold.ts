@@ -6,7 +6,8 @@ import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 export interface ExpoRuntimeGeneratedAppScaffoldFile {
-  readonly relativePath: 'package.json' | 'app.config.ts' | 'src/generated/runtimeShell.tsx';
+  readonly relativePath:
+    'package.json' | 'app.config.ts' | 'tsconfig.json' | 'src/generated/runtimeShell.tsx';
   readonly source: string;
 }
 
@@ -35,11 +36,33 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         source: createExpoConfigSource(manifest, output.native),
       },
       {
+        relativePath: 'tsconfig.json',
+        source: createTypeScriptConfigSource(),
+      },
+      {
         relativePath: 'src/generated/runtimeShell.tsx',
         source: createRuntimeShellSource(runtimePlan?.providers ?? []),
       },
     ],
   };
+}
+
+/*** Render the Expo Router TypeScript project boundary, including the generated-source alias. */
+function createTypeScriptConfigSource(): string {
+  return `${JSON.stringify(
+    {
+      extends: 'expo/tsconfig.base',
+      compilerOptions: {
+        strict: true,
+        paths: {
+          '@/*': ['./src/*'],
+        },
+      },
+      include: ['**/*.ts', '**/*.tsx', '.expo/types/**/*.ts', 'expo-env.d.ts'],
+    },
+    null,
+    2,
+  )}\n`;
 }
 
 /*** Render the independently installable Expo Router package boundary for one generated application. */
