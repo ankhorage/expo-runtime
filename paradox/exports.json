@@ -1117,7 +1117,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -1161,7 +1161,7 @@
       {
         "name": "relativePath",
         "kind": "property",
-        "type": "\"package.json\" | \"app.config.ts\" | \"src/generated/runtimeShell.tsx\"",
+        "type": "\"package.json\" | \"app.config.ts\" | \"tsconfig.json\" | \"src/generated/runtimeShell.tsx\"",
         "required": true,
         "description": null
       },
@@ -2098,7 +2098,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 18,
+      "line": 19,
       "column": 1
     },
     "exportPaths": [

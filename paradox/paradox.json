@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.7.0",
+      "value": "v7.7.1",
       "color": "cb3837"
     },
     {
@@ -1939,7 +1939,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 13,
+        "line": 14,
         "column": 1
       },
       "exportPaths": [
@@ -1983,7 +1983,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"package.json\" | \"app.config.ts\" | \"src/generated/runtimeShell.tsx\"",
+          "type": "\"package.json\" | \"app.config.ts\" | \"tsconfig.json\" | \"src/generated/runtimeShell.tsx\"",
           "required": true,
           "description": null
         },
@@ -2920,7 +2920,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -3980,7 +3980,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 18,
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "createTypeScriptConfigSource",
+      "description": "Render the Expo Router TypeScript project boundary, including the generated-source alias.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 51,
         "column": 1
       }
     },
@@ -3991,7 +4002,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 46,
+        "line": 69,
         "column": 1
       }
     },
@@ -4002,7 +4013,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 77,
+        "line": 100,
         "column": 1
       }
     },
@@ -4013,7 +4024,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 93,
+        "line": 116,
         "column": 1
       }
     },
@@ -5172,6 +5183,12 @@
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toSymbol": "createExpoConfigSource",
         "callExpression": "createExpoConfigSource",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "createTypeScriptConfigSource",
+        "callExpression": "createTypeScriptConfigSource",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {

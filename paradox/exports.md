@@ -342,7 +342,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:13:1`
+Source: `src/generatedAppScaffold.ts:14:1`
 
 ### Members
 
@@ -360,7 +360,7 @@ Source: `src/generatedAppScaffold.ts:8:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"package.json" \| "app.config.ts" \| "src/generated/runtimeShell.tsx"` | yes |  |
+| relativePath | property | `"package.json" \| "app.config.ts" \| "tsconfig.json" \| "src/generated/runtimeShell.tsx"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimeGeneratedAppSourceDiagnostic
@@ -650,7 +650,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:18:1`
+Source: `src/generatedAppScaffold.ts:19:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 

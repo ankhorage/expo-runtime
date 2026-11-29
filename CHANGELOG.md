@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.7.1
+
+### Patch Changes
+
+- d6c1019: Emit the Expo Router TypeScript configuration required by generated application sources.
+
 ## 7.7.0
 
 ### Minor Changes
