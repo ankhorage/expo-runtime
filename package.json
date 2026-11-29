@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/expo-runtime",
   "type": "module",
-  "version": "7.7.1",
+  "version": "7.7.2",
   "description": "Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters",
   "homepage": "https://github.com/ankhorage/expo-runtime#readme",
   "bugs": {
@@ -208,7 +208,7 @@
   "peerDependencies": {
     "@ankhorage/runtime": "^5.7.1",
     "@ankhorage/permissions": "^0.2.63",
-    "@ankhorage/zora": "^25.8.3 || ^27.2.0",
+    "@ankhorage/zora": "^25.8.3 || ^27.2.0 || ^28.0.0",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
     "@react-native-vector-icons/fontawesome6": "^13.1.4",
@@ -283,10 +283,10 @@
   },
   "devDependencies": {
     "@ankhorage/runtime": "^5.7.1",
-    "@ankhorage/devtools": "^2.12.7",
+    "@ankhorage/devtools": "^2.12.8",
     "@ankhorage/paradox": "^0.2.27",
     "@ankhorage/permissions": "^0.2.63",
-    "@ankhorage/zora": "^25.8.3 || ^27.2.0",
+    "@ankhorage/zora": "^25.8.3 || ^27.2.0 || ^28.0.0",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
     "@react-native-vector-icons/fontawesome6": "^13.1.4",

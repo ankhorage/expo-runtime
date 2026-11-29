@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.7.2
+
+### Patch Changes
+
+- 84b4498: Allow ZORA 28.x consumers to install the Expo Runtime peer package.
+
 ## 7.7.1
 
 ### Patch Changes
