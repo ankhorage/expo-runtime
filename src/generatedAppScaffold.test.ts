@@ -50,6 +50,8 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
     `"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`,
   );
   expect(result.files[0]?.source).toContain('"@ankhorage/expo-runtime": "^7.3.0"');
+  expect(result.files[0]?.source).toContain('"@ankhorage/contracts": "^26.19.0"');
+  expect(result.files[0]?.source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(result.files[0]?.source).toContain('"@ankhorage/runtime": "^5.6.4"');
   expect(result.files[0]?.source).toContain('"@ankhorage/surface": "^9.7.2"');
   expect(result.files[0]?.source).toContain('"@ankhorage/zora": "^27.2.0"');
