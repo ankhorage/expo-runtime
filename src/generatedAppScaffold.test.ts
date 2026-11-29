@@ -38,6 +38,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files).toEqual([
     expect.objectContaining({ relativePath: 'package.json' }),
     expect.objectContaining({ relativePath: 'app.config.ts' }),
+    expect.objectContaining({ relativePath: 'tsconfig.json' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),
   ]);
   expect(result.files[0]?.source).toContain('"main": "expo-router/entry"');
@@ -55,13 +56,20 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[1]?.source).toContain('"expo-camera"');
   expect(result.files[1]?.source).toContain('name: "Generated App"');
   expect(result.files[1]?.source).toContain('slug: "generated-app"');
-  expect(result.files[2]?.source).toContain(
+  expect(result.files[3]?.source).toContain(
     "import { ResponsiveProvider } from '@ankhorage/surface';",
   );
-  expect(result.files[2]?.source).toContain("import { ZoraProvider } from '@ankhorage/zora';");
-  expect(result.files[2]?.source).toContain(`    <ResponsiveProvider>
+  expect(result.files[3]?.source).toContain("import { ZoraProvider } from '@ankhorage/zora';");
+  expect(result.files[3]?.source).toContain(`    <ResponsiveProvider>
       <ZoraProvider>
         <ExpoRuntimeProviders providers={["permissions"]}>{children}</ExpoRuntimeProviders>
       </ZoraProvider>
     </ResponsiveProvider>`);
+});
+
+test('emits the Expo Router TypeScript configuration and generated-source alias', () => {
+  const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
+
+  expect(result.files[2]?.source).toContain('"extends": "expo/tsconfig.base"');
+  expect(result.files[2]?.source).toContain('"@/*": [');
 });
