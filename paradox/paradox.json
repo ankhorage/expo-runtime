@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.7.2",
+      "value": "v7.7.3",
       "color": "cb3837"
     },
     {
@@ -2008,7 +2008,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 26,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2059,7 +2059,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 21,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -2096,7 +2096,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 33,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -2965,7 +2965,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 52,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -3017,7 +3017,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 39,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -4035,7 +4035,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 52,
+        "line": 54,
         "column": 1
       }
     },
@@ -4046,7 +4046,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 83,
+        "line": 85,
         "column": 1
       }
     },
@@ -4057,7 +4057,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 88,
+        "line": 90,
         "column": 1
       }
     },
@@ -4068,7 +4068,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 110,
+        "line": 112,
         "column": 1
       }
     },
@@ -4079,7 +4079,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 148,
+        "line": 150,
         "column": 1
       }
     },
@@ -4090,7 +4090,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 158,
+        "line": 160,
         "column": 1
       }
     },
@@ -4101,7 +4101,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 177,
+        "line": 179,
+        "column": 1
+      }
+    },
+    {
+      "name": "toSingleQuotedSourceLiteral",
+      "description": "Render one validated generator value as a Prettier-stable TypeScript string literal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppSources.ts",
+        "line": 184,
         "column": 1
       }
     },
@@ -4112,7 +4123,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 182,
+        "line": 189,
         "column": 1
       }
     },
@@ -5261,6 +5272,18 @@
         "fromSymbol": "createRuntimeManifestScreensSource",
         "toSymbol": "collectNavigatorScreenIds",
         "callExpression": "collectNavigatorScreenIds",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "src/generatedAppSources.ts",
+        "toSymbol": "toSingleQuotedSourceLiteral",
+        "callExpression": "toSingleQuotedSourceLiteral",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeManifestScreensSource",
+        "toSymbol": "toSingleQuotedSourceLiteral",
+        "callExpression": "toSingleQuotedSourceLiteral",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {

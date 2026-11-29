@@ -367,7 +367,7 @@ Source: `src/generatedAppScaffold.ts:8:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:26:1`
+Source: `src/generatedAppSources.ts:28:1`
 
 ### Members
 
@@ -382,7 +382,7 @@ Source: `src/generatedAppSources.ts:26:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:21:1`
+Source: `src/generatedAppSources.ts:23:1`
 
 ### Members
 
@@ -395,7 +395,7 @@ Source: `src/generatedAppSources.ts:21:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:33:1`
+Source: `src/generatedAppSources.ts:35:1`
 
 ### Members
 
@@ -665,7 +665,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:52:1`
+Source: `src/generatedAppSources.ts:54:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -684,7 +684,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:39:1`
+Source: `src/generatedAppSources.ts:41:1`
 
 ### Members
 

@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.7.3
+
+### Patch Changes
+
+- cea6efd: Emit formatter-safe generated screen sources and declare their required standalone dependencies.
+
 ## 7.7.2
 
 ### Patch Changes
