@@ -26,7 +26,10 @@ export function createGeneratedRuntimeShellSource(
         ? 'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })'
         : 'createZoraComponentRegistry()',
     )
-    .replace('__COMPONENT_REGISTRY_IMPORT__', barcodeScannerEnabled ? 'createComponentRegistry, ' : '')
+    .replace(
+      '__COMPONENT_REGISTRY_IMPORT__',
+      barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
+    )
     .replace('__AUTH_TRANSPORT__', authTransport)
     .replace('__AUTH_TRANSPORT_SOURCE__', authEnabled ? createAuthenticatedTransportSource() : '')
     .replace('__PROVIDERS__', JSON.stringify(providers));
