@@ -66,6 +66,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[3]?.source).not.toContain("from '@ankhorage/expo-runtime';");
   expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
   expect(result.files[3]?.source).not.toContain('createComponentRegistry');
+  expect(result.files[3]?.source).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
   expect(result.files[3]?.source).toContain(`    <ResponsiveProvider>
       <ZoraProvider>
         <ExpoRuntimeProviders providers={["permissions"]}>

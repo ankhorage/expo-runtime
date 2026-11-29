@@ -17,7 +17,7 @@ export function createGeneratedRuntimeShellSource(
     .replace(
       '__RUNTIME_ADAPTER_IMPORTS__',
       barcodeScannerEnabled
-        ? "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';\n"
+        ? "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';\n\n"
         : '',
     )
     .replace(
@@ -42,7 +42,6 @@ import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import { ResponsiveProvider } from '@ankhorage/surface';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
 __RUNTIME_ADAPTER_IMPORTS__
-
 import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
