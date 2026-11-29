@@ -229,6 +229,9 @@
     "@ankhorage/runtime": {
       "optional": true
     },
+    "@ankhorage/permissions": {
+      "optional": true
+    },
     "@ankhorage/zora": {
       "optional": true
     },

@@ -63,6 +63,7 @@
         "react-native": "0.86.3",
       },
       "optionalPeers": [
+        "@ankhorage/permissions",
         "@ankhorage/runtime",
         "@ankhorage/zora",
         "@react-native-vector-icons/fontawesome",
