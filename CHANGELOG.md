@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.8.3
+
+### Patch Changes
+
+- 2e0cccd: Resolve generated application event capabilities from canonical ZORA component metadata through the existing Runtime event resolver.
+
 ## 7.8.2
 
 ### Patch Changes
