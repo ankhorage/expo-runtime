@@ -36,6 +36,49 @@ const APIS: ApiDefinitionRegistry = {
   },
 };
 
+const STUDIO_APIS: ApiDefinitionRegistry = {
+  studio: {
+    basePath: '/',
+    endpoints: {
+      templates: {
+        id: 'templates',
+        kind: 'http',
+        operations: { list: { id: 'list', intent: 'action', method: 'GET', protocol: 'http' } },
+        path: '/templates',
+      },
+      projects: {
+        id: 'projects',
+        kind: 'http',
+        operations: {
+          create: { id: 'create', intent: 'create', method: 'POST', protocol: 'http' },
+          list: { id: 'list', intent: 'read', method: 'GET', protocol: 'http' },
+        },
+        path: '/projects',
+      },
+      project: {
+        id: 'project',
+        kind: 'http',
+        operations: {
+          read: { id: 'read', intent: 'read', method: 'GET', protocol: 'http' },
+          save: { id: 'save', intent: 'update', method: 'PUT', protocol: 'http' },
+        },
+        path: '/projects/:projectId',
+      },
+      projectReload: {
+        id: 'project-reload',
+        kind: 'http',
+        operations: {
+          reload: { id: 'reload', intent: 'read', method: 'GET', protocol: 'http' },
+        },
+        path: '/projects/:projectId/reload',
+      },
+    },
+    id: 'studio',
+    origin: 'internal',
+    protocol: 'rest',
+  },
+};
+
 test('executes a declared local operation with its method, encoded path parameter, and result', async () => {
   const calls: Request[] = [];
   const transport = createLocalRuntimeOperationTransport({
@@ -78,6 +121,102 @@ test('serializes declared local operation body parameters', async () => {
   });
   expect(await request?.text()).toBe('{"name":"Studio"}');
   expect(request?.headers.get('content-type')).toBe('application/json');
+});
+
+test('rejects redirects and paths that URL normalization would resolve outside the declared route', async () => {
+  let redirect: RequestRedirect | undefined;
+  const fetch = (_input: RequestInfo | URL, init?: RequestInit) => {
+    redirect = init?.redirect;
+    return Promise.resolve(Response.json({ ok: true }));
+  };
+  const transport = createLocalRuntimeOperationTransport({
+    apis: APIS,
+    fetch,
+    host: 'http://127.0.0.1:3333',
+  });
+
+  await transport({
+    apiId: 'studio',
+    endpointId: 'projects',
+    input: { id: 'project' },
+    operationId: 'openProject',
+  });
+  expect(redirect).toBe('error');
+
+  const normalizedPathTransport = createLocalRuntimeOperationTransport({
+    apis: {
+      ...APIS,
+      studio: {
+        ...APIS.studio,
+        endpoints: {
+          ...APIS.studio.endpoints,
+          projects: { ...APIS.studio.endpoints.projects, path: '/projects/%2e%2e/undeclared' },
+        },
+      },
+    },
+    fetch,
+    host: 'http://127.0.0.1:3333',
+  });
+  const result = await normalizedPathTransport({
+    apiId: 'studio',
+    endpointId: 'projects',
+    input: {},
+    operationId: 'openProject',
+  });
+  expect(result).toMatchObject({ ok: false });
+});
+
+test('supports the six Studio API operations with declared paths and Runtime body input', async () => {
+  const calls: Request[] = [];
+  const transport = createLocalRuntimeOperationTransport({
+    apis: STUDIO_APIS,
+    fetch: (input, init) => {
+      calls.push(new Request(input, init));
+      return Promise.resolve(Response.json({ ok: true }));
+    },
+    host: 'http://127.0.0.1:3333',
+  });
+
+  await Promise.all([
+    transport({ apiId: 'studio', endpointId: 'templates', input: {}, operationId: 'list' }),
+    transport({ apiId: 'studio', endpointId: 'projects', input: {}, operationId: 'list' }),
+    transport({
+      apiId: 'studio',
+      endpointId: 'projects',
+      input: { body: { name: 'Studio' } },
+      operationId: 'create',
+    }),
+    transport({
+      apiId: 'studio',
+      endpointId: 'project',
+      input: { body: { ignored: true }, projectId: 'one' },
+      operationId: 'read',
+    }),
+    transport({
+      apiId: 'studio',
+      endpointId: 'project',
+      input: { body: { manifest: {}, expectedRevisionId: 'revision' }, projectId: 'one' },
+      operationId: 'save',
+    }),
+    transport({
+      apiId: 'studio',
+      endpointId: 'project-reload',
+      input: { projectId: 'one' },
+      operationId: 'reload',
+    }),
+  ]);
+
+  expect(calls.map((call) => `${call.method} ${new URL(call.url).pathname}`)).toEqual([
+    'GET /templates',
+    'GET /projects',
+    'POST /projects',
+    'GET /projects/one',
+    'PUT /projects/one',
+    'GET /projects/one/reload',
+  ]);
+  expect(await calls[2]?.text()).toBe('{"name":"Studio"}');
+  expect(await calls[3]?.text()).toBe('');
+  expect(await calls[4]?.text()).toBe('{"manifest":{},"expectedRevisionId":"revision"}');
 });
 
 test('fails closed without a loopback host or a declared internal operation', async () => {

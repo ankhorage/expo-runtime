@@ -46,6 +46,7 @@ export function createLocalRuntimeOperationTransport(
           ? {}
           : { body: request.body, headers: { 'content-type': 'application/json' } }),
         method: request.method,
+        redirect: 'error',
       });
       return response.ok
         ? await resolveLocalOperationResultAsync(response)
@@ -75,7 +76,7 @@ function resolveLocalRuntimeOperationRequest(
   );
   if (resolvedPath === undefined) return undefined;
   const url = new URL(resolvedPath, localHost);
-  if (url.origin !== localHost.origin) return undefined;
+  if (url.origin !== localHost.origin || url.pathname !== resolvedPath) return undefined;
 
   return {
     body: createOperationBody(target.operation, input.input),
@@ -91,7 +92,9 @@ function resolveDeclaredInternalOperation(
 ): DeclaredInternalOperation | undefined {
   const api = apis[input.apiId];
   if (api?.origin !== 'internal') return undefined;
-  const endpoint = api.endpoints[input.endpointId];
+  const endpoint = Object.values(api.endpoints).find(
+    (candidate) => candidate.id === input.endpointId,
+  );
   const operation = endpoint?.operations[input.operationId];
   if (endpoint === undefined || operation?.protocol !== 'http') return undefined;
 
@@ -116,7 +119,7 @@ function resolveLocalHost(host: string | undefined): URL | undefined {
   }
 }
 
-/*** Substitute each declared path parameter while rejecting undeclared or unresolved URL templates. */
+/*** Substitute each path template parameter while rejecting routes that URL normalization would change. */
 function resolveOperationPath(
   path: string,
   parameters: readonly DataOperationParameter[],
@@ -124,20 +127,40 @@ function resolveOperationPath(
 ): string | undefined {
   if (!path.startsWith('/') || path.startsWith('//')) return undefined;
 
-  const resolved = parameters
-    .filter((parameter) => parameter.location === 'path')
-    .reduce<string | undefined>((current, parameter) => {
-      if (current === undefined) return undefined;
-      const value = resolveParameterValue(parameter, input);
-      if (value === undefined) return undefined;
-      return current
-        .replaceAll(`{${parameter.name}}`, encodeURIComponent(serializeUrlValue(value)))
-        .replaceAll(`:${parameter.name}`, encodeURIComponent(serializeUrlValue(value)));
-    }, path);
+  const resolved = extractPathParameterNames(path).reduce<string | undefined>((current, name) => {
+    if (current === undefined) return undefined;
+    const parameter = parameters.find(
+      (candidate) => candidate.location === 'path' && candidate.name === name,
+    );
+    const value =
+      parameter === undefined
+        ? resolveInputValue(name, input)
+        : resolveParameterValue(parameter, input);
+    if (value === undefined) return undefined;
+    return current
+      .replaceAll(`{${name}}`, encodeURIComponent(serializeUrlValue(value)))
+      .replaceAll(`:${name}`, encodeURIComponent(serializeUrlValue(value)));
+  }, path);
 
   return resolved === undefined || /\{[^}]+\}|:[A-Za-z0-9_-]+/.test(resolved)
     ? undefined
     : resolved;
+}
+
+/*** Extract the parameter identities declared directly by one endpoint path template. */
+function extractPathParameterNames(path: string): readonly string[] {
+  return [...path.matchAll(/\{([^}]+)\}|:([A-Za-z0-9_-]+)/g)].flatMap((match) => {
+    const name = match[1] ?? match[2];
+    return name === undefined ? [] : [name];
+  });
+}
+
+/*** Read one Runtime binding value by its declared operation field name. */
+function resolveInputValue(
+  name: string,
+  input: Readonly<Record<string, BindingValue>>,
+): BindingValue | undefined {
+  return Object.entries(input).find(([key]) => key === name)?.[1];
 }
 
 /*** Serialize the declared JSON request body while preserving the Runtime HTTP method contract. */
