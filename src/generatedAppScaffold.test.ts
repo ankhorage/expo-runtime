@@ -67,9 +67,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).toContain(
     "import { createExpoRuntimeEventCapabilityResolver } from '@ankhorage/expo-runtime/capability-bridge';",
   );
-  expect(shell).toContain(
-    "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
-  );
+  expect(shell).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
   expect(shell).toContain(
     'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
   );
