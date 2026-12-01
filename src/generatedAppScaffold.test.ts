@@ -57,9 +57,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expectGeneratedFilePaths(result.files);
   expectGeneratedPackageSource(result.files[0]?.source ?? '');
   expectGeneratedExpoConfigSource(result.files[1]?.source ?? '');
-  expect(result.files[3]?.source ?? '').toContain(
-    "import { ResponsiveProvider } from '@ankhorage/surface';",
-  );
+  expect(result.files[3]?.source ?? '').not.toContain('@ankhorage/surface');
   expect(result.files[3]?.source).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
@@ -67,15 +65,13 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
   expect(result.files[3]?.source).not.toContain('createComponentRegistry');
   expect(result.files[3]?.source).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
-  expect(result.files[3]?.source).toContain(`    <ResponsiveProvider>
-      <ZoraProvider>
-        <ExpoRuntimeProviders providers={["permissions"]}>
-          <RuntimeRendererConfigProvider value={runtimeConfig}>
-            {children}
-          </RuntimeRendererConfigProvider>
-        </ExpoRuntimeProviders>
-      </ZoraProvider>
-    </ResponsiveProvider>`);
+  expect(result.files[3]?.source).toContain(`    <ZoraProvider>
+      <ExpoRuntimeProviders providers={["permissions"]}>
+        <RuntimeRendererConfigProvider value={runtimeConfig}>
+          {children}
+        </RuntimeRendererConfigProvider>
+      </ExpoRuntimeProviders>
+    </ZoraProvider>`);
 });
 
 test('imports adapter-backed components only through their declared public subpaths', () => {
@@ -115,8 +111,8 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain('"@ankhorage/contracts": "^27.0.0"');
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(source).toContain('"@ankhorage/runtime": "^5.6.4"');
-  expect(source).toContain('"@ankhorage/surface": "^9.7.2"');
-  expect(source).toContain('"@ankhorage/zora": "^27.2.0"');
+  expect(source).not.toContain('@ankhorage/surface');
+  expect(source).toContain('"@ankhorage/zora": "^28.2.0"');
 }
 
 function expectGeneratedExpoConfigSource(source: string) {

@@ -26,10 +26,6 @@ export async function writePackedRuntimeFixtureAsync(
   const repositoryManifest = await readJsonFileAsync<PackageManifest>(
     path.join(repositoryRoot, 'package.json'),
   );
-  const zoraManifest = await readJsonFileAsync<PackageManifest>(
-    path.join(repositoryRoot, 'node_modules/@ankhorage/zora/package.json'),
-  );
-  const zoraPeers = zoraManifest.peerDependencies ?? {};
   const peerDependencies = repositoryManifest.peerDependencies ?? {};
 
   await Promise.all([
@@ -39,8 +35,6 @@ export async function writePackedRuntimeFixtureAsync(
       candidatePath,
       repositoryManifest.devDependencies ?? {},
       peerDependencies,
-      zoraManifest,
-      zoraPeers,
     ),
     writeConfigAsync(consumerRoot),
     writeSourceAsync(consumerRoot, options),
@@ -98,8 +92,6 @@ async function writePackageAsync(
   candidatePath: string,
   runtimeDevDependencies: Readonly<Record<string, string>>,
   runtimePeers: Readonly<Record<string, string>>,
-  zoraManifest: PackageManifest,
-  zoraPeers: Readonly<Record<string, string>>,
 ): Promise<void> {
   const packageJson = {
     name: 'expo-runtime-packed-root-acceptance',
@@ -108,13 +100,7 @@ async function writePackageAsync(
     type: 'module',
     main: 'expo-router/entry',
     engines: { node: EXPO_PLATFORM.tooling.node.version },
-    dependencies: createPackedRuntimeDependencies(
-      candidateName,
-      candidatePath,
-      runtimePeers,
-      zoraManifest,
-      zoraPeers,
-    ),
+    dependencies: createPackedRuntimeDependencies(candidateName, candidatePath, runtimePeers),
     devDependencies: createPackedRuntimeDevDependencies(runtimeDevDependencies),
   };
   await Bun.write(
@@ -128,18 +114,14 @@ function createPackedRuntimeDependencies(
   candidateName: string,
   candidatePath: string,
   runtimePeers: Readonly<Record<string, string>>,
-  zoraManifest: PackageManifest,
-  zoraPeers: Readonly<Record<string, string>>,
 ): Record<string, string> {
   return {
-    ...zoraPeers,
     ...Object.fromEntries(
       Object.values(EXPO_PLATFORM.ui.iconProviders).map(({ name, version }) => [name, version]),
     ),
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
     '@ankhorage/navigator': '3.8.1',
-    '@ankhorage/surface': requireVersion(zoraManifest.dependencies ?? {}, '@ankhorage/surface'),
     '@ankhorage/templates': '12.7.20',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
     ...resolvePackedPeerDependencies(),
@@ -200,20 +182,17 @@ async function writeRootLayoutAsync(
     path.join(consumerRoot, 'src/app/_layout.tsx'),
     `import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime';
 ${iconFontImport}
-import { ResponsiveProvider } from '@ankhorage/surface';
 import { ZoraProvider } from '@ankhorage/zora';
 import { Slot } from 'expo-router';
 
 export default function RootLayout() {
   return (
 ${providerOpening}
-    <ResponsiveProvider>
-      <ZoraProvider>
-        <ExpoRuntimeProviders providers={['permissions']}>
-          <Slot />
-        </ExpoRuntimeProviders>
-      </ZoraProvider>
-    </ResponsiveProvider>
+    <ZoraProvider>
+      <ExpoRuntimeProviders providers={['permissions']}>
+        <Slot />
+      </ExpoRuntimeProviders>
+    </ZoraProvider>
 ${providerClosing}
   );
 }
