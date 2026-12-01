@@ -39,7 +39,6 @@ export async function writePackedRuntimeFixtureAsync(
       candidatePath,
       repositoryManifest.devDependencies ?? {},
       peerDependencies,
-      zoraManifest,
       zoraPeers,
     ),
     writeConfigAsync(consumerRoot),
@@ -98,7 +97,6 @@ async function writePackageAsync(
   candidatePath: string,
   runtimeDevDependencies: Readonly<Record<string, string>>,
   runtimePeers: Readonly<Record<string, string>>,
-  zoraManifest: PackageManifest,
   zoraPeers: Readonly<Record<string, string>>,
 ): Promise<void> {
   const packageJson = {
@@ -112,7 +110,6 @@ async function writePackageAsync(
       candidateName,
       candidatePath,
       runtimePeers,
-      zoraManifest,
       zoraPeers,
     ),
     devDependencies: createPackedRuntimeDevDependencies(runtimeDevDependencies),
@@ -128,7 +125,6 @@ function createPackedRuntimeDependencies(
   candidateName: string,
   candidatePath: string,
   runtimePeers: Readonly<Record<string, string>>,
-  zoraManifest: PackageManifest,
   zoraPeers: Readonly<Record<string, string>>,
 ): Record<string, string> {
   return {
@@ -139,7 +135,6 @@ function createPackedRuntimeDependencies(
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
     '@ankhorage/navigator': '3.8.1',
-    '@ankhorage/surface': requireVersion(zoraManifest.dependencies ?? {}, '@ankhorage/surface'),
     '@ankhorage/templates': '12.7.20',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
     ...resolvePackedPeerDependencies(),
@@ -200,20 +195,17 @@ async function writeRootLayoutAsync(
     path.join(consumerRoot, 'src/app/_layout.tsx'),
     `import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime';
 ${iconFontImport}
-import { ResponsiveProvider } from '@ankhorage/surface';
 import { ZoraProvider } from '@ankhorage/zora';
 import { Slot } from 'expo-router';
 
 export default function RootLayout() {
   return (
 ${providerOpening}
-    <ResponsiveProvider>
-      <ZoraProvider>
-        <ExpoRuntimeProviders providers={['permissions']}>
-          <Slot />
-        </ExpoRuntimeProviders>
-      </ZoraProvider>
-    </ResponsiveProvider>
+    <ZoraProvider>
+      <ExpoRuntimeProviders providers={['permissions']}>
+        <Slot />
+      </ExpoRuntimeProviders>
+    </ZoraProvider>
 ${providerClosing}
   );
 }

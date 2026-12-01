@@ -45,7 +45,6 @@ import {
 } from '@ankhorage/runtime';
 import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
-import { ResponsiveProvider } from '@ankhorage/surface';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
 __RUNTIME_ADAPTER_IMPORTS__
 import runtimeManifest from '../ankh.manifest';
@@ -102,15 +101,13 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   );
 
   return (
-    <ResponsiveProvider>
-      <ZoraProvider>
-        <ExpoRuntimeProviders providers={__PROVIDERS__}>
-          <RuntimeRendererConfigProvider value={runtimeConfig}>
-            {children}
-          </RuntimeRendererConfigProvider>
-        </ExpoRuntimeProviders>
-      </ZoraProvider>
-    </ResponsiveProvider>
+    <ZoraProvider>
+      <ExpoRuntimeProviders providers={__PROVIDERS__}>
+        <RuntimeRendererConfigProvider value={runtimeConfig}>
+          {children}
+        </RuntimeRendererConfigProvider>
+      </ExpoRuntimeProviders>
+    </ZoraProvider>
   );
 }
 `;

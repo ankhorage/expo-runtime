@@ -54,14 +54,12 @@ async function writeManifest(
   runtimePackagePath: string,
 ): Promise<void> {
   const repositoryDependencies = await readRepositoryDependencies(repositoryRoot);
-  const zoraDependencies = await readPackageDependencies(repositoryRoot, '@ankhorage/zora');
   const iconProviderDependencies = Object.fromEntries(
     Object.values(EXPO_PLATFORM.ui.iconProviders).map(({ name, version }) => [name, version]),
   );
   const dependencies = {
     '@ankhorage/expo-runtime': `file:${runtimePackagePath}`,
     '@ankhorage/permissions': requiredVersion(repositoryDependencies, '@ankhorage/permissions'),
-    '@ankhorage/surface': requiredVersion(zoraDependencies, '@ankhorage/surface'),
     '@ankhorage/zora': requiredVersion(repositoryDependencies, '@ankhorage/zora'),
     ...iconProviderDependencies,
     [EXPO_PLATFORM.packages.metroRuntime.name]: EXPO_PLATFORM.packages.metroRuntime.version,
@@ -80,17 +78,6 @@ async function writeManifest(
     main: 'index.tsx',
     dependencies,
   });
-}
-
-async function readPackageDependencies(
-  repositoryRoot: string,
-  packageName: string,
-): Promise<Record<string, string>> {
-  const path = join(repositoryRoot, 'node_modules', packageName, 'package.json');
-  const manifest = JSON.parse(await Bun.file(path).text()) as {
-    readonly dependencies?: Record<string, string>;
-  };
-  return manifest.dependencies ?? {};
 }
 
 async function readRepositoryDependencies(repositoryRoot: string): Promise<Record<string, string>> {
@@ -152,7 +139,6 @@ const APP_SOURCE = `
 import { Permission, PermissionsProvider } from '@ankhorage/permissions';
 import { createFakePermissionClient } from '@ankhorage/permissions/testing';
 import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime';
-import { ResponsiveProvider } from '@ankhorage/surface';
 import { ZoraProvider } from '@ankhorage/zora';
 import { registerRootComponent } from 'expo';
 import React from 'react';
@@ -171,18 +157,16 @@ const permissionClient = createFakePermissionClient({
 
 function App() {
   return (
-    <ResponsiveProvider>
-      <ZoraProvider>
-        <PermissionsProvider client={permissionClient}>
-          <ExpoBarcodeScannerAdapter
-            permissionStatus="unknown"
-            onBarcodeScanned={(result) => {
-              window.__ankhorageScans.push({ value: result.data, type: result.type });
-            }}
-          />
-        </PermissionsProvider>
-      </ZoraProvider>
-    </ResponsiveProvider>
+    <ZoraProvider>
+      <PermissionsProvider client={permissionClient}>
+        <ExpoBarcodeScannerAdapter
+          permissionStatus="unknown"
+          onBarcodeScanned={(result) => {
+            window.__ankhorageScans.push({ value: result.data, type: result.type });
+          }}
+        />
+      </PermissionsProvider>
+    </ZoraProvider>
   );
 }
 
