@@ -1,6 +1,8 @@
 import type { AppManifest } from '@ankhorage/contracts';
+import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import { expect, test } from 'bun:test';
 
+import { createExpoRuntimeEventCapabilityResolver } from './capabilityBridge';
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
@@ -61,6 +63,16 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[3]?.source).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
+  expect(result.files[3]?.source).toContain(
+    "import { createExpoRuntimeEventCapabilityResolver } from '@ankhorage/expo-runtime/capability-bridge';",
+  );
+  expect(result.files[3]?.source).toContain(
+    "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
+  );
+  expect(result.files[3]?.source).toContain(
+    'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
+  );
+  expect(result.files[3]?.source).toContain('      resolveEventCapability,');
   expect(result.files[3]?.source).not.toContain("from '@ankhorage/expo-runtime';");
   expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
   expect(result.files[3]?.source).not.toContain('createComponentRegistry');
@@ -72,6 +84,29 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
         </RuntimeRendererConfigProvider>
       </ExpoRuntimeProviders>
     </ZoraProvider>`);
+});
+
+test('resolves component events from the published metadata instead of local callback names', () => {
+  const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
+
+  expect(
+    resolveEventCapability({
+      eventName: 'changeText',
+      node: { id: 'project-name', type: 'TextInput' },
+    }),
+  ).toBe('textInput.changeText');
+  expect(
+    resolveEventCapability({
+      eventName: 'checkedChange',
+      node: { id: 'checkbox', type: 'Checkbox' },
+    }),
+  ).toBe('checkbox.checkedChange');
+  expect(
+    resolveEventCapability({
+      eventName: 'changeText',
+      node: { id: 'view', type: 'View' },
+    }),
+  ).toBeUndefined();
 });
 
 test('imports adapter-backed components only through their declared public subpaths', () => {
@@ -107,10 +142,10 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
-  expect(source).toContain('"@ankhorage/expo-runtime": "^7.3.0"');
+  expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
   expect(source).toContain('"@ankhorage/contracts": "^27.0.0"');
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
-  expect(source).toContain('"@ankhorage/runtime": "^5.6.4"');
+  expect(source).toContain('"@ankhorage/runtime": "^5.7.7"');
   expect(source).not.toContain('@ankhorage/surface');
   expect(source).toContain('"@ankhorage/zora": "^28.5.0"');
 }

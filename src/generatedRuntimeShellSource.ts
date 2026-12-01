@@ -43,14 +43,17 @@ import {
   composeRuntimeCapabilityExecutor,
   type RuntimeApiOperationTransport,
 } from '@ankhorage/runtime';
+import { createExpoRuntimeEventCapabilityResolver } from '@ankhorage/expo-runtime/capability-bridge';
 import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
+import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 __RUNTIME_ADAPTER_IMPORTS__
 import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
+const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
   host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
@@ -96,6 +99,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       executeCapability,
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
+      resolveEventCapability,
     }),
     [executeCapability],
   );
