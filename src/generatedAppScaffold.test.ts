@@ -70,7 +70,9 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(result.files[3]?.source).toContain(`    <ResponsiveProvider>
       <ZoraProvider>
         <ExpoRuntimeProviders providers={["permissions"]}>
-          <RuntimeRendererConfigProvider value={runtimeConfig}>{children}</RuntimeRendererConfigProvider>
+          <RuntimeRendererConfigProvider value={runtimeConfig}>
+            {children}
+          </RuntimeRendererConfigProvider>
         </ExpoRuntimeProviders>
       </ZoraProvider>
     </ResponsiveProvider>`);
