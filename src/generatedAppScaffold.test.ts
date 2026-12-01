@@ -54,30 +54,31 @@ const PLAN: ExpoRuntimePlan = {
 
 test('emits deterministic portable package, Expo config, and Runtime shell sources', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
+  const shell = result.files[3]?.source ?? '';
 
   expect(result).toEqual(resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN));
   expectGeneratedFilePaths(result.files);
   expectGeneratedPackageSource(result.files[0]?.source ?? '');
   expectGeneratedExpoConfigSource(result.files[1]?.source ?? '');
-  expect(result.files[3]?.source ?? '').not.toContain('@ankhorage/surface');
-  expect(result.files[3]?.source).toContain(
+  expect(shell).not.toContain('@ankhorage/surface');
+  expect(shell).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
-  expect(result.files[3]?.source).toContain(
+  expect(shell).toContain(
     "import { createExpoRuntimeEventCapabilityResolver } from '@ankhorage/expo-runtime/capability-bridge';",
   );
-  expect(result.files[3]?.source).toContain(
+  expect(shell).toContain(
     "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
   );
-  expect(result.files[3]?.source).toContain(
+  expect(shell).toContain(
     'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
   );
-  expect(result.files[3]?.source).toContain('      resolveEventCapability,');
-  expect(result.files[3]?.source).not.toContain("from '@ankhorage/expo-runtime';");
-  expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
-  expect(result.files[3]?.source).not.toContain('createComponentRegistry');
-  expect(result.files[3]?.source).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
-  expect(result.files[3]?.source).toContain(`    <ZoraProvider>
+  expect(shell).toContain('      resolveEventCapability,');
+  expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
+  expect(shell).not.toContain('ExpoBarcodeScannerAdapter');
+  expect(shell).not.toContain('createComponentRegistry');
+  expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
+  expect(shell).toContain(`    <ZoraProvider>
       <ExpoRuntimeProviders providers={["permissions"]}>
         <RuntimeRendererConfigProvider value={runtimeConfig}>
           {children}
