@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.8.0
+
+### Minor Changes
+
+- cac9ed0: Add a configured loopback transport for declared internal API operations in generated Expo applications.
+
 ## 7.7.4
 
 ### Patch Changes
