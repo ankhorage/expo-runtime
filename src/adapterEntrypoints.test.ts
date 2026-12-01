@@ -27,6 +27,11 @@ describe('capability-scoped adapter entrypoints', () => {
       'react-native': './src/localOperationTransport.ts',
       types: './dist/localOperationTransport.d.ts',
     });
+    expect(packageJson.exports['./expo-router']).toMatchObject({
+      import: './dist/expoRouterBridge.js',
+      'react-native': './src/expoRouterBridge.ts',
+      types: './src/expoRouterBridge.ts',
+    });
     expect(packageJson.exports).not.toHaveProperty('./reader');
   });
 
