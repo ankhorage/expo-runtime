@@ -138,7 +138,7 @@ function createPackedRuntimeDependencies(
     ),
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
-    '@ankhorage/navigator': '3.5.22',
+    '@ankhorage/navigator': '3.8.1',
     '@ankhorage/surface': requireVersion(zoraManifest.dependencies ?? {}, '@ankhorage/surface'),
     '@ankhorage/templates': '12.6.60',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
