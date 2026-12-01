@@ -59,7 +59,7 @@ function writePackageAsync(
         dependencies: {
           [candidateName]: `file:${candidatePath}`,
           '@ankhorage/studio-authoring': '0.4.0',
-          '@ankhorage/zora': '^27.2.0',
+          '@ankhorage/zora': '^28.5.0',
           react: '19.2.3',
           'react-native': '0.86.3',
         },

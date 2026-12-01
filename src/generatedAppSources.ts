@@ -16,7 +16,7 @@ export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
   '@ankhorage/contracts': '^27.0.0',
   '@ankhorage/permissions': '^0.2.64',
   '@ankhorage/runtime': '^5.6.4',
-  '@ankhorage/zora': '^28.2.0',
+  '@ankhorage/zora': '^28.5.0',
 } as const;
 
 export interface ExpoRuntimeGeneratedAppSourceFile {
