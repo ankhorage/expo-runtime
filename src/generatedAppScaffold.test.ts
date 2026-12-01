@@ -112,7 +112,7 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
   expect(source).toContain('"@ankhorage/expo-runtime": "^7.3.0"');
-  expect(source).toContain('"@ankhorage/contracts": "^26.19.0"');
+  expect(source).toContain('"@ankhorage/contracts": "^27.0.0"');
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(source).toContain('"@ankhorage/runtime": "^5.6.4"');
   expect(source).toContain('"@ankhorage/surface": "^9.7.2"');
