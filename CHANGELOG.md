@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.8.1
+
+### Patch Changes
+
+- ad1f204: Support Contracts 27 in runtime and generated applications.
+
 ## 7.8.0
 
 ### Minor Changes
