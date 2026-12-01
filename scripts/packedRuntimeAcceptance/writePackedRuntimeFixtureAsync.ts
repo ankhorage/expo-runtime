@@ -26,6 +26,10 @@ export async function writePackedRuntimeFixtureAsync(
   const repositoryManifest = await readJsonFileAsync<PackageManifest>(
     path.join(repositoryRoot, 'package.json'),
   );
+  const zoraManifest = await readJsonFileAsync<PackageManifest>(
+    path.join(repositoryRoot, 'node_modules/@ankhorage/zora/package.json'),
+  );
+  const zoraPeers = zoraManifest.peerDependencies ?? {};
   const peerDependencies = repositoryManifest.peerDependencies ?? {};
 
   await Promise.all([
@@ -35,6 +39,7 @@ export async function writePackedRuntimeFixtureAsync(
       candidatePath,
       repositoryManifest.devDependencies ?? {},
       peerDependencies,
+      zoraPeers,
     ),
     writeConfigAsync(consumerRoot),
     writeSourceAsync(consumerRoot, options),
@@ -92,6 +97,7 @@ async function writePackageAsync(
   candidatePath: string,
   runtimeDevDependencies: Readonly<Record<string, string>>,
   runtimePeers: Readonly<Record<string, string>>,
+  zoraPeers: Readonly<Record<string, string>>,
 ): Promise<void> {
   const packageJson = {
     name: 'expo-runtime-packed-root-acceptance',
@@ -100,7 +106,12 @@ async function writePackageAsync(
     type: 'module',
     main: 'expo-router/entry',
     engines: { node: EXPO_PLATFORM.tooling.node.version },
-    dependencies: createPackedRuntimeDependencies(candidateName, candidatePath, runtimePeers),
+    dependencies: createPackedRuntimeDependencies(
+      candidateName,
+      candidatePath,
+      runtimePeers,
+      zoraPeers,
+    ),
     devDependencies: createPackedRuntimeDevDependencies(runtimeDevDependencies),
   };
   await Bun.write(
@@ -114,8 +125,10 @@ function createPackedRuntimeDependencies(
   candidateName: string,
   candidatePath: string,
   runtimePeers: Readonly<Record<string, string>>,
+  zoraPeers: Readonly<Record<string, string>>,
 ): Record<string, string> {
   return {
+    ...zoraPeers,
     ...Object.fromEntries(
       Object.values(EXPO_PLATFORM.ui.iconProviders).map(({ name, version }) => [name, version]),
     ),
