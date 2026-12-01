@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.8.2
+
+### Patch Changes
+
+- 5c0c3a1: Generate application shells that consume responsive behavior through ZORA without directly declaring Surface.
+
 ## 7.8.1
 
 ### Patch Changes
