@@ -9,9 +9,9 @@ export function createGeneratedRuntimeShellSource(
   const authEnabled = hasSupabaseAuth(manifest);
   const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
-  const authTransport = authEnabled
+  const authenticatedTransport = authEnabled
     ? 'createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)'
-    : 'createUnavailableRuntimeOperationTransport()';
+    : 'undefined';
 
   return GENERATED_RUNTIME_SHELL_SOURCE.replace('__AUTH_IMPORTS__', authImports)
     .replace(
@@ -30,14 +30,20 @@ export function createGeneratedRuntimeShellSource(
       '__COMPONENT_REGISTRY_IMPORT__',
       barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
     )
-    .replace('__AUTH_TRANSPORT__', authTransport)
+    .replace('__AUTHENTICATED_TRANSPORT__', authenticatedTransport)
     .replace('__AUTH_TRANSPORT_SOURCE__', authEnabled ? createAuthenticatedTransportSource() : '')
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `import type { ReactNode } from 'react';
 import { useMemo } from 'react';
-import { RuntimeRendererConfigProvider, __COMPONENT_REGISTRY_IMPORT__createRuntimeApiCapabilityExecutor, composeRuntimeCapabilityExecutor, type RuntimeApiOperationTransport } from '@ankhorage/runtime';
+import {
+  RuntimeRendererConfigProvider,
+  __COMPONENT_REGISTRY_IMPORT__createRuntimeApiCapabilityExecutor,
+  composeRuntimeCapabilityExecutor,
+  type RuntimeApiOperationTransport,
+} from '@ankhorage/runtime';
+import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import { ResponsiveProvider } from '@ankhorage/surface';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
@@ -46,24 +52,39 @@ import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
+const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
+  apis: manifest.infra.apis ?? {},
+  host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
+});
 
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
   return () =>
     Promise.resolve({
-      diagnostics: [{ code: 'adapter-error', message: 'The API operation is unavailable.', severity: 'error' }],
+      diagnostics: [
+        { code: 'adapter-error', message: 'The API operation is unavailable.', severity: 'error' },
+      ],
       ok: false,
     });
 }
 
 __AUTH_TRANSPORT_SOURCE__
+/** Route declared internal operations to the explicit local host and external operations to an authenticated broker. */
+function createGeneratedRuntimeOperationTransport(
+  authenticatedTransport: RuntimeApiOperationTransport | undefined,
+): RuntimeApiOperationTransport {
+  return (input) =>
+    manifest.infra.apis?.[input.apiId]?.origin === 'internal'
+      ? localRuntimeOperationTransport(input)
+      : authenticatedTransport?.(input) ?? createUnavailableRuntimeOperationTransport()(input);
+}
 
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   const apiCapabilityExecutor = useMemo(
     () =>
       createRuntimeApiCapabilityExecutor({
         apis: manifest.infra.apis ?? {},
-        operationTransport: __AUTH_TRANSPORT__,
+        operationTransport: createGeneratedRuntimeOperationTransport(__AUTHENTICATED_TRANSPORT__),
       }),
     [],
   );
@@ -84,7 +105,9 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
     <ResponsiveProvider>
       <ZoraProvider>
         <ExpoRuntimeProviders providers={__PROVIDERS__}>
-          <RuntimeRendererConfigProvider value={runtimeConfig}>{children}</RuntimeRendererConfigProvider>
+          <RuntimeRendererConfigProvider value={runtimeConfig}>
+            {children}
+          </RuntimeRendererConfigProvider>
         </ExpoRuntimeProviders>
       </ZoraProvider>
     </ResponsiveProvider>

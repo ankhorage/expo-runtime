@@ -22,6 +22,11 @@ describe('capability-scoped adapter entrypoints', () => {
       'react-native': './src/barcodeScanner.ts',
       types: './dist/barcodeScanner.d.ts',
     });
+    expect(packageJson.exports['./local-operation-transport']).toMatchObject({
+      import: './dist/localOperationTransport.js',
+      'react-native': './src/localOperationTransport.ts',
+      types: './dist/localOperationTransport.d.ts',
+    });
     expect(packageJson.exports).not.toHaveProperty('./reader');
   });
 

@@ -81,6 +81,13 @@
       "import": "./dist/generatedApp.js",
       "default": "./dist/generatedApp.js"
     },
+    "./local-operation-transport": {
+      "react-native": "./src/localOperationTransport.ts",
+      "browser": "./src/localOperationTransport.ts",
+      "types": "./dist/localOperationTransport.d.ts",
+      "import": "./dist/localOperationTransport.js",
+      "default": "./dist/localOperationTransport.js"
+    },
     "./platform": {
       "react-native": "./src/platform.ts",
       "browser": "./src/platform.ts",
