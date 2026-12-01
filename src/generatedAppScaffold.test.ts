@@ -1,6 +1,8 @@
 import type { AppManifest } from '@ankhorage/contracts';
+import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import { expect, test } from 'bun:test';
 
+import { createExpoRuntimeEventCapabilityResolver } from './capabilityBridge';
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
@@ -52,26 +54,58 @@ const PLAN: ExpoRuntimePlan = {
 
 test('emits deterministic portable package, Expo config, and Runtime shell sources', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
+  const shell = result.files[3]?.source ?? '';
 
   expect(result).toEqual(resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN));
   expectGeneratedFilePaths(result.files);
   expectGeneratedPackageSource(result.files[0]?.source ?? '');
   expectGeneratedExpoConfigSource(result.files[1]?.source ?? '');
-  expect(result.files[3]?.source ?? '').not.toContain('@ankhorage/surface');
-  expect(result.files[3]?.source).toContain(
+  expect(shell).not.toContain('@ankhorage/surface');
+  expect(shell).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
-  expect(result.files[3]?.source).not.toContain("from '@ankhorage/expo-runtime';");
-  expect(result.files[3]?.source).not.toContain('ExpoBarcodeScannerAdapter');
-  expect(result.files[3]?.source).not.toContain('createComponentRegistry');
-  expect(result.files[3]?.source).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
-  expect(result.files[3]?.source).toContain(`    <ZoraProvider>
+  expect(shell).toContain(
+    "import { createExpoRuntimeEventCapabilityResolver } from '@ankhorage/expo-runtime/capability-bridge';",
+  );
+  expect(shell).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
+  expect(shell).toContain(
+    'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
+  );
+  expect(shell).toContain('      resolveEventCapability,');
+  expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
+  expect(shell).not.toContain('ExpoBarcodeScannerAdapter');
+  expect(shell).not.toContain('createComponentRegistry');
+  expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
+  expect(shell).toContain(`    <ZoraProvider>
       <ExpoRuntimeProviders providers={["permissions"]}>
         <RuntimeRendererConfigProvider value={runtimeConfig}>
           {children}
         </RuntimeRendererConfigProvider>
       </ExpoRuntimeProviders>
     </ZoraProvider>`);
+});
+
+test('resolves component events from the published metadata instead of local callback names', () => {
+  const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
+
+  expect(
+    resolveEventCapability({
+      eventName: 'changeText',
+      node: { id: 'project-name', type: 'TextInput' },
+    }),
+  ).toBe('textInput.changeText');
+  expect(
+    resolveEventCapability({
+      eventName: 'checkedChange',
+      node: { id: 'checkbox', type: 'Checkbox' },
+    }),
+  ).toBe('checkbox.checkedChange');
+  expect(
+    resolveEventCapability({
+      eventName: 'changeText',
+      node: { id: 'view', type: 'View' },
+    }),
+  ).toBeUndefined();
 });
 
 test('imports adapter-backed components only through their declared public subpaths', () => {
@@ -107,10 +141,10 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
-  expect(source).toContain('"@ankhorage/expo-runtime": "^7.3.0"');
+  expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
   expect(source).toContain('"@ankhorage/contracts": "^27.0.0"');
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
-  expect(source).toContain('"@ankhorage/runtime": "^5.6.4"');
+  expect(source).toContain('"@ankhorage/runtime": "^5.7.7"');
   expect(source).not.toContain('@ankhorage/surface');
   expect(source).toContain('"@ankhorage/zora": "^28.5.0"');
 }

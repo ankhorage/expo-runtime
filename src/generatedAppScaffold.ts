@@ -105,7 +105,7 @@ function createPackageSource(
       main: 'expo-router/entry',
       dependencies: {
         ...dependencies,
-        '@ankhorage/expo-runtime': '^7.3.0',
+        '@ankhorage/expo-runtime': '^7.8.3',
         '@expo/metro-runtime': EXPO_PLATFORM.packages.metroRuntime.version,
         expo: EXPO_PLATFORM.runtime.expo.version,
         'expo-router': EXPO_PLATFORM.navigation.expoRouter.version,

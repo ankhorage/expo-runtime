@@ -1,3 +1,4 @@
+export { createExpoRuntimeEventCapabilityResolver } from './features/capabilities/createExpoRuntimeEventCapabilityResolver';
 export { executeExpoRuntimeCapabilityAsync } from './features/capabilities/executeExpoRuntimeCapabilityAsync';
 export { resolveExpoRuntimeRoutePath } from './features/navigation/resolveExpoRuntimeRoutePath';
 export type {

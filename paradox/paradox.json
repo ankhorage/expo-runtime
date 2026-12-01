@@ -251,6 +251,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "createExpoRuntimeEventCapabilityResolver",
         "ExecuteExpoRuntimeCapabilityArgs",
         "executeExpoRuntimeCapabilityAsync",
         "ExpoRuntimeCapabilityDiagnostic",
@@ -379,6 +380,14 @@
       "exports": [
         "ExpoZoraIconFontProvider",
         "ExpoZoraIconFontProviderProps"
+      ]
+    },
+    {
+      "path": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createExpoRuntimeEventCapabilityResolver"
       ]
     },
     {
@@ -512,6 +521,7 @@
         "ComponentRegistry",
         "createComponentRegistry",
         "createExpoBundledMediaResolver",
+        "createExpoRuntimeEventCapabilityResolver",
         "createExpoRuntimeRegistry",
         "ExecuteExpoRuntimeCapabilityArgs",
         "executeExpoRuntimeCapabilityAsync",
@@ -955,6 +965,42 @@
             }
           ],
           "returnType": "ExpoBundledMediaResolver",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createExpoRuntimeEventCapabilityResolver",
+      "title": null,
+      "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+      "sourceLocation": {
+        "filePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(metadata: Readonly<Record<string, import(\"@ankhorage/zora\").ZoraComponentMeta>>) => RuntimeEventCapabilityResolver",
+          "parameters": [
+            {
+              "name": "metadata",
+              "type": "Readonly<Record<string, import(\"@ankhorage/zora\").ZoraComponentMeta>>",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "RuntimeEventCapabilityResolver",
           "returnDescription": null
         }
       ],
@@ -3707,6 +3753,17 @@
       }
     },
     {
+      "name": "createExpoRuntimeEventCapabilityResolver",
+      "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "executeExpoRuntimeCapabilityAsync",
       "description": "Execute an Expo-owned capability or delegate another canonical capability to its runtime handler.",
       "see": [],
@@ -4164,7 +4221,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 116,
+        "line": 120,
         "column": 1
       }
     },
@@ -4175,7 +4232,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 150,
+        "line": 154,
         "column": 1
       }
     },
@@ -4186,7 +4243,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 165,
+        "line": 169,
         "column": 1
       }
     },
@@ -4738,6 +4795,14 @@
     },
     {
       "kind": "export",
+      "name": "createExpoRuntimeEventCapabilityResolver",
+      "sourcePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+      "symbolName": "createExpoRuntimeEventCapabilityResolver",
+      "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "createExpoRuntimeRegistry",
       "sourcePath": "src/createExpoRuntimeRegistry.tsx",
       "symbolName": "createExpoRuntimeRegistry",
@@ -4911,6 +4976,11 @@
         "fromPath": "src/barcodeScanner.ts",
         "toPath": "src/ExpoBarcodeScannerAdapter.tsx",
         "sourcePath": "src/barcodeScanner.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+        "sourcePath": "src/capabilityBridge.ts"
       },
       {
         "fromPath": "src/capabilityBridge.ts",
@@ -5853,6 +5923,12 @@
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
       },
       {
+        "fromSymbol": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+        "toSymbol": "isCapabilityId",
+        "callExpression": "isCapabilityId",
+        "sourcePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"
+      },
+      {
         "fromSymbol": "executeExpoRuntimeCapabilityAsync",
         "toSymbol": "isCapability",
         "callExpression": "isCapability",
@@ -6029,6 +6105,21 @@
         "fromSymbol": "resolveExpoBundledMediaAsset",
         "toType": "Readonly",
         "sourcePath": "src/bundledMediaResolver.ts"
+      },
+      {
+        "fromSymbol": "createExpoRuntimeEventCapabilityResolver",
+        "toType": "Readonly",
+        "sourcePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"
+      },
+      {
+        "fromSymbol": "createExpoRuntimeEventCapabilityResolver",
+        "toType": "RuntimeEventCapabilityResolver",
+        "sourcePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"
+      },
+      {
+        "fromSymbol": "createExpoRuntimeEventCapabilityResolver",
+        "toType": "ZoraComponentMeta",
+        "sourcePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"
       },
       {
         "fromSymbol": "ExecuteExpoRuntimeCapabilityArgs",

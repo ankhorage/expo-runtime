@@ -36,6 +36,20 @@ Source: `src/bundledMediaResolver.ts:15:1`
   - registry: `Readonly<Record<string, ExpoBundledMediaValue>>`
   - returns: `ExpoBundledMediaResolver`
 
+## createExpoRuntimeEventCapabilityResolver
+
+Kind: `function`
+Module: `src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts`
+Source: `src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts:6:1`
+
+Bind the Runtime event resolver to the supplied ZORA component metadata.
+
+### Signatures
+
+- `(metadata: Readonly<Record<string, import("@ankhorage/zora").ZoraComponentMeta>>) => RuntimeEventCapabilityResolver`
+  - metadata: `Readonly<Record<string, import("@ankhorage/zora").ZoraComponentMeta>>`
+  - returns: `RuntimeEventCapabilityResolver`
+
 ## createExpoRuntimeRegistry
 
 Kind: `function`

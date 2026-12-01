@@ -121,6 +121,42 @@
     "structuredRows": []
   },
   {
+    "name": "createExpoRuntimeEventCapabilityResolver",
+    "title": null,
+    "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+    "sourceLocation": {
+      "filePath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(metadata: Readonly<Record<string, import(\"@ankhorage/zora\").ZoraComponentMeta>>) => RuntimeEventCapabilityResolver",
+        "parameters": [
+          {
+            "name": "metadata",
+            "type": "Readonly<Record<string, import(\"@ankhorage/zora\").ZoraComponentMeta>>",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "RuntimeEventCapabilityResolver",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createExpoRuntimeRegistry",
     "title": null,
     "description": null,

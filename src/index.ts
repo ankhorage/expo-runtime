@@ -15,6 +15,7 @@ export {
   resolveExpoBundledMediaAsset,
 } from './bundledMediaResolver';
 export {
+  createExpoRuntimeEventCapabilityResolver,
   type ExecuteExpoRuntimeCapabilityArgs,
   executeExpoRuntimeCapabilityAsync,
   type ExpoRuntimeCapabilityDiagnostic,
