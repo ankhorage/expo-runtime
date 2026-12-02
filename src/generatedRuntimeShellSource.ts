@@ -76,7 +76,6 @@ import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 __RUNTIME_ADAPTER_IMPORTS__
-
 import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
@@ -84,18 +83,8 @@ const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
 const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
-  host: readPublicEnvironment('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL'),
+  host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
 });
-
-/** Read a public Expo build variable without assuming a Node process global at runtime. */
-function readPublicEnvironment(name: string): string | undefined {
-  const processValue = Reflect.get(globalThis, 'process');
-  if (typeof processValue !== 'object' || processValue === null) return undefined;
-  const environment = Reflect.get(processValue, 'env');
-  if (typeof environment !== 'object' || environment === null) return undefined;
-  const value = Reflect.get(environment, name);
-  return typeof value === 'string' ? value.trim() : undefined;
-}
 
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
@@ -232,20 +221,22 @@ function createAuthRuntimeCapabilityExecutor(
 
 /*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
 function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
-  // A Worker serves the web build and the trusted broker from one origin, so Neon needs no host variable.
-  const host =
-    authProvider === 'neon'
-      ? "readPublicEnvironment('EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL') ?? (typeof window === 'undefined' ? undefined : window.location.origin)"
-      : "readPublicEnvironment('EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL')";
+  const host = createAuthenticatedHostSource(authProvider);
   return `/** Execute only declared operation identity and binding input against the configured trusted host. */
 function createAuthenticatedRuntimeOperationTransport(
   auth: Pick<typeof runtimeAuthPort, 'getSession'>,
 ): RuntimeApiOperationTransport {
   return async ({ apiId, endpointId, input, operationId }) => {
     const session = await auth.getSession().catch(() => undefined);
-    const accessToken = session?.ok ? session.data?.accessToken?.trim() : undefined;
+    const accessToken = session?.ok ? session.data.accessToken.trim() : undefined;
     const host = ${host};
-    if (!accessToken || !host) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+    if (!accessToken || !host)
+      return createUnavailableRuntimeOperationTransport()({
+        apiId,
+        endpointId,
+        input,
+        operationId,
+      });
 
     try {
       const response = await fetch(
@@ -259,14 +250,34 @@ function createAuthenticatedRuntimeOperationTransport(
           method: 'POST',
         },
       );
-      if (!response.ok) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
-      return { data: await response.json(), diagnostics: [], ok: true };
+      if (!response.ok)
+        return createUnavailableRuntimeOperationTransport()({
+          apiId,
+          endpointId,
+          input,
+          operationId,
+        });
+      const data: unknown = await response.json();
+      return { data, diagnostics: [], ok: true };
     } catch {
-      return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+      return createUnavailableRuntimeOperationTransport()({
+        apiId,
+        endpointId,
+        input,
+        operationId,
+      });
     }
   };
 }
+
 `;
+}
+
+/*** Resolve the static public host expression for the selected generated Auth provider. */
+function createAuthenticatedHostSource(authProvider: GeneratedAuthProvider): string {
+  return authProvider === 'neon'
+    ? "process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() ?? (typeof window === 'undefined' ? undefined : window.location.origin)"
+    : 'process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim()';
 }
 
 /*** Render the public Auth adapter only for the provider a manifest explicitly configures. */
@@ -281,19 +292,14 @@ function createSupabaseRuntimeAuthSource(): string {
   return `import type { AuthPort } from '@ankhorage/auth';
 import { createSupabaseAuthAdapter } from '@ankhorage/auth-supabase';
 
-const readPublicEnvironment = (name: string): string => {
-  const processValue = Reflect.get(globalThis, 'process');
-  if (typeof processValue !== 'object' || processValue === null) return '';
-  const environment = Reflect.get(processValue, 'env');
-  if (typeof environment !== 'object' || environment === null) return '';
-  const value = Reflect.get(environment, name);
-  return typeof value === 'string' ? value.trim() : '';
-};
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() ?? '';
+const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
 
-const url = readPublicEnvironment('EXPO_PUBLIC_SUPABASE_URL');
-const anonKey = readPublicEnvironment('EXPO_PUBLIC_SUPABASE_ANON_KEY');
-
-const unavailable = () => Promise.resolve({ error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' }, ok: false } as const);
+const unavailable = () =>
+  Promise.resolve({
+    error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' },
+    ok: false,
+  } as const);
 
 export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> =
   url.length > 0 && anonKey.length > 0
@@ -307,16 +313,13 @@ function createNeonRuntimeAuthSource(): string {
   return `import type { AuthPort } from '@ankhorage/auth';
 import { createNeonAuthAdapter } from '@ankhorage/auth-neon';
 
-const authUrl = (() => {
-  const processValue = Reflect.get(globalThis, 'process');
-  if (typeof processValue !== 'object' || processValue === null) return '';
-  const environment = Reflect.get(processValue, 'env');
-  if (typeof environment !== 'object' || environment === null) return '';
-  const value = Reflect.get(environment, 'EXPO_PUBLIC_NEON_AUTH_URL');
-  return typeof value === 'string' ? value.trim() : '';
-})();
+const authUrl = process.env.EXPO_PUBLIC_NEON_AUTH_URL?.trim() ?? '';
 
-const unavailable = () => Promise.resolve({ error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' }, ok: false } as const);
+const unavailable = () =>
+  Promise.resolve({
+    error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' },
+    ok: false,
+  } as const);
 
 export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> =
   authUrl.length > 0
