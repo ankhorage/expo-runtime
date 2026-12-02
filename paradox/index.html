@@ -207,6 +207,16 @@
       <small>7 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/navigation/collectExpoRuntimeRoutes.ts">
+      src/features/navigation/collectExpoRuntimeRoutes.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/navigation/createExpoRuntimeNavigationExecutor.ts">
+      src/features/navigation/createExpoRuntimeNavigationExecutor.ts
+      <small>4 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/navigation/getExpoAuthoringRouteFiles.ts">
       src/features/navigation/getExpoAuthoringRouteFiles.ts
       <small>11 functions</small>
@@ -215,6 +225,11 @@
     <button class="nav-button" type="button" data-target="src/features/navigation/getExpoAuthoringRoutePlanning.ts">
       src/features/navigation/getExpoAuthoringRoutePlanning.ts
       <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/navigation/resolveExpoRuntimeRouteContext.ts">
+      src/features/navigation/resolveExpoRuntimeRouteContext.ts
+      <small>4 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/navigation/resolveExpoRuntimeRoutePath.ts">
@@ -323,7 +338,7 @@
       <div class="summary">
         <div><strong>63</strong><span class="muted">public exports</span></div>
         <div><strong>4</strong><span class="muted">components</span></div>
-        <div><strong>52</strong><span class="muted">modules</span></div>
+        <div><strong>55</strong><span class="muted">modules</span></div>
         <div><strong>2</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -454,11 +469,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>CAPABILITIES</code></p>
-  </article><article class="item" data-search="src/capabilityBridge.ts createExpoRuntimeEventCapabilityResolver ExecuteExpoRuntimeCapabilityArgs executeExpoRuntimeCapabilityAsync ExpoRuntimeCapabilityDiagnostic ExpoRuntimeCapabilityDiagnosticCode ExpoRuntimeCapabilityExecutionResult ExpoRuntimeCapabilityHandler ExpoRuntimeCapabilityHandlerArgs ExpoRuntimeRouteResolution resolveExpoRuntimeRoutePath">
+  </article><article class="item" data-search="src/capabilityBridge.ts createExpoRuntimeEventCapabilityResolver createExpoRuntimeNavigationExecutor CreateExpoRuntimeNavigationExecutorOptions ExecuteExpoRuntimeCapabilityArgs executeExpoRuntimeCapabilityAsync ExpoRuntimeCapabilityDiagnostic ExpoRuntimeCapabilityDiagnosticCode ExpoRuntimeCapabilityExecutionResult ExpoRuntimeCapabilityHandler ExpoRuntimeCapabilityHandlerArgs ExpoRuntimeRouteContext ExpoRuntimeRouterAdapter ExpoRuntimeRouteResolution ExpoRuntimeRouteSnapshot parseExpoRuntimeRouteParams resolveExpoRuntimeRouteContext resolveExpoRuntimeRoutePath">
     <h3>src/capabilityBridge.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createExpoRuntimeEventCapabilityResolver</code>, <code>ExecuteExpoRuntimeCapabilityArgs</code>, <code>executeExpoRuntimeCapabilityAsync</code>, <code>ExpoRuntimeCapabilityDiagnostic</code>, <code>ExpoRuntimeCapabilityDiagnosticCode</code>, <code>ExpoRuntimeCapabilityExecutionResult</code>, <code>ExpoRuntimeCapabilityHandler</code>, <code>ExpoRuntimeCapabilityHandlerArgs</code>, <code>ExpoRuntimeRouteResolution</code>, <code>resolveExpoRuntimeRoutePath</code></p>
+    <p><strong>Exports:</strong> <code>createExpoRuntimeEventCapabilityResolver</code>, <code>createExpoRuntimeNavigationExecutor</code>, <code>CreateExpoRuntimeNavigationExecutorOptions</code>, <code>ExecuteExpoRuntimeCapabilityArgs</code>, <code>executeExpoRuntimeCapabilityAsync</code>, <code>ExpoRuntimeCapabilityDiagnostic</code>, <code>ExpoRuntimeCapabilityDiagnosticCode</code>, <code>ExpoRuntimeCapabilityExecutionResult</code>, <code>ExpoRuntimeCapabilityHandler</code>, <code>ExpoRuntimeCapabilityHandlerArgs</code>, <code>ExpoRuntimeRouteContext</code>, <code>ExpoRuntimeRouterAdapter</code>, <code>ExpoRuntimeRouteResolution</code>, <code>ExpoRuntimeRouteSnapshot</code>, <code>parseExpoRuntimeRouteParams</code>, <code>resolveExpoRuntimeRouteContext</code>, <code>resolveExpoRuntimeRoutePath</code></p>
   </article><article class="item" data-search="src/collectExpoRuntimeManifestRequirements.ts collectExpoRuntimeManifestRequirements">
     <h3>src/collectExpoRuntimeManifestRequirements.ts</h3>
     <p class="muted">Referenced module</p>
@@ -524,6 +539,16 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/expoRuntimeCapability.ts</code></p>
     <p><strong>Exports:</strong> <code>executeExpoRuntimeCapabilityAsync</code></p>
+  </article><article class="item" data-search="src/features/navigation/collectExpoRuntimeRoutes.ts src/types/expoRuntimeRoute.ts collectExpoRuntimeRoutes">
+    <h3>src/features/navigation/collectExpoRuntimeRoutes.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/expoRuntimeRoute.ts</code></p>
+    <p><strong>Exports:</strong> <code>collectExpoRuntimeRoutes</code></p>
+  </article><article class="item" data-search="src/features/navigation/createExpoRuntimeNavigationExecutor.ts src/features/navigation/collectExpoRuntimeRoutes.ts src/features/navigation/resolveExpoRuntimeRoutePath.ts src/types/expoRuntimeRoute.ts createExpoRuntimeNavigationExecutor CreateExpoRuntimeNavigationExecutorOptions">
+    <h3>src/features/navigation/createExpoRuntimeNavigationExecutor.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/navigation/collectExpoRuntimeRoutes.ts</code>, <code>src/features/navigation/resolveExpoRuntimeRoutePath.ts</code>, <code>src/types/expoRuntimeRoute.ts</code></p>
+    <p><strong>Exports:</strong> <code>createExpoRuntimeNavigationExecutor</code>, <code>CreateExpoRuntimeNavigationExecutorOptions</code></p>
   </article><article class="item" data-search="src/features/navigation/getExpoAuthoringRouteFiles.ts src/types/expoAuthoringRouteDelivery.ts getExpoAuthoringRouteFiles">
     <h3>src/features/navigation/getExpoAuthoringRouteFiles.ts</h3>
     <p class="muted">Referenced module</p>
@@ -534,6 +559,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ExpoAuthoringRoutePlanning</code>, <code>getExpoAuthoringRoutePlanning</code></p>
+  </article><article class="item" data-search="src/features/navigation/resolveExpoRuntimeRouteContext.ts src/features/navigation/collectExpoRuntimeRoutes.ts src/types/expoRuntimeRoute.ts parseExpoRuntimeRouteParams resolveExpoRuntimeRouteContext">
+    <h3>src/features/navigation/resolveExpoRuntimeRouteContext.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/navigation/collectExpoRuntimeRoutes.ts</code>, <code>src/types/expoRuntimeRoute.ts</code></p>
+    <p><strong>Exports:</strong> <code>parseExpoRuntimeRouteParams</code>, <code>resolveExpoRuntimeRouteContext</code></p>
   </article><article class="item" data-search="src/features/navigation/resolveExpoRuntimeRoutePath.ts src/types/expoRuntimeRoute.ts resolveExpoRuntimeRoutePath">
     <h3>src/features/navigation/resolveExpoRuntimeRoutePath.ts</h3>
     <p class="muted">Referenced module</p>
@@ -679,11 +709,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/expoRuntimePlanningMetadata.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeCapabilityRequirement</code>, <code>ExpoRuntimeDependency</code>, <code>ExpoRuntimePermissionRequirement</code>, <code>ExpoRuntimePlanningContext</code>, <code>ExpoRuntimePlanningState</code></p>
-  </article><article class="item" data-search="src/types/expoRuntimeRoute.ts ExpoRuntimeRouteResolution">
+  </article><article class="item" data-search="src/types/expoRuntimeRoute.ts ExpoRuntimeDeclaredRoute ExpoRuntimeRouteContext ExpoRuntimeRouterAdapter ExpoRuntimeRouteResolution ExpoRuntimeRouteSnapshot">
     <h3>src/types/expoRuntimeRoute.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>ExpoRuntimeRouteResolution</code></p>
+    <p><strong>Exports:</strong> <code>ExpoRuntimeDeclaredRoute</code>, <code>ExpoRuntimeRouteContext</code>, <code>ExpoRuntimeRouterAdapter</code>, <code>ExpoRuntimeRouteResolution</code>, <code>ExpoRuntimeRouteSnapshot</code></p>
   </article>
     </section>
     <section class="panel">
@@ -2641,11 +2671,23 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --&gt; module_src_types_expoRuntimeCapability_ts
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts[&quot;src/features/navigation/collectExpoRuntimeRoutes.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts --&gt; module_src_types_expoRuntimeRoute_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts[&quot;src/features/navigation/createExpoRuntimeNavigationExecutor.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts[&quot;src/features/navigation/getExpoAuthoringRouteFiles.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_getExpoAuthoringRouteFiles_ts
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts --&gt; module_src_types_expoAuthoringRouteDelivery_ts
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts[&quot;src/features/navigation/getExpoAuthoringRoutePlanning.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_getExpoAuthoringRoutePlanning_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts[&quot;src/features/navigation/resolveExpoRuntimeRouteContext.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_resolveExpoRuntimeRouteContext_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts[&quot;src/features/navigation/resolveExpoRuntimeRoutePath.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --&gt; module_src_types_expoRuntimeRoute_ts
@@ -2786,11 +2828,23 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --&gt; module_src_types_expoRuntimeCapability_ts
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts[&quot;src/features/navigation/collectExpoRuntimeRoutes.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts --&gt; module_src_types_expoRuntimeRoute_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts[&quot;src/features/navigation/createExpoRuntimeNavigationExecutor.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts[&quot;src/features/navigation/getExpoAuthoringRouteFiles.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_getExpoAuthoringRouteFiles_ts
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts --&gt; module_src_types_expoAuthoringRouteDelivery_ts
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts[&quot;src/features/navigation/getExpoAuthoringRoutePlanning.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_getExpoAuthoringRoutePlanning_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts[&quot;src/features/navigation/resolveExpoRuntimeRouteContext.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_resolveExpoRuntimeRouteContext_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts[&quot;src/features/navigation/resolveExpoRuntimeRoutePath.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --&gt; module_src_types_expoRuntimeRoute_ts
@@ -2900,8 +2954,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts[&quot;src/features/navigation/collectExpoRuntimeRoutes.ts&quot;]
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts[&quot;src/features/navigation/createExpoRuntimeNavigationExecutor.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts[&quot;src/features/navigation/getExpoAuthoringRouteFiles.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts[&quot;src/features/navigation/getExpoAuthoringRoutePlanning.ts&quot;]
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts[&quot;src/features/navigation/resolveExpoRuntimeRouteContext.ts&quot;]
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts[&quot;src/features/navigation/resolveExpoRuntimeRoutePath.ts&quot;]
   module_src_generatedApp_ts[&quot;src/generatedApp.ts&quot;]
   module_src_generatedAppOutput_ts[&quot;src/generatedAppOutput.ts&quot;]
@@ -2940,7 +2997,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoRuntimeProviders_tsx --&gt; module_src_permissionRuntime_ts
   module_src_ExpoRuntimeProviders_tsx --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --&gt; module_src_types_expoRuntimeCapability_ts
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts --&gt; module_src_types_expoRuntimeRoute_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts --&gt; module_src_types_expoAuthoringRouteDelivery_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_generatedAppOutput_ts --&gt; module_src_layoutIntegrationPlanning_ts
   module_src_generatedAppOutput_ts --&gt; module_src_resolveExpoRuntimePlan_ts
@@ -2990,8 +3053,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts[&quot;src/features/navigation/collectExpoRuntimeRoutes.ts&quot;]
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts[&quot;src/features/navigation/createExpoRuntimeNavigationExecutor.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts[&quot;src/features/navigation/getExpoAuthoringRouteFiles.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts[&quot;src/features/navigation/getExpoAuthoringRoutePlanning.ts&quot;]
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts[&quot;src/features/navigation/resolveExpoRuntimeRouteContext.ts&quot;]
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts[&quot;src/features/navigation/resolveExpoRuntimeRoutePath.ts&quot;]
   module_src_generatedApp_ts[&quot;src/generatedApp.ts&quot;]
   module_src_generatedAppOutput_ts[&quot;src/generatedAppOutput.ts&quot;]
@@ -3030,7 +3096,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoRuntimeProviders_tsx --&gt; module_src_permissionRuntime_ts
   module_src_ExpoRuntimeProviders_tsx --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --&gt; module_src_types_expoRuntimeCapability_ts
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts --&gt; module_src_types_expoRuntimeRoute_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts --&gt; module_src_types_expoAuthoringRouteDelivery_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_features_navigation_collectExpoRuntimeRoutes_ts
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_generatedAppOutput_ts --&gt; module_src_layoutIntegrationPlanning_ts
   module_src_generatedAppOutput_ts --&gt; module_src_resolveExpoRuntimePlan_ts
@@ -3082,8 +3154,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts[&quot;src/features/navigation/collectExpoRuntimeRoutes.ts&quot;]
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts[&quot;src/features/navigation/createExpoRuntimeNavigationExecutor.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts[&quot;src/features/navigation/getExpoAuthoringRouteFiles.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts[&quot;src/features/navigation/getExpoAuthoringRoutePlanning.ts&quot;]
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts[&quot;src/features/navigation/resolveExpoRuntimeRouteContext.ts&quot;]
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts[&quot;src/features/navigation/resolveExpoRuntimeRoutePath.ts&quot;]
   module_src_generatedApp_ts[&quot;src/generatedApp.ts&quot;]
   module_src_generatedAppOutput_ts[&quot;src/generatedAppOutput.ts&quot;]
@@ -3306,8 +3381,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
+  module_src_features_navigation_collectExpoRuntimeRoutes_ts[&quot;src/features/navigation/collectExpoRuntimeRoutes.ts&quot;]
+  module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts[&quot;src/features/navigation/createExpoRuntimeNavigationExecutor.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts[&quot;src/features/navigation/getExpoAuthoringRouteFiles.ts&quot;]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts[&quot;src/features/navigation/getExpoAuthoringRoutePlanning.ts&quot;]
+  module_src_features_navigation_resolveExpoRuntimeRouteContext_ts[&quot;src/features/navigation/resolveExpoRuntimeRouteContext.ts&quot;]
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts[&quot;src/features/navigation/resolveExpoRuntimeRoutePath.ts&quot;]
   module_src_generatedApp_ts[&quot;src/generatedApp.ts&quot;]
   module_src_generatedAppOutput_ts[&quot;src/generatedAppOutput.ts&quot;]
@@ -3883,6 +3961,41 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     
   </article>
     </section>
+  </section><section id="view-src-features-navigation-collectexporuntimeroutes-ts" class="view" data-view="src/features/navigation/collectExpoRuntimeRoutes.ts" hidden>
+    <section class="panel">
+      <h2>src/features/navigation/collectExpoRuntimeRoutes.ts</h2>
+      <article class="item" data-search="collectExpoRuntimeRoutes src/features/navigation/collectExpoRuntimeRoutes.ts Flatten every declared route that has a canonical public path, preserving manifest order.">
+    <h3>collectExpoRuntimeRoutes</h3>
+    <p class="muted"><code>src/features/navigation/collectExpoRuntimeRoutes.ts:6:1</code></p>
+    <p>Flatten every declared route that has a canonical public path, preserving manifest order.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-navigation-createexporuntimenavigationexecutor-ts" class="view" data-view="src/features/navigation/createExpoRuntimeNavigationExecutor.ts" hidden>
+    <section class="panel">
+      <h2>src/features/navigation/createExpoRuntimeNavigationExecutor.ts</h2>
+      <article class="item" data-search="createExpoRuntimeNavigationExecutor src/features/navigation/createExpoRuntimeNavigationExecutor.ts Execute `navigator.navigate` once on the host&#39;s existing router and delegate every other capability unchanged.">
+    <h3>createExpoRuntimeNavigationExecutor</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:20:1</code></p>
+    <p>Execute `navigator.navigate` once on the host&#39;s existing router and delegate every other capability unchanged.</p>
+    
+  </article><article class="item" data-search="navigate src/features/navigation/createExpoRuntimeNavigationExecutor.ts Resolve one declared route and invoke the router exactly once.">
+    <h3>navigate</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:30:1</code></p>
+    <p>Resolve one declared route and invoke the router exactly once.</p>
+    
+  </article><article class="item" data-search="readNavigateInput src/features/navigation/createExpoRuntimeNavigationExecutor.ts Accept only a route string and primitive params that Expo Router can serialize.">
+    <h3>readNavigateInput</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:60:1</code></p>
+    <p>Accept only a route string and primitive params that Expo Router can serialize.</p>
+    
+  </article><article class="item" data-search="failure src/features/navigation/createExpoRuntimeNavigationExecutor.ts Build a failed capability result with one structured diagnostic.">
+    <h3>failure</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:77:1</code></p>
+    <p>Build a failed capability result with one structured diagnostic.</p>
+    
+  </article>
+    </section>
   </section><section id="view-src-features-navigation-getexpoauthoringroutefiles-ts" class="view" data-view="src/features/navigation/getExpoAuthoringRouteFiles.ts" hidden>
     <section class="panel">
       <h2>src/features/navigation/getExpoAuthoringRouteFiles.ts</h2>
@@ -3955,6 +4068,31 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createExpoAuthoringRoutePlanning</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRoutePlanning.ts:17:1</code></p>
     <p>Preserve Authoring owner boundaries in Expo planning rather than treating portable screens as routes.</p>
+    
+  </article>
+    </section>
+  </section><section id="view-src-features-navigation-resolveexporuntimeroutecontext-ts" class="view" data-view="src/features/navigation/resolveExpoRuntimeRouteContext.ts" hidden>
+    <section class="panel">
+      <h2>src/features/navigation/resolveExpoRuntimeRouteContext.ts</h2>
+      <article class="item" data-search="resolveExpoRuntimeRouteContext src/features/navigation/resolveExpoRuntimeRouteContext.ts Project the observed Expo Router location onto the manifest&#39;s stable route identity and safe parameters.">
+    <h3>resolveExpoRuntimeRouteContext</h3>
+    <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:11:1</code></p>
+    <p>Project the observed Expo Router location onto the manifest&#39;s stable route identity and safe parameters.</p>
+    
+  </article><article class="item" data-search="toSegments src/features/navigation/resolveExpoRuntimeRouteContext.ts Split a public path into non-empty segments.">
+    <h3>toSegments</h3>
+    <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:32:1</code></p>
+    <p>Split a public path into non-empty segments.</p>
+    
+  </article><article class="item" data-search="scoreRouteMatch src/features/navigation/resolveExpoRuntimeRouteContext.ts Return -1 for no match, otherwise the number of static segments so specific routes win.">
+    <h3>scoreRouteMatch</h3>
+    <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:37:1</code></p>
+    <p>Return -1 for no match, otherwise the number of static segments so specific routes win.</p>
+    
+  </article><article class="item" data-search="parseExpoRuntimeRouteParams src/features/navigation/resolveExpoRuntimeRouteContext.ts Restore the router parameters serialized as a stable memoization key by the generated shell.">
+    <h3>parseExpoRuntimeRouteParams</h3>
+    <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:52:1</code></p>
+    <p>Restore the router parameters serialized as a stable memoization key by the generated shell.</p>
     
   </article>
     </section>
@@ -4091,17 +4229,17 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     
   </article><article class="item" data-search="createAuthenticatedTransportSource src/generatedRuntimeShellSource.ts Render the authenticated host-only transport without disclosing upstream API details to clients.">
     <h3>createAuthenticatedTransportSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:120:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:155:1</code></p>
     <p>Render the authenticated host-only transport without disclosing upstream API details to clients.</p>
     
   </article><article class="item" data-search="createGeneratedRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the public Supabase Auth adapter only for manifests that explicitly configure it.">
     <h3>createGeneratedRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:154:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:189:1</code></p>
     <p>Render the public Supabase Auth adapter only for manifests that explicitly configure it.</p>
     
   </article><article class="item" data-search="hasSupabaseAuth src/generatedRuntimeShellSource.ts Detect an explicitly configured released Supabase Auth provider without requiring full manifest input.">
     <h3>hasSupabaseAuth</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:169:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:204:1</code></p>
     <p>Detect an explicitly configured released Supabase Auth provider without requiring full manifest input.</p>
     
   </article>

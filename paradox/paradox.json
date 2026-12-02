@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.8.3",
+      "value": "v7.9.0",
       "color": "cb3837"
     },
     {
@@ -252,6 +252,8 @@
       "dependencies": [],
       "exports": [
         "createExpoRuntimeEventCapabilityResolver",
+        "createExpoRuntimeNavigationExecutor",
+        "CreateExpoRuntimeNavigationExecutorOptions",
         "ExecuteExpoRuntimeCapabilityArgs",
         "executeExpoRuntimeCapabilityAsync",
         "ExpoRuntimeCapabilityDiagnostic",
@@ -259,7 +261,12 @@
         "ExpoRuntimeCapabilityExecutionResult",
         "ExpoRuntimeCapabilityHandler",
         "ExpoRuntimeCapabilityHandlerArgs",
+        "ExpoRuntimeRouteContext",
+        "ExpoRuntimeRouterAdapter",
         "ExpoRuntimeRouteResolution",
+        "ExpoRuntimeRouteSnapshot",
+        "parseExpoRuntimeRouteParams",
+        "resolveExpoRuntimeRouteContext",
         "resolveExpoRuntimeRoutePath"
       ]
     },
@@ -401,6 +408,29 @@
       ]
     },
     {
+      "path": "src/features/navigation/collectExpoRuntimeRoutes.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/expoRuntimeRoute.ts"
+      ],
+      "exports": [
+        "collectExpoRuntimeRoutes"
+      ]
+    },
+    {
+      "path": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
+        "src/types/expoRuntimeRoute.ts"
+      ],
+      "exports": [
+        "createExpoRuntimeNavigationExecutor",
+        "CreateExpoRuntimeNavigationExecutorOptions"
+      ]
+    },
+    {
       "path": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -417,6 +447,18 @@
       "exports": [
         "ExpoAuthoringRoutePlanning",
         "getExpoAuthoringRoutePlanning"
+      ]
+    },
+    {
+      "path": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "src/types/expoRuntimeRoute.ts"
+      ],
+      "exports": [
+        "parseExpoRuntimeRouteParams",
+        "resolveExpoRuntimeRouteContext"
       ]
     },
     {
@@ -845,7 +887,11 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "ExpoRuntimeRouteResolution"
+        "ExpoRuntimeDeclaredRoute",
+        "ExpoRuntimeRouteContext",
+        "ExpoRuntimeRouterAdapter",
+        "ExpoRuntimeRouteResolution",
+        "ExpoRuntimeRouteSnapshot"
       ]
     }
   ],
@@ -3841,6 +3887,61 @@
       }
     },
     {
+      "name": "collectExpoRuntimeRoutes",
+      "description": "Flatten every declared route that has a canonical public path, preserving manifest order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpoRuntimeNavigationExecutor",
+      "description": "Execute `navigator.navigate` once on the host's existing router and delegate every other capability unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "navigate",
+      "description": "Resolve one declared route and invoke the router exactly once.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "readNavigateInput",
+      "description": "Accept only a route string and primitive params that Expo Router can serialize.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "failure",
+      "description": "Build a failed capability result with one structured diagnostic.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
       "name": "getExpoAuthoringRouteFiles",
       "description": "Translate available portable Authoring screens into deterministic, host-composed Expo Router files.",
       "see": [],
@@ -3980,6 +4081,50 @@
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts",
         "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveExpoRuntimeRouteContext",
+      "description": "Project the observed Expo Router location onto the manifest's stable route identity and safe parameters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "toSegments",
+      "description": "Split a public path into non-empty segments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
+      "name": "scoreRouteMatch",
+      "description": "Return -1 for no match, otherwise the number of static segments so specific routes win.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseExpoRuntimeRouteParams",
+      "description": "Restore the router parameters serialized as a stable memoization key by the generated shell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "line": 52,
         "column": 1
       }
     },
@@ -4221,7 +4366,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 120,
+        "line": 155,
         "column": 1
       }
     },
@@ -4232,7 +4377,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 154,
+        "line": 189,
         "column": 1
       }
     },
@@ -4243,7 +4388,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 169,
+        "line": 204,
         "column": 1
       }
     },
@@ -4989,6 +5134,16 @@
       },
       {
         "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
@@ -5323,9 +5478,39 @@
         "sourcePath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"
       },
       {
+        "fromPath": "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "toPath": "src/types/expoRuntimeRoute.ts",
+        "sourcePath": "src/features/navigation/collectExpoRuntimeRoutes.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "toPath": "src/types/expoRuntimeRoute.ts",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "toPath": "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "toPath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
         "fromPath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
         "toPath": "src/types/expoAuthoringRouteDelivery.ts",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "toPath": "src/types/expoRuntimeRoute.ts",
+        "sourcePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "toPath": "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "sourcePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts"
       },
       {
         "fromPath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
@@ -5995,6 +6180,54 @@
         "sourcePath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"
       },
       {
+        "fromSymbol": "src/features/navigation/collectExpoRuntimeRoutes.ts",
+        "toSymbol": "collectExpoRuntimeRoutes",
+        "callExpression": "collectExpoRuntimeRoutes",
+        "sourcePath": "src/features/navigation/collectExpoRuntimeRoutes.ts"
+      },
+      {
+        "fromSymbol": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "toSymbol": "navigate",
+        "callExpression": "navigate",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "toSymbol": "fallback",
+        "callExpression": "options.fallback",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "readNavigateInput",
+        "callExpression": "readNavigateInput",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "collectExpoRuntimeRoutes",
+        "callExpression": "collectExpoRuntimeRoutes",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "resolveExpoRuntimeRoutePath",
+        "callExpression": "resolveExpoRuntimeRoutePath",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "navigate",
+        "toSymbol": "navigate",
+        "callExpression": "options.router.navigate",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
         "fromSymbol": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
         "toSymbol": "createExpoAuthoringRouteFile",
         "callExpression": "createExpoAuthoringRouteFile",
@@ -6047,6 +6280,30 @@
         "toSymbol": "isSafeRouteIdentifier",
         "callExpression": "isSafeRouteIdentifier",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeRouteContext",
+        "toSymbol": "toSegments",
+        "callExpression": "toSegments",
+        "sourcePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeRouteContext",
+        "toSymbol": "collectExpoRuntimeRoutes",
+        "callExpression": "collectExpoRuntimeRoutes",
+        "sourcePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts"
+      },
+      {
+        "fromSymbol": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
+        "toSymbol": "scoreRouteMatch",
+        "callExpression": "scoreRouteMatch",
+        "sourcePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts"
+      },
+      {
+        "fromSymbol": "scoreRouteMatch",
+        "toSymbol": "toSegments",
+        "callExpression": "toSegments",
+        "sourcePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts"
       },
       {
         "fromSymbol": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
