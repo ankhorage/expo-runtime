@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.10.0",
+      "value": "v7.10.1",
       "color": "cb3837"
     },
     {
@@ -254,6 +254,7 @@
         "createExpoRuntimeEventCapabilityResolver",
         "createExpoRuntimeNavigationExecutor",
         "CreateExpoRuntimeNavigationExecutorOptions",
+        "createExpoRuntimeRouterAdapter",
         "ExecuteExpoRuntimeCapabilityArgs",
         "executeExpoRuntimeCapabilityAsync",
         "ExpoRuntimeCapabilityDiagnostic",
@@ -264,6 +265,7 @@
         "ExpoRuntimeRouteContext",
         "ExpoRuntimeRouterAdapter",
         "ExpoRuntimeRouteResolution",
+        "ExpoRuntimeRouterHost",
         "ExpoRuntimeRouteSnapshot",
         "parseExpoRuntimeRouteParams",
         "resolveExpoRuntimeRouteContext",
@@ -428,6 +430,16 @@
       "exports": [
         "createExpoRuntimeNavigationExecutor",
         "CreateExpoRuntimeNavigationExecutorOptions"
+      ]
+    },
+    {
+      "path": "src/features/navigation/createExpoRuntimeRouterAdapter.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/expoRuntimeRoute.ts"
+      ],
+      "exports": [
+        "createExpoRuntimeRouterAdapter"
       ]
     },
     {
@@ -906,6 +918,7 @@
         "ExpoRuntimeRouteContext",
         "ExpoRuntimeRouterAdapter",
         "ExpoRuntimeRouteResolution",
+        "ExpoRuntimeRouterHost",
         "ExpoRuntimeRouteSnapshot"
       ]
     }
@@ -3994,6 +4007,17 @@
       }
     },
     {
+      "name": "createExpoRuntimeRouterAdapter",
+      "description": "Adapt the host's typed imperative router to Runtime's validated dynamic navigation boundary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeRouterAdapter.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "getExpoAuthoringRouteFiles",
       "description": "Translate available portable Authoring screens into deterministic, host-composed Expo Router files.",
       "see": [],
@@ -4429,7 +4453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 225,
+        "line": 223,
         "column": 1
       }
     },
@@ -4440,7 +4464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 264,
+        "line": 262,
         "column": 1
       }
     },
@@ -4451,7 +4475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 271,
+        "line": 269,
         "column": 1
       }
     },
@@ -4462,7 +4486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 288,
+        "line": 286,
         "column": 1
       }
     },
@@ -5213,6 +5237,11 @@
       },
       {
         "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/navigation/createExpoRuntimeRouterAdapter.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
@@ -5580,6 +5609,11 @@
         "fromPath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
         "toPath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
         "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/createExpoRuntimeRouterAdapter.ts",
+        "toPath": "src/types/expoRuntimeRoute.ts",
+        "sourcePath": "src/features/navigation/createExpoRuntimeRouterAdapter.ts"
       },
       {
         "fromPath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",

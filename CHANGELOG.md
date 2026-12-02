@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.10.1
+
+### Patch Changes
+
+- ca1f433: Adapt generated Expo Router navigation at the Runtime capability boundary so typed dynamic routes compile before and after route type generation.
+
 ## 7.10.0
 
 ### Minor Changes
