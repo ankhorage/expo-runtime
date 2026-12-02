@@ -201,6 +201,7 @@ test('emits the Neon Auth adapter and same-origin broker transport for a manifes
       },
     },
     PLAN,
+    { environment: 'local' },
   );
   const auth = result.files.find(
     ({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts',
@@ -218,6 +219,38 @@ test('emits the Neon Auth adapter and same-origin broker transport for a manifes
   expect(shell?.source).toContain('window.location.origin');
   expect(shell?.source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');
   expect(shell?.source).not.toContain('zefix-credentials');
+  // Declarative sign-in and sign-out execute through the Auth port, not only getSession.
+  expect(auth?.source).toContain("Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'>");
+  expect(shell?.source).toContain("args.capability === 'auth.signIn'");
+  expect(shell?.source).toContain("args.capability === 'auth.signOut'");
+  expect(shell?.source).toContain(
+    'capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)',
+  );
+  expect(shell?.source).not.toContain('accessToken: ');
+});
+
+test('selects the Auth provider from the targeted environment, not by global provider precedence', () => {
+  const manifest = {
+    ...MANIFEST,
+    infra: {
+      ...MANIFEST.infra,
+      environments: {
+        local: { ...MANIFEST.infra.environments.local, auth: { provider: 'supabase' as const } },
+        production: { ...MANIFEST.infra.environments.local, auth: { provider: 'neon' as const } },
+      },
+    },
+  };
+  const pick = (environment?: string) =>
+    resolveExpoRuntimeGeneratedAppScaffold(
+      manifest,
+      PLAN,
+      environment === undefined ? {} : { environment },
+    ).files.find(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts')?.source;
+
+  expect(pick('local')).toContain('createSupabaseAuthAdapter');
+  expect(pick('production')).toContain('createNeonAuthAdapter');
+  expect(pick('missing')).toBeUndefined();
+  expect(pick()).toBeUndefined();
 });
 
 test('keeps the Supabase transport host explicit and emits no auth files without a provider', () => {
@@ -232,6 +265,7 @@ test('keeps the Supabase transport host explicit and emits no auth files without
       },
     },
     PLAN,
+    { environment: 'local' },
   );
   expect(supabase.files.at(-1)?.source).not.toContain('window.location.origin');
   const none = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);

@@ -20,6 +20,11 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly source: string;
 }
 
+/*** Select the manifest environment whose Auth provider the generated client composes. */
+export interface ExpoRuntimeGeneratedAppScaffoldOptions {
+  readonly environment?: string;
+}
+
 export interface ExpoRuntimeGeneratedAppScaffold {
   readonly files: readonly ExpoRuntimeGeneratedAppScaffoldFile[];
 }
@@ -28,9 +33,10 @@ export interface ExpoRuntimeGeneratedAppScaffold {
 export function resolveExpoRuntimeGeneratedAppScaffold(
   manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
+  options: ExpoRuntimeGeneratedAppScaffoldOptions = {},
 ): ExpoRuntimeGeneratedAppScaffold {
   const output = resolveExpoRuntimeGeneratedAppOutput(runtimePlan);
-  const authProvider = resolveGeneratedAuthProvider(manifest);
+  const authProvider = resolveGeneratedAuthProvider(manifest, options.environment);
 
   return {
     files: [
@@ -64,6 +70,7 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
           manifest,
           runtimePlan?.providers ?? [],
           runtimePlan?.runtimeAdapters ?? [],
+          options.environment,
         ),
       },
     ],
