@@ -35,10 +35,15 @@ export function createGeneratedRuntimeShellSource(
       barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
     )
     .replace('__AUTHENTICATED_TRANSPORT__', authenticatedTransport)
-    .replace('__AUTH_CAPABILITY_EXECUTOR_SOURCE__', authEnabled ? AUTH_CAPABILITY_EXECUTOR_SOURCE : '')
+    .replace(
+      '__AUTH_CAPABILITY_EXECUTOR_SOURCE__',
+      authEnabled ? AUTH_CAPABILITY_EXECUTOR_SOURCE : '',
+    )
     .replace(
       '__CAPABILITY_EXECUTOR_COMPOSITION__',
-      authEnabled ? ' capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),' : '',
+      authEnabled
+        ? ' capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),'
+        : '',
     )
     .replace(
       '__AUTH_TRANSPORT_SOURCE__',
