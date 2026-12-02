@@ -176,6 +176,7 @@ test('emits the Auth adapter only for a manifest that explicitly configures Supa
       },
     },
     PLAN,
+    { environment: 'local' },
   );
 
   expect(

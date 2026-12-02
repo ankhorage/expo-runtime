@@ -42,7 +42,7 @@ export function createGeneratedRuntimeShellSource(
     .replace(
       '__CAPABILITY_EXECUTOR_COMPOSITION__',
       authEnabled
-        ? ' capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),'
+        ? ', capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)'
         : '',
     )
     .replace(
@@ -130,7 +130,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const executeCapability = useMemo(
     () =>
       createExpoRuntimeNavigationExecutor({
-        fallback: composeRuntimeCapabilityExecutor({ apiCapabilityExecutor,__CAPABILITY_EXECUTOR_COMPOSITION__ }),
+        fallback: composeRuntimeCapabilityExecutor({ apiCapabilityExecutor__CAPABILITY_EXECUTOR_COMPOSITION__ }),
         navigator: manifest.navigator,
         router: routerAdapter,
       }),

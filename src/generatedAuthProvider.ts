@@ -9,6 +9,9 @@ export function resolveGeneratedAuthProvider(
   environment: string | undefined,
 ): GeneratedAuthProvider | undefined {
   if (environment === undefined) return undefined;
-  const provider = manifest.infra?.environments[environment]?.auth?.provider;
+  const selectedEnvironment = Object.entries(manifest.infra?.environments ?? {}).find(
+    ([name]) => name === environment,
+  )?.[1];
+  const provider = selectedEnvironment?.auth?.provider;
   return provider === 'neon' || provider === 'supabase' ? provider : undefined;
 }
