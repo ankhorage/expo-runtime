@@ -215,7 +215,7 @@ test('emits the Neon Auth adapter and same-origin broker transport for a manifes
   expect(auth?.source).toContain('createNeonAuthAdapter');
   expect(auth?.source).toContain('EXPO_PUBLIC_NEON_AUTH_URL');
   expect(auth?.source).not.toContain('supabase');
-  expect(pkg?.source).toContain('"@ankhorage/auth-neon"');
+  expect(pkg?.source).toContain('"@ankhorage/auth-neon": "^0.2.0"');
   expect(pkg?.source).not.toContain('auth-supabase');
   expect(shell?.source).toContain('window.location.origin');
   expect(shell?.source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');

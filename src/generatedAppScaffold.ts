@@ -147,7 +147,7 @@ function resolveAuthDependencies(
   authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
 ): Readonly<Record<string, string>> {
   if (authProvider === 'neon') {
-    return { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-neon': '^0.1.0' };
+    return { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-neon': '^0.2.0' };
   }
   return authProvider === 'supabase'
     ? { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-supabase': '^2.1.1' }
