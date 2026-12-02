@@ -1,5 +1,13 @@
 export { createExpoRuntimeEventCapabilityResolver } from './features/capabilities/createExpoRuntimeEventCapabilityResolver';
 export { executeExpoRuntimeCapabilityAsync } from './features/capabilities/executeExpoRuntimeCapabilityAsync';
+export {
+  createExpoRuntimeNavigationExecutor,
+  type CreateExpoRuntimeNavigationExecutorOptions,
+} from './features/navigation/createExpoRuntimeNavigationExecutor';
+export {
+  parseExpoRuntimeRouteParams,
+  resolveExpoRuntimeRouteContext,
+} from './features/navigation/resolveExpoRuntimeRouteContext';
 export { resolveExpoRuntimeRoutePath } from './features/navigation/resolveExpoRuntimeRoutePath';
 export type {
   ExecuteExpoRuntimeCapabilityArgs,
@@ -9,4 +17,9 @@ export type {
   ExpoRuntimeCapabilityHandler,
   ExpoRuntimeCapabilityHandlerArgs,
 } from './types/expoRuntimeCapability';
-export type { ExpoRuntimeRouteResolution } from './types/expoRuntimeRoute';
+export type {
+  ExpoRuntimeRouteContext,
+  ExpoRuntimeRouterAdapter,
+  ExpoRuntimeRouteResolution,
+  ExpoRuntimeRouteSnapshot,
+} from './types/expoRuntimeRoute';

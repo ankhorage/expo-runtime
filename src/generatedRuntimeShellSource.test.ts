@@ -68,3 +68,15 @@ test('keeps the authenticated broker transport for external operations when Supa
   expect(source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');
   expect(source).toContain('/api/runtime/external/');
 });
+
+test('applies the manifest theme, owns one application state adapter and composes navigation without overriding API execution', () => {
+  const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
+
+  expect(source).toContain('themeConfig={manifest.themes[manifest.activeThemeId]}');
+  expect(source).toContain('mode={manifest.activeThemeMode}');
+  expect(source).toContain('<ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>');
+  expect(source).toContain('useMemo(createRuntimeMemoryStateAdapter, [])');
+  expect(source).toContain('fallback: composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })');
+  expect(source).toContain("'navigator.route': routeContext");
+  expect(source.match(/createExpoRuntimeNavigationExecutor\(/gu)).toHaveLength(1);
+});
