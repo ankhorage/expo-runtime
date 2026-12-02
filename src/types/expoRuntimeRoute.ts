@@ -27,6 +27,11 @@ export interface ExpoRuntimeRouterAdapter {
   }) => void;
 }
 
+/** The host-owned imperative navigation capability, which may have generated Expo Router route types. */
+export interface ExpoRuntimeRouterHost {
+  readonly navigate: (target: never) => void;
+}
+
 /** One manifest route that can be matched to or navigated by its canonical public path. */
 export interface ExpoRuntimeDeclaredRoute {
   readonly name: string;

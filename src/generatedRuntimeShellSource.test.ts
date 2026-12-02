@@ -79,5 +79,7 @@ test('applies the manifest theme, owns one application state adapter and compose
   expect(source).toContain('useMemo(createRuntimeMemoryStateAdapter, [])');
   expect(source).toContain('fallback: composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })');
   expect(source).toContain("'navigator.route': routeContext");
+  expect(source).toContain('createExpoRuntimeRouterAdapter(router)');
+  expect(source).not.toContain('router.navigate(target)');
   expect(source.match(/createExpoRuntimeNavigationExecutor\(/gu)).toHaveLength(1);
 });

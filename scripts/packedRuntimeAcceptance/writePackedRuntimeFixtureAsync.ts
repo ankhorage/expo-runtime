@@ -53,7 +53,7 @@ async function writeConfigAsync(consumerRoot: string): Promise<void> {
       slug: 'expo-runtime-packed-acceptance',
       scheme: 'expo-runtime-packed-acceptance',
       web: { output: 'static' },
-      experiments: { reactCompiler: true },
+      experiments: { reactCompiler: true, typedRoutes: true },
       android: { package: 'com.ankhorage.exporuntimeacceptance' },
       ios: { bundleIdentifier: 'com.ankhorage.exporuntimeacceptance' },
       plugins: [
@@ -174,6 +174,7 @@ async function writeSourceAsync(
   await Promise.all([
     writeRootLayoutAsync(consumerRoot, options),
     writeIndexAsync(consumerRoot),
+    writeTypedProjectRouteAsync(consumerRoot),
     writeAuthoringRouteDeliveryAsync(consumerRoot),
     writeGeneratedAppSourcesConsumptionAsync(consumerRoot),
   ]);
@@ -229,6 +230,19 @@ export default function Index() {
       <Reader format="pdf" source={null} />
     </View>
   );
+}
+`,
+  );
+}
+
+/*** Materialize a dynamic Expo Router route so the packed Runtime shell is checked against generated typed routes. */
+async function writeTypedProjectRouteAsync(consumerRoot: string): Promise<void> {
+  const routeDirectory = path.join(consumerRoot, 'src/app/projects');
+  await mkdir(routeDirectory, { recursive: true });
+  await Bun.write(
+    path.join(routeDirectory, '[projectId].tsx'),
+    `export default function ProjectRoute() {
+  return null;
 }
 `,
   );

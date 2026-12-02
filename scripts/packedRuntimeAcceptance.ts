@@ -39,8 +39,13 @@ try {
 
   await runCommandAsync('bunx', ['expo', 'install', '--check'], consumerRoot);
   await runCommandAsync('bunx', ['expo-doctor'], consumerRoot);
+  // Typecheck before Expo generates typed routes to retain first-install compatibility.
   await runCommandAsync('bunx', ['tsc', '--noEmit', '-p', 'tsconfig.json'], consumerRoot);
   await runCommandAsync('bunx', ['react-compiler-healthcheck@latest'], consumerRoot);
+  await generateTypedRoutesAsync(consumerRoot);
+  await assertGeneratedDynamicRouteTypesAsync(consumerRoot);
+  // Verify the same dynamic-route app after Expo emits its typed route declaration.
+  await runCommandAsync('bunx', ['tsc', '--noEmit', '-p', 'tsconfig.json'], consumerRoot);
   await exportPlatformAsync(consumerRoot, 'web');
   await exportPlatformAsync(consumerRoot, 'android');
   await exportPlatformAsync(consumerRoot, 'ios');
@@ -50,6 +55,26 @@ try {
   console.log('Packed Expo Runtime root acceptance passed.');
 } finally {
   await rm(scratchRoot, { recursive: true, force: true });
+}
+
+/*** Invoke Expo CLI's own typed-route generator for the isolated generated application. */
+async function generateTypedRoutesAsync(consumerRoot: string): Promise<void> {
+  await runCommandAsync(
+    'node',
+    [
+      '--eval',
+      "require('@expo/cli/build/src/start/server/type-generation/startTypescriptTypeGeneration').startTypescriptTypeGenerationAsync({ projectRoot: process.cwd() });",
+    ],
+    consumerRoot,
+  );
+}
+
+/*** Confirm that Expo generated the dynamic route parameter declaration used by the post-generation typecheck. */
+async function assertGeneratedDynamicRouteTypesAsync(consumerRoot: string): Promise<void> {
+  const routeTypes = await readFile(path.join(consumerRoot, '.expo/types/router.d.ts'), 'utf8');
+  if (!routeTypes.includes('projectId')) {
+    throw new Error('Expo did not generate the expected typed dynamic project route parameter.');
+  }
 }
 
 /*** Prove that Node can load every public generator entrypoint used by Projects without extensionless internals. */

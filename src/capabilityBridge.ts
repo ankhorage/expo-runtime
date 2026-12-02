@@ -4,6 +4,7 @@ export {
   createExpoRuntimeNavigationExecutor,
   type CreateExpoRuntimeNavigationExecutorOptions,
 } from './features/navigation/createExpoRuntimeNavigationExecutor';
+export { createExpoRuntimeRouterAdapter } from './features/navigation/createExpoRuntimeRouterAdapter';
 export {
   parseExpoRuntimeRouteParams,
   resolveExpoRuntimeRouteContext,
@@ -21,5 +22,6 @@ export type {
   ExpoRuntimeRouteContext,
   ExpoRuntimeRouterAdapter,
   ExpoRuntimeRouteResolution,
+  ExpoRuntimeRouterHost,
   ExpoRuntimeRouteSnapshot,
 } from './types/expoRuntimeRoute';

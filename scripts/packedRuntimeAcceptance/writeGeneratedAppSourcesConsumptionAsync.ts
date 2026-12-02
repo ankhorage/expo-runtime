@@ -50,9 +50,16 @@ function createConsumerManifest(): string {
     themeId: 'default',
     version: '1.0.0',
   },
-  navigator: { routes: [{ name: 'home', screenId: 'home' }], type: 'stack' },
+  navigator: {
+    routes: [
+      { name: 'home', screenId: 'home' },
+      { name: 'project', path: '/projects/[projectId]', screenId: 'project' },
+    ],
+    type: 'stack',
+  },
   screens: {
     home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+    project: { id: 'project', name: 'Project', root: { id: 'project-root', type: 'Screen' } },
   },
   settings: { localization: { defaultLocale: 'en', locales: ['en'] } },
   themes: {
