@@ -2,6 +2,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 
 import { resolveExpoRuntimeGeneratedAppOutput } from './generatedAppOutput';
 import { GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES } from './generatedAppSources';
+import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import {
   createGeneratedRuntimeAuthSource,
   createGeneratedRuntimeShellSource,
@@ -19,6 +20,11 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly source: string;
 }
 
+/*** Select the manifest environment whose Auth provider the generated client composes. */
+export interface ExpoRuntimeGeneratedAppScaffoldOptions {
+  readonly environment?: string;
+}
+
 export interface ExpoRuntimeGeneratedAppScaffold {
   readonly files: readonly ExpoRuntimeGeneratedAppScaffoldFile[];
 }
@@ -27,8 +33,10 @@ export interface ExpoRuntimeGeneratedAppScaffold {
 export function resolveExpoRuntimeGeneratedAppScaffold(
   manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
+  options: ExpoRuntimeGeneratedAppScaffoldOptions = {},
 ): ExpoRuntimeGeneratedAppScaffold {
   const output = resolveExpoRuntimeGeneratedAppOutput(runtimePlan);
+  const authProvider = resolveGeneratedAuthProvider(manifest, options.environment);
 
   return {
     files: [
@@ -37,12 +45,7 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         source: createPackageSource(manifest, {
           ...output.dependencies,
           ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
-          ...(hasSupabaseAuth(manifest)
-            ? {
-                '@ankhorage/auth': '^0.3.0',
-                '@ankhorage/auth-supabase': '^2.1.1',
-              }
-            : {}),
+          ...resolveAuthDependencies(authProvider),
         }),
       },
       {
@@ -53,20 +56,21 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         relativePath: 'tsconfig.json',
         source: createTypeScriptConfigSource(),
       },
-      ...(hasSupabaseAuth(manifest)
-        ? [
+      ...(authProvider === undefined
+        ? []
+        : [
             {
               relativePath: 'src/generated/runtimeAuth.ts' as const,
-              source: createGeneratedRuntimeAuthSource(),
+              source: createGeneratedRuntimeAuthSource(authProvider),
             },
-          ]
-        : []),
+          ]),
       {
         relativePath: 'src/generated/runtimeShell.tsx',
         source: createGeneratedRuntimeShellSource(
           manifest,
           runtimePlan?.providers ?? [],
           runtimePlan?.runtimeAdapters ?? [],
+          options.environment,
         ),
       },
     ],
@@ -138,11 +142,14 @@ function createExpoConfigSource(
 } as const;\n`;
 }
 
-/*** Detect the one released standalone Auth adapter that this generator can compose. */
-function hasSupabaseAuth(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
-): boolean {
-  return Object.values(manifest.infra?.environments ?? {}).some(
-    (environment) => environment.auth?.provider === 'supabase',
-  );
+/*** Select the released standalone Auth adapter packages composed into the generated client. */
+function resolveAuthDependencies(
+  authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
+): Readonly<Record<string, string>> {
+  if (authProvider === 'neon') {
+    return { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-neon': '^0.2.0' };
+  }
+  return authProvider === 'supabase'
+    ? { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-supabase': '^2.1.1' }
+    : {};
 }

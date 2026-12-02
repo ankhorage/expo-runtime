@@ -141,7 +141,7 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
   expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
-  expect(source).toContain('"@ankhorage/contracts": "^27.0.0"');
+  expect(source).toContain('"@ankhorage/contracts": "^28.0.0"');
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(source).toContain('"@ankhorage/runtime": "^5.7.7"');
   expect(source).not.toContain('@ankhorage/surface');
@@ -176,6 +176,7 @@ test('emits the Auth adapter only for a manifest that explicitly configures Supa
       },
     },
     PLAN,
+    { environment: 'local' },
   );
 
   expect(
@@ -187,4 +188,89 @@ test('emits the Auth adapter only for a manifest that explicitly configures Supa
   expect(result.files.at(-1)?.source).not.toContain('zefix-credentials');
   expect(result.files[0]?.source).toContain('"@ankhorage/auth": "^0.3.0"');
   expect(result.files[3]?.source).toContain('createSupabaseAuthAdapter');
+});
+
+test('emits the Neon Auth adapter and same-origin broker transport for a manifest that selects Neon Auth', () => {
+  const result = resolveExpoRuntimeGeneratedAppScaffold(
+    {
+      ...MANIFEST,
+      infra: {
+        ...MANIFEST.infra,
+        environments: {
+          local: { ...MANIFEST.infra.environments.local, auth: { provider: 'neon' } },
+        },
+      },
+    },
+    PLAN,
+    { environment: 'local' },
+  );
+  const auth = result.files.find(
+    ({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts',
+  );
+  const shell = result.files.find(
+    ({ relativePath }) => relativePath === 'src/generated/runtimeShell.tsx',
+  );
+  const pkg = result.files.find(({ relativePath }) => relativePath === 'package.json');
+
+  expect(auth?.source).toContain('createNeonAuthAdapter');
+  expect(auth?.source).toContain('EXPO_PUBLIC_NEON_AUTH_URL');
+  expect(auth?.source).not.toContain('supabase');
+  expect(pkg?.source).toContain('"@ankhorage/auth-neon": "^0.2.0"');
+  expect(pkg?.source).not.toContain('auth-supabase');
+  expect(shell?.source).toContain('window.location.origin');
+  expect(shell?.source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');
+  expect(shell?.source).not.toContain('zefix-credentials');
+  // Declarative sign-in and sign-out execute through the Auth port, not only getSession.
+  expect(auth?.source).toContain("Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'>");
+  expect(shell?.source).toContain("args.capability === 'auth.signIn'");
+  expect(shell?.source).toContain("args.capability === 'auth.signOut'");
+  expect(shell?.source).toContain(
+    'capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)',
+  );
+  expect(shell?.source).not.toContain('accessToken: ');
+});
+
+test('selects the Auth provider from the targeted environment, not by global provider precedence', () => {
+  const manifest = {
+    ...MANIFEST,
+    infra: {
+      ...MANIFEST.infra,
+      environments: {
+        local: { ...MANIFEST.infra.environments.local, auth: { provider: 'supabase' as const } },
+        production: { ...MANIFEST.infra.environments.local, auth: { provider: 'neon' as const } },
+      },
+    },
+  };
+  const pick = (environment?: string) =>
+    resolveExpoRuntimeGeneratedAppScaffold(
+      manifest,
+      PLAN,
+      environment === undefined ? {} : { environment },
+    ).files.find(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts')?.source;
+
+  expect(pick('local')).toContain('createSupabaseAuthAdapter');
+  expect(pick('production')).toContain('createNeonAuthAdapter');
+  expect(pick('missing')).toBeUndefined();
+  expect(pick()).toBeUndefined();
+});
+
+test('keeps the Supabase transport host explicit and emits no auth files without a provider', () => {
+  const supabase = resolveExpoRuntimeGeneratedAppScaffold(
+    {
+      ...MANIFEST,
+      infra: {
+        ...MANIFEST.infra,
+        environments: {
+          local: { ...MANIFEST.infra.environments.local, auth: { provider: 'supabase' } },
+        },
+      },
+    },
+    PLAN,
+    { environment: 'local' },
+  );
+  expect(supabase.files.at(-1)?.source).not.toContain('window.location.origin');
+  const none = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
+  expect(
+    none.files.some(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts'),
+  ).toBe(false);
 });

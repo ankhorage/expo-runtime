@@ -63,6 +63,7 @@ test('keeps the authenticated broker transport for external operations when Supa
     },
     [],
     [],
+    'local',
   );
 
   expect(source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');

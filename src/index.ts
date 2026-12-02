@@ -56,6 +56,7 @@ export {
 export {
   type ExpoRuntimeGeneratedAppScaffold,
   type ExpoRuntimeGeneratedAppScaffoldFile,
+  type ExpoRuntimeGeneratedAppScaffoldOptions,
   resolveExpoRuntimeGeneratedAppScaffold,
 } from './generatedAppScaffold';
 export {
