@@ -6,6 +6,7 @@ import type {
 import { expect, test } from 'bun:test';
 
 import { createExpoRuntimeNavigationExecutor } from './createExpoRuntimeNavigationExecutor';
+import { createExpoRuntimeRouterAdapter } from './createExpoRuntimeRouterAdapter';
 
 const NAVIGATOR: NavigatorNode = {
   type: 'stack',
@@ -80,4 +81,17 @@ test('reports a router failure as a diagnostic', async () => {
     ok: false,
     diagnostics: [{ code: 'adapter-error', message: 'boom', severity: 'error' }],
   });
+});
+
+test('adapts a generated typed host router while preserving resolved dynamic paths', () => {
+  const navigations: unknown[] = [];
+  const host = {
+    navigate: (target: { readonly pathname: `/projects/${string}`; readonly params: object }) =>
+      void navigations.push(target),
+  };
+  const router = createExpoRuntimeRouterAdapter(host);
+
+  router.navigate({ pathname: '/projects/7', params: { tab: 'info' } });
+
+  expect(navigations).toEqual([{ pathname: '/projects/7', params: { tab: 'info' } }]);
 });

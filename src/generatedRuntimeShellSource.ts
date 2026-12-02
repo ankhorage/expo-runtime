@@ -67,6 +67,7 @@ import {
 import {
   createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
+  createExpoRuntimeRouterAdapter,
   parseExpoRuntimeRouteParams,
   resolveExpoRuntimeRouteContext,
 } from '@ankhorage/expo-runtime/capability-bridge';
@@ -122,10 +123,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const router = useRouter();
   const pathname = usePathname();
   const paramsKey = JSON.stringify(useGlobalSearchParams());
-  const routerAdapter = useMemo(
-    () => ({ navigate: (target: { pathname: string; params: Record<string, number | string> }) => router.navigate(target) }),
-    [router],
-  );
+  const routerAdapter = useMemo(() => createExpoRuntimeRouterAdapter(router), [router]);
   // The host executor takes precedence over Runtime's API executor, so it delegates everything but navigation.
   const executeCapability = useMemo(
     () =>
