@@ -48,6 +48,7 @@ test('emits explicit local transport configuration while keeping external reques
     "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
   );
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
+  expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_TOKEN');
   expect(source).toContain("origin === 'internal'");
   expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined)');
 });

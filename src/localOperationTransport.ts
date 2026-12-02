@@ -14,12 +14,14 @@ import type {
 export interface CreateLocalRuntimeOperationTransportOptions {
   readonly apis: ApiDefinitionRegistry;
   readonly host: string | undefined;
+  readonly token: string | undefined;
   readonly fetch?: typeof fetch;
 }
 
 interface LocalRuntimeOperationRequest {
   readonly body: string | undefined;
   readonly method: string;
+  readonly token: string;
   readonly url: URL;
 }
 
@@ -37,14 +39,21 @@ export function createLocalRuntimeOperationTransport(
   options: CreateLocalRuntimeOperationTransportOptions,
 ): RuntimeApiOperationTransport {
   return async (input) => {
-    const request = resolveLocalRuntimeOperationRequest(options.apis, options.host, input);
+    const request = resolveLocalRuntimeOperationRequest(
+      options.apis,
+      options.host,
+      options.token,
+      input,
+    );
     if (request === undefined) return unavailableLocalOperation();
 
     try {
       const response = await (options.fetch ?? fetch)(request.url, {
-        ...(request.body === undefined
-          ? {}
-          : { body: request.body, headers: { 'content-type': 'application/json' } }),
+        ...(request.body === undefined ? {} : { body: request.body }),
+        headers: {
+          authorization: `Bearer ${request.token}`,
+          ...(request.body === undefined ? {} : { 'content-type': 'application/json' }),
+        },
         method: request.method,
         redirect: 'error',
       });
@@ -61,11 +70,13 @@ export function createLocalRuntimeOperationTransport(
 function resolveLocalRuntimeOperationRequest(
   apis: ApiDefinitionRegistry,
   host: string | undefined,
+  token: string | undefined,
   input: RuntimeApiOperationTransportInput,
 ): LocalRuntimeOperationRequest | undefined {
   const localHost = resolveLocalHost(host);
+  const localToken = resolveLocalToken(token);
   const target = resolveDeclaredInternalOperation(apis, input);
-  if (localHost === undefined || target === undefined) return undefined;
+  if (localHost === undefined || localToken === undefined || target === undefined) return undefined;
 
   const path = target.operation.path ?? target.endpointPath;
   if (path === undefined) return undefined;
@@ -81,8 +92,14 @@ function resolveLocalRuntimeOperationRequest(
   return {
     body: createOperationBody(target.operation, input.input),
     method: target.operation.method ?? 'GET',
+    token: localToken,
     url,
   };
+}
+
+/*** Accept only an explicit local development bearer token. */
+function resolveLocalToken(token: string | undefined): string | undefined {
+  return token?.trim() ? token : undefined;
 }
 
 /*** Resolve exactly one declared internal HTTP operation from Runtime's operation identity. */

@@ -83,6 +83,7 @@ const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COM
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
   host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
+  token: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_TOKEN,
 });
 
 /** Fail closed when a generated application has no configured trusted broker. */

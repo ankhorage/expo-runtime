@@ -88,6 +88,7 @@ test('executes a declared local operation with its method, encoded path paramete
       return Promise.resolve(Response.json({ id: 'project 1' }));
     },
     host: 'http://127.0.0.1:3333',
+    token: 'local-development-token',
   });
 
   const result = await transport({
@@ -100,6 +101,7 @@ test('executes a declared local operation with its method, encoded path paramete
   expect(calls).toHaveLength(1);
   expect(calls[0]?.method).toBe('GET');
   expect(calls[0]?.url).toBe('http://127.0.0.1:3333/projects/project%201');
+  expect(calls[0]?.headers.get('authorization')).toBe('Bearer local-development-token');
 });
 
 test('serializes declared local operation body parameters', async () => {
@@ -111,6 +113,7 @@ test('serializes declared local operation body parameters', async () => {
       return Promise.resolve(Response.json({ ok: true }));
     },
     host: 'http://127.0.0.1:3333',
+    token: 'local-development-token',
   });
 
   await transport({
@@ -133,6 +136,7 @@ test('rejects redirects and paths that URL normalization would resolve outside t
     apis: APIS,
     fetch,
     host: 'http://127.0.0.1:3333',
+    token: 'local-development-token',
   });
 
   await transport({
@@ -175,6 +179,7 @@ test('supports the six Studio API operations with declared paths and Runtime bod
       return Promise.resolve(Response.json({ ok: true }));
     },
     host: 'http://127.0.0.1:3333',
+    token: 'local-development-token',
   });
 
   await Promise.all([
@@ -225,6 +230,7 @@ test('fails closed without a loopback host or a declared internal operation', as
     apis: APIS,
     fetch,
     host: 'https://example.com',
+    token: 'local-development-token',
   });
   const externalTransport = createLocalRuntimeOperationTransport({
     apis: {
@@ -233,6 +239,7 @@ test('fails closed without a loopback host or a declared internal operation', as
     },
     fetch,
     host: 'http://127.0.0.1:3333',
+    token: 'local-development-token',
   });
 
   const remoteResult = await remoteTransport({
@@ -249,4 +256,22 @@ test('fails closed without a loopback host or a declared internal operation', as
   });
   expect(remoteResult).toMatchObject({ ok: false });
   expect(externalResult).toMatchObject({ ok: false });
+});
+
+test('fails closed when the local development token is absent', async () => {
+  const transport = createLocalRuntimeOperationTransport({
+    apis: APIS,
+    fetch: () => Promise.resolve(Response.json({ unexpected: true })),
+    host: 'http://127.0.0.1:3333',
+    token: undefined,
+  });
+
+  const result = await transport({
+    apiId: 'studio',
+    endpointId: 'projects',
+    input: {},
+    operationId: 'openProject',
+  });
+
+  expect(result).toMatchObject({ ok: false });
 });
