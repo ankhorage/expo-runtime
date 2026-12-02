@@ -1,12 +1,15 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
+import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
+
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
   manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
   providers: readonly string[],
   runtimeAdapters: readonly string[],
 ): string {
-  const authEnabled = hasSupabaseAuth(manifest);
+  const authProvider = resolveGeneratedAuthProvider(manifest);
+  const authEnabled = authProvider !== undefined;
   const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const authenticatedTransport = authEnabled
@@ -31,7 +34,10 @@ export function createGeneratedRuntimeShellSource(
       barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
     )
     .replace('__AUTHENTICATED_TRANSPORT__', authenticatedTransport)
-    .replace('__AUTH_TRANSPORT_SOURCE__', authEnabled ? createAuthenticatedTransportSource() : '')
+    .replace(
+      '__AUTH_TRANSPORT_SOURCE__',
+      authProvider === undefined ? '' : createAuthenticatedTransportSource(authProvider),
+    )
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
@@ -152,7 +158,12 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
 `;
 
 /*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
-function createAuthenticatedTransportSource(): string {
+function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
+  // A Worker serves the web build and the trusted broker from one origin, so Neon needs no host variable.
+  const host =
+    authProvider === 'neon'
+      ? "process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() || (typeof window === 'undefined' ? undefined : window.location.origin)"
+      : 'process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim()';
   return `/** Execute only declared operation identity and binding input against the configured trusted host. */
 function createAuthenticatedRuntimeOperationTransport(
   auth: Pick<typeof runtimeAuthPort, 'getSession'>,
@@ -160,7 +171,7 @@ function createAuthenticatedRuntimeOperationTransport(
   return async ({ apiId, endpointId, input, operationId }) => {
     const session = await auth.getSession().catch(() => undefined);
     const accessToken = session?.ok ? session.data?.accessToken?.trim() : undefined;
-    const host = process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim();
+    const host = ${host};
     if (!accessToken || !host) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
 
     try {
@@ -185,8 +196,15 @@ function createAuthenticatedRuntimeOperationTransport(
 `;
 }
 
-/*** Render the public Supabase Auth adapter only for manifests that explicitly configure it. */
-export function createGeneratedRuntimeAuthSource(): string {
+/*** Render the public Auth adapter only for the provider a manifest explicitly configures. */
+export function createGeneratedRuntimeAuthSource(authProvider: GeneratedAuthProvider): string {
+  return authProvider === 'neon'
+    ? createNeonRuntimeAuthSource()
+    : createSupabaseRuntimeAuthSource();
+}
+
+/*** Render the Supabase Auth adapter that supplies the broker bearer session. */
+function createSupabaseRuntimeAuthSource(): string {
   return `import type { AuthPort } from '@ankhorage/auth';
 import { createSupabaseAuthAdapter } from '@ankhorage/auth-supabase';
 
@@ -200,11 +218,16 @@ export const runtimeAuthPort: Pick<AuthPort, 'getSession'> =
 `;
 }
 
-/*** Detect an explicitly configured released Supabase Auth provider without requiring full manifest input. */
-function hasSupabaseAuth(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
-): boolean {
-  return Object.values(manifest.infra?.environments ?? {}).some(
-    (environment) => environment.auth?.provider === 'supabase',
-  );
+/*** Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker. */
+function createNeonRuntimeAuthSource(): string {
+  return `import type { AuthPort } from '@ankhorage/auth';
+import { createNeonAuthAdapter } from '@ankhorage/auth-neon';
+
+const authUrl = process.env.EXPO_PUBLIC_NEON_AUTH_URL?.trim() ?? '';
+
+export const runtimeAuthPort: Pick<AuthPort, 'getSession'> =
+  authUrl.length > 0
+    ? createNeonAuthAdapter({ authUrl })
+    : { getSession: () => Promise.resolve({ error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' }, ok: false }) };
+`;
 }

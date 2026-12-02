@@ -27,7 +27,7 @@
   ],
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^27.0.1",
+    "@ankhorage/contracts": "^28.0.0",
     "@ankhorage/studio-authoring": "^0.10.2"
   },
   "files": [
