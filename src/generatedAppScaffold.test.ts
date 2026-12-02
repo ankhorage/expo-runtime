@@ -64,9 +64,8 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
-  expect(shell).toContain(
-    "import { createExpoRuntimeEventCapabilityResolver } from '@ankhorage/expo-runtime/capability-bridge';",
-  );
+  expect(shell).toContain('  createExpoRuntimeEventCapabilityResolver,');
+  expect(shell).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
   expect(shell).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
   expect(shell).toContain(
     'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
@@ -76,13 +75,13 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).not.toContain('ExpoBarcodeScannerAdapter');
   expect(shell).not.toContain('createComponentRegistry');
   expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
-  expect(shell).toContain(`    <ZoraProvider>
-      <ExpoRuntimeProviders providers={["permissions"]}>
-        <RuntimeRendererConfigProvider value={runtimeConfig}>
-          {children}
-        </RuntimeRendererConfigProvider>
-      </ExpoRuntimeProviders>
-    </ZoraProvider>`);
+  expect(shell).toContain(`      <ExpoRuntimeProviders providers={["permissions"]}>
+        <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
+          <RuntimeRendererConfigProvider value={runtimeConfig}>
+            {children}
+          </RuntimeRendererConfigProvider>
+        </ManifestProvider>
+      </ExpoRuntimeProviders>`);
 });
 
 test('resolves component events from the published metadata instead of local callback names', () => {
