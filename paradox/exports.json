@@ -1153,7 +1153,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 22,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -1185,7 +1185,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -1206,6 +1206,36 @@
         "kind": "property",
         "type": "string",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoRuntimeGeneratedAppScaffoldOptions",
+    "title": null,
+    "description": "Select the manifest environment whose Auth provider the generated client composes.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/generatedAppScaffold.ts",
+    "sourceLocation": {
+      "filePath": "src/generatedAppScaffold.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "environment",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -2134,7 +2164,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 27,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -2142,16 +2172,23 @@
     ],
     "relatedSymbols": [
       "ExpoRuntimeGeneratedAppScaffold",
+      "ExpoRuntimeGeneratedAppScaffoldOptions",
       "ExpoRuntimePlan"
     ],
     "signatures": [
       {
-        "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>, runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeGeneratedAppScaffold",
+        "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
         "parameters": [
           {
             "name": "manifest",
             "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>",
             "required": true,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "ExpoRuntimeGeneratedAppScaffoldOptions",
+            "required": false,
             "description": null
           },
           {

@@ -356,7 +356,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:22:1`
+Source: `src/generatedAppScaffold.ts:28:1`
 
 ### Members
 
@@ -368,7 +368,7 @@ Source: `src/generatedAppScaffold.ts:22:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:12:1`
+Source: `src/generatedAppScaffold.ts:13:1`
 
 ### Members
 
@@ -376,6 +376,20 @@ Source: `src/generatedAppScaffold.ts:12:1`
 | --- | --- | --- | --- | --- |
 | relativePath | property | `"package.json" \| "app.config.ts" \| "tsconfig.json" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeShell.tsx"` | yes |  |
 | source | property | `string` | yes |  |
+
+## ExpoRuntimeGeneratedAppScaffoldOptions
+
+Kind: `type`
+Module: `src/generatedAppScaffold.ts`
+Source: `src/generatedAppScaffold.ts:24:1`
+
+Select the manifest environment whose Auth provider the generated client composes.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| environment | property | `string \| undefined` | no |  |
 
 ## ExpoRuntimeGeneratedAppSourceDiagnostic
 
@@ -664,14 +678,15 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:27:1`
+Source: `src/generatedAppScaffold.ts:33:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
 ### Signatures
 
-- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>, runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeGeneratedAppScaffold`
+- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold`
   - manifest: `Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>`
+  - options: `ExpoRuntimeGeneratedAppScaffoldOptions` (optional)
   - runtimePlan: `ExpoRuntimePlan | undefined`
   - returns: `ExpoRuntimeGeneratedAppScaffold`
 

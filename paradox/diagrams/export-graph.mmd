@@ -29,6 +29,7 @@ graph LR
   module_src_generatedAppOutput_ts["src/generatedAppOutput.ts"]
   module_src_generatedAppScaffold_ts["src/generatedAppScaffold.ts"]
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
+  module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   module_src_generatedSources_ts["src/generatedSources.ts"]
   module_src_index_ts["src/index.ts"]
@@ -135,6 +136,8 @@ graph LR
   export_ExpoRuntimeGeneratedAppScaffold -.-> export_ExpoRuntimeGeneratedAppScaffoldFile
   export_ExpoRuntimeGeneratedAppScaffoldFile["ExpoRuntimeGeneratedAppScaffoldFile"]
   module_src_generatedAppScaffold_ts --> export_ExpoRuntimeGeneratedAppScaffoldFile
+  export_ExpoRuntimeGeneratedAppScaffoldOptions["ExpoRuntimeGeneratedAppScaffoldOptions"]
+  module_src_generatedAppScaffold_ts --> export_ExpoRuntimeGeneratedAppScaffoldOptions
   export_ExpoRuntimeGeneratedAppSourceDiagnostic["ExpoRuntimeGeneratedAppSourceDiagnostic"]
   module_src_generatedAppSources_ts --> export_ExpoRuntimeGeneratedAppSourceDiagnostic
   export_ExpoRuntimeGeneratedAppSourceFile["ExpoRuntimeGeneratedAppSourceFile"]
@@ -200,6 +203,7 @@ graph LR
   export_resolveExpoRuntimeGeneratedAppScaffold["resolveExpoRuntimeGeneratedAppScaffold"]
   module_src_generatedAppScaffold_ts --> export_resolveExpoRuntimeGeneratedAppScaffold
   export_resolveExpoRuntimeGeneratedAppScaffold -.-> export_ExpoRuntimeGeneratedAppScaffold
+  export_resolveExpoRuntimeGeneratedAppScaffold -.-> export_ExpoRuntimeGeneratedAppScaffoldOptions
   export_resolveExpoRuntimeGeneratedAppScaffold -.-> export_ExpoRuntimePlan
   export_resolveExpoRuntimeGeneratedAppSources["resolveExpoRuntimeGeneratedAppSources"]
   module_src_generatedAppSources_ts --> export_resolveExpoRuntimeGeneratedAppSources

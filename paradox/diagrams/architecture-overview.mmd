@@ -82,6 +82,7 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedAppScaffold_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAppSources_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
@@ -89,8 +90,11 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedAppSources_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedSources_ts["src/generatedSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedSources_ts
   module_src_index_ts["src/index.ts"]
