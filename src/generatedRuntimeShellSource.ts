@@ -49,6 +49,7 @@ import {
 import {
   createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
+  parseExpoRuntimeRouteParams,
   resolveExpoRuntimeRouteContext,
 } from '@ankhorage/expo-runtime/capability-bridge';
 import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
@@ -101,8 +102,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const stateAdapter = useMemo(createRuntimeMemoryStateAdapter, []);
   const router = useRouter();
   const pathname = usePathname();
-  const params = useGlobalSearchParams();
-  const paramsKey = JSON.stringify(params);
+  const paramsKey = JSON.stringify(useGlobalSearchParams());
   const routerAdapter = useMemo(
     () => ({ navigate: (target: { pathname: string; params: Record<string, number | string> }) => router.navigate(target) }),
     [router],
@@ -118,8 +118,12 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
     [apiCapabilityExecutor, routerAdapter],
   );
   const routeContext = useMemo(
-    () => resolveExpoRuntimeRouteContext(manifest.navigator, { params, pathname }),
-    // Keyed by the params value because the hook returns a fresh object per render.
+    () =>
+      resolveExpoRuntimeRouteContext(manifest.navigator, {
+        params: parseExpoRuntimeRouteParams(paramsKey),
+        pathname,
+      }),
+    // Keyed by the serialized params because the hook returns a fresh object per render.
     [pathname, paramsKey],
   );
   const runtimeConfig = useMemo(

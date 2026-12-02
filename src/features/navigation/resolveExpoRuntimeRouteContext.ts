@@ -47,3 +47,20 @@ function scoreRouteMatch(route: ExpoRuntimeDeclaredRoute, actual: readonly strin
     return segment === actual.at(index) ? score + 1 : -1;
   }, 0);
 }
+
+/*** Restore the router parameters serialized as a stable memoization key by the generated shell. */
+export function parseExpoRuntimeRouteParams(
+  serialized: string,
+): ExpoRuntimeRouteSnapshot['params'] {
+  const parsed: unknown = JSON.parse(serialized);
+  if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
+  return Object.fromEntries(
+    Object.entries(parsed).flatMap(([key, value]): [string, string | readonly string[]][] =>
+      typeof value === 'string'
+        ? [[key, value]]
+        : Array.isArray(value) && value.every((item) => typeof item === 'string')
+          ? [[key, value as readonly string[]]]
+          : [],
+    ),
+  );
+}

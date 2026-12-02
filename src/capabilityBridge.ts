@@ -4,7 +4,10 @@ export {
   createExpoRuntimeNavigationExecutor,
   type CreateExpoRuntimeNavigationExecutorOptions,
 } from './features/navigation/createExpoRuntimeNavigationExecutor';
-export { resolveExpoRuntimeRouteContext } from './features/navigation/resolveExpoRuntimeRouteContext';
+export {
+  parseExpoRuntimeRouteParams,
+  resolveExpoRuntimeRouteContext,
+} from './features/navigation/resolveExpoRuntimeRouteContext';
 export { resolveExpoRuntimeRoutePath } from './features/navigation/resolveExpoRuntimeRoutePath';
 export type {
   ExecuteExpoRuntimeCapabilityArgs,

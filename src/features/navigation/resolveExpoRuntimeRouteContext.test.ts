@@ -1,7 +1,10 @@
 import type { NavigatorNode } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
 
-import { resolveExpoRuntimeRouteContext } from './resolveExpoRuntimeRouteContext';
+import {
+  parseExpoRuntimeRouteParams,
+  resolveExpoRuntimeRouteContext,
+} from './resolveExpoRuntimeRouteContext';
 
 const NAVIGATOR: NavigatorNode = {
   type: 'stack',
@@ -31,4 +34,11 @@ test('prefers the more specific static route and reports unknown paths as null',
   expect(
     resolveExpoRuntimeRouteContext(NAVIGATOR, { pathname: '/elsewhere', params: {} }).route,
   ).toBeNull();
+});
+
+test('restores only string and string-list router parameters from their stable key', () => {
+  expect(
+    parseExpoRuntimeRouteParams(JSON.stringify({ id: 'a', tags: ['x', 'y'], bad: 1, none: null })),
+  ).toEqual({ id: 'a', tags: ['x', 'y'] });
+  expect(parseExpoRuntimeRouteParams('[]')).toEqual({});
 });
