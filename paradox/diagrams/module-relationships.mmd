@@ -31,6 +31,7 @@ graph LR
   module_src_generatedAppScaffold_ts["src/generatedAppScaffold.ts"]
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
+  module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   module_src_generatedSources_ts["src/generatedSources.ts"]
   module_src_index_ts["src/index.ts"]
@@ -83,6 +84,7 @@ graph LR
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedRuntimeAuthSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --> module_src_mediaPicker_documentPicker_ts

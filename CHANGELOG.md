@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.10.3
+
+### Patch Changes
+
+- 33517cb: Emit generated application sources with browser-safe public environment access.
+
 ## 7.10.2
 
 ### Patch Changes

@@ -1153,7 +1153,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -1197,7 +1197,7 @@
       {
         "name": "relativePath",
         "kind": "property",
-        "type": "\"package.json\" | \"app.config.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
+        "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
         "required": true,
         "description": null
       },
@@ -1222,7 +1222,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 24,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -2164,7 +2164,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 33,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [

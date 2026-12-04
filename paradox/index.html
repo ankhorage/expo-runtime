@@ -249,7 +249,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/generatedAppScaffold.ts">
       src/generatedAppScaffold.ts
-      <small>5 functions</small>
+      <small>6 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/generatedAppSources.ts">
@@ -262,9 +262,14 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/generatedRuntimeAuthSource.ts">
+      src/generatedRuntimeAuthSource.ts
+      <small>3 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/generatedRuntimeShellSource.ts">
       src/generatedRuntimeShellSource.ts
-      <small>5 functions</small>
+      <small>3 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/generatedSources.ts">
@@ -348,7 +353,7 @@
       <div class="summary">
         <div><strong>64</strong><span class="muted">public exports</span></div>
         <div><strong>4</strong><span class="muted">components</span></div>
-        <div><strong>57</strong><span class="muted">modules</span></div>
+        <div><strong>58</strong><span class="muted">modules</span></div>
         <div><strong>2</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -609,6 +614,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>GeneratedAuthProvider</code>, <code>resolveGeneratedAuthProvider</code></p>
+  </article><article class="item" data-search="src/generatedRuntimeAuthSource.ts src/generatedAuthProvider.ts createGeneratedRuntimeAuthSource">
+    <h3>src/generatedRuntimeAuthSource.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/generatedAuthProvider.ts</code></p>
+    <p><strong>Exports:</strong> <code>createGeneratedRuntimeAuthSource</code></p>
   </article><article class="item" data-search="src/generatedRuntimeShellSource.ts src/generatedAuthProvider.ts createGeneratedRuntimeAuthSource createGeneratedRuntimeShellSource">
     <h3>src/generatedRuntimeShellSource.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1695,7 +1705,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
               <article class="item" id="symbol-exporuntimegeneratedappscaffold" data-search="ExpoRuntimeGeneratedAppScaffold  type src/generatedAppScaffold.ts  ExpoRuntimeGeneratedAppScaffoldFile">
     <h4>ExpoRuntimeGeneratedAppScaffold</h4>
     
-    <p class="muted">type • <code>src/generatedAppScaffold.ts:28:1</code></p>
+    <p class="muted">type • <code>src/generatedAppScaffold.ts:29:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1728,7 +1738,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
       <tr>
             <td><code>relativePath</code></td>
             <td>property</td>
-            <td><code>&quot;package.json&quot; | &quot;app.config.ts&quot; | &quot;tsconfig.json&quot; | &quot;src/generated/runtimeAuth.ts&quot; | &quot;src/generated/runtimeShell.tsx&quot;</code></td>
+            <td><code>&quot;package.json&quot; | &quot;app.config.ts&quot; | &quot;expo-env.d.ts&quot; | &quot;tsconfig.json&quot; | &quot;src/generated/runtimeAuth.ts&quot; | &quot;src/generated/runtimeShell.tsx&quot;</code></td>
             <td>yes</td>
             <td></td>
           </tr><tr>
@@ -1743,7 +1753,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
   </article><article class="item" id="symbol-exporuntimegeneratedappscaffoldoptions" data-search="ExpoRuntimeGeneratedAppScaffoldOptions  type src/generatedAppScaffold.ts Select the manifest environment whose Auth provider the generated client composes.">
     <h4>ExpoRuntimeGeneratedAppScaffoldOptions</h4>
     
-    <p class="muted">type • <code>src/generatedAppScaffold.ts:24:1</code></p>
+    <p class="muted">type • <code>src/generatedAppScaffold.ts:25:1</code></p>
     <p>Select the manifest environment whose Auth provider the generated client composes.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1764,7 +1774,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
   </article><article class="item" id="symbol-resolveexporuntimegeneratedappscaffold" data-search="resolveExpoRuntimeGeneratedAppScaffold  function src/generatedAppScaffold.ts Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk. ExpoRuntimeGeneratedAppScaffold ExpoRuntimeGeneratedAppScaffoldOptions ExpoRuntimePlan (manifest: Pick&lt;AppManifest, &quot;metadata&quot;&gt; &amp; Partial&lt;Pick&lt;AppManifest, &quot;infra&quot;&gt;&gt;, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) =&gt; ExpoRuntimeGeneratedAppScaffold">
     <h4>resolveExpoRuntimeGeneratedAppScaffold</h4>
     
-    <p class="muted">function • <code>src/generatedAppScaffold.ts:33:1</code></p>
+    <p class="muted">function • <code>src/generatedAppScaffold.ts:34:1</code></p>
     <p>Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2760,6 +2770,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeAuthSource_ts
+  module_src_generatedRuntimeAuthSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts[&quot;src/generatedRuntimeShellSource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
@@ -2924,6 +2937,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeAuthSource_ts
+  module_src_generatedRuntimeAuthSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts[&quot;src/generatedRuntimeShellSource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
@@ -3026,6 +3042,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts[&quot;src/generatedAppScaffold.ts&quot;]
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
+  module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
   module_src_generatedRuntimeShellSource_ts[&quot;src/generatedRuntimeShellSource.ts&quot;]
   module_src_generatedSources_ts[&quot;src/generatedSources.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -3078,6 +3095,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedRuntimeAuthSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
@@ -3130,6 +3148,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts[&quot;src/generatedAppScaffold.ts&quot;]
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
+  module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
   module_src_generatedRuntimeShellSource_ts[&quot;src/generatedRuntimeShellSource.ts&quot;]
   module_src_generatedSources_ts[&quot;src/generatedSources.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -3182,6 +3201,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedRuntimeAuthSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
@@ -3236,6 +3256,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts[&quot;src/generatedAppScaffold.ts&quot;]
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
+  module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
   module_src_generatedRuntimeShellSource_ts[&quot;src/generatedRuntimeShellSource.ts&quot;]
   module_src_generatedSources_ts[&quot;src/generatedSources.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -3468,6 +3489,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts[&quot;src/generatedAppScaffold.ts&quot;]
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
+  module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
   module_src_generatedRuntimeShellSource_ts[&quot;src/generatedRuntimeShellSource.ts&quot;]
   module_src_generatedSources_ts[&quot;src/generatedSources.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
@@ -4231,27 +4253,32 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/generatedAppScaffold.ts</h2>
       <article class="item" data-search="resolveExpoRuntimeGeneratedAppScaffold src/generatedAppScaffold.ts Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.">
     <h3>resolveExpoRuntimeGeneratedAppScaffold</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:33:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:34:1</code></p>
     <p>Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.</p>
     
   </article><article class="item" data-search="createTypeScriptConfigSource src/generatedAppScaffold.ts Render the Expo Router TypeScript project boundary, including the generated-source alias.">
     <h3>createTypeScriptConfigSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:81:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:86:1</code></p>
     <p>Render the Expo Router TypeScript project boundary, including the generated-source alias.</p>
+    
+  </article><article class="item" data-search="createExpoEnvironmentDeclarationSource src/generatedAppScaffold.ts Render Expo&#39;s canonical process environment declaration for generated public build variables.">
+    <h3>createExpoEnvironmentDeclarationSource</h3>
+    <p class="muted"><code>src/generatedAppScaffold.ts:104:1</code></p>
+    <p>Render Expo&#39;s canonical process environment declaration for generated public build variables.</p>
     
   </article><article class="item" data-search="createPackageSource src/generatedAppScaffold.ts Render the independently installable Expo Router package boundary for one generated application.">
     <h3>createPackageSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:99:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:109:1</code></p>
     <p>Render the independently installable Expo Router package boundary for one generated application.</p>
     
   </article><article class="item" data-search="createExpoConfigSource src/generatedAppScaffold.ts Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.">
     <h3>createExpoConfigSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:130:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:140:1</code></p>
     <p>Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.</p>
     
   </article><article class="item" data-search="resolveAuthDependencies src/generatedAppScaffold.ts Select the released standalone Auth adapter packages composed into the generated client.">
     <h3>resolveAuthDependencies</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:146:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:156:1</code></p>
     <p>Select the released standalone Auth adapter packages composed into the generated client.</p>
     
   </article>
@@ -4319,33 +4346,43 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     
   </article>
     </section>
+  </section><section id="view-src-generatedruntimeauthsource-ts" class="view" data-view="src/generatedRuntimeAuthSource.ts" hidden>
+    <section class="panel">
+      <h2>src/generatedRuntimeAuthSource.ts</h2>
+      <article class="item" data-search="createGeneratedRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the public Auth adapter only for the provider a manifest explicitly configures.">
+    <h3>createGeneratedRuntimeAuthSource</h3>
+    <p class="muted"><code>src/generatedRuntimeAuthSource.ts:4:1</code></p>
+    <p>Render the public Auth adapter only for the provider a manifest explicitly configures.</p>
+    
+  </article><article class="item" data-search="createSupabaseRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the Supabase Auth adapter that supplies the broker bearer session.">
+    <h3>createSupabaseRuntimeAuthSource</h3>
+    <p class="muted"><code>src/generatedRuntimeAuthSource.ts:11:1</code></p>
+    <p>Render the Supabase Auth adapter that supplies the broker bearer session.</p>
+    
+  </article><article class="item" data-search="createNeonRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.">
+    <h3>createNeonRuntimeAuthSource</h3>
+    <p class="muted"><code>src/generatedRuntimeAuthSource.ts:32:1</code></p>
+    <p>Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.</p>
+    
+  </article>
+    </section>
   </section><section id="view-src-generatedruntimeshellsource-ts" class="view" data-view="src/generatedRuntimeShellSource.ts" hidden>
     <section class="panel">
       <h2>src/generatedRuntimeShellSource.ts</h2>
       <article class="item" data-search="createGeneratedRuntimeShellSource src/generatedRuntimeShellSource.ts Render the one standalone Runtime composition root used by generated Expo applications.">
     <h3>createGeneratedRuntimeShellSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:6:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:8:1</code></p>
     <p>Render the one standalone Runtime composition root used by generated Expo applications.</p>
     
   </article><article class="item" data-search="createAuthenticatedTransportSource src/generatedRuntimeShellSource.ts Render the authenticated host-only transport without disclosing upstream API details to clients.">
     <h3>createAuthenticatedTransportSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:224:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:240:1</code></p>
     <p>Render the authenticated host-only transport without disclosing upstream API details to clients.</p>
     
-  </article><article class="item" data-search="createGeneratedRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the public Auth adapter only for the provider a manifest explicitly configures.">
-    <h3>createGeneratedRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:263:1</code></p>
-    <p>Render the public Auth adapter only for the provider a manifest explicitly configures.</p>
-    
-  </article><article class="item" data-search="createSupabaseRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the Supabase Auth adapter that supplies the broker bearer session.">
-    <h3>createSupabaseRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:270:1</code></p>
-    <p>Render the Supabase Auth adapter that supplies the broker bearer session.</p>
-    
-  </article><article class="item" data-search="createNeonRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.">
-    <h3>createNeonRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:287:1</code></p>
-    <p>Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.</p>
+  </article><article class="item" data-search="createAuthenticatedHostSource src/generatedRuntimeShellSource.ts Resolve the static public host expression for the selected generated Auth provider.">
+    <h3>createAuthenticatedHostSource</h3>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:293:1</code></p>
+    <p>Resolve the static public host expression for the selected generated Auth provider.</p>
     
   </article>
     </section>

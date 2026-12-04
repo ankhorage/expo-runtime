@@ -95,6 +95,9 @@ graph TD
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthSource_ts
+  module_src_generatedRuntimeAuthSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts

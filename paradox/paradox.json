@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.10.2",
+      "value": "v7.10.3",
       "color": "cb3837"
     },
     {
@@ -559,6 +559,16 @@
       "exports": [
         "GeneratedAuthProvider",
         "resolveGeneratedAuthProvider"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeAuthSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedAuthProvider.ts"
+      ],
+      "exports": [
+        "createGeneratedRuntimeAuthSource"
       ]
     },
     {
@@ -2078,7 +2088,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -2122,7 +2132,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"package.json\" | \"app.config.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
+          "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
           "required": true,
           "description": null
         },
@@ -2147,7 +2157,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 24,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -3089,7 +3099,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -4277,7 +4287,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -4288,7 +4298,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 81,
+        "line": 86,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpoEnvironmentDeclarationSource",
+      "description": "Render Expo's canonical process environment declaration for generated public build variables.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 104,
         "column": 1
       }
     },
@@ -4299,7 +4320,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 99,
+        "line": 109,
         "column": 1
       }
     },
@@ -4310,7 +4331,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 130,
+        "line": 140,
         "column": 1
       }
     },
@@ -4321,7 +4342,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 146,
+        "line": 156,
         "column": 1
       }
     },
@@ -4436,13 +4457,46 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeAuthSource",
+      "description": "Render the public Auth adapter only for the provider a manifest explicitly configures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSupabaseRuntimeAuthSource",
+      "description": "Render the Supabase Auth adapter that supplies the broker bearer session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNeonRuntimeAuthSource",
+      "description": "Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 32,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeShellSource",
       "description": "Render the one standalone Runtime composition root used by generated Expo applications.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 6,
+        "line": 8,
         "column": 1
       }
     },
@@ -4453,40 +4507,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 224,
+        "line": 240,
         "column": 1
       }
     },
     {
-      "name": "createGeneratedRuntimeAuthSource",
-      "description": "Render the public Auth adapter only for the provider a manifest explicitly configures.",
+      "name": "createAuthenticatedHostSource",
+      "description": "Resolve the static public host expression for the selected generated Auth provider.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 263,
-        "column": 1
-      }
-    },
-    {
-      "name": "createSupabaseRuntimeAuthSource",
-      "description": "Render the Supabase Auth adapter that supplies the broker bearer session.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 270,
-        "column": 1
-      }
-    },
-    {
-      "name": "createNeonRuntimeAuthSource",
-      "description": "Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 287,
+        "line": 293,
         "column": 1
       }
     },
@@ -5455,8 +5487,18 @@
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
+        "fromPath": "src/generatedRuntimeAuthSource.ts",
+        "toPath": "src/generatedAuthProvider.ts",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeAuthSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -5888,6 +5930,12 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "createExpoEnvironmentDeclarationSource",
+        "callExpression": "createExpoEnvironmentDeclarationSource",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toSymbol": "createGeneratedRuntimeAuthSource",
         "callExpression": "createGeneratedRuntimeAuthSource",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -5977,6 +6025,18 @@
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeAuthSource",
+        "toSymbol": "createNeonRuntimeAuthSource",
+        "callExpression": "createNeonRuntimeAuthSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeAuthSource",
+        "toSymbol": "createSupabaseRuntimeAuthSource",
+        "callExpression": "createSupabaseRuntimeAuthSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "resolveGeneratedAuthProvider",
         "callExpression": "resolveGeneratedAuthProvider",
@@ -5989,15 +6049,9 @@
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
-        "fromSymbol": "createGeneratedRuntimeAuthSource",
-        "toSymbol": "createNeonRuntimeAuthSource",
-        "callExpression": "createNeonRuntimeAuthSource",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedRuntimeAuthSource",
-        "toSymbol": "createSupabaseRuntimeAuthSource",
-        "callExpression": "createSupabaseRuntimeAuthSource",
+        "fromSymbol": "createAuthenticatedTransportSource",
+        "toSymbol": "createAuthenticatedHostSource",
+        "callExpression": "createAuthenticatedHostSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
