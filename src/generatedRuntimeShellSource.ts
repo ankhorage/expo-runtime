@@ -1,6 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
+import { createGeneratedRuntimeAuthenticatedHostSource } from './generatedRuntimeAuthenticatedHostSource';
 
 export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
@@ -48,7 +49,7 @@ export function createGeneratedRuntimeShellSource(
     )
     .replace(
       '__COMPONENT_REGISTRY_IMPORT__',
-      barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
+      barcodeScannerEnabled ? 'createComponentRegistry,\n  ' : '',
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
@@ -56,30 +57,30 @@ export function createGeneratedRuntimeShellSource(
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
-const GENERATED_RUNTIME_SHELL_SOURCE = `import type { ReactNode } from 'react';
-import { useMemo } from 'react';
-import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
-import {
-  ManifestProvider,
-  RuntimeRendererConfigProvider,
-  __COMPONENT_REGISTRY_IMPORT__createRuntimeApiCapabilityExecutor,
-  createRuntimeMemoryStateAdapter,
-  composeRuntimeCapabilityExecutor,
-  type RuntimeApiOperationTransport,
-  type RuntimeCapabilityExecutor,
-} from '@ankhorage/runtime';
-import {
+const GENERATED_RUNTIME_SHELL_SOURCE = `import {
   createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
   createExpoRuntimeRouterAdapter,
   parseExpoRuntimeRouteParams,
   resolveExpoRuntimeRouteContext,
 } from '@ankhorage/expo-runtime/capability-bridge';
-import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
+__RUNTIME_ADAPTER_IMPORTS__import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
+import {
+  __COMPONENT_REGISTRY_IMPORT__composeRuntimeCapabilityExecutor,
+  createRuntimeApiCapabilityExecutor,
+  createRuntimeMemoryStateAdapter,
+  ManifestProvider,
+  type RuntimeApiOperationTransport,
+  type RuntimeCapabilityExecutor,
+  RuntimeRendererConfigProvider,
+} from '@ankhorage/runtime';
 import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
-__RUNTIME_ADAPTER_IMPORTS__
+import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
+import { useMemo } from 'react';
+
 import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
@@ -90,7 +91,6 @@ const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
   host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
 });
-
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
   return () =>
@@ -101,7 +101,6 @@ function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransp
       ok: false,
     });
 }
-
 __AUTHENTICATED_SOURCES__
 /** Route declared internal operations to the explicit local host and external operations to an authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
@@ -112,8 +111,15 @@ function createGeneratedRuntimeOperationTransport(
       ? localRuntimeOperationTransport(input)
       : (authenticatedTransport?.(input) ?? createUnavailableRuntimeOperationTransport()(input));
 }
-
-export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
+/** Compose generated transport, navigation, and route context once for each shell instance. */
+function useGeneratedRuntimeConfig() {
+  const stateAdapter = useMemo(createRuntimeMemoryStateAdapter, []);
+  const executeCapability = useGeneratedRuntimeCapabilityExecutor();
+  const routeContext = useGeneratedRuntimeRouteContext();
+  return { executeCapability, routeContext, stateAdapter };
+}
+/** Compose the declared API/Auth executor with the host navigation adapter. */
+function useGeneratedRuntimeCapabilityExecutor() {
   const apiCapabilityExecutor = useMemo(
     () =>
       createRuntimeApiCapabilityExecutor({
@@ -122,14 +128,10 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       }),
     [],
   );
-  // One application-lifetime state store per shell instance keeps embedded scopes isolated.
-  const stateAdapter = useMemo(createRuntimeMemoryStateAdapter, []);
   const router = useRouter();
-  const pathname = usePathname();
-  const paramsKey = JSON.stringify(useGlobalSearchParams());
   const routerAdapter = useMemo(() => createExpoRuntimeRouterAdapter(router), [router]);
   // The host executor takes precedence over Runtime's API executor, so it delegates everything but navigation.
-  const executeCapability = useMemo(
+  return useMemo(
     () =>
       createExpoRuntimeNavigationExecutor({
         fallback: __CAPABILITY_EXECUTOR__,
@@ -138,6 +140,11 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       }),
     [apiCapabilityExecutor, routerAdapter],
   );
+}
+/** Resolve the current declared route from Expo Router's pathname and search parameters. */
+function useGeneratedRuntimeRouteContext() {
+  const pathname = usePathname();
+  const paramsKey = JSON.stringify(useGlobalSearchParams());
   const routeContext = useMemo(
     () =>
       resolveExpoRuntimeRouteContext(manifest.navigator, {
@@ -147,6 +154,11 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
     // Keyed by the serialized params because the hook returns a fresh object per render.
     [pathname, paramsKey],
   );
+  return routeContext;
+}
+/** Render the generated Runtime providers around the application content. */
+export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
+  const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
@@ -157,7 +169,6 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
     }),
     [executeCapability, routeContext],
   );
-
   return (
     <ZoraProvider
       mode={manifest.activeThemeMode}
@@ -184,7 +195,7 @@ function readSignInInput(input: unknown) {
     typeof record.identifier === 'object' && record.identifier !== null
       ? (record.identifier as Record<string, unknown>)
       : {};
-  const kind = identifier.kind;
+  const { kind } = identifier;
   const value = typeof identifier.value === 'string' ? identifier.value.trim() : '';
   const password = typeof record.password === 'string' ? record.password : '';
   return (kind === 'email' || kind === 'phone' || kind === 'username') &&
@@ -238,15 +249,15 @@ function createAuthRuntimeCapabilityExecutor(
 
 /*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
 function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
-  const host = createAuthenticatedHostSource(authProvider);
-  return `/** Execute only declared operation identity and binding input against the configured trusted host. */
+  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}
+/** Execute only declared operation identity and binding input against the configured trusted host. */
 function createAuthenticatedRuntimeOperationTransport(
   auth: Pick<typeof runtimeAuthPort, 'getSession'>,
 ): RuntimeApiOperationTransport {
   return async ({ apiId, endpointId, input, operationId }) => {
     const session = await auth.getSession().catch(() => undefined);
     const accessToken = session?.ok ? session.data.accessToken.trim() : undefined;
-    const host =${host};
+    const host = resolveAuthenticatedRuntimeOperationHost();
     if (!accessToken || !host)
       return createUnavailableRuntimeOperationTransport()({
         apiId,
@@ -254,7 +265,6 @@ function createAuthenticatedRuntimeOperationTransport(
         input,
         operationId,
       });
-
     try {
       const response = await fetch(
         new URL(
@@ -287,11 +297,4 @@ function createAuthenticatedRuntimeOperationTransport(
   };
 }
 `;
-}
-
-/*** Resolve the static public host expression for the selected generated Auth provider. */
-function createAuthenticatedHostSource(authProvider: GeneratedAuthProvider): string {
-  return authProvider === 'neon'
-    ? "\n      process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() ||\n      (typeof window === 'undefined' ? undefined : window.location.origin)"
-    : 'process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim()';
 }

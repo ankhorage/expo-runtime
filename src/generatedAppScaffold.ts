@@ -84,20 +84,17 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
 
 /*** Render the Expo Router TypeScript project boundary, including the generated-source alias. */
 function createTypeScriptConfigSource(): string {
-  return `${JSON.stringify(
-    {
-      extends: 'expo/tsconfig.base',
-      compilerOptions: {
-        strict: true,
-        paths: {
-          '@/*': ['./src/*'],
-        },
-      },
-      include: ['**/*.ts', '**/*.tsx', '.expo/types/**/*.ts', 'expo-env.d.ts'],
-    },
-    null,
-    2,
-  )}\n`;
+  return `{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}
+`;
 }
 
 /*** Render Expo's canonical process environment declaration for generated public build variables. */
@@ -122,6 +119,7 @@ function createPackageSource(
         '@ankhorage/expo-runtime': '^7.8.3',
         '@expo/metro-runtime': EXPO_PLATFORM.packages.metroRuntime.version,
         expo: EXPO_PLATFORM.runtime.expo.version,
+        'expo-updates': EXPO_PLATFORM.packages.updates.version,
         'expo-router': EXPO_PLATFORM.navigation.expoRouter.version,
         react: EXPO_PLATFORM.runtime.react.version,
         'react-dom': EXPO_PLATFORM.runtime.reactDom.version,
@@ -143,13 +141,66 @@ function createExpoConfigSource(
 ): string {
   return `export default {
   expo: {
-    name: ${JSON.stringify(manifest.metadata.name)},
-    slug: ${JSON.stringify(manifest.metadata.slug)},
-    scheme: ${JSON.stringify(manifest.metadata.slug)},
-    android: ${JSON.stringify({ permissions: native.androidPermissions }, null, 4)},
-    plugins: ${JSON.stringify(native.configPlugins, null, 4)},
+    name: ${toSourceStringLiteral(manifest.metadata.name)},
+    slug: ${toSourceStringLiteral(manifest.metadata.slug)},
+    scheme: ${toSourceStringLiteral(manifest.metadata.slug)},
+    android: {
+      permissions: ${createSourceStringArray(native.androidPermissions)},
+    },
+    plugins: ${createConfigPluginSource(native.configPlugins)},
   },
 } as const;\n`;
+}
+
+/*** Render a generated TypeScript string without relying on consumer-local formatting. */
+function toSourceStringLiteral(value: string): string {
+  return `'${value.replaceAll('\\', '\\\\').replaceAll("'", "\\'")}'`;
+}
+
+/*** Render the bounded string arrays used by Expo's generated configuration. */
+function createSourceStringArray(values: readonly string[]): string {
+  return `[${values.map(toSourceStringLiteral).join(', ')}]`;
+}
+
+/*** Render Runtime's bounded Expo plugin declarations in canonical TypeScript source form. */
+function createConfigPluginSource(
+  plugins: ReturnType<typeof resolveExpoRuntimeGeneratedAppOutput>['native']['configPlugins'],
+): string {
+  const compact = `[${plugins.map(createCompactConfigPluginSource).join(', ')}]`;
+  if (`    plugins: ${compact},`.length <= 100) return compact;
+  return `[\n${plugins.map(createExpandedConfigPluginSource).join('\n')}\n    ]`;
+}
+
+/*** Render one Expo plugin declaration when it fits on the generated property line. */
+function createCompactConfigPluginSource(
+  plugin: ReturnType<
+    typeof resolveExpoRuntimeGeneratedAppOutput
+  >['native']['configPlugins'][number],
+): string {
+  if (typeof plugin === 'string') return toSourceStringLiteral(plugin);
+  const [name, options] = plugin;
+  return `[${toSourceStringLiteral(name)}, { ${Object.entries(options)
+    .map(
+      ([key, value]) =>
+        `${key}: ${typeof value === 'string' ? toSourceStringLiteral(value) : value}`,
+    )
+    .join(', ')} }]`;
+}
+
+/*** Render one Expo plugin declaration beneath a wrapped generated property line. */
+function createExpandedConfigPluginSource(
+  plugin: ReturnType<
+    typeof resolveExpoRuntimeGeneratedAppOutput
+  >['native']['configPlugins'][number],
+): string {
+  if (typeof plugin === 'string') return `      ${toSourceStringLiteral(plugin)},`;
+  const [name, options] = plugin;
+  return `      [\n        ${toSourceStringLiteral(name)},\n        { ${Object.entries(options)
+    .map(
+      ([key, value]) =>
+        `${key}: ${typeof value === 'string' ? toSourceStringLiteral(value) : value}`,
+    )
+    .join(', ')} },\n      ],`;
 }
 
 /*** Select the released standalone Auth adapter packages composed into the generated client. */

@@ -60,12 +60,17 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expectGeneratedFilePaths(result.files);
   expectGeneratedPackageSource(result.files[0]?.source ?? '');
   expectGeneratedExpoConfigSource(result.files[1]?.source ?? '');
+  expectGeneratedExpoConfigPackageConsistency(
+    result.files[0]?.source ?? '',
+    result.files[1]?.source ?? '',
+  );
   expect(shell).not.toContain('@ankhorage/surface');
   expect(shell).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
   );
   expect(shell).toContain('  createExpoRuntimeEventCapabilityResolver,');
   expect(shell).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
+  expect(shell).toContain("} from '@ankhorage/runtime';");
   expect(shell).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
   expect(shell).toContain(
     'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
@@ -74,6 +79,8 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
   expect(shell).not.toContain('ExpoBarcodeScannerAdapter');
   expect(shell).not.toContain('createComponentRegistry');
+  expect(shell).not.toContain('__COMPONENT_REGISTRY_IMPORT__');
+  expect(shell).not.toContain('composeRuntimeCapabilityExecutor,\n  \n');
   expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
   expect(shell).toContain(`      <ExpoRuntimeProviders providers={["permissions"]}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
@@ -121,6 +128,11 @@ test('imports adapter-backed components only through their declared public subpa
   expect(shell).toContain(
     'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
   );
+  expect(shell).toContain('  createComponentRegistry,');
+  expect(shell).toContain("} from '@ankhorage/runtime';");
+  expect(shell).not.toContain(
+    'createComponentRegistry,\n  createExpoRuntimeEventCapabilityResolver',
+  );
   expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
 });
 
@@ -139,6 +151,7 @@ function expectGeneratedFilePaths(
 function expectGeneratedPackageSource(source: string) {
   expect(source).toContain('"main": "expo-router/entry"');
   expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
+  expect(source).toContain(`"expo-updates": "${EXPO_PLATFORM.packages.updates.version}"`);
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
   expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
@@ -150,16 +163,28 @@ function expectGeneratedPackageSource(source: string) {
 }
 
 function expectGeneratedExpoConfigSource(source: string) {
-  expect(source).toContain('"expo-camera"');
-  expect(source).toContain('name: "Generated App"');
-  expect(source).toContain('slug: "generated-app"');
+  expect(source).toContain("'expo-camera'");
+  expect(source).toContain("name: 'Generated App'");
+  expect(source).toContain("slug: 'generated-app'");
+  expect(source).toContain("permissions: ['android.permission.CAMERA']");
+}
+
+function expectGeneratedExpoConfigPackageConsistency(packageSource: string, configSource: string) {
+  const packageJson = JSON.parse(packageSource) as { dependencies: Record<string, string> };
+
+  expect(configSource).toContain("'expo-camera'");
+  expect(packageJson.dependencies['expo-camera']).toBe(EXPO_PLATFORM.packages.camera.version);
+  expect(packageJson.dependencies['expo-updates']).toBe(EXPO_PLATFORM.packages.updates.version);
 }
 
 test('emits the Expo Router TypeScript configuration and generated-source alias', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
 
   expect(result.files[2]?.source).toContain('"extends": "expo/tsconfig.base"');
-  expect(result.files[2]?.source).toContain('"@/*": [');
+  expect(result.files[2]?.source).toContain('"@/*": ["./src/*"]');
+  expect(result.files[2]?.source).toContain(
+    '"include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]',
+  );
 });
 
 test('emits the Auth adapter only for a manifest that explicitly configures Supabase Auth', () => {

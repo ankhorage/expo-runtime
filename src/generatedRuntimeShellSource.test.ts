@@ -56,6 +56,21 @@ test('emits explicit local transport configuration while keeping external reques
   expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined)');
 });
 
+test('keeps the Acquisition shell without barcode overrides at canonical import owners', () => {
+  const source = createGeneratedRuntimeShellSource(
+    {
+      ...MANIFEST,
+      metadata: { ...MANIFEST.metadata, name: 'Acquisition', slug: 'acquisition' },
+    },
+    [],
+    [],
+  );
+
+  expect(source).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
+  expect(source).toContain("} from '@ankhorage/runtime';");
+  expect(source).not.toContain('createComponentRegistry');
+});
+
 test('keeps the authenticated broker transport for external operations when Supabase Auth is configured', () => {
   const source = createGeneratedRuntimeShellSource(
     {
@@ -88,7 +103,10 @@ test('uses the Neon same-origin host when the public host value is absent or bla
     'production',
   );
 
-  expect(source).toContain('process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() ||');
+  expect(source).toContain(
+    'const configuredHost = process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim();',
+  );
+  expect(source).toContain("configuredHost === undefined || configuredHost === ''");
   expect(resolveGeneratedNeonHost(source, undefined)).toBe('https://acquisition.example');
   expect(resolveGeneratedNeonHost(source, '')).toBe('https://acquisition.example');
   expect(resolveGeneratedNeonHost(source, '  \t')).toBe('https://acquisition.example');
@@ -113,17 +131,18 @@ test('applies the manifest theme, owns one application state adapter and compose
 
 function resolveGeneratedNeonHost(source: string, host: string | undefined): unknown {
   const transportSource = source.slice(
-    source.lastIndexOf('function createAuthenticatedRuntimeOperationTransport'),
+    source.lastIndexOf('function resolveAuthenticatedRuntimeOperationHost'),
   );
-  const hostDeclaration = transportSource.indexOf('const host =');
+  const hostDeclaration = transportSource.indexOf(
+    'function resolveAuthenticatedRuntimeOperationHost',
+  );
   if (hostDeclaration === -1) throw new Error('Generated Neon host expression was not found.');
 
-  const expressionStart = hostDeclaration + 'const host ='.length;
-  const expressionEnd = transportSource.indexOf(';', expressionStart);
-  const expression = transportSource.slice(expressionStart, expressionEnd);
+  const expressionEnd = transportSource.indexOf('\n}', hostDeclaration);
+  const expression = transportSource.slice(hostDeclaration, expressionEnd + 2);
   if (expressionEnd === -1) throw new Error('Generated Neon host expression was not found.');
 
-  return runInNewContext(`(${expression})`, {
+  return runInNewContext(`${expression}\nresolveAuthenticatedRuntimeOperationHost()`, {
     process: { env: { EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL: host } },
     window: { location: { origin: 'https://acquisition.example' } },
   });
