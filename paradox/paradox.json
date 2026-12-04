@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.10.3",
+      "value": "v7.10.4",
       "color": "cb3837"
     },
     {
@@ -562,6 +562,16 @@
       ]
     },
     {
+      "path": "src/generatedRuntimeAuthenticatedHostSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedAuthProvider.ts"
+      ],
+      "exports": [
+        "createGeneratedRuntimeAuthenticatedHostSource"
+      ]
+    },
+    {
       "path": "src/generatedRuntimeAuthSource.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -575,7 +585,8 @@
       "path": "src/generatedRuntimeShellSource.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/generatedAuthProvider.ts"
+        "src/generatedAuthProvider.ts",
+        "src/generatedRuntimeAuthenticatedHostSource.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
@@ -4309,7 +4320,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 104,
+        "line": 101,
         "column": 1
       }
     },
@@ -4320,7 +4331,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 109,
+        "line": 106,
         "column": 1
       }
     },
@@ -4331,7 +4342,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 140,
+        "line": 138,
+        "column": 1
+      }
+    },
+    {
+      "name": "toSourceStringLiteral",
+      "description": "Render a generated TypeScript string without relying on consumer-local formatting.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 156,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSourceStringArray",
+      "description": "Render the bounded string arrays used by Expo's generated configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "createConfigPluginSource",
+      "description": "Render Runtime's bounded Expo plugin declarations in canonical TypeScript source form.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 166,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCompactConfigPluginSource",
+      "description": "Render one Expo plugin declaration when it fits on the generated property line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 175,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpandedConfigPluginSource",
+      "description": "Render one Expo plugin declaration beneath a wrapped generated property line.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 191,
         "column": 1
       }
     },
@@ -4342,7 +4408,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 156,
+        "line": 207,
         "column": 1
       }
     },
@@ -4457,6 +4523,17 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeAuthenticatedHostSource",
+      "description": "Render the generated authenticated broker-host resolver for the selected Auth provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthenticatedHostSource.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeAuthSource",
       "description": "Render the public Auth adapter only for the provider a manifest explicitly configures.",
       "see": [],
@@ -4496,7 +4573,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       }
     },
@@ -4507,18 +4584,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 240,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAuthenticatedHostSource",
-      "description": "Resolve the static public host expression for the selected generated Auth provider.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 293,
+        "line": 251,
         "column": 1
       }
     },
@@ -5487,6 +5553,11 @@
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
+        "fromPath": "src/generatedRuntimeAuthenticatedHostSource.ts",
+        "toPath": "src/generatedAuthProvider.ts",
+        "sourcePath": "src/generatedRuntimeAuthenticatedHostSource.ts"
+      },
+      {
         "fromPath": "src/generatedRuntimeAuthSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
@@ -5494,6 +5565,11 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeAuthenticatedHostSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -5947,6 +6023,42 @@
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
+        "fromSymbol": "createExpoConfigSource",
+        "toSymbol": "toSourceStringLiteral",
+        "callExpression": "toSourceStringLiteral",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createExpoConfigSource",
+        "toSymbol": "createSourceStringArray",
+        "callExpression": "createSourceStringArray",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createExpoConfigSource",
+        "toSymbol": "createConfigPluginSource",
+        "callExpression": "createConfigPluginSource",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createCompactConfigPluginSource",
+        "toSymbol": "toSourceStringLiteral",
+        "callExpression": "toSourceStringLiteral",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "src/generatedAppScaffold.ts",
+        "toSymbol": "toSourceStringLiteral",
+        "callExpression": "toSourceStringLiteral",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createExpandedConfigPluginSource",
+        "toSymbol": "toSourceStringLiteral",
+        "callExpression": "toSourceStringLiteral",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
         "toSymbol": "resolveExpoRuntimeGeneratedAppOutput",
         "callExpression": "resolveExpoRuntimeGeneratedAppOutput",
@@ -6050,8 +6162,8 @@
       },
       {
         "fromSymbol": "createAuthenticatedTransportSource",
-        "toSymbol": "createAuthenticatedHostSource",
-        "callExpression": "createAuthenticatedHostSource",
+        "toSymbol": "createGeneratedRuntimeAuthenticatedHostSource",
+        "callExpression": "createGeneratedRuntimeAuthenticatedHostSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {

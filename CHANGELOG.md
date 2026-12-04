@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 7.10.4
+
+### Patch Changes
+
+- da9e940: Fix lint-clean Expo Runtime shell generation and declare the Expo Updates dependency required by
+  generated Expo configuration for Acquisition consumers.
+
 ## 7.10.3
 
 ### Patch Changes
