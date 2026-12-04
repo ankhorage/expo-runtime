@@ -13,3 +13,9 @@ export {
   resolveExpoRuntimeGeneratedAppSources,
   type ResolveExpoRuntimeGeneratedAppSourcesOptions,
 } from './generatedAppSources';
+export { type ExpoRuntimeExpoProjectIdentity } from './generatedExpoProjectSources';
+export {
+  type ExpoRuntimePlainExpoAppScaffold,
+  type ExpoRuntimePlainExpoAppScaffoldFile,
+  resolveExpoRuntimePlainExpoAppScaffold,
+} from './plainExpoAppScaffold';

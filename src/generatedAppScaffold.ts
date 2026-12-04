@@ -3,6 +3,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 import { resolveExpoRuntimeGeneratedAppOutput } from './generatedAppOutput';
 import { GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES } from './generatedAppSources';
 import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
+import { resolveExpoRuntimeExpoProjectSources } from './generatedExpoProjectSources';
 import {
   createGeneratedRuntimeAuthSource,
   createGeneratedRuntimeShellSource,
@@ -40,98 +41,52 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
   const authProvider = resolveGeneratedAuthProvider(manifest, options.environment);
 
   return {
-    files: [
-      {
-        relativePath: 'package.json',
-        source: createPackageSource(manifest, {
-          ...output.dependencies,
-          ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
-          ...resolveAuthDependencies(authProvider),
-        }),
-      },
-      {
-        relativePath: 'app.config.ts',
-        source: createExpoConfigSource(manifest, output.native),
-      },
-      {
-        relativePath: 'tsconfig.json',
-        source: createTypeScriptConfigSource(),
-      },
-      {
-        relativePath: 'expo-env.d.ts',
-        source: createExpoEnvironmentDeclarationSource(),
-      },
-      ...(authProvider === undefined
-        ? []
-        : [
-            {
-              relativePath: 'src/generated/runtimeAuth.ts' as const,
-              source: createGeneratedRuntimeAuthSource(authProvider),
-            },
-          ]),
-      {
-        relativePath: 'src/generated/runtimeShell.tsx',
-        source: createGeneratedRuntimeShellSource(
-          manifest,
-          runtimePlan?.providers ?? [],
-          runtimePlan?.runtimeAdapters ?? [],
-          options.environment,
-        ),
-      },
-    ],
+    files: createGeneratedAppScaffoldFiles(manifest, runtimePlan, options, output, authProvider),
   };
 }
 
-/*** Render the Expo Router TypeScript project boundary, including the generated-source alias. */
-function createTypeScriptConfigSource(): string {
-  return `{
-  "extends": "expo/tsconfig.base",
-  "compilerOptions": {
-    "strict": true,
-    "paths": {
-      "@/*": ["./src/*"]
-    }
-  },
-  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
-}
-`;
-}
+/*** Assemble the deterministic manifest-owned file inventory after planning and Auth selection. */
+function createGeneratedAppScaffoldFiles(
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+  runtimePlan: ExpoRuntimePlan | undefined,
+  options: ExpoRuntimeGeneratedAppScaffoldOptions,
+  output: ReturnType<typeof resolveExpoRuntimeGeneratedAppOutput>,
+  authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
+): readonly ExpoRuntimeGeneratedAppScaffoldFile[] {
+  const project = resolveExpoRuntimeExpoProjectSources(manifest.metadata, {
+    ...output.dependencies,
+    ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
+    ...resolveAuthDependencies(authProvider),
+    '@ankhorage/expo-runtime': '^7.8.3',
+    'expo-updates': EXPO_PLATFORM.packages.updates.version,
+  });
 
-/*** Render Expo's canonical process environment declaration for generated public build variables. */
-function createExpoEnvironmentDeclarationSource(): string {
-  return '/// <reference types="expo/types" />\n';
-}
-
-/*** Render the independently installable Expo Router package boundary for one generated application. */
-function createPackageSource(
-  manifest: Pick<AppManifest, 'metadata'>,
-  dependencies: Readonly<Record<string, string>>,
-): string {
-  return `${JSON.stringify(
+  return [
+    { relativePath: 'package.json', source: project.packageSource },
     {
-      name: manifest.metadata.slug,
-      version: manifest.metadata.version,
-      private: true,
-      type: 'module',
-      main: 'expo-router/entry',
-      dependencies: {
-        ...dependencies,
-        '@ankhorage/expo-runtime': '^7.8.3',
-        '@expo/metro-runtime': EXPO_PLATFORM.packages.metroRuntime.version,
-        expo: EXPO_PLATFORM.runtime.expo.version,
-        'expo-updates': EXPO_PLATFORM.packages.updates.version,
-        'expo-router': EXPO_PLATFORM.navigation.expoRouter.version,
-        react: EXPO_PLATFORM.runtime.react.version,
-        'react-dom': EXPO_PLATFORM.runtime.reactDom.version,
-        'react-native': EXPO_PLATFORM.runtime.reactNative.version,
-        'react-native-safe-area-context': EXPO_PLATFORM.navigation.safeArea.version,
-        'react-native-screens': EXPO_PLATFORM.navigation.screens.version,
-        'react-native-web': EXPO_PLATFORM.runtime.reactNativeWeb.version,
-      },
+      relativePath: 'app.config.ts',
+      source: createExpoConfigSource(manifest, output.native),
     },
-    null,
-    2,
-  )}\n`;
+    { relativePath: 'tsconfig.json', source: project.typeScriptConfigSource },
+    { relativePath: 'expo-env.d.ts', source: project.expoEnvironmentDeclarationSource },
+    ...(authProvider === undefined
+      ? []
+      : [
+          {
+            relativePath: 'src/generated/runtimeAuth.ts' as const,
+            source: createGeneratedRuntimeAuthSource(authProvider),
+          },
+        ]),
+    {
+      relativePath: 'src/generated/runtimeShell.tsx',
+      source: createGeneratedRuntimeShellSource(
+        manifest,
+        runtimePlan?.providers ?? [],
+        runtimePlan?.runtimeAdapters ?? [],
+        options.environment,
+      ),
+    },
+  ];
 }
 
 /*** Render the native Expo configuration fragment from Runtime's resolved plugin and permission plan. */
