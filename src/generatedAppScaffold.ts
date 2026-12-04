@@ -119,6 +119,7 @@ function createPackageSource(
         '@ankhorage/expo-runtime': '^7.8.3',
         '@expo/metro-runtime': EXPO_PLATFORM.packages.metroRuntime.version,
         expo: EXPO_PLATFORM.runtime.expo.version,
+        'expo-updates': EXPO_PLATFORM.packages.updates.version,
         'expo-router': EXPO_PLATFORM.navigation.expoRouter.version,
         react: EXPO_PLATFORM.runtime.react.version,
         'react-dom': EXPO_PLATFORM.runtime.reactDom.version,

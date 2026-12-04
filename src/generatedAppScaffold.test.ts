@@ -60,6 +60,10 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expectGeneratedFilePaths(result.files);
   expectGeneratedPackageSource(result.files[0]?.source ?? '');
   expectGeneratedExpoConfigSource(result.files[1]?.source ?? '');
+  expectGeneratedExpoConfigPackageConsistency(
+    result.files[0]?.source ?? '',
+    result.files[1]?.source ?? '',
+  );
   expect(shell).not.toContain('@ankhorage/surface');
   expect(shell).toContain(
     "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
@@ -147,6 +151,7 @@ function expectGeneratedFilePaths(
 function expectGeneratedPackageSource(source: string) {
   expect(source).toContain('"main": "expo-router/entry"');
   expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
+  expect(source).toContain(`"expo-updates": "${EXPO_PLATFORM.packages.updates.version}"`);
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
   expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
@@ -162,6 +167,14 @@ function expectGeneratedExpoConfigSource(source: string) {
   expect(source).toContain("name: 'Generated App'");
   expect(source).toContain("slug: 'generated-app'");
   expect(source).toContain("permissions: ['android.permission.CAMERA']");
+}
+
+function expectGeneratedExpoConfigPackageConsistency(packageSource: string, configSource: string) {
+  const packageJson = JSON.parse(packageSource) as { dependencies: Record<string, string> };
+
+  expect(configSource).toContain("'expo-camera'");
+  expect(packageJson.dependencies['expo-camera']).toBe(EXPO_PLATFORM.packages.camera.version);
+  expect(packageJson.dependencies['expo-updates']).toBe(EXPO_PLATFORM.packages.updates.version);
 }
 
 test('emits the Expo Router TypeScript configuration and generated-source alias', () => {
