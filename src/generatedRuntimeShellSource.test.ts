@@ -56,6 +56,21 @@ test('emits explicit local transport configuration while keeping external reques
   expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined)');
 });
 
+test('keeps the Acquisition shell without barcode overrides at canonical import owners', () => {
+  const source = createGeneratedRuntimeShellSource(
+    {
+      ...MANIFEST,
+      metadata: { ...MANIFEST.metadata, name: 'Acquisition', slug: 'acquisition' },
+    },
+    [],
+    [],
+  );
+
+  expect(source).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
+  expect(source).toContain("} from '@ankhorage/runtime';");
+  expect(source).not.toContain('createComponentRegistry');
+});
+
 test('keeps the authenticated broker transport for external operations when Supabase Auth is configured', () => {
   const source = createGeneratedRuntimeShellSource(
     {

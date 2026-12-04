@@ -1,6 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
+import { createGeneratedRuntimeAuthenticatedHostSource } from './generatedRuntimeAuthenticatedHostSource';
 
 export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
@@ -57,7 +58,7 @@ export function createGeneratedRuntimeShellSource(
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `import {
-  __COMPONENT_REGISTRY_IMPORT__createExpoRuntimeEventCapabilityResolver,
+  createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
   createExpoRuntimeRouterAdapter,
   parseExpoRuntimeRouteParams,
@@ -67,6 +68,7 @@ __RUNTIME_ADAPTER_IMPORTS__import { createLocalRuntimeOperationTransport } from 
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import {
   composeRuntimeCapabilityExecutor,
+  __COMPONENT_REGISTRY_IMPORT__
   createRuntimeApiCapabilityExecutor,
   createRuntimeMemoryStateAdapter,
   ManifestProvider,
@@ -248,7 +250,7 @@ function createAuthRuntimeCapabilityExecutor(
 
 /*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
 function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
-  return `${createAuthenticatedHostSource(authProvider)}
+  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}
 /** Execute only declared operation identity and binding input against the configured trusted host. */
 function createAuthenticatedRuntimeOperationTransport(
   auth: Pick<typeof runtimeAuthPort, 'getSession'>,
@@ -296,20 +298,4 @@ function createAuthenticatedRuntimeOperationTransport(
   };
 }
 `;
-}
-
-/*** Resolve the static public host expression for the selected generated Auth provider. */
-function createAuthenticatedHostSource(authProvider: GeneratedAuthProvider): string {
-  return authProvider === 'neon'
-    ? `/** Resolve the configured public broker host or Neon's browser same-origin fallback. */
-function resolveAuthenticatedRuntimeOperationHost() {${'\n'}  const configuredHost = process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim();${'\n'}  return configuredHost === undefined || configuredHost === ''
-    ? typeof window === 'undefined'
-      ? undefined
-      : window.location.origin
-    : configuredHost;
-}`
-    : `/** Resolve the configured public broker host for the selected Auth provider. */
-function resolveAuthenticatedRuntimeOperationHost() {
-  return process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim();
-}`;
 }
