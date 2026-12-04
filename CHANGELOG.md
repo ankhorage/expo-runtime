@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.10.2
+
+### Patch Changes
+
+- fdb31aa: Complete authenticated local REST operation execution for declared internal APIs.
+
 ## 7.10.1
 
 ### Patch Changes

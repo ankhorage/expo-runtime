@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.10.1",
+      "value": "v7.10.2",
       "color": "cb3837"
     },
     {
@@ -4453,7 +4453,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 223,
+        "line": 224,
         "column": 1
       }
     },
@@ -4464,7 +4464,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 262,
+        "line": 263,
         "column": 1
       }
     },
@@ -4475,7 +4475,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 269,
+        "line": 270,
         "column": 1
       }
     },
@@ -4486,7 +4486,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 286,
+        "line": 287,
         "column": 1
       }
     },
@@ -4514,12 +4514,12 @@
     },
     {
       "name": "createLocalRuntimeOperationTransport",
-      "description": "Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.\n\nConfigure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333`.",
+      "description": "Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.\n\nConfigure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,\nwhen the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 36,
+        "line": 46,
         "column": 1
       }
     },
@@ -4530,7 +4530,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 61,
+        "line": 70,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLocalRuntimeOperationUrl",
+      "description": "Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLocalRuntimeOperationTarget",
+      "description": "Resolve all trust-boundary values before a local operation can construct a request.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 123,
         "column": 1
       }
     },
@@ -4541,7 +4563,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 89,
+        "line": 141,
         "column": 1
       }
     },
@@ -4552,7 +4574,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 105,
+        "line": 157,
         "column": 1
       }
     },
@@ -4563,7 +4585,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 123,
+        "line": 175,
+        "column": 1
+      }
+    },
+    {
+      "name": "composeInternalApiPath",
+      "description": "Compose a declared internal API base path with an already validated operation path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 203,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAbsoluteInternalPath",
+      "description": "Accept a path only when it cannot select another authority or include URL query or fragment syntax.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 210,
         "column": 1
       }
     },
@@ -4574,7 +4618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 151,
+        "line": 215,
         "column": 1
       }
     },
@@ -4585,7 +4629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 159,
+        "line": 223,
         "column": 1
       }
     },
@@ -4596,7 +4640,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 167,
+        "line": 231,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveOperationSearch",
+      "description": "Serialize each declared query parameter as one or more standard URL query values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 247,
+        "column": 1
+      }
+    },
+    {
+      "name": "appendQueryParameter",
+      "description": "Append an explicitly declared scalar or flat scalar array query parameter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 263,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeQueryValue",
+      "description": "Render the scalar subset of portable binding values permitted in an HTTP query string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 279,
         "column": 1
       }
     },
@@ -4607,7 +4684,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 183,
+        "line": 290,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLocalOperationHeaders",
+      "description": "Add a development bearer credential only to a request that already passed the loopback origin gate.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 301,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDevelopmentBearerToken",
+      "description": "Accept one explicit whitespace-free development bearer token or no local credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 311,
         "column": 1
       }
     },
@@ -4618,7 +4717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 193,
+        "line": 316,
         "column": 1
       }
     },
@@ -4629,7 +4728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 201,
+        "line": 324,
         "column": 1
       }
     },
@@ -4640,7 +4739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 212,
+        "line": 335,
         "column": 1
       }
     },
@@ -5915,32 +6014,74 @@
       },
       {
         "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "createLocalOperationHeaders",
+        "callExpression": "createLocalOperationHeaders",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "src/localOperationTransport.ts",
         "toSymbol": "resolveLocalOperationResultAsync",
         "callExpression": "resolveLocalOperationResultAsync",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
         "fromSymbol": "resolveLocalRuntimeOperationRequest",
-        "toSymbol": "resolveLocalHost",
-        "callExpression": "resolveLocalHost",
+        "toSymbol": "resolveLocalRuntimeOperationTarget",
+        "callExpression": "resolveLocalRuntimeOperationTarget",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
         "fromSymbol": "resolveLocalRuntimeOperationRequest",
-        "toSymbol": "resolveDeclaredInternalOperation",
-        "callExpression": "resolveDeclaredInternalOperation",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveLocalRuntimeOperationRequest",
-        "toSymbol": "resolveOperationPath",
-        "callExpression": "resolveOperationPath",
+        "toSymbol": "resolveLocalRuntimeOperationUrl",
+        "callExpression": "resolveLocalRuntimeOperationUrl",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
         "fromSymbol": "resolveLocalRuntimeOperationRequest",
         "toSymbol": "createOperationBody",
         "callExpression": "createOperationBody",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationUrl",
+        "toSymbol": "resolveOperationPath",
+        "callExpression": "resolveOperationPath",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationUrl",
+        "toSymbol": "composeInternalApiPath",
+        "callExpression": "composeInternalApiPath",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationUrl",
+        "toSymbol": "resolveOperationSearch",
+        "callExpression": "resolveOperationSearch",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationTarget",
+        "toSymbol": "resolveLocalHost",
+        "callExpression": "resolveLocalHost",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationTarget",
+        "toSymbol": "resolveDeclaredInternalOperation",
+        "callExpression": "resolveDeclaredInternalOperation",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationTarget",
+        "toSymbol": "resolveDevelopmentBearerToken",
+        "callExpression": "resolveDevelopmentBearerToken",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveOperationPath",
+        "toSymbol": "isAbsoluteInternalPath",
+        "callExpression": "isAbsoluteInternalPath",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -5965,6 +6106,18 @@
         "fromSymbol": "src/localOperationTransport.ts",
         "toSymbol": "serializeUrlValue",
         "callExpression": "serializeUrlValue",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "composeInternalApiPath",
+        "toSymbol": "isAbsoluteInternalPath",
+        "callExpression": "isAbsoluteInternalPath",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "appendQueryParameter",
+        "callExpression": "appendQueryParameter",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {

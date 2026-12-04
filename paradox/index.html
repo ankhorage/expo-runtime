@@ -279,7 +279,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/localOperationTransport.ts">
       src/localOperationTransport.ts
-      <small>12 functions</small>
+      <small>21 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/mediaPicker/createExpoMediaPickerAdapter.ts">
@@ -4329,22 +4329,22 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     
   </article><article class="item" data-search="createAuthenticatedTransportSource src/generatedRuntimeShellSource.ts Render the authenticated host-only transport without disclosing upstream API details to clients.">
     <h3>createAuthenticatedTransportSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:223:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:224:1</code></p>
     <p>Render the authenticated host-only transport without disclosing upstream API details to clients.</p>
     
   </article><article class="item" data-search="createGeneratedRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the public Auth adapter only for the provider a manifest explicitly configures.">
     <h3>createGeneratedRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:262:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:263:1</code></p>
     <p>Render the public Auth adapter only for the provider a manifest explicitly configures.</p>
     
   </article><article class="item" data-search="createSupabaseRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the Supabase Auth adapter that supplies the broker bearer session.">
     <h3>createSupabaseRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:269:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:270:1</code></p>
     <p>Render the Supabase Auth adapter that supplies the broker bearer session.</p>
     
   </article><article class="item" data-search="createNeonRuntimeAuthSource src/generatedRuntimeShellSource.ts Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.">
     <h3>createNeonRuntimeAuthSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:286:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:287:1</code></p>
     <p>Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.</p>
     
   </article>
@@ -4372,66 +4372,112 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   </section><section id="view-src-localoperationtransport-ts" class="view" data-view="src/localOperationTransport.ts" hidden>
     <section class="panel">
       <h2>src/localOperationTransport.ts</h2>
-      <article class="item" data-search="createLocalRuntimeOperationTransport src/localOperationTransport.ts Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.&#10;&#10;Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333`.">
+      <article class="item" data-search="createLocalRuntimeOperationTransport src/localOperationTransport.ts Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.&#10;&#10;Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,&#10;when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.">
     <h3>createLocalRuntimeOperationTransport</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:36:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:46:1</code></p>
     <p>Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.
 
-Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333`.</p>
+Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,
+when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.</p>
     
   </article><article class="item" data-search="resolveLocalRuntimeOperationRequest src/localOperationTransport.ts Resolve a request only when the manifest identity, local host, and operation contract are all valid.">
     <h3>resolveLocalRuntimeOperationRequest</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:61:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:70:1</code></p>
     <p>Resolve a request only when the manifest identity, local host, and operation contract are all valid.</p>
+    
+  </article><article class="item" data-search="resolveLocalRuntimeOperationUrl src/localOperationTransport.ts Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.">
+    <h3>resolveLocalRuntimeOperationUrl</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:89:1</code></p>
+    <p>Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.</p>
+    
+  </article><article class="item" data-search="resolveLocalRuntimeOperationTarget src/localOperationTransport.ts Resolve all trust-boundary values before a local operation can construct a request.">
+    <h3>resolveLocalRuntimeOperationTarget</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:123:1</code></p>
+    <p>Resolve all trust-boundary values before a local operation can construct a request.</p>
     
   </article><article class="item" data-search="resolveDeclaredInternalOperation src/localOperationTransport.ts Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.">
     <h3>resolveDeclaredInternalOperation</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:89:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:141:1</code></p>
     <p>Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.</p>
     
   </article><article class="item" data-search="resolveLocalHost src/localOperationTransport.ts Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.">
     <h3>resolveLocalHost</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:105:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:157:1</code></p>
     <p>Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.</p>
     
   </article><article class="item" data-search="resolveOperationPath src/localOperationTransport.ts Substitute each path template parameter while rejecting routes that URL normalization would change.">
     <h3>resolveOperationPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:123:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:175:1</code></p>
     <p>Substitute each path template parameter while rejecting routes that URL normalization would change.</p>
+    
+  </article><article class="item" data-search="composeInternalApiPath src/localOperationTransport.ts Compose a declared internal API base path with an already validated operation path.">
+    <h3>composeInternalApiPath</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:203:1</code></p>
+    <p>Compose a declared internal API base path with an already validated operation path.</p>
+    
+  </article><article class="item" data-search="isAbsoluteInternalPath src/localOperationTransport.ts Accept a path only when it cannot select another authority or include URL query or fragment syntax.">
+    <h3>isAbsoluteInternalPath</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:210:1</code></p>
+    <p>Accept a path only when it cannot select another authority or include URL query or fragment syntax.</p>
     
   </article><article class="item" data-search="extractPathParameterNames src/localOperationTransport.ts Extract the parameter identities declared directly by one endpoint path template.">
     <h3>extractPathParameterNames</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:151:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:215:1</code></p>
     <p>Extract the parameter identities declared directly by one endpoint path template.</p>
     
   </article><article class="item" data-search="resolveInputValue src/localOperationTransport.ts Read one Runtime binding value by its declared operation field name.">
     <h3>resolveInputValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:159:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:223:1</code></p>
     <p>Read one Runtime binding value by its declared operation field name.</p>
     
   </article><article class="item" data-search="createOperationBody src/localOperationTransport.ts Serialize the declared JSON request body while preserving the Runtime HTTP method contract.">
     <h3>createOperationBody</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:167:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:231:1</code></p>
     <p>Serialize the declared JSON request body while preserving the Runtime HTTP method contract.</p>
+    
+  </article><article class="item" data-search="resolveOperationSearch src/localOperationTransport.ts Serialize each declared query parameter as one or more standard URL query values.">
+    <h3>resolveOperationSearch</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:247:1</code></p>
+    <p>Serialize each declared query parameter as one or more standard URL query values.</p>
+    
+  </article><article class="item" data-search="appendQueryParameter src/localOperationTransport.ts Append an explicitly declared scalar or flat scalar array query parameter.">
+    <h3>appendQueryParameter</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:263:1</code></p>
+    <p>Append an explicitly declared scalar or flat scalar array query parameter.</p>
+    
+  </article><article class="item" data-search="serializeQueryValue src/localOperationTransport.ts Render the scalar subset of portable binding values permitted in an HTTP query string.">
+    <h3>serializeQueryValue</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:279:1</code></p>
+    <p>Render the scalar subset of portable binding values permitted in an HTTP query string.</p>
     
   </article><article class="item" data-search="resolveLocalOperationResultAsync src/localOperationTransport.ts Accept only serializable JSON operation results before exposing them to Runtime bindings.">
     <h3>resolveLocalOperationResultAsync</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:183:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:290:1</code></p>
     <p>Accept only serializable JSON operation results before exposing them to Runtime bindings.</p>
+    
+  </article><article class="item" data-search="createLocalOperationHeaders src/localOperationTransport.ts Add a development bearer credential only to a request that already passed the loopback origin gate.">
+    <h3>createLocalOperationHeaders</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:301:1</code></p>
+    <p>Add a development bearer credential only to a request that already passed the loopback origin gate.</p>
+    
+  </article><article class="item" data-search="resolveDevelopmentBearerToken src/localOperationTransport.ts Accept one explicit whitespace-free development bearer token or no local credential.">
+    <h3>resolveDevelopmentBearerToken</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:311:1</code></p>
+    <p>Accept one explicit whitespace-free development bearer token or no local credential.</p>
     
   </article><article class="item" data-search="resolveParameterValue src/localOperationTransport.ts Read an explicitly supplied parameter before falling back to its declared default.">
     <h3>resolveParameterValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:193:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:316:1</code></p>
     <p>Read an explicitly supplied parameter before falling back to its declared default.</p>
     
   </article><article class="item" data-search="serializeUrlValue src/localOperationTransport.ts Render a portable binding value for the URL encoding used by declared path parameters.">
     <h3>serializeUrlValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:201:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:324:1</code></p>
     <p>Render a portable binding value for the URL encoding used by declared path parameters.</p>
     
   </article><article class="item" data-search="unavailableLocalOperation src/localOperationTransport.ts Return the safe Runtime diagnostic used whenever local operation execution is unavailable.">
     <h3>unavailableLocalOperation</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:212:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:335:1</code></p>
     <p>Return the safe Runtime diagnostic used whenever local operation execution is unavailable.</p>
     
   </article>
