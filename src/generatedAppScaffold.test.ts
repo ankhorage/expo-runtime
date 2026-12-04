@@ -76,6 +76,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).not.toContain('ExpoBarcodeScannerAdapter');
   expect(shell).not.toContain('createComponentRegistry');
   expect(shell).not.toContain('__COMPONENT_REGISTRY_IMPORT__');
+  expect(shell).not.toContain('composeRuntimeCapabilityExecutor,\n  \n');
   expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
   expect(shell).toContain(`      <ExpoRuntimeProviders providers={["permissions"]}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>

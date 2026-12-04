@@ -49,7 +49,7 @@ export function createGeneratedRuntimeShellSource(
     )
     .replace(
       '__COMPONENT_REGISTRY_IMPORT__',
-      barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
+      barcodeScannerEnabled ? 'createComponentRegistry,\n  ' : '',
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
@@ -67,8 +67,7 @@ const GENERATED_RUNTIME_SHELL_SOURCE = `import {
 __RUNTIME_ADAPTER_IMPORTS__import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import {
-  composeRuntimeCapabilityExecutor,
-  __COMPONENT_REGISTRY_IMPORT__
+  __COMPONENT_REGISTRY_IMPORT__composeRuntimeCapabilityExecutor,
   createRuntimeApiCapabilityExecutor,
   createRuntimeMemoryStateAdapter,
   ManifestProvider,
