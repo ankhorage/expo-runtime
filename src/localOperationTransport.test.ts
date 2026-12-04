@@ -123,6 +123,23 @@ test('serializes declared local operation body parameters', async () => {
   expect(request?.headers.get('content-type')).toBe('application/json');
 });
 
+test('returns a serializable null result for a successful no-content response', async () => {
+  const transport = createLocalRuntimeOperationTransport({
+    apis: APIS,
+    fetch: () => Promise.resolve(new Response(null, { status: 204 })),
+    host: 'http://127.0.0.1:3333',
+  });
+
+  expect(
+    await transport({
+      apiId: 'studio',
+      endpointId: 'projects',
+      input: { id: 'project' },
+      operationId: 'openProject',
+    }),
+  ).toEqual({ data: null, diagnostics: [], ok: true });
+});
+
 test('rejects redirects and paths that URL normalization would resolve outside the declared route', async () => {
   let redirect: RequestRedirect | undefined;
   const fetch = (_input: RequestInfo | URL, init?: RequestInit) => {
@@ -220,7 +237,11 @@ test('supports the six Studio API operations with declared paths and Runtime bod
 });
 
 test('fails closed without a loopback host or a declared internal operation', async () => {
-  const fetch = () => Promise.resolve(Response.json({ unexpected: true }));
+  const calls: Request[] = [];
+  const fetch = (input: RequestInfo | URL, init?: RequestInit) => {
+    calls.push(new Request(input, init));
+    return Promise.resolve(Response.json({ unexpected: true }));
+  };
   const remoteTransport = createLocalRuntimeOperationTransport({
     apis: APIS,
     fetch,
@@ -249,4 +270,31 @@ test('fails closed without a loopback host or a declared internal operation', as
   });
   expect(remoteResult).toMatchObject({ ok: false });
   expect(externalResult).toMatchObject({ ok: false });
+  expect(calls).toHaveLength(0);
+});
+
+test('rejects unsafe internal base paths before forwarding a configured bearer credential', async () => {
+  const calls: Request[] = [];
+  const transport = createLocalRuntimeOperationTransport({
+    apis: {
+      ...APIS,
+      studio: { ...APIS.studio, basePath: '/%2e%2e/outside' },
+    },
+    bearerToken: 'development-token',
+    fetch: (input, init) => {
+      calls.push(new Request(input, init));
+      return Promise.resolve(Response.json({ unexpected: true }));
+    },
+    host: 'http://127.0.0.1:3333',
+  });
+
+  const result = await transport({
+    apiId: 'studio',
+    endpointId: 'projects',
+    input: { id: 'project' },
+    operationId: 'openProject',
+  });
+
+  expect(result).toMatchObject({ ok: false });
+  expect(calls).toHaveLength(0);
 });

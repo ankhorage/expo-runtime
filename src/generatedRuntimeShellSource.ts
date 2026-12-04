@@ -83,6 +83,7 @@ const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
 const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
+  bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
   host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
 });
 
