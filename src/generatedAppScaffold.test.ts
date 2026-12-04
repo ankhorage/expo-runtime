@@ -158,16 +158,20 @@ function expectGeneratedPackageSource(source: string) {
 }
 
 function expectGeneratedExpoConfigSource(source: string) {
-  expect(source).toContain('"expo-camera"');
-  expect(source).toContain('name: "Generated App"');
-  expect(source).toContain('slug: "generated-app"');
+  expect(source).toContain("'expo-camera'");
+  expect(source).toContain("name: 'Generated App'");
+  expect(source).toContain("slug: 'generated-app'");
+  expect(source).toContain("permissions: ['android.permission.CAMERA']");
 }
 
 test('emits the Expo Router TypeScript configuration and generated-source alias', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
 
   expect(result.files[2]?.source).toContain('"extends": "expo/tsconfig.base"');
-  expect(result.files[2]?.source).toContain('"@/*": [');
+  expect(result.files[2]?.source).toContain('"@/*": ["./src/*"]');
+  expect(result.files[2]?.source).toContain(
+    '"include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]',
+  );
 });
 
 test('emits the Auth adapter only for a manifest that explicitly configures Supabase Auth', () => {
