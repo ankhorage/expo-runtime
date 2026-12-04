@@ -54,7 +54,7 @@ const PLAN: ExpoRuntimePlan = {
 
 test('emits deterministic portable package, Expo config, and Runtime shell sources', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN);
-  const shell = result.files[3]?.source ?? '';
+  const shell = result.files.at(-1)?.source ?? '';
 
   expect(result).toEqual(resolveExpoRuntimeGeneratedAppScaffold(MANIFEST, PLAN));
   expectGeneratedFilePaths(result.files);
@@ -131,6 +131,7 @@ function expectGeneratedFilePaths(
     expect.objectContaining({ relativePath: 'package.json' }),
     expect.objectContaining({ relativePath: 'app.config.ts' }),
     expect.objectContaining({ relativePath: 'tsconfig.json' }),
+    expect.objectContaining({ relativePath: 'expo-env.d.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),
   ]);
 }
@@ -182,12 +183,18 @@ test('emits the Auth adapter only for a manifest that explicitly configures Supa
   expect(
     result.files.some(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts'),
   ).toBe(true);
+  expect(result.files.find(({ relativePath }) => relativePath === 'expo-env.d.ts')?.source).toBe(
+    '/// <reference types="expo/types" />\n',
+  );
   expect(result.files.at(-1)?.source).toContain('createAuthenticatedRuntimeOperationTransport');
   expect(result.files.at(-1)?.source).toContain('EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL');
   expect(result.files.at(-1)?.source).toContain('/api/runtime/external/');
   expect(result.files.at(-1)?.source).not.toContain('zefix-credentials');
   expect(result.files[0]?.source).toContain('"@ankhorage/auth": "^0.3.0"');
-  expect(result.files[3]?.source).toContain('createSupabaseAuthAdapter');
+  expect(
+    result.files.find(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts')
+      ?.source,
+  ).toContain('createSupabaseAuthAdapter');
 });
 
 test('emits the Neon Auth adapter and same-origin broker transport for a manifest that selects Neon Auth', () => {
@@ -214,6 +221,7 @@ test('emits the Neon Auth adapter and same-origin broker transport for a manifes
 
   expect(auth?.source).toContain('createNeonAuthAdapter');
   expect(auth?.source).toContain('EXPO_PUBLIC_NEON_AUTH_URL');
+  expect(auth?.source).toContain('process.env.EXPO_PUBLIC_NEON_AUTH_URL');
   expect(auth?.source).not.toContain('supabase');
   expect(pkg?.source).toContain('"@ankhorage/auth-neon": "^0.2.0"');
   expect(pkg?.source).not.toContain('auth-supabase');

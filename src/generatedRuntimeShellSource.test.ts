@@ -1,3 +1,5 @@
+import { runInNewContext } from 'node:vm';
+
 import type { AppManifest } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
 
@@ -49,6 +51,7 @@ test('emits explicit local transport configuration while keeping external reques
   );
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN');
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
+  expect(source).toContain('process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
   expect(source).toContain("origin === 'internal'");
   expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined)');
 });
@@ -71,6 +74,29 @@ test('keeps the authenticated broker transport for external operations when Supa
   expect(source).toContain('/api/runtime/external/');
 });
 
+test('uses the Neon same-origin host when the public host value is absent or blank', () => {
+  const source = createGeneratedRuntimeShellSource(
+    {
+      ...MANIFEST,
+      infra: {
+        ...MANIFEST.infra,
+        environments: { production: { auth: { provider: 'neon' } } },
+      },
+    },
+    [],
+    [],
+    'production',
+  );
+
+  expect(source).toContain('process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() ||');
+  expect(resolveGeneratedNeonHost(source, undefined)).toBe('https://acquisition.example');
+  expect(resolveGeneratedNeonHost(source, '')).toBe('https://acquisition.example');
+  expect(resolveGeneratedNeonHost(source, '  \t')).toBe('https://acquisition.example');
+  expect(resolveGeneratedNeonHost(source, ' https://broker.example ')).toBe(
+    'https://broker.example',
+  );
+});
+
 test('applies the manifest theme, owns one application state adapter and composes navigation without overriding API execution', () => {
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
 
@@ -84,3 +110,21 @@ test('applies the manifest theme, owns one application state adapter and compose
   expect(source).not.toContain('router.navigate(target)');
   expect(source.match(/createExpoRuntimeNavigationExecutor\(/gu)).toHaveLength(1);
 });
+
+function resolveGeneratedNeonHost(source: string, host: string | undefined): unknown {
+  const transportSource = source.slice(
+    source.lastIndexOf('function createAuthenticatedRuntimeOperationTransport'),
+  );
+  const hostDeclaration = transportSource.indexOf('const host =');
+  if (hostDeclaration === -1) throw new Error('Generated Neon host expression was not found.');
+
+  const expressionStart = hostDeclaration + 'const host ='.length;
+  const expressionEnd = transportSource.indexOf(';', expressionStart);
+  const expression = transportSource.slice(expressionStart, expressionEnd);
+  if (expressionEnd === -1) throw new Error('Generated Neon host expression was not found.');
+
+  return runInNewContext(`(${expression})`, {
+    process: { env: { EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL: host } },
+    window: { location: { origin: 'https://acquisition.example' } },
+  });
+}

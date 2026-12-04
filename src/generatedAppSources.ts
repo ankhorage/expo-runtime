@@ -202,7 +202,7 @@ import { createZoraComponentRegistry } from '@ankhorage/zora';
 
 import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};
 
-const manifest = runtimeManifest as unknown as AppManifest;
+const manifest: AppManifest = runtimeManifest;
 const registry = createZoraComponentRegistry();
 
 function createManifestScreen(screenId: string) {

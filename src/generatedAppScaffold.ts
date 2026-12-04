@@ -14,6 +14,7 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly relativePath:
     | 'package.json'
     | 'app.config.ts'
+    | 'expo-env.d.ts'
     | 'tsconfig.json'
     | 'src/generated/runtimeAuth.ts'
     | 'src/generated/runtimeShell.tsx';
@@ -56,6 +57,10 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
         relativePath: 'tsconfig.json',
         source: createTypeScriptConfigSource(),
       },
+      {
+        relativePath: 'expo-env.d.ts',
+        source: createExpoEnvironmentDeclarationSource(),
+      },
       ...(authProvider === undefined
         ? []
         : [
@@ -93,6 +98,11 @@ function createTypeScriptConfigSource(): string {
     null,
     2,
   )}\n`;
+}
+
+/*** Render Expo's canonical process environment declaration for generated public build variables. */
+function createExpoEnvironmentDeclarationSource(): string {
+  return '/// <reference types="expo/types" />\n';
 }
 
 /*** Render the independently installable Expo Router package boundary for one generated application. */

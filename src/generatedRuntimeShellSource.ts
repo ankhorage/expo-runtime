@@ -2,6 +2,8 @@ import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
 
+export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
+
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
   manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
@@ -16,6 +18,20 @@ export function createGeneratedRuntimeShellSource(
   const authenticatedTransport = authEnabled
     ? 'createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)'
     : 'undefined';
+  const operationTransport = authEnabled
+    ? `operationTransport: createGeneratedRuntimeOperationTransport(
+          ${authenticatedTransport},
+        ),`
+    : 'operationTransport: createGeneratedRuntimeOperationTransport(undefined),';
+  const authenticatedSources = authEnabled
+    ? [createAuthenticatedTransportSource(authProvider), AUTH_CAPABILITY_EXECUTOR_SOURCE].join('\n')
+    : '';
+  const capabilityExecutor = authEnabled
+    ? `composeRuntimeCapabilityExecutor({
+          apiCapabilityExecutor,
+          capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),
+        })`
+    : 'composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })';
 
   return GENERATED_RUNTIME_SHELL_SOURCE.replace('__AUTH_IMPORTS__', authImports)
     .replace(
@@ -34,21 +50,9 @@ export function createGeneratedRuntimeShellSource(
       '__COMPONENT_REGISTRY_IMPORT__',
       barcodeScannerEnabled ? 'createComponentRegistry, ' : '',
     )
-    .replace('__AUTHENTICATED_TRANSPORT__', authenticatedTransport)
-    .replace(
-      '__AUTH_CAPABILITY_EXECUTOR_SOURCE__',
-      authEnabled ? AUTH_CAPABILITY_EXECUTOR_SOURCE : '',
-    )
-    .replace(
-      '__CAPABILITY_EXECUTOR_COMPOSITION__',
-      authEnabled
-        ? ', capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)'
-        : '',
-    )
-    .replace(
-      '__AUTH_TRANSPORT_SOURCE__',
-      authProvider === undefined ? '' : createAuthenticatedTransportSource(authProvider),
-    )
+    .replace('__OPERATION_TRANSPORT__', operationTransport)
+    .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
+    .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
@@ -98,8 +102,7 @@ function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransp
     });
 }
 
-__AUTH_TRANSPORT_SOURCE__
-__AUTH_CAPABILITY_EXECUTOR_SOURCE__
+__AUTHENTICATED_SOURCES__
 /** Route declared internal operations to the explicit local host and external operations to an authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
   authenticatedTransport: RuntimeApiOperationTransport | undefined,
@@ -107,7 +110,7 @@ function createGeneratedRuntimeOperationTransport(
   return (input) =>
     manifest.infra.apis?.[input.apiId]?.origin === 'internal'
       ? localRuntimeOperationTransport(input)
-      : authenticatedTransport?.(input) ?? createUnavailableRuntimeOperationTransport()(input);
+      : (authenticatedTransport?.(input) ?? createUnavailableRuntimeOperationTransport()(input));
 }
 
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
@@ -115,7 +118,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
     () =>
       createRuntimeApiCapabilityExecutor({
         apis: manifest.infra.apis ?? {},
-        operationTransport: createGeneratedRuntimeOperationTransport(__AUTHENTICATED_TRANSPORT__),
+        __OPERATION_TRANSPORT__
       }),
     [],
   );
@@ -129,7 +132,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const executeCapability = useMemo(
     () =>
       createExpoRuntimeNavigationExecutor({
-        fallback: composeRuntimeCapabilityExecutor({ apiCapabilityExecutor__CAPABILITY_EXECUTOR_COMPOSITION__ }),
+        fallback: __CAPABILITY_EXECUTOR__,
         navigator: manifest.navigator,
         router: routerAdapter,
       }),
@@ -156,7 +159,10 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   );
 
   return (
-    <ZoraProvider mode={manifest.activeThemeMode} themeConfig={manifest.themes[manifest.activeThemeId]}>
+    <ZoraProvider
+      mode={manifest.activeThemeMode}
+      themeConfig={manifest.themes[manifest.activeThemeId]}
+    >
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider value={runtimeConfig}>
@@ -172,7 +178,8 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
 /** Declarative Auth execution: only the port result's success is exposed, never the session or its tokens. */
 const AUTH_CAPABILITY_EXECUTOR_SOURCE = `/** Read the identifier kind and value plus the secret a declarative auth.signIn binding supplies. */
 function readSignInInput(input: unknown) {
-  const record = typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
+  const record =
+    typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
   const identifier =
     typeof record.identifier === 'object' && record.identifier !== null
       ? (record.identifier as Record<string, unknown>)
@@ -180,14 +187,19 @@ function readSignInInput(input: unknown) {
   const kind = identifier.kind;
   const value = typeof identifier.value === 'string' ? identifier.value.trim() : '';
   const password = typeof record.password === 'string' ? record.password : '';
-  return (kind === 'email' || kind === 'phone' || kind === 'username') && value.length > 0 && password.length > 0
+  return (kind === 'email' || kind === 'phone' || kind === 'username') &&
+    value.length > 0 &&
+    password.length > 0
     ? ({ identifier: { kind, value }, password } as const)
     : undefined;
 }
 
 /** Report a failed Auth capability without disclosing provider details. */
 function createAuthFailure(message: string) {
-  return { diagnostics: [{ code: 'adapter-error', message, severity: 'error' }], ok: false } as const;
+  return {
+    diagnostics: [{ code: 'adapter-error', message, severity: 'error' }],
+    ok: false,
+  } as const;
 }
 
 /** Execute auth.signIn and auth.signOut through the configured Auth port; defer api.* and fail closed otherwise. */
@@ -199,11 +211,15 @@ function createAuthRuntimeCapabilityExecutor(
       const input = readSignInInput(args.input);
       if (input === undefined) return createAuthFailure('Enter your credentials to sign in.');
       const result = await runtimeAuthPort.signIn(input).catch(() => undefined);
-      return result?.ok ? { data: { authenticated: true }, ok: true } : createAuthFailure('Sign-in failed.');
+      return result?.ok
+        ? { data: { authenticated: true }, ok: true }
+        : createAuthFailure('Sign-in failed.');
     }
     if (args.capability === 'auth.signOut') {
       const result = await runtimeAuthPort.signOut().catch(() => undefined);
-      return result?.ok ? { data: { authenticated: false }, ok: true } : createAuthFailure('Sign-out failed.');
+      return result?.ok
+        ? { data: { authenticated: false }, ok: true }
+        : createAuthFailure('Sign-out failed.');
     }
     if (args.capability.startsWith('api.')) return apiCapabilityExecutor(args);
     return {
@@ -222,20 +238,22 @@ function createAuthRuntimeCapabilityExecutor(
 
 /*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
 function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
-  // A Worker serves the web build and the trusted broker from one origin, so Neon needs no host variable.
-  const host =
-    authProvider === 'neon'
-      ? "process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() || (typeof window === 'undefined' ? undefined : window.location.origin)"
-      : 'process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim()';
+  const host = createAuthenticatedHostSource(authProvider);
   return `/** Execute only declared operation identity and binding input against the configured trusted host. */
 function createAuthenticatedRuntimeOperationTransport(
   auth: Pick<typeof runtimeAuthPort, 'getSession'>,
 ): RuntimeApiOperationTransport {
   return async ({ apiId, endpointId, input, operationId }) => {
     const session = await auth.getSession().catch(() => undefined);
-    const accessToken = session?.ok ? session.data?.accessToken?.trim() : undefined;
-    const host = ${host};
-    if (!accessToken || !host) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+    const accessToken = session?.ok ? session.data.accessToken.trim() : undefined;
+    const host =${host};
+    if (!accessToken || !host)
+      return createUnavailableRuntimeOperationTransport()({
+        apiId,
+        endpointId,
+        input,
+        operationId,
+      });
 
     try {
       const response = await fetch(
@@ -249,52 +267,31 @@ function createAuthenticatedRuntimeOperationTransport(
           method: 'POST',
         },
       );
-      if (!response.ok) return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
-      return { data: await response.json(), diagnostics: [], ok: true };
+      if (!response.ok)
+        return createUnavailableRuntimeOperationTransport()({
+          apiId,
+          endpointId,
+          input,
+          operationId,
+        });
+      const data: unknown = await response.json();
+      return { data, diagnostics: [], ok: true };
     } catch {
-      return createUnavailableRuntimeOperationTransport()({ apiId, endpointId, input, operationId });
+      return createUnavailableRuntimeOperationTransport()({
+        apiId,
+        endpointId,
+        input,
+        operationId,
+      });
     }
   };
 }
 `;
 }
 
-/*** Render the public Auth adapter only for the provider a manifest explicitly configures. */
-export function createGeneratedRuntimeAuthSource(authProvider: GeneratedAuthProvider): string {
+/*** Resolve the static public host expression for the selected generated Auth provider. */
+function createAuthenticatedHostSource(authProvider: GeneratedAuthProvider): string {
   return authProvider === 'neon'
-    ? createNeonRuntimeAuthSource()
-    : createSupabaseRuntimeAuthSource();
-}
-
-/*** Render the Supabase Auth adapter that supplies the broker bearer session. */
-function createSupabaseRuntimeAuthSource(): string {
-  return `import type { AuthPort } from '@ankhorage/auth';
-import { createSupabaseAuthAdapter } from '@ankhorage/auth-supabase';
-
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim() ?? '';
-const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim() ?? '';
-
-const unavailable = () => Promise.resolve({ error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' }, ok: false } as const);
-
-export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> =
-  url.length > 0 && anonKey.length > 0
-    ? createSupabaseAuthAdapter({ anonKey, url })
-    : { getSession: unavailable, signIn: unavailable, signOut: unavailable };
-`;
-}
-
-/*** Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker. */
-function createNeonRuntimeAuthSource(): string {
-  return `import type { AuthPort } from '@ankhorage/auth';
-import { createNeonAuthAdapter } from '@ankhorage/auth-neon';
-
-const authUrl = process.env.EXPO_PUBLIC_NEON_AUTH_URL?.trim() ?? '';
-
-const unavailable = () => Promise.resolve({ error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' }, ok: false } as const);
-
-export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> =
-  authUrl.length > 0
-    ? createNeonAuthAdapter({ authUrl })
-    : { getSession: unavailable, signIn: unavailable, signOut: unavailable };
-`;
+    ? "\n      process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim() ||\n      (typeof window === 'undefined' ? undefined : window.location.origin)"
+    : 'process.env.EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL?.trim()';
 }
