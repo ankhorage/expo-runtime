@@ -1,15 +1,29 @@
+import type { BindingValue } from '@ankhorage/contracts';
+
 interface LocalUploadAsset {
   readonly kind: 'local';
   readonly uri: string;
   readonly contentType?: string | undefined;
+  readonly fileName?: string | undefined;
 }
 
 interface UploadAssetSerializationOptions {
   readonly fetch?: typeof fetch | undefined;
+  readonly maximumByteLength?: number | undefined;
   readonly readNativeBytes?: ((uri: string) => Promise<Uint8Array | null>) | undefined;
 }
 
+const MAXIMUM_UPLOAD_ASSET_BYTE_LENGTH = 2_000_000_000;
+
 /*** Serialize local ZORA upload assets to the broker's declared base64 input while leaving all other input for server validation. */
+export function serializeUploadAssetInputAsync(
+  input: Readonly<Record<string, BindingValue>>,
+  options?: UploadAssetSerializationOptions,
+): Promise<Readonly<Record<string, BindingValue>> | undefined>;
+export function serializeUploadAssetInputAsync(
+  input: unknown,
+  options?: UploadAssetSerializationOptions,
+): Promise<unknown>;
 export async function serializeUploadAssetInputAsync(
   input: unknown,
   options: UploadAssetSerializationOptions = {},
@@ -50,11 +64,17 @@ async function serializeLocalUploadAssetAsync(
   options: UploadAssetSerializationOptions,
 ): Promise<Readonly<Record<string, string>> | undefined> {
   const bytes = await readLocalUploadAssetBytesAsync(asset.uri, options);
-  if (bytes === undefined) return undefined;
+  if (bytes === undefined || bytes.byteLength > resolveMaximumByteLength(options)) return undefined;
   return {
     ...(asset.contentType === undefined ? {} : { contentType: asset.contentType }),
+    ...(asset.fileName === undefined ? {} : { name: asset.fileName }),
     base64: encodeBase64(bytes),
   };
+}
+
+/*** Resolve the actual-byte ceiling before base64 encoding can increase an upload's memory footprint. */
+function resolveMaximumByteLength(options: UploadAssetSerializationOptions): number {
+  return options.maximumByteLength ?? MAXIMUM_UPLOAD_ASSET_BYTE_LENGTH;
 }
 
 /*** Read only a browser object URL or platform-local URI; remote and data URIs are never fetched. */
@@ -102,7 +122,8 @@ function isLocalUploadAsset(value: unknown): value is LocalUploadAsset {
     isRecord(value) &&
     value.kind === 'local' &&
     typeof value.uri === 'string' &&
-    (value.contentType === undefined || typeof value.contentType === 'string')
+    (value.contentType === undefined || typeof value.contentType === 'string') &&
+    (value.fileName === undefined || typeof value.fileName === 'string')
   );
 }
 
