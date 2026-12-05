@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.12.0
+
+### Minor Changes
+
+- b9a6fce: Add an authenticated local UploadAsset serialization boundary with browser private-media object URLs.
+
 ## 7.11.0
 
 ### Minor Changes

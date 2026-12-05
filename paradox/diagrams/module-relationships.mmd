@@ -33,6 +33,7 @@ graph LR
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
   module_src_generatedRuntimeAuthenticatedHostSource_ts["src/generatedRuntimeAuthenticatedHostSource.ts"]
+  module_src_generatedRuntimeAuthenticatedOperationSource_ts["src/generatedRuntimeAuthenticatedOperationSource.ts"]
   module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   module_src_generatedSources_ts["src/generatedSources.ts"]
@@ -54,12 +55,15 @@ graph LR
   module_src_plainExpoAppScaffold_ts["src/plainExpoAppScaffold.ts"]
   module_src_planning_ts["src/planning.ts"]
   module_src_platform_ts["src/platform.ts"]
+  module_src_readAuthenticatedMediaResponseAsync_ts["src/readAuthenticatedMediaResponseAsync.ts"]
   module_src_resolveExpoRuntimePlan_ts["src/resolveExpoRuntimePlan.ts"]
   module_src_routeDelivery_ts["src/routeDelivery.ts"]
+  module_src_serializeUploadAssetInputAsync_ts["src/serializeUploadAssetInputAsync.ts"]
   module_src_types_expoAuthoringRouteDelivery_ts["src/types/expoAuthoringRouteDelivery.ts"]
   module_src_types_expoRuntimeCapability_ts["src/types/expoRuntimeCapability.ts"]
   module_src_types_expoRuntimePlanning_ts["src/types/expoRuntimePlanning.ts"]
   module_src_types_expoRuntimeRoute_ts["src/types/expoRuntimeRoute.ts"]
+  module_src_uploadAsset_ts["src/uploadAsset.ts"]
   module_src_createExpoRuntimeRegistry_tsx --> module_src_componentRegistry_ts
   module_src_createExpoRuntimeRegistry_tsx --> module_src_ExpoBarcodeScannerAdapter_tsx
   module_src_ExpoBarcodeScannerAdapter_tsx --> module_src_barcodeScanRuntime_ts
@@ -90,9 +94,11 @@ graph LR
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedExpoProjectSources_ts --> module_src_platform_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --> module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeAuthenticatedOperationSource_ts --> module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeAuthenticatedOperationSource_ts --> module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedHostSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --> module_src_mediaPicker_documentPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --> module_src_mediaPicker_photoLibraryPicker_ts

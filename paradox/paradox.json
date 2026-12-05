@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.11.0",
+      "value": "v7.12.0",
       "color": "cb3837"
     },
     {
@@ -588,6 +588,17 @@
       ]
     },
     {
+      "path": "src/generatedRuntimeAuthenticatedOperationSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedAuthProvider.ts",
+        "src/generatedRuntimeAuthenticatedHostSource.ts"
+      ],
+      "exports": [
+        "createGeneratedRuntimeAuthenticatedOperationSource"
+      ]
+    },
+    {
       "path": "src/generatedRuntimeAuthSource.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -602,7 +613,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/generatedAuthProvider.ts",
-        "src/generatedRuntimeAuthenticatedHostSource.ts"
+        "src/generatedRuntimeAuthenticatedOperationSource.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
@@ -898,6 +909,14 @@
       ]
     },
     {
+      "path": "src/readAuthenticatedMediaResponseAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readAuthenticatedMediaResponseAsync"
+      ]
+    },
+    {
       "path": "src/resolveExpoRuntimePlan.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -923,6 +942,14 @@
         "ExpoAuthoringRouteHostPort",
         "ExpoAuthoringRouteHostPorts",
         "getExpoAuthoringRouteFiles"
+      ]
+    },
+    {
+      "path": "src/serializeUploadAssetInputAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "serializeUploadAssetInputAsync"
       ]
     },
     {
@@ -973,6 +1000,15 @@
         "ExpoRuntimeRouteResolution",
         "ExpoRuntimeRouterHost",
         "ExpoRuntimeRouteSnapshot"
+      ]
+    },
+    {
+      "path": "src/uploadAsset.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readAuthenticatedMediaResponseAsync",
+        "serializeUploadAssetInputAsync"
       ]
     }
   ],
@@ -4707,6 +4743,17 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeAuthenticatedOperationSource",
+      "description": "Render the authenticated operation transport with local asset serialization and token-free media response handling.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthenticatedOperationSource.ts",
+        "line": 5,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeAuthSource",
       "description": "Render the public Auth adapter only for the provider a manifest explicitly configures.",
       "see": [],
@@ -4757,7 +4804,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 251,
+        "line": 255,
         "column": 1
       }
     },
@@ -5279,6 +5326,39 @@
       }
     },
     {
+      "name": "readAuthenticatedMediaResponseAsync",
+      "description": "Decode JSON operation responses or expose authenticated browser media as a token-free object URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "isJsonResponse",
+      "description": "Identify JSON responses before selecting the browser Blob rendering path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBrowserObjectUrl",
+      "description": "Create a browser-local media URL without disclosing an authenticated request credential in the URL.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveExpoRuntimePlan",
       "description": null,
       "see": [],
@@ -5429,6 +5509,138 @@
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
         "line": 289,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeUploadAssetInputAsync",
+      "description": "Serialize local ZORA upload assets to the broker's declared base64 input while leaving all other input for server validation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeUploadAssetArrayAsync",
+      "description": "Serialize every value in one operation-input array without changing its order.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeUploadAssetRecordAsync",
+      "description": "Serialize every value in one JSON object without adding client-side validation or transport behavior.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeLocalUploadAssetAsync",
+      "description": "Convert one bounded local upload asset to the existing authenticated broker payload shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "readLocalUploadAssetBytesAsync",
+      "description": "Read only a browser object URL or platform-local URI; remote and data URIs are never fetched.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBrowserObjectUrlBytesAsync",
+      "description": "Read a browser-created object URL through its in-memory Blob without treating arbitrary URLs as upload sources.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "readExpoLocalBytesAsync",
+      "description": "Read a selected platform-local URI through Expo File's native byte API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 85,
+        "column": 1
+      }
+    },
+    {
+      "name": "isNativeLocalUri",
+      "description": "Accept URI schemes Expo can resolve as local platform assets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 95,
+        "column": 1
+      }
+    },
+    {
+      "name": "isLocalUploadAsset",
+      "description": "Identify the one local UploadAsset variant this client boundary is allowed to resolve.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRecord",
+      "description": "Identify JSON object input without accepting arrays as upload-asset records.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "encodeBase64",
+      "description": "Encode upload bytes as standard base64 without relying on Node-only globals in generated Expo applications.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 115,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBinaryString",
+      "description": "Build a browser-compatible binary string in bounded chunks before native base64 encoding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 120,
         "column": 1
       }
     }
@@ -5803,6 +6015,16 @@
         "sourcePath": "src/generatedRuntimeAuthenticatedHostSource.ts"
       },
       {
+        "fromPath": "src/generatedRuntimeAuthenticatedOperationSource.ts",
+        "toPath": "src/generatedAuthProvider.ts",
+        "sourcePath": "src/generatedRuntimeAuthenticatedOperationSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeAuthenticatedOperationSource.ts",
+        "toPath": "src/generatedRuntimeAuthenticatedHostSource.ts",
+        "sourcePath": "src/generatedRuntimeAuthenticatedOperationSource.ts"
+      },
+      {
         "fromPath": "src/generatedRuntimeAuthSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
@@ -5814,7 +6036,7 @@
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
-        "toPath": "src/generatedRuntimeAuthenticatedHostSource.ts",
+        "toPath": "src/generatedRuntimeAuthenticatedOperationSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -5991,6 +6213,16 @@
         "fromPath": "src/routeDelivery.ts",
         "toPath": "src/types/expoAuthoringRouteDelivery.ts",
         "sourcePath": "src/routeDelivery.ts"
+      },
+      {
+        "fromPath": "src/uploadAsset.ts",
+        "toPath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "sourcePath": "src/uploadAsset.ts"
+      },
+      {
+        "fromPath": "src/uploadAsset.ts",
+        "toPath": "src/serializeUploadAssetInputAsync.ts",
+        "sourcePath": "src/uploadAsset.ts"
       },
       {
         "fromPath": "src/bundledMedia/index.ts",
@@ -6391,6 +6623,12 @@
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeAuthenticatedOperationSource",
+        "toSymbol": "createGeneratedRuntimeAuthenticatedHostSource",
+        "callExpression": "createGeneratedRuntimeAuthenticatedHostSource",
+        "sourcePath": "src/generatedRuntimeAuthenticatedOperationSource.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeAuthSource",
         "toSymbol": "createNeonRuntimeAuthSource",
         "callExpression": "createNeonRuntimeAuthSource",
@@ -6416,8 +6654,8 @@
       },
       {
         "fromSymbol": "createAuthenticatedTransportSource",
-        "toSymbol": "createGeneratedRuntimeAuthenticatedHostSource",
-        "callExpression": "createGeneratedRuntimeAuthenticatedHostSource",
+        "toSymbol": "createGeneratedRuntimeAuthenticatedOperationSource",
+        "callExpression": "createGeneratedRuntimeAuthenticatedOperationSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6601,6 +6839,18 @@
         "sourcePath": "src/platform.ts"
       },
       {
+        "fromSymbol": "readAuthenticatedMediaResponseAsync",
+        "toSymbol": "isJsonResponse",
+        "callExpression": "isJsonResponse",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "readAuthenticatedMediaResponseAsync",
+        "toSymbol": "createBrowserObjectUrl",
+        "callExpression": "createBrowserObjectUrl",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
         "fromSymbol": "resolveExpoRuntimePlan",
         "toSymbol": "createExpoRuntimePlanningState",
         "callExpression": "createExpoRuntimePlanningState",
@@ -6755,6 +7005,84 @@
         "toSymbol": "addDependency",
         "callExpression": "addDependency",
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
+      },
+      {
+        "fromSymbol": "serializeUploadAssetInputAsync",
+        "toSymbol": "isLocalUploadAsset",
+        "callExpression": "isLocalUploadAsset",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeUploadAssetInputAsync",
+        "toSymbol": "serializeLocalUploadAssetAsync",
+        "callExpression": "serializeLocalUploadAssetAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeUploadAssetInputAsync",
+        "toSymbol": "serializeUploadAssetArrayAsync",
+        "callExpression": "serializeUploadAssetArrayAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeUploadAssetInputAsync",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeUploadAssetInputAsync",
+        "toSymbol": "serializeUploadAssetRecordAsync",
+        "callExpression": "serializeUploadAssetRecordAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "src/serializeUploadAssetInputAsync.ts",
+        "toSymbol": "serializeUploadAssetInputAsync",
+        "callExpression": "serializeUploadAssetInputAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeLocalUploadAssetAsync",
+        "toSymbol": "readLocalUploadAssetBytesAsync",
+        "callExpression": "readLocalUploadAssetBytesAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeLocalUploadAssetAsync",
+        "toSymbol": "encodeBase64",
+        "callExpression": "encodeBase64",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "readLocalUploadAssetBytesAsync",
+        "toSymbol": "readBrowserObjectUrlBytesAsync",
+        "callExpression": "readBrowserObjectUrlBytesAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "readLocalUploadAssetBytesAsync",
+        "toSymbol": "isNativeLocalUri",
+        "callExpression": "isNativeLocalUri",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "readLocalUploadAssetBytesAsync",
+        "toSymbol": "readNativeBytes",
+        "callExpression": "readNativeBytes",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "isLocalUploadAsset",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "encodeBase64",
+        "toSymbol": "createBinaryString",
+        "callExpression": "createBinaryString",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
       },
       {
         "fromSymbol": "pick",
