@@ -49,6 +49,7 @@ test('emits explicit local transport configuration while keeping external reques
   expect(source).toContain(
     "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
   );
+  expect(source).toContain("} from '@ankhorage/expo-runtime/upload-asset';");
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN');
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
   expect(source).toContain('process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
@@ -87,6 +88,9 @@ test('keeps the authenticated broker transport for external operations when Supa
 
   expect(source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');
   expect(source).toContain('/api/runtime/external/');
+  expect(source).toContain('const serializedInput = await serializeUploadAssetInputAsync(input);');
+  expect(source).toContain('body: JSON.stringify({ input: serializedInput })');
+  expect(source).toContain('const data = await readAuthenticatedMediaResponseAsync(response);');
 });
 
 test('uses the Neon same-origin host when the public host value is absent or blank', () => {

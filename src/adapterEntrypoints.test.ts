@@ -27,6 +27,11 @@ describe('capability-scoped adapter entrypoints', () => {
       'react-native': './src/localOperationTransport.ts',
       types: './dist/localOperationTransport.d.ts',
     });
+    expect(packageJson.exports['./upload-asset']).toMatchObject({
+      import: './dist/uploadAsset.js',
+      'react-native': './src/uploadAsset.ts',
+      types: './dist/uploadAsset.d.ts',
+    });
     expect(packageJson.exports).not.toHaveProperty('./reader');
   });
 

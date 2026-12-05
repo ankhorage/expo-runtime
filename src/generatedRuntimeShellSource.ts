@@ -1,7 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
-import { createGeneratedRuntimeAuthenticatedHostSource } from './generatedRuntimeAuthenticatedHostSource';
+import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 
 export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
@@ -65,6 +65,10 @@ const GENERATED_RUNTIME_SHELL_SOURCE = `import {
   resolveExpoRuntimeRouteContext,
 } from '@ankhorage/expo-runtime/capability-bridge';
 __RUNTIME_ADAPTER_IMPORTS__import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
+import {
+  readAuthenticatedMediaResponseAsync,
+  serializeUploadAssetInputAsync,
+} from '@ankhorage/expo-runtime/upload-asset';
 import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
 import {
   __COMPONENT_REGISTRY_IMPORT__composeRuntimeCapabilityExecutor,
@@ -249,52 +253,5 @@ function createAuthRuntimeCapabilityExecutor(
 
 /*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
 function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
-  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}
-/** Execute only declared operation identity and binding input against the configured trusted host. */
-function createAuthenticatedRuntimeOperationTransport(
-  auth: Pick<typeof runtimeAuthPort, 'getSession'>,
-): RuntimeApiOperationTransport {
-  return async ({ apiId, endpointId, input, operationId }) => {
-    const session = await auth.getSession().catch(() => undefined);
-    const accessToken = session?.ok ? session.data.accessToken.trim() : undefined;
-    const host = resolveAuthenticatedRuntimeOperationHost();
-    if (!accessToken || !host)
-      return createUnavailableRuntimeOperationTransport()({
-        apiId,
-        endpointId,
-        input,
-        operationId,
-      });
-    try {
-      const response = await fetch(
-        new URL(
-          \`/api/runtime/external/\${encodeURIComponent(apiId)}/\${encodeURIComponent(endpointId)}/\${encodeURIComponent(operationId)}\`,
-          host,
-        ),
-        {
-          body: JSON.stringify({ input }),
-          headers: { authorization: \`Bearer \${accessToken}\`, 'content-type': 'application/json' },
-          method: 'POST',
-        },
-      );
-      if (!response.ok)
-        return createUnavailableRuntimeOperationTransport()({
-          apiId,
-          endpointId,
-          input,
-          operationId,
-        });
-      const data: unknown = await response.json();
-      return { data, diagnostics: [], ok: true };
-    } catch {
-      return createUnavailableRuntimeOperationTransport()({
-        apiId,
-        endpointId,
-        input,
-        operationId,
-      });
-    }
-  };
-}
-`;
+  return createGeneratedRuntimeAuthenticatedOperationSource(authProvider);
 }

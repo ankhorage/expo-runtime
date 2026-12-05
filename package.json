@@ -123,6 +123,13 @@
       "import": "./dist/mediaPicker/index.js",
       "default": "./dist/mediaPicker/index.js"
     },
+    "./upload-asset": {
+      "react-native": "./src/uploadAsset.ts",
+      "browser": "./src/uploadAsset.ts",
+      "types": "./dist/uploadAsset.d.ts",
+      "import": "./dist/uploadAsset.js",
+      "default": "./dist/uploadAsset.js"
+    },
     "./bundled-media": {
       "react-native": "./src/bundledMedia/index.ts",
       "browser": "./src/bundledMedia/index.ts",
