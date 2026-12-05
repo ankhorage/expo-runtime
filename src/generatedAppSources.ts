@@ -5,6 +5,7 @@ import type {
   NavigatorScreenModule,
 } from '@ankhorage/contracts';
 
+import { getExpoBundledMediaRegistrySource } from './bundledMediaRegistrySource';
 import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
@@ -25,7 +26,8 @@ export interface ExpoRuntimeGeneratedAppSourceFile {
 }
 
 export interface ExpoRuntimeGeneratedAppSourceDiagnostic {
-  readonly code: 'invalid-manifest-module-specifier' | 'missing-manifest-screen';
+  readonly code:
+    'invalid-manifest-module-specifier' | 'missing-manifest-screen' | 'invalid-bundled-media-path';
   readonly severity: 'error';
   readonly screenId?: string;
   readonly message: string;
@@ -73,6 +75,14 @@ export function resolveExpoRuntimeGeneratedAppSources(
             {
               relativePath: 'src/generated/runtimeManifestScreens.tsx',
               source: createRuntimeManifestScreensSource(manifest, options.manifestModuleSpecifier),
+            },
+            {
+              relativePath: 'src/generated/runtimeBundledMedia.ts',
+              source: getExpoBundledMediaRegistrySource(collectBundledMediaEntries(manifest)),
+            },
+            {
+              relativePath: 'src/generated/runtimeNavigatorAppearance.ts',
+              source: createRuntimeNavigatorAppearanceSource(options.manifestModuleSpecifier),
             },
           ]
         : [],
@@ -138,10 +148,45 @@ function collectDiagnostics(
             message: `Navigator references manifest screen '${screenId}', but no matching manifest screen exists.`,
           }) satisfies ExpoRuntimeGeneratedAppSourceDiagnostic,
       );
-  return [...invalidSpecifierDiagnostics, ...missingScreenDiagnostics].sort((left, right) =>
+  const invalidBundledMediaDiagnostics = collectInvalidBundledMediaDiagnostics(manifest);
+  return [
+    ...invalidSpecifierDiagnostics,
+    ...missingScreenDiagnostics,
+    ...invalidBundledMediaDiagnostics,
+  ].sort((left, right) =>
     `${left.code}\0${left.screenId ?? ''}\0${left.message}`.localeCompare(
       `${right.code}\0${right.screenId ?? ''}\0${right.message}`,
     ),
+  );
+}
+
+/*** Refuse static imports that escape the application-owned image directory. */
+function collectInvalidBundledMediaDiagnostics(
+  manifest: AppManifest,
+): readonly ExpoRuntimeGeneratedAppSourceDiagnostic[] {
+  return Object.values(manifest.media?.assets ?? {})
+    .filter((asset) => asset.source.kind === 'bundled' && !isBundledMediaPath(asset.source.path))
+    .map(
+      (asset) =>
+        ({
+          code: 'invalid-bundled-media-path',
+          severity: 'error',
+          message: `Bundled media '${asset.id}' must use an assets/images/ path.`,
+        }) satisfies ExpoRuntimeGeneratedAppSourceDiagnostic,
+    );
+}
+
+/*** Keep generated static asset imports inside the application-owned image directory. */
+function isBundledMediaPath(path: string): boolean {
+  return path.startsWith('assets/images/') && !path.includes('..') && !path.includes('\\');
+}
+
+/*** Map portable bundled manifest media onto static Expo module imports. */
+function collectBundledMediaEntries(manifest: AppManifest) {
+  return Object.values(manifest.media?.assets ?? {}).flatMap((asset) =>
+    asset.source.kind === 'bundled'
+      ? [{ path: asset.source.path, requirePath: `../../${asset.source.path}` }]
+      : [],
   );
 }
 
@@ -161,6 +206,10 @@ function createNavigatorBindings(
   screenModuleSpecifier: string,
 ): NavigatorGenerationBindings {
   return {
+    brandingMediaResolver: {
+      module: '@/generated/runtimeNavigatorAppearance',
+      exportName: 'resolveNavigatorBrandingMedia',
+    },
     guards: {},
     screens: Object.fromEntries(
       screenIds.map((screenId, index) => [
@@ -171,6 +220,10 @@ function createNavigatorBindings(
         } satisfies NavigatorScreenModule,
       ]),
     ),
+    themeRoleResolver: {
+      module: '@/generated/runtimeNavigatorAppearance',
+      exportName: 'resolveNavigatorThemeRole',
+    },
   };
 }
 
@@ -216,5 +269,45 @@ function createManifestScreen(screenId: string) {
 }
 
 ${exports}
+`;
+}
+
+/*** Render Navigator's semantic appearance resolvers from the immutable active ZORA theme and media registry. */
+function createRuntimeNavigatorAppearanceSource(manifestModuleSpecifier: string): string {
+  return `import type { MediaAssetReference } from '@ankhorage/contracts';
+import type { NavigationThemeRoleReference } from '@ankhorage/contracts/navigator';
+import { createExpoBundledMediaResolver } from '@ankhorage/expo-runtime/bundled-media';
+import { compileZoraTheme } from '@ankhorage/zora/theme';
+
+import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};
+import { bundledMediaRegistry } from './runtimeBundledMedia';
+
+const manifest = runtimeManifest;
+const activeTheme = compileZoraTheme(manifest.themes[manifest.activeThemeId])[manifest.activeThemeMode ?? 'light'].surfaceTheme;
+const resolveBundledMedia = createExpoBundledMediaResolver(bundledMediaRegistry);
+const navigationThemeRoles: Readonly<Record<string, string>> = {
+  'navigation.background': activeTheme.semantics.brand.strong,
+  'navigation.disabled': activeTheme.semantics.content.disabled,
+  'navigation.divider': activeTheme.semantics.brand.outline,
+  'navigation.focus': activeTheme.semantics.border.focus,
+  'navigation.foreground': activeTheme.semantics.brand.onStrongText,
+  'navigation.hover': activeTheme.semantics.brand.hover,
+  'navigation.pressed': activeTheme.semantics.brand.strong,
+  'navigation.selected': activeTheme.semantics.brand.base,
+};
+
+export function resolveNavigatorThemeRole({ themeRole }: NavigationThemeRoleReference): string {
+  const color = navigationThemeRoles[themeRole];
+  if (color === undefined) throw new Error(\`Generated Navigator theme role is unsupported: '\${themeRole}'.\`);
+  return color;
+}
+
+export function resolveNavigatorBrandingMedia({ mediaId }: MediaAssetReference) {
+  const asset = manifest.media?.assets[mediaId];
+  if (asset === undefined) throw new Error(\`Generated Navigator branding media is missing: '\${mediaId}'.\`);
+  const source = resolveBundledMedia({ asset });
+  if (source === null) throw new Error(\`Generated Navigator branding media is not bundled: '\${mediaId}'.\`);
+  return source;
+}
 `;
 }
