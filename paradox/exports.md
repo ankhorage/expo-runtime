@@ -28,12 +28,12 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:15:1`
+Source: `src/bundledMediaResolver.ts:16:1`
 
 ### Signatures
 
-- `(registry: Readonly<Record<string, ExpoBundledMediaValue>>) => ExpoBundledMediaResolver`
-  - registry: `Readonly<Record<string, ExpoBundledMediaValue>>`
+- `(registry: Readonly<Record<string, ImageSourcePropType>>) => ExpoBundledMediaResolver`
+  - registry: `Readonly<Record<string, ImageSourcePropType>>`
   - returns: `ExpoBundledMediaResolver`
 
 ## createExpoRuntimeEventCapabilityResolver
@@ -197,7 +197,7 @@ Source: `src/ExpoBarcodeScannerAdapter.tsx:14:1`
 
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:5:1`
+Source: `src/bundledMediaResolver.ts:6:1`
 
 ## ExpoBundledMediaRegistrySourceEntry
 
@@ -216,13 +216,13 @@ Source: `src/bundledMediaRegistrySource.ts:1:1`
 
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:11:1`
+Source: `src/bundledMediaResolver.ts:12:1`
 
 ## ExpoBundledMediaResolverArgs
 
 Kind: `type`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:7:1`
+Source: `src/bundledMediaResolver.ts:8:1`
 
 ### Members
 
@@ -234,7 +234,7 @@ Source: `src/bundledMediaResolver.ts:7:1`
 
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:3:1`
+Source: `src/bundledMediaResolver.ts:4:1`
 
 ## ExpoClipboardWriterProvider
 
@@ -409,13 +409,13 @@ Select the manifest environment whose Auth provider the generated client compose
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:27:1`
+Source: `src/generatedAppSources.ts:28:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| code | property | `"invalid-manifest-module-specifier" \| "missing-manifest-screen"` | yes |  |
+| code | property | `"invalid-manifest-module-specifier" \| "missing-manifest-screen" \| "invalid-bundled-media-path"` | yes |  |
 | message | property | `string` | yes |  |
 | screenId | property | `string \| undefined` | no |  |
 | severity | property | `"error"` | yes |  |
@@ -424,7 +424,7 @@ Source: `src/generatedAppSources.ts:27:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:22:1`
+Source: `src/generatedAppSources.ts:23:1`
 
 ### Members
 
@@ -437,7 +437,7 @@ Source: `src/generatedAppSources.ts:22:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:34:1`
+Source: `src/generatedAppSources.ts:36:1`
 
 ### Members
 
@@ -596,7 +596,7 @@ Source: `src/ExpoZoraIconFontProvider.tsx:3:1`
 
 Kind: `value`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:15:14`
+Source: `src/generatedAppSources.ts:16:14`
 
 ## getExpoAuthoringRouteFiles
 
@@ -668,14 +668,14 @@ Maps the Permissions owner status to ZORA's documented camera UI status.
 
 Kind: `function`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:21:1`
+Source: `src/bundledMediaResolver.ts:22:1`
 
 ### Signatures
 
-- `(registry: Readonly<Record<string, ExpoBundledMediaValue>>, asset: MediaAsset) => ExpoBundledMediaValue | null`
+- `(registry: Readonly<Record<string, ImageSourcePropType>>, asset: MediaAsset) => ImageSourcePropType | null`
   - asset: `MediaAsset`
-  - registry: `Readonly<Record<string, ExpoBundledMediaValue>>`
-  - returns: `ExpoBundledMediaValue | null`
+  - registry: `Readonly<Record<string, ImageSourcePropType>>`
+  - returns: `ImageSourcePropType | null`
 
 ## resolveExpoRuntimeConfigPluginOutput
 
@@ -733,7 +733,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:53:1`
+Source: `src/generatedAppSources.ts:55:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -752,7 +752,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:40:1`
+Source: `src/generatedAppSources.ts:42:1`
 
 ### Members
 

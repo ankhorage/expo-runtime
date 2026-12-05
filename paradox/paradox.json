@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.12.1",
+      "value": "v7.12.2",
       "color": "cb3837"
     },
     {
@@ -91,14 +91,14 @@
       "severity": "warning",
       "message": "Exported function createExpoBundledMediaResolver has no documentation description.",
       "sourcePath": "src/bundledMediaResolver.ts",
-      "line": 15
+      "line": 16
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function resolveExpoBundledMediaAsset has no documentation description.",
       "sourcePath": "src/bundledMediaResolver.ts",
-      "line": 21
+      "line": 22
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -545,6 +545,7 @@
       "path": "src/generatedAppSources.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/bundledMediaRegistrySource.ts",
         "src/generatedAppOutput.ts",
         "src/resolveExpoRuntimePlan.ts"
       ],
@@ -1108,23 +1109,22 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
-        "ExpoBundledMediaResolver",
-        "ExpoBundledMediaValue"
+        "ExpoBundledMediaResolver"
       ],
       "signatures": [
         {
-          "label": "(registry: Readonly<Record<string, ExpoBundledMediaValue>>) => ExpoBundledMediaResolver",
+          "label": "(registry: Readonly<Record<string, ImageSourcePropType>>) => ExpoBundledMediaResolver",
           "parameters": [
             {
               "name": "registry",
-              "type": "Readonly<Record<string, ExpoBundledMediaValue>>",
+              "type": "Readonly<Record<string, ImageSourcePropType>>",
               "required": true,
               "description": null
             }
@@ -1669,7 +1669,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 5,
+        "line": 6,
         "column": 1
       },
       "exportPaths": [
@@ -1728,7 +1728,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -1750,7 +1750,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 7,
+        "line": 8,
         "column": 1
       },
       "exportPaths": [
@@ -1780,7 +1780,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 3,
+        "line": 4,
         "column": 1
       },
       "exportPaths": [
@@ -2312,7 +2312,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2324,7 +2324,7 @@
         {
           "name": "code",
           "kind": "property",
-          "type": "\"invalid-manifest-module-specifier\" | \"missing-manifest-screen\"",
+          "type": "\"invalid-manifest-module-specifier\" | \"missing-manifest-screen\" | \"invalid-bundled-media-path\"",
           "required": true,
           "description": null
         },
@@ -2363,7 +2363,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -2400,7 +2400,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 34,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -2926,7 +2926,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 15,
+        "line": 16,
         "column": 14
       },
       "exportPaths": [
@@ -3133,18 +3133,16 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [
-        "ExpoBundledMediaValue"
-      ],
+      "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(registry: Readonly<Record<string, ExpoBundledMediaValue>>, asset: MediaAsset) => ExpoBundledMediaValue | null",
+          "label": "(registry: Readonly<Record<string, ImageSourcePropType>>, asset: MediaAsset) => ImageSourcePropType | null",
           "parameters": [
             {
               "name": "asset",
@@ -3154,12 +3152,12 @@
             },
             {
               "name": "registry",
-              "type": "Readonly<Record<string, ExpoBundledMediaValue>>",
+              "type": "Readonly<Record<string, ImageSourcePropType>>",
               "required": true,
               "description": null
             }
           ],
-          "returnType": "ExpoBundledMediaValue | null",
+          "returnType": "ImageSourcePropType | null",
           "returnDescription": null
         }
       ],
@@ -3345,7 +3343,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 53,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -3397,7 +3395,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 40,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -3893,7 +3891,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -3904,7 +3902,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 21,
+        "line": 22,
         "column": 1
       }
     },
@@ -4619,7 +4617,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 53,
+        "line": 55,
         "column": 1
       }
     },
@@ -4630,7 +4628,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 84,
+        "line": 94,
         "column": 1
       }
     },
@@ -4641,7 +4639,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 89,
+        "line": 99,
         "column": 1
       }
     },
@@ -4652,7 +4650,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 111,
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectInvalidBundledMediaDiagnostics",
+      "description": "Refuse static imports that escape the application-owned image directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppSources.ts",
+        "line": 164,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBundledMediaPath",
+      "description": "Keep generated static asset imports inside the application-owned image directory.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppSources.ts",
+        "line": 180,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectBundledMediaEntries",
+      "description": "Map portable bundled manifest media onto static Expo module imports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppSources.ts",
+        "line": 185,
         "column": 1
       }
     },
@@ -4663,7 +4694,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 149,
+        "line": 194,
         "column": 1
       }
     },
@@ -4674,7 +4705,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 159,
+        "line": 204,
         "column": 1
       }
     },
@@ -4685,7 +4716,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 178,
+        "line": 231,
         "column": 1
       }
     },
@@ -4696,7 +4727,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 183,
+        "line": 236,
         "column": 1
       }
     },
@@ -4707,7 +4738,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 188,
+        "line": 241,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeNavigatorAppearanceSource",
+      "description": "Render Navigator's semantic appearance resolvers from the immutable active ZORA theme and media registry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppSources.ts",
+        "line": 276,
         "column": 1
       }
     },
@@ -6042,6 +6084,11 @@
       },
       {
         "fromPath": "src/generatedAppSources.ts",
+        "toPath": "src/bundledMediaRegistrySource.ts",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/generatedAppOutput.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
@@ -6626,6 +6673,24 @@
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
+        "toSymbol": "getExpoBundledMediaRegistrySource",
+        "callExpression": "getExpoBundledMediaRegistrySource",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
+        "toSymbol": "collectBundledMediaEntries",
+        "callExpression": "collectBundledMediaEntries",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
+        "toSymbol": "createRuntimeNavigatorAppearanceSource",
+        "callExpression": "createRuntimeNavigatorAppearanceSource",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
         "fromSymbol": "collectNavigatorScreenIds",
         "toSymbol": "collectNavigatorScreenIdSet",
         "callExpression": "collectNavigatorScreenIdSet",
@@ -6650,6 +6715,18 @@
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
+        "fromSymbol": "collectDiagnostics",
+        "toSymbol": "collectInvalidBundledMediaDiagnostics",
+        "callExpression": "collectInvalidBundledMediaDiagnostics",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "src/generatedAppSources.ts",
+        "toSymbol": "isBundledMediaPath",
+        "callExpression": "isBundledMediaPath",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
         "fromSymbol": "src/generatedAppSources.ts",
         "toSymbol": "getManifestScreenExportName",
         "callExpression": "getManifestScreenExportName",
@@ -6669,6 +6746,12 @@
       },
       {
         "fromSymbol": "createRuntimeManifestScreensSource",
+        "toSymbol": "toSingleQuotedSourceLiteral",
+        "callExpression": "toSingleQuotedSourceLiteral",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeNavigatorAppearanceSource",
         "toSymbol": "toSingleQuotedSourceLiteral",
         "callExpression": "toSingleQuotedSourceLiteral",
         "sourcePath": "src/generatedAppSources.ts"
@@ -7471,7 +7554,7 @@
       },
       {
         "fromSymbol": "createExpoBundledMediaResolver",
-        "toType": "ExpoBundledMediaValue",
+        "toType": "ImageSourcePropType",
         "sourcePath": "src/bundledMediaResolver.ts"
       },
       {
@@ -7486,7 +7569,7 @@
       },
       {
         "fromSymbol": "resolveExpoBundledMediaAsset",
-        "toType": "ExpoBundledMediaValue",
+        "toType": "ImageSourcePropType",
         "sourcePath": "src/bundledMediaResolver.ts"
       },
       {

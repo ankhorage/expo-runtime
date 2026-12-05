@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.12.2
+
+### Patch Changes
+
+- 18b8d71: Generate active-theme navigation role and bundled branding-media resolvers for materialized applications.
+
 ## 7.12.1
 
 ### Patch Changes

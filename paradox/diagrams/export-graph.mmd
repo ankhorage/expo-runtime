@@ -74,7 +74,6 @@ graph LR
   export_createExpoBundledMediaResolver["createExpoBundledMediaResolver"]
   module_src_bundledMediaResolver_ts --> export_createExpoBundledMediaResolver
   export_createExpoBundledMediaResolver -.-> export_ExpoBundledMediaResolver
-  export_createExpoBundledMediaResolver -.-> export_ExpoBundledMediaValue
   export_createExpoRuntimeEventCapabilityResolver["createExpoRuntimeEventCapabilityResolver"]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts --> export_createExpoRuntimeEventCapabilityResolver
   export_createExpoRuntimeRegistry["createExpoRuntimeRegistry"]
@@ -204,7 +203,6 @@ graph LR
   module_src_barcodeScanRuntime_ts --> export_mapPermissionStatusToCameraPermissionStatus
   export_resolveExpoBundledMediaAsset["resolveExpoBundledMediaAsset"]
   module_src_bundledMediaResolver_ts --> export_resolveExpoBundledMediaAsset
-  export_resolveExpoBundledMediaAsset -.-> export_ExpoBundledMediaValue
   export_resolveExpoRuntimeConfigPluginOutput["resolveExpoRuntimeConfigPluginOutput"]
   module_src_generatedAppOutput_ts --> export_resolveExpoRuntimeConfigPluginOutput
   export_resolveExpoRuntimeConfigPluginOutput -.-> export_ExpoRuntimeConfigPluginOutput
