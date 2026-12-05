@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.12.1
+
+### Patch Changes
+
+- fe5dc2a: Integrate local upload serialization and authenticated binary-media delivery into declared local Runtime operations.
+
 ## 7.12.0
 
 ### Minor Changes

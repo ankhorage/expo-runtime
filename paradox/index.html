@@ -299,7 +299,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/localOperationTransport.ts">
       src/localOperationTransport.ts
-      <small>21 functions</small>
+      <small>22 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/mediaPicker/createExpoMediaPickerAdapter.ts">
@@ -369,7 +369,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/serializeUploadAssetInputAsync.ts">
       src/serializeUploadAssetInputAsync.ts
-      <small>12 functions</small>
+      <small>15 functions</small>
     </button>
   </li>
           </ul>
@@ -684,10 +684,10 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/resolveExpoRuntimePlan.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeLayoutIntegrationPlan</code>, <code>resolveExpoRuntimeLayoutIntegration</code></p>
-  </article><article class="item" data-search="src/localOperationTransport.ts createLocalRuntimeOperationTransport CreateLocalRuntimeOperationTransportOptions">
+  </article><article class="item" data-search="src/localOperationTransport.ts src/uploadAsset.ts createLocalRuntimeOperationTransport CreateLocalRuntimeOperationTransportOptions">
     <h3>src/localOperationTransport.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Dependencies:</strong> <code>src/uploadAsset.ts</code></p>
     <p><strong>Exports:</strong> <code>createLocalRuntimeOperationTransport</code>, <code>CreateLocalRuntimeOperationTransportOptions</code></p>
   </article><article class="item" data-search="src/mediaPicker/createExpoMediaPickerAdapter.ts src/mediaPicker/documentPicker.ts src/mediaPicker/photoLibraryPicker.ts src/mediaPicker/types.ts createExpoMediaPickerAdapter">
     <h3>src/mediaPicker/createExpoMediaPickerAdapter.ts</h3>
@@ -2975,6 +2975,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_localOperationTransport_ts[&quot;src/localOperationTransport.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts[&quot;src/mediaPicker/createExpoMediaPickerAdapter.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_createExpoMediaPickerAdapter_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
@@ -3163,6 +3164,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_localOperationTransport_ts[&quot;src/localOperationTransport.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts[&quot;src/mediaPicker/createExpoMediaPickerAdapter.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_createExpoMediaPickerAdapter_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
@@ -3332,6 +3334,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_photoLibraryPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_types_ts
@@ -3452,6 +3455,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_photoLibraryPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_types_ts
@@ -4788,110 +4792,115 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/localOperationTransport.ts</h2>
       <article class="item" data-search="createLocalRuntimeOperationTransport src/localOperationTransport.ts Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.&#10;&#10;Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,&#10;when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.">
     <h3>createLocalRuntimeOperationTransport</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:46:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:49:1</code></p>
     <p>Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.
 
 Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,
 when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.</p>
     
-  </article><article class="item" data-search="resolveLocalRuntimeOperationRequest src/localOperationTransport.ts Resolve a request only when the manifest identity, local host, and operation contract are all valid.">
-    <h3>resolveLocalRuntimeOperationRequest</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:70:1</code></p>
+  </article><article class="item" data-search="resolveLocalRuntimeOperationRequestAsync src/localOperationTransport.ts Resolve a request only when the manifest identity, local host, and operation contract are all valid.">
+    <h3>resolveLocalRuntimeOperationRequestAsync</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:73:1</code></p>
     <p>Resolve a request only when the manifest identity, local host, and operation contract are all valid.</p>
+    
+  </article><article class="item" data-search="hasLocalUploadAsset src/localOperationTransport.ts Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.">
+    <h3>hasLocalUploadAsset</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:100:1</code></p>
+    <p>Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.</p>
     
   </article><article class="item" data-search="resolveLocalRuntimeOperationUrl src/localOperationTransport.ts Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.">
     <h3>resolveLocalRuntimeOperationUrl</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:89:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:108:1</code></p>
     <p>Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.</p>
     
   </article><article class="item" data-search="resolveLocalRuntimeOperationTarget src/localOperationTransport.ts Resolve all trust-boundary values before a local operation can construct a request.">
     <h3>resolveLocalRuntimeOperationTarget</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:123:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:142:1</code></p>
     <p>Resolve all trust-boundary values before a local operation can construct a request.</p>
     
   </article><article class="item" data-search="resolveDeclaredInternalOperation src/localOperationTransport.ts Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.">
     <h3>resolveDeclaredInternalOperation</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:141:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:160:1</code></p>
     <p>Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.</p>
     
   </article><article class="item" data-search="resolveLocalHost src/localOperationTransport.ts Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.">
     <h3>resolveLocalHost</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:157:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:176:1</code></p>
     <p>Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.</p>
     
   </article><article class="item" data-search="resolveOperationPath src/localOperationTransport.ts Substitute each path template parameter while rejecting routes that URL normalization would change.">
     <h3>resolveOperationPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:175:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:194:1</code></p>
     <p>Substitute each path template parameter while rejecting routes that URL normalization would change.</p>
     
   </article><article class="item" data-search="composeInternalApiPath src/localOperationTransport.ts Compose a declared internal API base path with an already validated operation path.">
     <h3>composeInternalApiPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:203:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:222:1</code></p>
     <p>Compose a declared internal API base path with an already validated operation path.</p>
     
   </article><article class="item" data-search="isAbsoluteInternalPath src/localOperationTransport.ts Accept a path only when it cannot select another authority or include URL query or fragment syntax.">
     <h3>isAbsoluteInternalPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:210:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:229:1</code></p>
     <p>Accept a path only when it cannot select another authority or include URL query or fragment syntax.</p>
     
   </article><article class="item" data-search="extractPathParameterNames src/localOperationTransport.ts Extract the parameter identities declared directly by one endpoint path template.">
     <h3>extractPathParameterNames</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:215:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:234:1</code></p>
     <p>Extract the parameter identities declared directly by one endpoint path template.</p>
     
   </article><article class="item" data-search="resolveInputValue src/localOperationTransport.ts Read one Runtime binding value by its declared operation field name.">
     <h3>resolveInputValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:223:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:242:1</code></p>
     <p>Read one Runtime binding value by its declared operation field name.</p>
     
   </article><article class="item" data-search="createOperationBody src/localOperationTransport.ts Serialize the declared JSON request body while preserving the Runtime HTTP method contract.">
     <h3>createOperationBody</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:231:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:250:1</code></p>
     <p>Serialize the declared JSON request body while preserving the Runtime HTTP method contract.</p>
     
   </article><article class="item" data-search="resolveOperationSearch src/localOperationTransport.ts Serialize each declared query parameter as one or more standard URL query values.">
     <h3>resolveOperationSearch</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:247:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:267:1</code></p>
     <p>Serialize each declared query parameter as one or more standard URL query values.</p>
     
   </article><article class="item" data-search="appendQueryParameter src/localOperationTransport.ts Append an explicitly declared scalar or flat scalar array query parameter.">
     <h3>appendQueryParameter</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:263:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:283:1</code></p>
     <p>Append an explicitly declared scalar or flat scalar array query parameter.</p>
     
   </article><article class="item" data-search="serializeQueryValue src/localOperationTransport.ts Render the scalar subset of portable binding values permitted in an HTTP query string.">
     <h3>serializeQueryValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:279:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:299:1</code></p>
     <p>Render the scalar subset of portable binding values permitted in an HTTP query string.</p>
     
   </article><article class="item" data-search="resolveLocalOperationResultAsync src/localOperationTransport.ts Accept only serializable JSON operation results before exposing them to Runtime bindings.">
     <h3>resolveLocalOperationResultAsync</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:290:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:310:1</code></p>
     <p>Accept only serializable JSON operation results before exposing them to Runtime bindings.</p>
     
   </article><article class="item" data-search="createLocalOperationHeaders src/localOperationTransport.ts Add a development bearer credential only to a request that already passed the loopback origin gate.">
     <h3>createLocalOperationHeaders</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:301:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:321:1</code></p>
     <p>Add a development bearer credential only to a request that already passed the loopback origin gate.</p>
     
   </article><article class="item" data-search="resolveDevelopmentBearerToken src/localOperationTransport.ts Accept one explicit whitespace-free development bearer token or no local credential.">
     <h3>resolveDevelopmentBearerToken</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:311:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:331:1</code></p>
     <p>Accept one explicit whitespace-free development bearer token or no local credential.</p>
     
   </article><article class="item" data-search="resolveParameterValue src/localOperationTransport.ts Read an explicitly supplied parameter before falling back to its declared default.">
     <h3>resolveParameterValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:316:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:336:1</code></p>
     <p>Read an explicitly supplied parameter before falling back to its declared default.</p>
     
   </article><article class="item" data-search="serializeUrlValue src/localOperationTransport.ts Render a portable binding value for the URL encoding used by declared path parameters.">
     <h3>serializeUrlValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:324:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:344:1</code></p>
     <p>Render a portable binding value for the URL encoding used by declared path parameters.</p>
     
   </article><article class="item" data-search="unavailableLocalOperation src/localOperationTransport.ts Return the safe Runtime diagnostic used whenever local operation execution is unavailable.">
     <h3>unavailableLocalOperation</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:335:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:355:1</code></p>
     <p>Return the safe Runtime diagnostic used whenever local operation execution is unavailable.</p>
     
   </article>
@@ -5171,62 +5180,77 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
       <h2>src/serializeUploadAssetInputAsync.ts</h2>
       <article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts Serialize local ZORA upload assets to the broker&#39;s declared base64 input while leaving all other input for server validation.">
     <h3>serializeUploadAssetInputAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:13:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:19:1</code></p>
     <p>Serialize local ZORA upload assets to the broker&#39;s declared base64 input while leaving all other input for server validation.</p>
+    
+  </article><article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts ">
+    <h3>serializeUploadAssetInputAsync</h3>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:23:1</code></p>
+    <p class="empty">No description available.</p>
+    
+  </article><article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts ">
+    <h3>serializeUploadAssetInputAsync</h3>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:27:1</code></p>
+    <p class="empty">No description available.</p>
     
   </article><article class="item" data-search="serializeUploadAssetArrayAsync src/serializeUploadAssetInputAsync.ts Serialize every value in one operation-input array without changing its order.">
     <h3>serializeUploadAssetArrayAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:24:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:38:1</code></p>
     <p>Serialize every value in one operation-input array without changing its order.</p>
     
   </article><article class="item" data-search="serializeUploadAssetRecordAsync src/serializeUploadAssetInputAsync.ts Serialize every value in one JSON object without adding client-side validation or transport behavior.">
     <h3>serializeUploadAssetRecordAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:35:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:49:1</code></p>
     <p>Serialize every value in one JSON object without adding client-side validation or transport behavior.</p>
     
   </article><article class="item" data-search="serializeLocalUploadAssetAsync src/serializeUploadAssetInputAsync.ts Convert one bounded local upload asset to the existing authenticated broker payload shape.">
     <h3>serializeLocalUploadAssetAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:48:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:62:1</code></p>
     <p>Convert one bounded local upload asset to the existing authenticated broker payload shape.</p>
+    
+  </article><article class="item" data-search="resolveMaximumByteLength src/serializeUploadAssetInputAsync.ts Resolve the actual-byte ceiling before base64 encoding can increase an upload&#39;s memory footprint.">
+    <h3>resolveMaximumByteLength</h3>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:76:1</code></p>
+    <p>Resolve the actual-byte ceiling before base64 encoding can increase an upload&#39;s memory footprint.</p>
     
   </article><article class="item" data-search="readLocalUploadAssetBytesAsync src/serializeUploadAssetInputAsync.ts Read only a browser object URL or platform-local URI; remote and data URIs are never fetched.">
     <h3>readLocalUploadAssetBytesAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:61:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:81:1</code></p>
     <p>Read only a browser object URL or platform-local URI; remote and data URIs are never fetched.</p>
     
   </article><article class="item" data-search="readBrowserObjectUrlBytesAsync src/serializeUploadAssetInputAsync.ts Read a browser-created object URL through its in-memory Blob without treating arbitrary URLs as upload sources.">
     <h3>readBrowserObjectUrlBytesAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:72:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:92:1</code></p>
     <p>Read a browser-created object URL through its in-memory Blob without treating arbitrary URLs as upload sources.</p>
     
   </article><article class="item" data-search="readExpoLocalBytesAsync src/serializeUploadAssetInputAsync.ts Read a selected platform-local URI through Expo File&#39;s native byte API.">
     <h3>readExpoLocalBytesAsync</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:85:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:105:1</code></p>
     <p>Read a selected platform-local URI through Expo File&#39;s native byte API.</p>
     
   </article><article class="item" data-search="isNativeLocalUri src/serializeUploadAssetInputAsync.ts Accept URI schemes Expo can resolve as local platform assets.">
     <h3>isNativeLocalUri</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:95:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:115:1</code></p>
     <p>Accept URI schemes Expo can resolve as local platform assets.</p>
     
   </article><article class="item" data-search="isLocalUploadAsset src/serializeUploadAssetInputAsync.ts Identify the one local UploadAsset variant this client boundary is allowed to resolve.">
     <h3>isLocalUploadAsset</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:100:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:120:1</code></p>
     <p>Identify the one local UploadAsset variant this client boundary is allowed to resolve.</p>
     
   </article><article class="item" data-search="isRecord src/serializeUploadAssetInputAsync.ts Identify JSON object input without accepting arrays as upload-asset records.">
     <h3>isRecord</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:110:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:131:1</code></p>
     <p>Identify JSON object input without accepting arrays as upload-asset records.</p>
     
   </article><article class="item" data-search="encodeBase64 src/serializeUploadAssetInputAsync.ts Encode upload bytes as standard base64 without relying on Node-only globals in generated Expo applications.">
     <h3>encodeBase64</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:115:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:136:1</code></p>
     <p>Encode upload bytes as standard base64 without relying on Node-only globals in generated Expo applications.</p>
     
   </article><article class="item" data-search="createBinaryString src/serializeUploadAssetInputAsync.ts Build a browser-compatible binary string in bounded chunks before native base64 encoding.">
     <h3>createBinaryString</h3>
-    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:120:1</code></p>
+    <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:141:1</code></p>
     <p>Build a browser-compatible binary string in bounded chunks before native base64 encoding.</p>
     
   </article>

@@ -14,7 +14,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.12.0",
+      "value": "v7.12.1",
       "color": "cb3837"
     },
     {
@@ -714,7 +714,9 @@
     {
       "path": "src/localOperationTransport.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/uploadAsset.ts"
+      ],
       "exports": [
         "createLocalRuntimeOperationTransport",
         "CreateLocalRuntimeOperationTransportOptions"
@@ -4837,18 +4839,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 46,
+        "line": 49,
         "column": 1
       }
     },
     {
-      "name": "resolveLocalRuntimeOperationRequest",
+      "name": "resolveLocalRuntimeOperationRequestAsync",
       "description": "Resolve a request only when the manifest identity, local host, and operation contract are all valid.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 70,
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasLocalUploadAsset",
+      "description": "Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 100,
         "column": 1
       }
     },
@@ -4859,7 +4872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 89,
+        "line": 108,
         "column": 1
       }
     },
@@ -4870,7 +4883,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 123,
+        "line": 142,
         "column": 1
       }
     },
@@ -4881,7 +4894,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 141,
+        "line": 160,
         "column": 1
       }
     },
@@ -4892,7 +4905,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 157,
+        "line": 176,
         "column": 1
       }
     },
@@ -4903,7 +4916,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 175,
+        "line": 194,
         "column": 1
       }
     },
@@ -4914,7 +4927,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 203,
+        "line": 222,
         "column": 1
       }
     },
@@ -4925,7 +4938,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 210,
+        "line": 229,
         "column": 1
       }
     },
@@ -4936,7 +4949,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 215,
+        "line": 234,
         "column": 1
       }
     },
@@ -4947,7 +4960,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 223,
+        "line": 242,
         "column": 1
       }
     },
@@ -4958,7 +4971,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 231,
+        "line": 250,
         "column": 1
       }
     },
@@ -4969,7 +4982,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 247,
+        "line": 267,
         "column": 1
       }
     },
@@ -4980,7 +4993,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 263,
+        "line": 283,
         "column": 1
       }
     },
@@ -4991,7 +5004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 279,
+        "line": 299,
         "column": 1
       }
     },
@@ -5002,7 +5015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 290,
+        "line": 310,
         "column": 1
       }
     },
@@ -5013,7 +5026,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 301,
+        "line": 321,
         "column": 1
       }
     },
@@ -5024,7 +5037,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 311,
+        "line": 331,
         "column": 1
       }
     },
@@ -5035,7 +5048,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 316,
+        "line": 336,
         "column": 1
       }
     },
@@ -5046,7 +5059,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 324,
+        "line": 344,
         "column": 1
       }
     },
@@ -5057,7 +5070,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 335,
+        "line": 355,
         "column": 1
       }
     },
@@ -5519,7 +5532,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 13,
+        "line": 19,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeUploadAssetInputAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeUploadAssetInputAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 27,
         "column": 1
       }
     },
@@ -5530,7 +5565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 24,
+        "line": 38,
         "column": 1
       }
     },
@@ -5541,7 +5576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 35,
+        "line": 49,
         "column": 1
       }
     },
@@ -5552,7 +5587,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 48,
+        "line": 62,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMaximumByteLength",
+      "description": "Resolve the actual-byte ceiling before base64 encoding can increase an upload's memory footprint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/serializeUploadAssetInputAsync.ts",
+        "line": 76,
         "column": 1
       }
     },
@@ -5563,7 +5609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 61,
+        "line": 81,
         "column": 1
       }
     },
@@ -5574,7 +5620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 72,
+        "line": 92,
         "column": 1
       }
     },
@@ -5585,7 +5631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 85,
+        "line": 105,
         "column": 1
       }
     },
@@ -5596,7 +5642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 95,
+        "line": 115,
         "column": 1
       }
     },
@@ -5607,7 +5653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 100,
+        "line": 120,
         "column": 1
       }
     },
@@ -5618,7 +5664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 110,
+        "line": 131,
         "column": 1
       }
     },
@@ -5629,7 +5675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 115,
+        "line": 136,
         "column": 1
       }
     },
@@ -5640,7 +5686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
-        "line": 120,
+        "line": 141,
         "column": 1
       }
     }
@@ -6148,6 +6194,11 @@
         "fromPath": "src/layoutIntegrationPlanning.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
         "sourcePath": "src/layoutIntegrationPlanning.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/uploadAsset.ts",
+        "sourcePath": "src/localOperationTransport.ts"
       },
       {
         "fromPath": "src/oauthBrowserRuntime.ts",
@@ -6660,8 +6711,8 @@
       },
       {
         "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "resolveLocalRuntimeOperationRequest",
-        "callExpression": "resolveLocalRuntimeOperationRequest",
+        "toSymbol": "resolveLocalRuntimeOperationRequestAsync",
+        "callExpression": "resolveLocalRuntimeOperationRequestAsync",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -6683,19 +6734,31 @@
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
-        "fromSymbol": "resolveLocalRuntimeOperationRequest",
+        "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
         "toSymbol": "resolveLocalRuntimeOperationTarget",
         "callExpression": "resolveLocalRuntimeOperationTarget",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
-        "fromSymbol": "resolveLocalRuntimeOperationRequest",
+        "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
         "toSymbol": "resolveLocalRuntimeOperationUrl",
         "callExpression": "resolveLocalRuntimeOperationUrl",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
-        "fromSymbol": "resolveLocalRuntimeOperationRequest",
+        "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
+        "toSymbol": "hasLocalUploadAsset",
+        "callExpression": "hasLocalUploadAsset",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
+        "toSymbol": "serializeUploadAssetInputAsync",
+        "callExpression": "serializeUploadAssetInputAsync",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
         "toSymbol": "createOperationBody",
         "callExpression": "createOperationBody",
         "sourcePath": "src/localOperationTransport.ts"
@@ -6776,6 +6839,12 @@
         "fromSymbol": "src/localOperationTransport.ts",
         "toSymbol": "appendQueryParameter",
         "callExpression": "appendQueryParameter",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalOperationResultAsync",
+        "toSymbol": "readAuthenticatedMediaResponseAsync",
+        "callExpression": "readAuthenticatedMediaResponseAsync",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -7046,6 +7115,12 @@
         "fromSymbol": "serializeLocalUploadAssetAsync",
         "toSymbol": "readLocalUploadAssetBytesAsync",
         "callExpression": "readLocalUploadAssetBytesAsync",
+        "sourcePath": "src/serializeUploadAssetInputAsync.ts"
+      },
+      {
+        "fromSymbol": "serializeLocalUploadAssetAsync",
+        "toSymbol": "resolveMaximumByteLength",
+        "callExpression": "resolveMaximumByteLength",
         "sourcePath": "src/serializeUploadAssetInputAsync.ts"
       },
       {
