@@ -1,6 +1,7 @@
 import type { MediaAsset } from '@ankhorage/contracts';
+import type { ImageSourcePropType } from 'react-native';
 
-export type ExpoBundledMediaValue = string | number | Readonly<Record<string, unknown>>;
+export type ExpoBundledMediaValue = ImageSourcePropType;
 
 export type ExpoBundledMediaRegistry = Readonly<Record<string, ExpoBundledMediaValue>>;
 

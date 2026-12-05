@@ -23,6 +23,10 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
   expect(first.dependencies['@ankhorage/surface']).toBeUndefined();
   expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^28\./u);
   expect(first.navigatorBindings).toEqual({
+    brandingMediaResolver: {
+      exportName: 'resolveNavigatorBrandingMedia',
+      module: '@/generated/runtimeNavigatorAppearance',
+    },
     guards: {},
     screens: {
       detail: {
@@ -34,14 +38,31 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
         module: '@/generated/runtimeManifestScreens',
       },
     },
+    themeRoleResolver: {
+      exportName: 'resolveNavigatorThemeRole',
+      module: '@/generated/runtimeNavigatorAppearance',
+    },
   });
-  expect(first.files).toEqual([
-    expect.objectContaining({ relativePath: 'src/generated/runtimeManifestScreens.tsx' }),
-  ]);
-  expect(first.files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
-  expect(first.files[0]?.source).toContain("createManifestScreen('detail')");
-  expect(first.files[0]?.source).toContain("createManifestScreen('home')");
+  expectGeneratedSources(first);
 });
+
+function expectGeneratedSources(
+  result: ReturnType<typeof resolveExpoRuntimeGeneratedAppSources>,
+): void {
+  expect(result.files).toEqual([
+    expect.objectContaining({ relativePath: 'src/generated/runtimeManifestScreens.tsx' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeBundledMedia.ts' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeNavigatorAppearance.ts' }),
+  ]);
+  expect(result.files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
+  expect(result.files[0]?.source).toContain("createManifestScreen('detail')");
+  expect(result.files[0]?.source).toContain("createManifestScreen('home')");
+  expect(result.files[1]?.source).toContain('export const bundledMediaRegistry');
+  expect(result.files[2]?.source).toContain("from '@ankhorage/zora/theme'");
+  expect(result.files[2]?.source).toContain(
+    "'navigation.background': activeTheme.semantics.brand.strong",
+  );
+}
 
 test('fails closed with deterministic diagnostics when Navigator references no manifest screen', () => {
   const manifest = createManifest({ navigatorScreenId: 'missing' });
