@@ -31,6 +31,7 @@ graph LR
   module_src_generatedAppScaffold_ts["src/generatedAppScaffold.ts"]
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
+  module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
   module_src_generatedRuntimeAuthenticatedHostSource_ts["src/generatedRuntimeAuthenticatedHostSource.ts"]
   module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
@@ -50,6 +51,7 @@ graph LR
   module_src_oauthBrowserRuntimeCore_ts["src/oauthBrowserRuntimeCore.ts"]
   module_src_oauthBrowserTransport_ts["src/oauthBrowserTransport.ts"]
   module_src_permissionRuntime_ts["src/permissionRuntime.ts"]
+  module_src_plainExpoAppScaffold_ts["src/plainExpoAppScaffold.ts"]
   module_src_planning_ts["src/planning.ts"]
   module_src_platform_ts["src/platform.ts"]
   module_src_resolveExpoRuntimePlan_ts["src/resolveExpoRuntimePlan.ts"]
@@ -80,11 +82,13 @@ graph LR
   module_src_generatedAppScaffold_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAuthProvider_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedExpoProjectSources_ts --> module_src_platform_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeAuthSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
@@ -100,6 +104,7 @@ graph LR
   module_src_mediaPicker_photoLibraryPicker_ts --> module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_photoLibraryPicker_ts --> module_src_mediaPicker_types_ts
   module_src_oauthBrowserRuntime_ts --> module_src_oauthBrowserRuntimeCore_ts
+  module_src_plainExpoAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_types_expoRuntimePlanning_ts

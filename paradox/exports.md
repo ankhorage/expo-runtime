@@ -338,6 +338,20 @@ Kind: `unknown`
 Module: `src/generatedAppOutput.ts`
 Source: `src/generatedAppOutput.ts:7:1`
 
+## ExpoRuntimeExpoProjectIdentity
+
+Kind: `type`
+Module: `src/generatedExpoProjectSources.ts`
+Source: `src/generatedExpoProjectSources.ts:3:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| name | property | `string` | yes |  |
+| slug | property | `string` | yes |  |
+| version | property | `string` | yes |  |
+
 ## ExpoRuntimeGeneratedAppOutputPlan
 
 Kind: `type`
@@ -356,7 +370,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:29:1`
+Source: `src/generatedAppScaffold.ts:30:1`
 
 ### Members
 
@@ -368,7 +382,7 @@ Source: `src/generatedAppScaffold.ts:29:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:13:1`
+Source: `src/generatedAppScaffold.ts:14:1`
 
 ### Members
 
@@ -381,7 +395,7 @@ Source: `src/generatedAppScaffold.ts:13:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:25:1`
+Source: `src/generatedAppScaffold.ts:26:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -463,6 +477,31 @@ Source: `src/generatedAppOutput.ts:12:1`
 | --- | --- | --- | --- | --- |
 | androidPermissions | property | `readonly string[]` | yes |  |
 | configPlugins | property | `readonly ExpoRuntimeConfigPluginOutput[]` | yes |  |
+
+## ExpoRuntimePlainExpoAppScaffold
+
+Kind: `type`
+Module: `src/plainExpoAppScaffold.ts`
+Source: `src/plainExpoAppScaffold.ts:12:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| files | property | `readonly ExpoRuntimePlainExpoAppScaffoldFile[]` | yes |  |
+
+## ExpoRuntimePlainExpoAppScaffoldFile
+
+Kind: `type`
+Module: `src/plainExpoAppScaffold.ts`
+Source: `src/plainExpoAppScaffold.ts:6:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| relativePath | property | `"package.json" \| "app.config.ts" \| "expo-env.d.ts" \| "tsconfig.json" \| "app/index.tsx"` | yes |  |
+| source | property | `string` | yes |  |
 
 ## ExpoRuntimePlan
 
@@ -678,7 +717,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:34:1`
+Source: `src/generatedAppScaffold.ts:35:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
@@ -745,6 +784,20 @@ Source: `src/generatedAppOutput.ts:39:1`
 - `(runtimePlan: ExpoRuntimePlan | undefined) => ExpoRuntimeNativeOutputPlan`
   - runtimePlan: `ExpoRuntimePlan | undefined`
   - returns: `ExpoRuntimeNativeOutputPlan`
+
+## resolveExpoRuntimePlainExpoAppScaffold
+
+Kind: `function`
+Module: `src/plainExpoAppScaffold.ts`
+Source: `src/plainExpoAppScaffold.ts:17:1`
+
+Emit the complete filesystem-independent inventory for a minimal universal Expo application from its explicit name, slug, and version.
+
+### Signatures
+
+- `(identity: ExpoRuntimeExpoProjectIdentity) => ExpoRuntimePlainExpoAppScaffold`
+  - identity: `ExpoRuntimeExpoProjectIdentity`
+  - returns: `ExpoRuntimePlainExpoAppScaffold`
 
 ## resolveExpoRuntimePlan
 

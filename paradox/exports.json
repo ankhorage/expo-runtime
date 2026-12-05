@@ -1096,6 +1096,50 @@
     "structuredRows": []
   },
   {
+    "name": "ExpoRuntimeExpoProjectIdentity",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/generatedExpoProjectSources.ts",
+    "sourceLocation": {
+      "filePath": "src/generatedExpoProjectSources.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "slug",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "version",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ExpoRuntimeGeneratedAppOutputPlan",
     "title": null,
     "description": null,
@@ -1153,7 +1197,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -1185,7 +1229,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 13,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -1222,7 +1266,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 25,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -1483,6 +1527,75 @@
         "name": "configPlugins",
         "kind": "property",
         "type": "readonly ExpoRuntimeConfigPluginOutput[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoRuntimePlainExpoAppScaffold",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/plainExpoAppScaffold.ts",
+    "sourceLocation": {
+      "filePath": "src/plainExpoAppScaffold.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoRuntimePlainExpoAppScaffoldFile"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "files",
+        "kind": "property",
+        "type": "readonly ExpoRuntimePlainExpoAppScaffoldFile[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoRuntimePlainExpoAppScaffoldFile",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/plainExpoAppScaffold.ts",
+    "sourceLocation": {
+      "filePath": "src/plainExpoAppScaffold.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "relativePath",
+        "kind": "property",
+        "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"app/index.tsx\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }
@@ -2164,7 +2277,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -2366,6 +2479,45 @@
           }
         ],
         "returnType": "ExpoRuntimeNativeOutputPlan",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "resolveExpoRuntimePlainExpoAppScaffold",
+    "title": null,
+    "description": "Emit the complete filesystem-independent inventory for a minimal universal Expo application from its explicit name, slug, and version.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/plainExpoAppScaffold.ts",
+    "sourceLocation": {
+      "filePath": "src/plainExpoAppScaffold.ts",
+      "line": 17,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoRuntimeExpoProjectIdentity",
+      "ExpoRuntimePlainExpoAppScaffold"
+    ],
+    "signatures": [
+      {
+        "label": "(identity: ExpoRuntimeExpoProjectIdentity) => ExpoRuntimePlainExpoAppScaffold",
+        "parameters": [
+          {
+            "name": "identity",
+            "type": "ExpoRuntimeExpoProjectIdentity",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ExpoRuntimePlainExpoAppScaffold",
         "returnDescription": null
       }
     ],

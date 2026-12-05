@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.11.0
+
+### Minor Changes
+
+- 3dc1fe0: Add a public generated-app scaffold for minimal plain universal Expo applications.
+
 ## 7.10.4
 
 ### Patch Changes

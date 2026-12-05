@@ -1,0 +1,22 @@
+sequenceDiagram
+  participant participant_createConfigPluginSource as createConfigPluginSource
+  participant participant_createExpoConfigSource as createExpoConfigSource
+  participant participant_createPlainScreenSource as createPlainScreenSource
+  participant participant_createSourceStringArray as createSourceStringArray
+  participant participant_resolveExpoRuntimeExpoProjectSources as resolveExpoRuntimeExpoProjectSources
+  participant participant_resolveExpoRuntimePlainExpoAppScaffold as resolveExpoRuntimePlainExpoAppScaffold
+  participant participant_toSourceStringLiteral as toSourceStringLiteral
+  participant_resolveExpoRuntimePlainExpoAppScaffold->>participant_resolveExpoRuntimeExpoProjectSources: resolveExpoRuntimeExpoProjectSources()
+  participant_resolveExpoRuntimeExpoProjectSources-->>participant_resolveExpoRuntimePlainExpoAppScaffold: return
+  participant_resolveExpoRuntimePlainExpoAppScaffold->>participant_createExpoConfigSource: createExpoConfigSource()
+  participant_createExpoConfigSource->>participant_toSourceStringLiteral: toSourceStringLiteral()
+  participant_toSourceStringLiteral-->>participant_createExpoConfigSource: return
+  participant_createExpoConfigSource->>participant_createSourceStringArray: createSourceStringArray()
+  participant_createSourceStringArray-->>participant_createExpoConfigSource: return
+  participant_createExpoConfigSource->>participant_createConfigPluginSource: createConfigPluginSource()
+  participant_createConfigPluginSource-->>participant_createExpoConfigSource: return
+  participant_createExpoConfigSource->>participant_toSourceStringLiteral: toSourceStringLiteral()
+  participant_toSourceStringLiteral-->>participant_createExpoConfigSource: return
+  participant_createExpoConfigSource-->>participant_resolveExpoRuntimePlainExpoAppScaffold: return
+  participant_resolveExpoRuntimePlainExpoAppScaffold->>participant_createPlainScreenSource: createPlainScreenSource()
+  participant_createPlainScreenSource-->>participant_resolveExpoRuntimePlainExpoAppScaffold: return

@@ -86,6 +86,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAuthProvider_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
@@ -95,6 +96,9 @@ graph TD
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAuthProvider_ts
+  module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedExpoProjectSources_ts
+  module_src_generatedExpoProjectSources_ts --> module_src_platform_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts["src/generatedRuntimeAuthenticatedHostSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --> module_src_generatedAuthProvider_ts
@@ -147,6 +151,9 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_oauthBrowserTransport_ts
   module_src_permissionRuntime_ts["src/permissionRuntime.ts"]
   package__ankhorage_expo_runtime -.-> module_src_permissionRuntime_ts
+  module_src_plainExpoAppScaffold_ts["src/plainExpoAppScaffold.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_plainExpoAppScaffold_ts
+  module_src_plainExpoAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_planning_ts["src/planning.ts"]
   package__ankhorage_expo_runtime -.-> module_src_planning_ts
   module_src_platform_ts["src/platform.ts"]
