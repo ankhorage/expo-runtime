@@ -297,7 +297,7 @@
   },
   "devDependencies": {
     "@ankhorage/runtime": "^5.7.7",
-    "@ankhorage/devtools": "^2.12.23",
+    "@ankhorage/devtools": "^2.14.5",
     "@ankhorage/paradox": "^0.2.28",
     "@ankhorage/permissions": "^0.2.64",
     "@ankhorage/zora": "^28.6.3",
