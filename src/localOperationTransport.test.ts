@@ -17,7 +17,10 @@ const APIS: ApiDefinitionRegistry = {
             method: 'POST',
             path: '/projects',
             protocol: 'http',
-            request: { parameters: [{ location: 'body', name: 'name' }] },
+            request: {
+              parameters: [{ location: 'body', name: 'name' }],
+              schema: { type: 'object' },
+            },
           },
           openProject: {
             id: 'openProject',
@@ -111,6 +114,10 @@ test('serializes declared local operation body parameters', async () => {
       return Promise.resolve(Response.json({ ok: true }));
     },
     host: 'http://127.0.0.1:3333',
+    readNativeBytes: (uri) =>
+      Promise.resolve(
+        uri === 'file:///cache/avatar.png' ? new Uint8Array([137, 80, 78, 71]) : null,
+      ),
   });
 
   await transport({

@@ -11,11 +11,14 @@ import type {
   RuntimeCapabilityExecutionResult,
 } from '@ankhorage/runtime';
 
+import { readAuthenticatedMediaResponseAsync, serializeUploadAssetInputAsync } from './uploadAsset';
+
 export interface CreateLocalRuntimeOperationTransportOptions {
   readonly apis: ApiDefinitionRegistry;
   readonly bearerToken?: string | undefined;
   readonly host: string | undefined;
   readonly fetch?: typeof fetch;
+  readonly readNativeBytes?: ((uri: string) => Promise<Uint8Array | null>) | undefined;
 }
 
 interface LocalRuntimeOperationRequest {
@@ -47,7 +50,7 @@ export function createLocalRuntimeOperationTransport(
   options: CreateLocalRuntimeOperationTransportOptions,
 ): RuntimeApiOperationTransport {
   return async (input) => {
-    const request = resolveLocalRuntimeOperationRequest(options, input);
+    const request = await resolveLocalRuntimeOperationRequestAsync(options, input);
     if (request === undefined) return unavailableLocalOperation();
 
     try {
@@ -67,22 +70,38 @@ export function createLocalRuntimeOperationTransport(
 }
 
 /*** Resolve a request only when the manifest identity, local host, and operation contract are all valid. */
-function resolveLocalRuntimeOperationRequest(
+async function resolveLocalRuntimeOperationRequestAsync(
   options: CreateLocalRuntimeOperationTransportOptions,
   input: RuntimeApiOperationTransportInput,
-): LocalRuntimeOperationRequest | undefined {
+): Promise<LocalRuntimeOperationRequest | undefined> {
   const target = resolveLocalRuntimeOperationTarget(options, input);
   if (target === undefined) return undefined;
 
   const url = resolveLocalRuntimeOperationUrl(target, input.input);
   if (url === undefined) return undefined;
 
+  const serializedInput = hasLocalUploadAsset(input.input)
+    ? await serializeUploadAssetInputAsync(input.input, {
+        fetch: options.fetch,
+        readNativeBytes: options.readNativeBytes,
+      })
+    : input.input;
+  if (serializedInput === undefined) return undefined;
+
   return {
-    body: createOperationBody(target.operation.operation, input.input),
+    body: createOperationBody(target.operation.operation, serializedInput),
     bearerToken: target.bearerToken,
     method: target.operation.operation.method ?? 'GET',
     url,
   };
+}
+
+/*** Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup. */
+function hasLocalUploadAsset(value: unknown): boolean {
+  if (Array.isArray(value)) return value.some(hasLocalUploadAsset);
+  if (typeof value !== 'object' || value === null) return false;
+  if ('kind' in value && value.kind === 'local') return true;
+  return Object.values(value).some(hasLocalUploadAsset);
 }
 
 /*** Resolve the final loopback URL only when declared paths and query values preserve the trusted origin. */
@@ -240,7 +259,8 @@ function createOperationBody(
     const value = resolveParameterValue(parameter, input);
     return value === undefined ? [] : [[parameter.name, value] as const];
   });
-  return entries.length === 0 ? undefined : JSON.stringify(Object.fromEntries(entries));
+  if (entries.length > 0) return JSON.stringify(Object.fromEntries(entries));
+  return operation.request?.schema === undefined ? undefined : JSON.stringify(input);
 }
 
 /*** Serialize each declared query parameter as one or more standard URL query values. */
@@ -291,7 +311,7 @@ async function resolveLocalOperationResultAsync(
   response: Response,
 ): Promise<RuntimeCapabilityExecutionResult> {
   if (response.status === 204) return { data: null, diagnostics: [], ok: true };
-  const data = await response.json().then((value: unknown) => value);
+  const data = await readAuthenticatedMediaResponseAsync(response);
   return isSerializableValue(data)
     ? { data, diagnostics: [], ok: true }
     : unavailableLocalOperation();

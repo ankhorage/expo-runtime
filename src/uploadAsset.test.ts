@@ -7,6 +7,7 @@ test('serializes bounded native local upload bytes for the existing authenticate
     {
       asset: {
         contentType: 'image/png',
+        fileName: 'avatar.png',
         kind: 'local',
         uri: 'file:///cache/avatar.png',
       },
@@ -17,7 +18,21 @@ test('serializes bounded native local upload bytes for the existing authenticate
     },
   );
 
-  expect(input).toEqual({ asset: { base64: 'AAEC', contentType: 'image/png' } });
+  expect(input).toEqual({
+    asset: { base64: 'AAEC', contentType: 'image/png', name: 'avatar.png' },
+  });
+});
+
+test('rejects actual local bytes above the upload ceiling before base64 encoding', async () => {
+  const input = await serializeUploadAssetInputAsync(
+    { kind: 'local', sizeBytes: 1, uri: 'file:///cache/avatar.png' },
+    {
+      maximumByteLength: 2,
+      readNativeBytes: () => Promise.resolve(new Uint8Array([0, 1, 2])),
+    },
+  );
+
+  expect(input).toBeUndefined();
 });
 
 test('reads browser object URLs as Blobs without retaining their URI in serialized input', async () => {
