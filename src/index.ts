@@ -67,11 +67,17 @@ export {
   resolveExpoRuntimeGeneratedAppSources,
   type ResolveExpoRuntimeGeneratedAppSourcesOptions,
 } from './generatedAppSources';
+export { type ExpoRuntimeExpoProjectIdentity } from './generatedExpoProjectSources';
 export { getExpoBarcodeScannerViewSource } from './generatedSources';
 export {
   type ExpoRuntimeLayoutIntegrationPlan,
   resolveExpoRuntimeLayoutIntegration,
 } from './layoutIntegrationPlanning';
+export {
+  type ExpoRuntimePlainExpoAppScaffold,
+  type ExpoRuntimePlainExpoAppScaffoldFile,
+  resolveExpoRuntimePlainExpoAppScaffold,
+} from './plainExpoAppScaffold';
 export type {
   ExpoRuntimeAdapterId,
   ExpoRuntimePlan,
