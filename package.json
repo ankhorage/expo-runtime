@@ -298,7 +298,7 @@
   "devDependencies": {
     "@ankhorage/runtime": "^5.7.7",
     "@ankhorage/devtools": "^2.14.11",
-    "@ankhorage/paradox": "^0.2.28",
+    "@ankhorage/paradox": "^0.7.0",
     "@ankhorage/permissions": "^0.2.64",
     "@ankhorage/zora": "^28.6.3",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
