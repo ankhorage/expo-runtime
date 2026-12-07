@@ -116,7 +116,8 @@
       <aside class="sidebar">
         <p class="muted">Generated with Paradox</p>
         <h1>EXPO-RUNTIME</h1>
-        <p>Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters</p>
+        <p>Provides declarative Expo runtime integration that maps application capabilities to permissions, packages, config plugins, providers, and adapters.</p>
+        <p>Enable independently authored applications to realize declared capabilities in Expo environments without coupling portable application definitions to Expo implementation code.</p>
         <input id="search" class="search" type="search" placeholder="Search current view" />
         <nav aria-label="Documentation sections">
           <ul class="nav-list">
@@ -391,12 +392,10 @@
         <li><code>src/index.ts</code></li><li><code>src/platform.ts</code></li>
       </ul>
     </section>
-    <section class="panel" data-search="usage ankh expo-runtime --help Basic Usage Derive the Expo packages, providers, config plugins, and runtime adapters required by an app&#10;directly from its declared screen requirements. The planner keeps Expo-specific implementation&#10;details out of the manifest while preserving one deterministic owner-derived runtime plan.&#10;&#10;This example requests barcode scanning on one screen. Expo Runtime automatically includes the&#10;implied camera permission, Expo Camera dependency, permissions provider, and barcode adapter. examples/basic-usage/index.ts">
+
+    <section class="panel" data-search="usage  Basic Usage Derive the Expo packages, providers, config plugins, and runtime adapters required by an app&#10;directly from its declared screen requirements. The planner keeps Expo-specific implementation&#10;details out of the manifest while preserving one deterministic owner-derived runtime plan.&#10;&#10;This example requests barcode scanning on one screen. Expo Runtime automatically includes the&#10;implied camera permission, Expo Camera dependency, permissions provider, and barcode adapter. examples/basic-usage/index.ts">
     <h2>Usage</h2>
-    <article class="item">
-      <h3>CLI</h3>
-      <pre>ankh expo-runtime --help</pre>
-    </article>
+    
     <article class="item" data-search="Basic Usage Derive the Expo packages, providers, config plugins, and runtime adapters required by an app&#10;directly from its declared screen requirements. The planner keeps Expo-specific implementation&#10;details out of the manifest while preserving one deterministic owner-derived runtime plan.&#10;&#10;This example requests barcode scanning on one screen. Expo Runtime automatically includes the&#10;implied camera permission, Expo Camera dependency, permissions provider, and barcode adapter. examples/basic-usage/index.ts">
     <h3>Basic Usage</h3>
     <p class="muted"><code>examples/basic-usage/index.ts</code></p>
@@ -4163,6 +4162,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     </details>
   </article>
     </section>
+          <section class="panel" data-search="donation sponsor support">
+            <h2>Donation</h2>
+            <p>If this project is useful to you, you can support its continued development.</p>
+            <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
+          </section>
         </section>
         <section id="view-src-barcodescanruntime-ts" class="view" data-view="src/barcodeScanRuntime.ts" hidden>
     <section class="panel">
@@ -4171,8 +4175,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>mapPermissionStatusToCameraPermissionStatus</h3>
     <p class="muted"><code>src/barcodeScanRuntime.ts:22:1</code></p>
     <p>Maps the Permissions owner status to ZORA&#39;s documented camera UI status.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-bundledmediaregistrysource-ts" class="view" data-view="src/bundledMediaRegistrySource.ts" hidden>
     <section class="panel">
@@ -4181,18 +4184,15 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>getExpoBundledMediaRegistrySource</h3>
     <p class="muted"><code>src/bundledMediaRegistrySource.ts:6:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="toExpoBundledMediaRegistrySourceLiteral src/bundledMediaRegistrySource.ts ">
+</article><article class="item" data-search="toExpoBundledMediaRegistrySourceLiteral src/bundledMediaRegistrySource.ts ">
     <h3>toExpoBundledMediaRegistrySourceLiteral</h3>
     <p class="muted"><code>src/bundledMediaRegistrySource.ts:28:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="normalizeEntries src/bundledMediaRegistrySource.ts ">
+</article><article class="item" data-search="normalizeEntries src/bundledMediaRegistrySource.ts ">
     <h3>normalizeEntries</h3>
     <p class="muted"><code>src/bundledMediaRegistrySource.ts:33:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-bundledmediaresolver-ts" class="view" data-view="src/bundledMediaResolver.ts" hidden>
     <section class="panel">
@@ -4201,13 +4201,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createExpoBundledMediaResolver</h3>
     <p class="muted"><code>src/bundledMediaResolver.ts:16:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolveExpoBundledMediaAsset src/bundledMediaResolver.ts ">
+</article><article class="item" data-search="resolveExpoBundledMediaAsset src/bundledMediaResolver.ts ">
     <h3>resolveExpoBundledMediaAsset</h3>
     <p class="muted"><code>src/bundledMediaResolver.ts:22:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-collectexporuntimemanifestrequirements-ts" class="view" data-view="src/collectExpoRuntimeManifestRequirements.ts" hidden>
     <section class="panel">
@@ -4216,13 +4214,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>collectExpoRuntimeManifestRequirements</h3>
     <p class="muted"><code>src/collectExpoRuntimeManifestRequirements.ts:21:1</code></p>
     <p>Collect canonical screen requirement-set membership into the deterministic planning maps.</p>
-    
-  </article><article class="item" data-search="hasRequirement src/collectExpoRuntimeManifestRequirements.ts Return whether a canonical serializable requirement set contains one enabled name.">
+</article><article class="item" data-search="hasRequirement src/collectExpoRuntimeManifestRequirements.ts Return whether a canonical serializable requirement set contains one enabled name.">
     <h3>hasRequirement</h3>
     <p class="muted"><code>src/collectExpoRuntimeManifestRequirements.ts:50:1</code></p>
     <p>Return whether a canonical serializable requirement set contains one enabled name.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-componentregistry-ts" class="view" data-view="src/componentRegistry.ts" hidden>
     <section class="panel">
@@ -4231,8 +4227,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createComponentRegistry</h3>
     <p class="muted"><code>src/componentRegistry.ts:5:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-createbrowserclipboardwriter-ts" class="view" data-view="src/createBrowserClipboardWriter.ts" hidden>
     <section class="panel">
@@ -4241,13 +4236,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createBrowserClipboardWriter</h3>
     <p class="muted"><code>src/createBrowserClipboardWriter.ts:4:1</code></p>
     <p>Creates a standard-browser clipboard writer with explicit unavailable and denied outcomes.</p>
-    
-  </article><article class="item" data-search="isClipboardNavigator src/createBrowserClipboardWriter.ts ">
+</article><article class="item" data-search="isClipboardNavigator src/createBrowserClipboardWriter.ts ">
     <h3>isClipboardNavigator</h3>
     <p class="muted"><code>src/createBrowserClipboardWriter.ts:21:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-createexporuntimeregistry-tsx" class="view" data-view="src/createExpoRuntimeRegistry.tsx" hidden>
     <section class="panel">
@@ -4256,13 +4249,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createExpoRuntimeRegistry</h3>
     <p class="muted"><code>src/createExpoRuntimeRegistry.tsx:11:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="ExpoBarcodeScannerView src/createExpoRuntimeRegistry.tsx ">
+</article><article class="item" data-search="ExpoBarcodeScannerView src/createExpoRuntimeRegistry.tsx ">
     <h3>ExpoBarcodeScannerView</h3>
     <p class="muted"><code>src/createExpoRuntimeRegistry.tsx:15:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-expobarcodescanneradapter-tsx" class="view" data-view="src/ExpoBarcodeScannerAdapter.tsx" hidden>
     <section class="panel">
@@ -4271,8 +4262,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoBarcodeScannerAdapter</h3>
     <p class="muted"><code>src/ExpoBarcodeScannerAdapter.tsx:19:1</code></p>
     <p>Renders the ZORA scanner surface with Expo Camera and its native scan callback.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-expoclipboardwriterprovider-tsx" class="view" data-view="src/ExpoClipboardWriterProvider.tsx" hidden>
     <section class="panel">
@@ -4281,8 +4271,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoClipboardWriterProvider</h3>
     <p class="muted"><code>src/ExpoClipboardWriterProvider.tsx:17:1</code></p>
     <p>Installs Expo Clipboard as the native host writer for Runtime consumers.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-expoclipboardwriterprovider-web-tsx" class="view" data-view="src/ExpoClipboardWriterProvider.web.tsx" hidden>
     <section class="panel">
@@ -4291,8 +4280,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoClipboardWriterProvider</h3>
     <p class="muted"><code>src/ExpoClipboardWriterProvider.web.tsx:11:1</code></p>
     <p>Installs the standard browser Clipboard API as the web host writer for Runtime consumers.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-exporuntimeplanningmetadata-ts" class="view" data-view="src/expoRuntimePlanningMetadata.ts" hidden>
     <section class="panel">
@@ -4301,28 +4289,23 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>findCapabilityMetadata</h3>
     <p class="muted"><code>src/expoRuntimePlanningMetadata.ts:159:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="findConfigHintMetadata src/expoRuntimePlanningMetadata.ts ">
+</article><article class="item" data-search="findConfigHintMetadata src/expoRuntimePlanningMetadata.ts ">
     <h3>findConfigHintMetadata</h3>
     <p class="muted"><code>src/expoRuntimePlanningMetadata.ts:166:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="unknownPermissionDiagnostic src/expoRuntimePlanningMetadata.ts ">
+</article><article class="item" data-search="unknownPermissionDiagnostic src/expoRuntimePlanningMetadata.ts ">
     <h3>unknownPermissionDiagnostic</h3>
     <p class="muted"><code>src/expoRuntimePlanningMetadata.ts:170:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="unsupportedPermissionDiagnostic src/expoRuntimePlanningMetadata.ts ">
+</article><article class="item" data-search="unsupportedPermissionDiagnostic src/expoRuntimePlanningMetadata.ts ">
     <h3>unsupportedPermissionDiagnostic</h3>
     <p class="muted"><code>src/expoRuntimePlanningMetadata.ts:179:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="unknownCapabilityDiagnostic src/expoRuntimePlanningMetadata.ts ">
+</article><article class="item" data-search="unknownCapabilityDiagnostic src/expoRuntimePlanningMetadata.ts ">
     <h3>unknownCapabilityDiagnostic</h3>
     <p class="muted"><code>src/expoRuntimePlanningMetadata.ts:192:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-exporuntimeproviders-tsx" class="view" data-view="src/ExpoRuntimeProviders.tsx" hidden>
     <section class="panel">
@@ -4331,8 +4314,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoRuntimeProviders</h3>
     <p class="muted"><code>src/ExpoRuntimeProviders.tsx:13:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-expozoraiconfontprovider-tsx" class="view" data-view="src/ExpoZoraIconFontProvider.tsx" hidden>
     <section class="panel">
@@ -4341,8 +4323,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoZoraIconFontProvider</h3>
     <p class="muted"><code>src/ExpoZoraIconFontProvider.tsx:7:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-expozoraiconfontprovider-web-tsx" class="view" data-view="src/ExpoZoraIconFontProvider.web.tsx" hidden>
     <section class="panel">
@@ -4351,8 +4332,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoZoraIconFontProvider</h3>
     <p class="muted"><code>src/ExpoZoraIconFontProvider.web.tsx:29:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-capabilities-createexporuntimeeventcapabilityresolver-ts" class="view" data-view="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts" hidden>
     <section class="panel">
@@ -4361,8 +4341,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createExpoRuntimeEventCapabilityResolver</h3>
     <p class="muted"><code>src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts:6:1</code></p>
     <p>Bind the Runtime event resolver to the supplied ZORA component metadata.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-capabilities-executeexporuntimecapabilityasync-ts" class="view" data-view="src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts" hidden>
     <section class="panel">
@@ -4371,38 +4350,31 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>executeExpoRuntimeCapabilityAsync</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:13:1</code></p>
     <p>Execute an Expo-owned capability or delegate another canonical capability to its runtime handler.</p>
-    
-  </article><article class="item" data-search="executeForeignCapabilityHandlerAsync src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Execute a foreign capability handler and translate its failure into the bridge result contract.">
+</article><article class="item" data-search="executeForeignCapabilityHandlerAsync src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Execute a foreign capability handler and translate its failure into the bridge result contract.">
     <h3>executeForeignCapabilityHandlerAsync</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:39:1</code></p>
     <p>Execute a foreign capability handler and translate its failure into the bridge result contract.</p>
-    
-  </article><article class="item" data-search="findCapabilityHandler src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Find the configured executor for one canonical capability without dynamic record access.">
+</article><article class="item" data-search="findCapabilityHandler src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Find the configured executor for one canonical capability without dynamic record access.">
     <h3>findCapabilityHandler</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:56:1</code></p>
     <p>Find the configured executor for one canonical capability without dynamic record access.</p>
-    
-  </article><article class="item" data-search="executeExpoAlert src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Display a valid Expo-owned alert invocation without exposing alert as a generic action.">
+</article><article class="item" data-search="executeExpoAlert src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Display a valid Expo-owned alert invocation without exposing alert as a generic action.">
     <h3>executeExpoAlert</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:64:1</code></p>
     <p>Display a valid Expo-owned alert invocation without exposing alert as a generic action.</p>
-    
-  </article><article class="item" data-search="isExpoAlertInput src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Validate the serializable input accepted by the Expo alert capability.">
+</article><article class="item" data-search="isExpoAlertInput src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Validate the serializable input accepted by the Expo alert capability.">
     <h3>isExpoAlertInput</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:85:1</code></p>
     <p>Validate the serializable input accepted by the Expo alert capability.</p>
-    
-  </article><article class="item" data-search="rejectCapabilityExecution src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Report a rejected capability invocation with a diagnostic that a runtime owner can surface.">
+</article><article class="item" data-search="rejectCapabilityExecution src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Report a rejected capability invocation with a diagnostic that a runtime owner can surface.">
     <h3>rejectCapabilityExecution</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:99:1</code></p>
     <p>Report a rejected capability invocation with a diagnostic that a runtime owner can surface.</p>
-    
-  </article><article class="item" data-search="getFailureMessage src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Convert any foreign handler failure into a diagnostic-safe message.">
+</article><article class="item" data-search="getFailureMessage src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts Convert any foreign handler failure into a diagnostic-safe message.">
     <h3>getFailureMessage</h3>
     <p class="muted"><code>src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts:106:1</code></p>
     <p>Convert any foreign handler failure into a diagnostic-safe message.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-collectexporuntimeroutes-ts" class="view" data-view="src/features/navigation/collectExpoRuntimeRoutes.ts" hidden>
     <section class="panel">
@@ -4411,8 +4383,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>collectExpoRuntimeRoutes</h3>
     <p class="muted"><code>src/features/navigation/collectExpoRuntimeRoutes.ts:6:1</code></p>
     <p>Flatten every declared route that has a canonical public path, preserving manifest order.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-createexporuntimenavigationexecutor-ts" class="view" data-view="src/features/navigation/createExpoRuntimeNavigationExecutor.ts" hidden>
     <section class="panel">
@@ -4421,23 +4392,19 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createExpoRuntimeNavigationExecutor</h3>
     <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:20:1</code></p>
     <p>Execute `navigator.navigate` once on the host&#39;s existing router and delegate every other capability unchanged.</p>
-    
-  </article><article class="item" data-search="navigate src/features/navigation/createExpoRuntimeNavigationExecutor.ts Resolve one declared route and invoke the router exactly once.">
+</article><article class="item" data-search="navigate src/features/navigation/createExpoRuntimeNavigationExecutor.ts Resolve one declared route and invoke the router exactly once.">
     <h3>navigate</h3>
     <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:30:1</code></p>
     <p>Resolve one declared route and invoke the router exactly once.</p>
-    
-  </article><article class="item" data-search="readNavigateInput src/features/navigation/createExpoRuntimeNavigationExecutor.ts Accept only a route string and primitive params that Expo Router can serialize.">
+</article><article class="item" data-search="readNavigateInput src/features/navigation/createExpoRuntimeNavigationExecutor.ts Accept only a route string and primitive params that Expo Router can serialize.">
     <h3>readNavigateInput</h3>
     <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:60:1</code></p>
     <p>Accept only a route string and primitive params that Expo Router can serialize.</p>
-    
-  </article><article class="item" data-search="failure src/features/navigation/createExpoRuntimeNavigationExecutor.ts Build a failed capability result with one structured diagnostic.">
+</article><article class="item" data-search="failure src/features/navigation/createExpoRuntimeNavigationExecutor.ts Build a failed capability result with one structured diagnostic.">
     <h3>failure</h3>
     <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:77:1</code></p>
     <p>Build a failed capability result with one structured diagnostic.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-createexporuntimerouteradapter-ts" class="view" data-view="src/features/navigation/createExpoRuntimeRouterAdapter.ts" hidden>
     <section class="panel">
@@ -4446,8 +4413,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createExpoRuntimeRouterAdapter</h3>
     <p class="muted"><code>src/features/navigation/createExpoRuntimeRouterAdapter.ts:4:1</code></p>
     <p>Adapt the host&#39;s typed imperative router to Runtime&#39;s validated dynamic navigation boundary.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-getexpoauthoringroutefiles-ts" class="view" data-view="src/features/navigation/getExpoAuthoringRouteFiles.ts" hidden>
     <section class="panel">
@@ -4456,58 +4422,47 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>getExpoAuthoringRouteFiles</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:13:1</code></p>
     <p>Translate available portable Authoring screens into deterministic, host-composed Expo Router files.</p>
-    
-  </article><article class="item" data-search="isAvailableAuthoringRoute src/features/navigation/getExpoAuthoringRouteFiles.ts Limit delivery to routes whose owner has published a concrete screen module.">
+</article><article class="item" data-search="isAvailableAuthoringRoute src/features/navigation/getExpoAuthoringRouteFiles.ts Limit delivery to routes whose owner has published a concrete screen module.">
     <h3>isAvailableAuthoringRoute</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:23:1</code></p>
     <p>Limit delivery to routes whose owner has published a concrete screen module.</p>
-    
-  </article><article class="item" data-search="requireHostPort src/features/navigation/getExpoAuthoringRouteFiles.ts Refuse to synthesize a route when its host has not explicitly accepted its composition boundary.">
+</article><article class="item" data-search="requireHostPort src/features/navigation/getExpoAuthoringRouteFiles.ts Refuse to synthesize a route when its host has not explicitly accepted its composition boundary.">
     <h3>requireHostPort</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:30:1</code></p>
     <p>Refuse to synthesize a route when its host has not explicitly accepted its composition boundary.</p>
-    
-  </article><article class="item" data-search="createExpoAuthoringRouteFile src/features/navigation/getExpoAuthoringRouteFiles.ts Render one Expo Router file from one published portable screen and one declared host props factory.">
+</article><article class="item" data-search="createExpoAuthoringRouteFile src/features/navigation/getExpoAuthoringRouteFiles.ts Render one Expo Router file from one published portable screen and one declared host props factory.">
     <h3>createExpoAuthoringRouteFile</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:42:1</code></p>
     <p>Render one Expo Router file from one published portable screen and one declared host props factory.</p>
-    
-  </article><article class="item" data-search="assertSafeSourceIdentifiers src/features/navigation/getExpoAuthoringRouteFiles.ts Refuse values that would turn a published route or host port into arbitrary generated source.">
+</article><article class="item" data-search="assertSafeSourceIdentifiers src/features/navigation/getExpoAuthoringRouteFiles.ts Refuse values that would turn a published route or host port into arbitrary generated source.">
     <h3>assertSafeSourceIdentifiers</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:65:1</code></p>
     <p>Refuse values that would turn a published route or host port into arbitrary generated source.</p>
-    
-  </article><article class="item" data-search="getExpoRouterRelativePath src/features/navigation/getExpoAuthoringRouteFiles.ts Convert a published pathname template to a confined Expo Router-relative TSX path.">
+</article><article class="item" data-search="getExpoRouterRelativePath src/features/navigation/getExpoAuthoringRouteFiles.ts Convert a published pathname template to a confined Expo Router-relative TSX path.">
     <h3>getExpoRouterRelativePath</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:78:1</code></p>
     <p>Convert a published pathname template to a confined Expo Router-relative TSX path.</p>
-    
-  </article><article class="item" data-search="getExpoRouterSegment src/features/navigation/getExpoAuthoringRouteFiles.ts Validate one path segment before translating a declared parameter to Expo Router syntax.">
+</article><article class="item" data-search="getExpoRouterSegment src/features/navigation/getExpoAuthoringRouteFiles.ts Validate one path segment before translating a declared parameter to Expo Router syntax.">
     <h3>getExpoRouterSegment</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:89:1</code></p>
     <p>Validate one path segment before translating a declared parameter to Expo Router syntax.</p>
-    
-  </article><article class="item" data-search="isSafeRouteIdentifier src/features/navigation/getExpoAuthoringRouteFiles.ts Accept only non-empty route identifiers that cannot escape the generated app directory.">
+</article><article class="item" data-search="isSafeRouteIdentifier src/features/navigation/getExpoAuthoringRouteFiles.ts Accept only non-empty route identifiers that cannot escape the generated app directory.">
     <h3>isSafeRouteIdentifier</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:104:1</code></p>
     <p>Accept only non-empty route identifiers that cannot escape the generated app directory.</p>
-    
-  </article><article class="item" data-search="isSafeRouteParameterName src/features/navigation/getExpoAuthoringRouteFiles.ts Accept the published camel-case parameter names while retaining single-segment route safety.">
+</article><article class="item" data-search="isSafeRouteParameterName src/features/navigation/getExpoAuthoringRouteFiles.ts Accept the published camel-case parameter names while retaining single-segment route safety.">
     <h3>isSafeRouteParameterName</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:109:1</code></p>
     <p>Accept the published camel-case parameter names while retaining single-segment route safety.</p>
-    
-  </article><article class="item" data-search="isSafeJavaScriptIdentifier src/features/navigation/getExpoAuthoringRouteFiles.ts Accept a JavaScript identifier only when it can be inserted into generated import and JSX syntax.">
+</article><article class="item" data-search="isSafeJavaScriptIdentifier src/features/navigation/getExpoAuthoringRouteFiles.ts Accept a JavaScript identifier only when it can be inserted into generated import and JSX syntax.">
     <h3>isSafeJavaScriptIdentifier</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:114:1</code></p>
     <p>Accept a JavaScript identifier only when it can be inserted into generated import and JSX syntax.</p>
-    
-  </article><article class="item" data-search="getRouteComponentName src/features/navigation/getExpoAuthoringRouteFiles.ts Derive a stable default-export component name from the generated route filename.">
+</article><article class="item" data-search="getRouteComponentName src/features/navigation/getExpoAuthoringRouteFiles.ts Derive a stable default-export component name from the generated route filename.">
     <h3>getRouteComponentName</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRouteFiles.ts:119:1</code></p>
     <p>Derive a stable default-export component name from the generated route filename.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-getexpoauthoringrouteplanning-ts" class="view" data-view="src/features/navigation/getExpoAuthoringRoutePlanning.ts" hidden>
     <section class="panel">
@@ -4516,13 +4471,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>getExpoAuthoringRoutePlanning</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRoutePlanning.ts:12:1</code></p>
     <p>Describe Authoring routes without generating an Expo Router module before host composition exists.</p>
-    
-  </article><article class="item" data-search="createExpoAuthoringRoutePlanning src/features/navigation/getExpoAuthoringRoutePlanning.ts Preserve Authoring owner boundaries in Expo planning rather than treating portable screens as routes.">
+</article><article class="item" data-search="createExpoAuthoringRoutePlanning src/features/navigation/getExpoAuthoringRoutePlanning.ts Preserve Authoring owner boundaries in Expo planning rather than treating portable screens as routes.">
     <h3>createExpoAuthoringRoutePlanning</h3>
     <p class="muted"><code>src/features/navigation/getExpoAuthoringRoutePlanning.ts:17:1</code></p>
     <p>Preserve Authoring owner boundaries in Expo planning rather than treating portable screens as routes.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-resolveexporuntimeroutecontext-ts" class="view" data-view="src/features/navigation/resolveExpoRuntimeRouteContext.ts" hidden>
     <section class="panel">
@@ -4531,23 +4484,19 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoRuntimeRouteContext</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:11:1</code></p>
     <p>Project the observed Expo Router location onto the manifest&#39;s stable route identity and safe parameters.</p>
-    
-  </article><article class="item" data-search="toSegments src/features/navigation/resolveExpoRuntimeRouteContext.ts Split a public path into non-empty segments.">
+</article><article class="item" data-search="toSegments src/features/navigation/resolveExpoRuntimeRouteContext.ts Split a public path into non-empty segments.">
     <h3>toSegments</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:32:1</code></p>
     <p>Split a public path into non-empty segments.</p>
-    
-  </article><article class="item" data-search="scoreRouteMatch src/features/navigation/resolveExpoRuntimeRouteContext.ts Return -1 for no match, otherwise the number of static segments so specific routes win.">
+</article><article class="item" data-search="scoreRouteMatch src/features/navigation/resolveExpoRuntimeRouteContext.ts Return -1 for no match, otherwise the number of static segments so specific routes win.">
     <h3>scoreRouteMatch</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:37:1</code></p>
     <p>Return -1 for no match, otherwise the number of static segments so specific routes win.</p>
-    
-  </article><article class="item" data-search="parseExpoRuntimeRouteParams src/features/navigation/resolveExpoRuntimeRouteContext.ts Restore the router parameters serialized as a stable memoization key by the generated shell.">
+</article><article class="item" data-search="parseExpoRuntimeRouteParams src/features/navigation/resolveExpoRuntimeRouteContext.ts Restore the router parameters serialized as a stable memoization key by the generated shell.">
     <h3>parseExpoRuntimeRouteParams</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRouteContext.ts:52:1</code></p>
     <p>Restore the router parameters serialized as a stable memoization key by the generated shell.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-features-navigation-resolveexporuntimeroutepath-ts" class="view" data-view="src/features/navigation/resolveExpoRuntimeRoutePath.ts" hidden>
     <section class="panel">
@@ -4556,13 +4505,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoRuntimeRoutePath</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRoutePath.ts:4:1</code></p>
     <p>Resolve Expo Router path parameters before passing the remaining values to the router.</p>
-    
-  </article><article class="item" data-search="resolveRouteParameter src/features/navigation/resolveExpoRuntimeRoutePath.ts Replace one dynamic route placeholder and retain values that belong in the navigation query.">
+</article><article class="item" data-search="resolveRouteParameter src/features/navigation/resolveExpoRuntimeRoutePath.ts Replace one dynamic route placeholder and retain values that belong in the navigation query.">
     <h3>resolveRouteParameter</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoRuntimeRoutePath.ts:17:1</code></p>
     <p>Replace one dynamic route placeholder and retain values that belong in the navigation query.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedappoutput-ts" class="view" data-view="src/generatedAppOutput.ts" hidden>
     <section class="panel">
@@ -4571,23 +4518,19 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoRuntimeDependencyMap</h3>
     <p class="muted"><code>src/generatedAppOutput.ts:23:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolveExpoRuntimeConfigPluginOutput src/generatedAppOutput.ts ">
+</article><article class="item" data-search="resolveExpoRuntimeConfigPluginOutput src/generatedAppOutput.ts ">
     <h3>resolveExpoRuntimeConfigPluginOutput</h3>
     <p class="muted"><code>src/generatedAppOutput.ts:31:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolveExpoRuntimeNativeOutput src/generatedAppOutput.ts ">
+</article><article class="item" data-search="resolveExpoRuntimeNativeOutput src/generatedAppOutput.ts ">
     <h3>resolveExpoRuntimeNativeOutput</h3>
     <p class="muted"><code>src/generatedAppOutput.ts:39:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolveExpoRuntimeGeneratedAppOutput src/generatedAppOutput.ts ">
+</article><article class="item" data-search="resolveExpoRuntimeGeneratedAppOutput src/generatedAppOutput.ts ">
     <h3>resolveExpoRuntimeGeneratedAppOutput</h3>
     <p class="muted"><code>src/generatedAppOutput.ts:48:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedappscaffold-ts" class="view" data-view="src/generatedAppScaffold.ts" hidden>
     <section class="panel">
@@ -4596,48 +4539,39 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoRuntimeGeneratedAppScaffold</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:35:1</code></p>
     <p>Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.</p>
-    
-  </article><article class="item" data-search="createGeneratedAppScaffoldFiles src/generatedAppScaffold.ts Assemble the deterministic manifest-owned file inventory after planning and Auth selection.">
+</article><article class="item" data-search="createGeneratedAppScaffoldFiles src/generatedAppScaffold.ts Assemble the deterministic manifest-owned file inventory after planning and Auth selection.">
     <h3>createGeneratedAppScaffoldFiles</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:49:1</code></p>
     <p>Assemble the deterministic manifest-owned file inventory after planning and Auth selection.</p>
-    
-  </article><article class="item" data-search="createExpoConfigSource src/generatedAppScaffold.ts Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.">
+</article><article class="item" data-search="createExpoConfigSource src/generatedAppScaffold.ts Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.">
     <h3>createExpoConfigSource</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:93:1</code></p>
     <p>Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.</p>
-    
-  </article><article class="item" data-search="toSourceStringLiteral src/generatedAppScaffold.ts Render a generated TypeScript string without relying on consumer-local formatting.">
+</article><article class="item" data-search="toSourceStringLiteral src/generatedAppScaffold.ts Render a generated TypeScript string without relying on consumer-local formatting.">
     <h3>toSourceStringLiteral</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:111:1</code></p>
     <p>Render a generated TypeScript string without relying on consumer-local formatting.</p>
-    
-  </article><article class="item" data-search="createSourceStringArray src/generatedAppScaffold.ts Render the bounded string arrays used by Expo&#39;s generated configuration.">
+</article><article class="item" data-search="createSourceStringArray src/generatedAppScaffold.ts Render the bounded string arrays used by Expo&#39;s generated configuration.">
     <h3>createSourceStringArray</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:116:1</code></p>
     <p>Render the bounded string arrays used by Expo&#39;s generated configuration.</p>
-    
-  </article><article class="item" data-search="createConfigPluginSource src/generatedAppScaffold.ts Render Runtime&#39;s bounded Expo plugin declarations in canonical TypeScript source form.">
+</article><article class="item" data-search="createConfigPluginSource src/generatedAppScaffold.ts Render Runtime&#39;s bounded Expo plugin declarations in canonical TypeScript source form.">
     <h3>createConfigPluginSource</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:121:1</code></p>
     <p>Render Runtime&#39;s bounded Expo plugin declarations in canonical TypeScript source form.</p>
-    
-  </article><article class="item" data-search="createCompactConfigPluginSource src/generatedAppScaffold.ts Render one Expo plugin declaration when it fits on the generated property line.">
+</article><article class="item" data-search="createCompactConfigPluginSource src/generatedAppScaffold.ts Render one Expo plugin declaration when it fits on the generated property line.">
     <h3>createCompactConfigPluginSource</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:130:1</code></p>
     <p>Render one Expo plugin declaration when it fits on the generated property line.</p>
-    
-  </article><article class="item" data-search="createExpandedConfigPluginSource src/generatedAppScaffold.ts Render one Expo plugin declaration beneath a wrapped generated property line.">
+</article><article class="item" data-search="createExpandedConfigPluginSource src/generatedAppScaffold.ts Render one Expo plugin declaration beneath a wrapped generated property line.">
     <h3>createExpandedConfigPluginSource</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:146:1</code></p>
     <p>Render one Expo plugin declaration beneath a wrapped generated property line.</p>
-    
-  </article><article class="item" data-search="resolveAuthDependencies src/generatedAppScaffold.ts Select the released standalone Auth adapter packages composed into the generated client.">
+</article><article class="item" data-search="resolveAuthDependencies src/generatedAppScaffold.ts Select the released standalone Auth adapter packages composed into the generated client.">
     <h3>resolveAuthDependencies</h3>
     <p class="muted"><code>src/generatedAppScaffold.ts:162:1</code></p>
     <p>Select the released standalone Auth adapter packages composed into the generated client.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedappsources-ts" class="view" data-view="src/generatedAppSources.ts" hidden>
     <section class="panel">
@@ -4649,68 +4583,55 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 The caller owns manifest materialization and file writes. This boundary intentionally emits no Authoring
 routes: unresolved `/ankh` routes remain the responsibility of their published owner.</p>
-    
-  </article><article class="item" data-search="collectNavigatorScreenIds src/generatedAppSources.ts Collect every manifest screen identity that Navigator can render or reference as a native accessory.">
+</article><article class="item" data-search="collectNavigatorScreenIds src/generatedAppSources.ts Collect every manifest screen identity that Navigator can render or reference as a native accessory.">
     <h3>collectNavigatorScreenIds</h3>
     <p class="muted"><code>src/generatedAppSources.ts:94:1</code></p>
     <p>Collect every manifest screen identity that Navigator can render or reference as a native accessory.</p>
-    
-  </article><article class="item" data-search="collectNavigatorScreenIdSet src/generatedAppSources.ts Traverse one navigator subtree without treating unowned Authoring paths as Runtime screens.">
+</article><article class="item" data-search="collectNavigatorScreenIdSet src/generatedAppSources.ts Traverse one navigator subtree without treating unowned Authoring paths as Runtime screens.">
     <h3>collectNavigatorScreenIdSet</h3>
     <p class="muted"><code>src/generatedAppSources.ts:99:1</code></p>
     <p>Traverse one navigator subtree without treating unowned Authoring paths as Runtime screens.</p>
-    
-  </article><article class="item" data-search="collectDiagnostics src/generatedAppSources.ts Report invalid caller module bindings and every Navigator screen that the manifest does not define.">
+</article><article class="item" data-search="collectDiagnostics src/generatedAppSources.ts Report invalid caller module bindings and every Navigator screen that the manifest does not define.">
     <h3>collectDiagnostics</h3>
     <p class="muted"><code>src/generatedAppSources.ts:121:1</code></p>
     <p>Report invalid caller module bindings and every Navigator screen that the manifest does not define.</p>
-    
-  </article><article class="item" data-search="collectInvalidBundledMediaDiagnostics src/generatedAppSources.ts Refuse static imports that escape the application-owned image directory.">
+</article><article class="item" data-search="collectInvalidBundledMediaDiagnostics src/generatedAppSources.ts Refuse static imports that escape the application-owned image directory.">
     <h3>collectInvalidBundledMediaDiagnostics</h3>
     <p class="muted"><code>src/generatedAppSources.ts:164:1</code></p>
     <p>Refuse static imports that escape the application-owned image directory.</p>
-    
-  </article><article class="item" data-search="isBundledMediaPath src/generatedAppSources.ts Keep generated static asset imports inside the application-owned image directory.">
+</article><article class="item" data-search="isBundledMediaPath src/generatedAppSources.ts Keep generated static asset imports inside the application-owned image directory.">
     <h3>isBundledMediaPath</h3>
     <p class="muted"><code>src/generatedAppSources.ts:180:1</code></p>
     <p>Keep generated static asset imports inside the application-owned image directory.</p>
-    
-  </article><article class="item" data-search="collectBundledMediaEntries src/generatedAppSources.ts Map portable bundled manifest media onto static Expo module imports.">
+</article><article class="item" data-search="collectBundledMediaEntries src/generatedAppSources.ts Map portable bundled manifest media onto static Expo module imports.">
     <h3>collectBundledMediaEntries</h3>
     <p class="muted"><code>src/generatedAppSources.ts:185:1</code></p>
     <p>Map portable bundled manifest media onto static Expo module imports.</p>
-    
-  </article><article class="item" data-search="isStaticModuleSpecifier src/generatedAppSources.ts Keep generated static imports safe without imposing a filesystem layout on the caller.">
+</article><article class="item" data-search="isStaticModuleSpecifier src/generatedAppSources.ts Keep generated static imports safe without imposing a filesystem layout on the caller.">
     <h3>isStaticModuleSpecifier</h3>
     <p class="muted"><code>src/generatedAppSources.ts:194:1</code></p>
     <p>Keep generated static imports safe without imposing a filesystem layout on the caller.</p>
-    
-  </article><article class="item" data-search="createNavigatorBindings src/generatedAppSources.ts Map each actual Navigator screen identity onto a stable named export in the generated Runtime module.">
+</article><article class="item" data-search="createNavigatorBindings src/generatedAppSources.ts Map each actual Navigator screen identity onto a stable named export in the generated Runtime module.">
     <h3>createNavigatorBindings</h3>
     <p class="muted"><code>src/generatedAppSources.ts:204:1</code></p>
     <p>Map each actual Navigator screen identity onto a stable named export in the generated Runtime module.</p>
-    
-  </article><article class="item" data-search="getManifestScreenExportName src/generatedAppSources.ts Produce a safe export name independently of user-authored screen identifiers.">
+</article><article class="item" data-search="getManifestScreenExportName src/generatedAppSources.ts Produce a safe export name independently of user-authored screen identifiers.">
     <h3>getManifestScreenExportName</h3>
     <p class="muted"><code>src/generatedAppSources.ts:231:1</code></p>
     <p>Produce a safe export name independently of user-authored screen identifiers.</p>
-    
-  </article><article class="item" data-search="toSingleQuotedSourceLiteral src/generatedAppSources.ts Render one validated generator value as a Prettier-stable TypeScript string literal.">
+</article><article class="item" data-search="toSingleQuotedSourceLiteral src/generatedAppSources.ts Render one validated generator value as a Prettier-stable TypeScript string literal.">
     <h3>toSingleQuotedSourceLiteral</h3>
     <p class="muted"><code>src/generatedAppSources.ts:236:1</code></p>
     <p>Render one validated generator value as a Prettier-stable TypeScript string literal.</p>
-    
-  </article><article class="item" data-search="createRuntimeManifestScreensSource src/generatedAppSources.ts Render the one Runtime-owned module whose exports bind Navigator routes to actual manifest screens.">
+</article><article class="item" data-search="createRuntimeManifestScreensSource src/generatedAppSources.ts Render the one Runtime-owned module whose exports bind Navigator routes to actual manifest screens.">
     <h3>createRuntimeManifestScreensSource</h3>
     <p class="muted"><code>src/generatedAppSources.ts:241:1</code></p>
     <p>Render the one Runtime-owned module whose exports bind Navigator routes to actual manifest screens.</p>
-    
-  </article><article class="item" data-search="createRuntimeNavigatorAppearanceSource src/generatedAppSources.ts Render Navigator&#39;s semantic appearance resolvers from the immutable active ZORA theme and media registry.">
+</article><article class="item" data-search="createRuntimeNavigatorAppearanceSource src/generatedAppSources.ts Render Navigator&#39;s semantic appearance resolvers from the immutable active ZORA theme and media registry.">
     <h3>createRuntimeNavigatorAppearanceSource</h3>
     <p class="muted"><code>src/generatedAppSources.ts:276:1</code></p>
     <p>Render Navigator&#39;s semantic appearance resolvers from the immutable active ZORA theme and media registry.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedauthprovider-ts" class="view" data-view="src/generatedAuthProvider.ts" hidden>
     <section class="panel">
@@ -4719,8 +4640,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveGeneratedAuthProvider</h3>
     <p class="muted"><code>src/generatedAuthProvider.ts:7:1</code></p>
     <p>Resolve the generated client Auth provider from the one environment the application targets.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedexpoprojectsources-ts" class="view" data-view="src/generatedExpoProjectSources.ts" hidden>
     <section class="panel">
@@ -4729,8 +4649,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoRuntimeExpoProjectSources</h3>
     <p class="muted"><code>src/generatedExpoProjectSources.ts:10:1</code></p>
     <p>Render the shared, independently installable Expo project sources for a supplied project identity.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedruntimeauthenticatedhostsource-ts" class="view" data-view="src/generatedRuntimeAuthenticatedHostSource.ts" hidden>
     <section class="panel">
@@ -4739,8 +4658,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createGeneratedRuntimeAuthenticatedHostSource</h3>
     <p class="muted"><code>src/generatedRuntimeAuthenticatedHostSource.ts:4:1</code></p>
     <p>Render the generated authenticated broker-host resolver for the selected Auth provider.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedruntimeauthenticatedoperationsource-ts" class="view" data-view="src/generatedRuntimeAuthenticatedOperationSource.ts" hidden>
     <section class="panel">
@@ -4749,8 +4667,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createGeneratedRuntimeAuthenticatedOperationSource</h3>
     <p class="muted"><code>src/generatedRuntimeAuthenticatedOperationSource.ts:5:1</code></p>
     <p>Render the authenticated operation transport with local asset serialization and token-free media response handling.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedruntimeauthsource-ts" class="view" data-view="src/generatedRuntimeAuthSource.ts" hidden>
     <section class="panel">
@@ -4759,18 +4676,15 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createGeneratedRuntimeAuthSource</h3>
     <p class="muted"><code>src/generatedRuntimeAuthSource.ts:4:1</code></p>
     <p>Render the public Auth adapter only for the provider a manifest explicitly configures.</p>
-    
-  </article><article class="item" data-search="createSupabaseRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the Supabase Auth adapter that supplies the broker bearer session.">
+</article><article class="item" data-search="createSupabaseRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the Supabase Auth adapter that supplies the broker bearer session.">
     <h3>createSupabaseRuntimeAuthSource</h3>
     <p class="muted"><code>src/generatedRuntimeAuthSource.ts:11:1</code></p>
     <p>Render the Supabase Auth adapter that supplies the broker bearer session.</p>
-    
-  </article><article class="item" data-search="createNeonRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.">
+</article><article class="item" data-search="createNeonRuntimeAuthSource src/generatedRuntimeAuthSource.ts Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.">
     <h3>createNeonRuntimeAuthSource</h3>
     <p class="muted"><code>src/generatedRuntimeAuthSource.ts:32:1</code></p>
     <p>Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedruntimeshellsource-ts" class="view" data-view="src/generatedRuntimeShellSource.ts" hidden>
     <section class="panel">
@@ -4779,13 +4693,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createGeneratedRuntimeShellSource</h3>
     <p class="muted"><code>src/generatedRuntimeShellSource.ts:9:1</code></p>
     <p>Render the one standalone Runtime composition root used by generated Expo applications.</p>
-    
-  </article><article class="item" data-search="createAuthenticatedTransportSource src/generatedRuntimeShellSource.ts Render the authenticated host-only transport without disclosing upstream API details to clients.">
+</article><article class="item" data-search="createAuthenticatedTransportSource src/generatedRuntimeShellSource.ts Render the authenticated host-only transport without disclosing upstream API details to clients.">
     <h3>createAuthenticatedTransportSource</h3>
     <p class="muted"><code>src/generatedRuntimeShellSource.ts:255:1</code></p>
     <p>Render the authenticated host-only transport without disclosing upstream API details to clients.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-generatedsources-ts" class="view" data-view="src/generatedSources.ts" hidden>
     <section class="panel">
@@ -4794,8 +4706,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>getExpoBarcodeScannerViewSource</h3>
     <p class="muted"><code>src/generatedSources.ts:7:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-layoutintegrationplanning-ts" class="view" data-view="src/layoutIntegrationPlanning.ts" hidden>
     <section class="panel">
@@ -4804,8 +4715,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoRuntimeLayoutIntegration</h3>
     <p class="muted"><code>src/layoutIntegrationPlanning.ts:10:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-localoperationtransport-ts" class="view" data-view="src/localOperationTransport.ts" hidden>
     <section class="panel">
@@ -4817,113 +4727,91 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,
 when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.</p>
-    
-  </article><article class="item" data-search="resolveLocalRuntimeOperationRequestAsync src/localOperationTransport.ts Resolve a request only when the manifest identity, local host, and operation contract are all valid.">
+</article><article class="item" data-search="resolveLocalRuntimeOperationRequestAsync src/localOperationTransport.ts Resolve a request only when the manifest identity, local host, and operation contract are all valid.">
     <h3>resolveLocalRuntimeOperationRequestAsync</h3>
     <p class="muted"><code>src/localOperationTransport.ts:73:1</code></p>
     <p>Resolve a request only when the manifest identity, local host, and operation contract are all valid.</p>
-    
-  </article><article class="item" data-search="hasLocalUploadAsset src/localOperationTransport.ts Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.">
+</article><article class="item" data-search="hasLocalUploadAsset src/localOperationTransport.ts Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.">
     <h3>hasLocalUploadAsset</h3>
     <p class="muted"><code>src/localOperationTransport.ts:100:1</code></p>
     <p>Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.</p>
-    
-  </article><article class="item" data-search="resolveLocalRuntimeOperationUrl src/localOperationTransport.ts Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.">
+</article><article class="item" data-search="resolveLocalRuntimeOperationUrl src/localOperationTransport.ts Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.">
     <h3>resolveLocalRuntimeOperationUrl</h3>
     <p class="muted"><code>src/localOperationTransport.ts:108:1</code></p>
     <p>Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.</p>
-    
-  </article><article class="item" data-search="resolveLocalRuntimeOperationTarget src/localOperationTransport.ts Resolve all trust-boundary values before a local operation can construct a request.">
+</article><article class="item" data-search="resolveLocalRuntimeOperationTarget src/localOperationTransport.ts Resolve all trust-boundary values before a local operation can construct a request.">
     <h3>resolveLocalRuntimeOperationTarget</h3>
     <p class="muted"><code>src/localOperationTransport.ts:142:1</code></p>
     <p>Resolve all trust-boundary values before a local operation can construct a request.</p>
-    
-  </article><article class="item" data-search="resolveDeclaredInternalOperation src/localOperationTransport.ts Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.">
+</article><article class="item" data-search="resolveDeclaredInternalOperation src/localOperationTransport.ts Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.">
     <h3>resolveDeclaredInternalOperation</h3>
     <p class="muted"><code>src/localOperationTransport.ts:160:1</code></p>
     <p>Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.</p>
-    
-  </article><article class="item" data-search="resolveLocalHost src/localOperationTransport.ts Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.">
+</article><article class="item" data-search="resolveLocalHost src/localOperationTransport.ts Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.">
     <h3>resolveLocalHost</h3>
     <p class="muted"><code>src/localOperationTransport.ts:176:1</code></p>
     <p>Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.</p>
-    
-  </article><article class="item" data-search="resolveOperationPath src/localOperationTransport.ts Substitute each path template parameter while rejecting routes that URL normalization would change.">
+</article><article class="item" data-search="resolveOperationPath src/localOperationTransport.ts Substitute each path template parameter while rejecting routes that URL normalization would change.">
     <h3>resolveOperationPath</h3>
     <p class="muted"><code>src/localOperationTransport.ts:194:1</code></p>
     <p>Substitute each path template parameter while rejecting routes that URL normalization would change.</p>
-    
-  </article><article class="item" data-search="composeInternalApiPath src/localOperationTransport.ts Compose a declared internal API base path with an already validated operation path.">
+</article><article class="item" data-search="composeInternalApiPath src/localOperationTransport.ts Compose a declared internal API base path with an already validated operation path.">
     <h3>composeInternalApiPath</h3>
     <p class="muted"><code>src/localOperationTransport.ts:222:1</code></p>
     <p>Compose a declared internal API base path with an already validated operation path.</p>
-    
-  </article><article class="item" data-search="isAbsoluteInternalPath src/localOperationTransport.ts Accept a path only when it cannot select another authority or include URL query or fragment syntax.">
+</article><article class="item" data-search="isAbsoluteInternalPath src/localOperationTransport.ts Accept a path only when it cannot select another authority or include URL query or fragment syntax.">
     <h3>isAbsoluteInternalPath</h3>
     <p class="muted"><code>src/localOperationTransport.ts:229:1</code></p>
     <p>Accept a path only when it cannot select another authority or include URL query or fragment syntax.</p>
-    
-  </article><article class="item" data-search="extractPathParameterNames src/localOperationTransport.ts Extract the parameter identities declared directly by one endpoint path template.">
+</article><article class="item" data-search="extractPathParameterNames src/localOperationTransport.ts Extract the parameter identities declared directly by one endpoint path template.">
     <h3>extractPathParameterNames</h3>
     <p class="muted"><code>src/localOperationTransport.ts:234:1</code></p>
     <p>Extract the parameter identities declared directly by one endpoint path template.</p>
-    
-  </article><article class="item" data-search="resolveInputValue src/localOperationTransport.ts Read one Runtime binding value by its declared operation field name.">
+</article><article class="item" data-search="resolveInputValue src/localOperationTransport.ts Read one Runtime binding value by its declared operation field name.">
     <h3>resolveInputValue</h3>
     <p class="muted"><code>src/localOperationTransport.ts:242:1</code></p>
     <p>Read one Runtime binding value by its declared operation field name.</p>
-    
-  </article><article class="item" data-search="createOperationBody src/localOperationTransport.ts Serialize the declared JSON request body while preserving the Runtime HTTP method contract.">
+</article><article class="item" data-search="createOperationBody src/localOperationTransport.ts Serialize the declared JSON request body while preserving the Runtime HTTP method contract.">
     <h3>createOperationBody</h3>
     <p class="muted"><code>src/localOperationTransport.ts:250:1</code></p>
     <p>Serialize the declared JSON request body while preserving the Runtime HTTP method contract.</p>
-    
-  </article><article class="item" data-search="resolveOperationSearch src/localOperationTransport.ts Serialize each declared query parameter as one or more standard URL query values.">
+</article><article class="item" data-search="resolveOperationSearch src/localOperationTransport.ts Serialize each declared query parameter as one or more standard URL query values.">
     <h3>resolveOperationSearch</h3>
     <p class="muted"><code>src/localOperationTransport.ts:267:1</code></p>
     <p>Serialize each declared query parameter as one or more standard URL query values.</p>
-    
-  </article><article class="item" data-search="appendQueryParameter src/localOperationTransport.ts Append an explicitly declared scalar or flat scalar array query parameter.">
+</article><article class="item" data-search="appendQueryParameter src/localOperationTransport.ts Append an explicitly declared scalar or flat scalar array query parameter.">
     <h3>appendQueryParameter</h3>
     <p class="muted"><code>src/localOperationTransport.ts:283:1</code></p>
     <p>Append an explicitly declared scalar or flat scalar array query parameter.</p>
-    
-  </article><article class="item" data-search="serializeQueryValue src/localOperationTransport.ts Render the scalar subset of portable binding values permitted in an HTTP query string.">
+</article><article class="item" data-search="serializeQueryValue src/localOperationTransport.ts Render the scalar subset of portable binding values permitted in an HTTP query string.">
     <h3>serializeQueryValue</h3>
     <p class="muted"><code>src/localOperationTransport.ts:299:1</code></p>
     <p>Render the scalar subset of portable binding values permitted in an HTTP query string.</p>
-    
-  </article><article class="item" data-search="resolveLocalOperationResultAsync src/localOperationTransport.ts Accept only serializable JSON operation results before exposing them to Runtime bindings.">
+</article><article class="item" data-search="resolveLocalOperationResultAsync src/localOperationTransport.ts Accept only serializable JSON operation results before exposing them to Runtime bindings.">
     <h3>resolveLocalOperationResultAsync</h3>
     <p class="muted"><code>src/localOperationTransport.ts:310:1</code></p>
     <p>Accept only serializable JSON operation results before exposing them to Runtime bindings.</p>
-    
-  </article><article class="item" data-search="createLocalOperationHeaders src/localOperationTransport.ts Add a development bearer credential only to a request that already passed the loopback origin gate.">
+</article><article class="item" data-search="createLocalOperationHeaders src/localOperationTransport.ts Add a development bearer credential only to a request that already passed the loopback origin gate.">
     <h3>createLocalOperationHeaders</h3>
     <p class="muted"><code>src/localOperationTransport.ts:321:1</code></p>
     <p>Add a development bearer credential only to a request that already passed the loopback origin gate.</p>
-    
-  </article><article class="item" data-search="resolveDevelopmentBearerToken src/localOperationTransport.ts Accept one explicit whitespace-free development bearer token or no local credential.">
+</article><article class="item" data-search="resolveDevelopmentBearerToken src/localOperationTransport.ts Accept one explicit whitespace-free development bearer token or no local credential.">
     <h3>resolveDevelopmentBearerToken</h3>
     <p class="muted"><code>src/localOperationTransport.ts:331:1</code></p>
     <p>Accept one explicit whitespace-free development bearer token or no local credential.</p>
-    
-  </article><article class="item" data-search="resolveParameterValue src/localOperationTransport.ts Read an explicitly supplied parameter before falling back to its declared default.">
+</article><article class="item" data-search="resolveParameterValue src/localOperationTransport.ts Read an explicitly supplied parameter before falling back to its declared default.">
     <h3>resolveParameterValue</h3>
     <p class="muted"><code>src/localOperationTransport.ts:336:1</code></p>
     <p>Read an explicitly supplied parameter before falling back to its declared default.</p>
-    
-  </article><article class="item" data-search="serializeUrlValue src/localOperationTransport.ts Render a portable binding value for the URL encoding used by declared path parameters.">
+</article><article class="item" data-search="serializeUrlValue src/localOperationTransport.ts Render a portable binding value for the URL encoding used by declared path parameters.">
     <h3>serializeUrlValue</h3>
     <p class="muted"><code>src/localOperationTransport.ts:344:1</code></p>
     <p>Render a portable binding value for the URL encoding used by declared path parameters.</p>
-    
-  </article><article class="item" data-search="unavailableLocalOperation src/localOperationTransport.ts Return the safe Runtime diagnostic used whenever local operation execution is unavailable.">
+</article><article class="item" data-search="unavailableLocalOperation src/localOperationTransport.ts Return the safe Runtime diagnostic used whenever local operation execution is unavailable.">
     <h3>unavailableLocalOperation</h3>
     <p class="muted"><code>src/localOperationTransport.ts:355:1</code></p>
     <p>Return the safe Runtime diagnostic used whenever local operation execution is unavailable.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-mediapicker-createexpomediapickeradapter-ts" class="view" data-view="src/mediaPicker/createExpoMediaPickerAdapter.ts" hidden>
     <section class="panel">
@@ -4932,8 +4820,7 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>createExpoMediaPickerAdapter</h3>
     <p class="muted"><code>src/mediaPicker/createExpoMediaPickerAdapter.ts:5:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-mediapicker-documentpicker-ts" class="view" data-view="src/mediaPicker/documentPicker.ts" hidden>
     <section class="panel">
@@ -4942,13 +4829,11 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>normalizeDocumentPickerResult</h3>
     <p class="muted"><code>src/mediaPicker/documentPicker.ts:24:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="pickDocumentMedia src/mediaPicker/documentPicker.ts ">
+</article><article class="item" data-search="pickDocumentMedia src/mediaPicker/documentPicker.ts ">
     <h3>pickDocumentMedia</h3>
     <p class="muted"><code>src/mediaPicker/documentPicker.ts:48:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-mediapicker-mediakinds-ts" class="view" data-view="src/mediaPicker/mediaKinds.ts" hidden>
     <section class="panel">
@@ -4957,18 +4842,15 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>inferMediaAssetKind</h3>
     <p class="muted"><code>src/mediaPicker/mediaKinds.ts:20:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="isRequestedMediaKind src/mediaPicker/mediaKinds.ts ">
+</article><article class="item" data-search="isRequestedMediaKind src/mediaPicker/mediaKinds.ts ">
     <h3>isRequestedMediaKind</h3>
     <p class="muted"><code>src/mediaPicker/mediaKinds.ts:31:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolveDocumentPickerMimeTypes src/mediaPicker/mediaKinds.ts ">
+</article><article class="item" data-search="resolveDocumentPickerMimeTypes src/mediaPicker/mediaKinds.ts ">
     <h3>resolveDocumentPickerMimeTypes</h3>
     <p class="muted"><code>src/mediaPicker/mediaKinds.ts:38:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-mediapicker-photolibrarypicker-ts" class="view" data-view="src/mediaPicker/photoLibraryPicker.ts" hidden>
     <section class="panel">
@@ -4977,23 +4859,19 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolvePhotoLibraryMediaTypes</h3>
     <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:26:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="normalizePhotoLibraryResult src/mediaPicker/photoLibraryPicker.ts ">
+</article><article class="item" data-search="normalizePhotoLibraryResult src/mediaPicker/photoLibraryPicker.ts ">
     <h3>normalizePhotoLibraryResult</h3>
     <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:36:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="pickPhotoLibraryMedia src/mediaPicker/photoLibraryPicker.ts ">
+</article><article class="item" data-search="pickPhotoLibraryMedia src/mediaPicker/photoLibraryPicker.ts ">
     <h3>pickPhotoLibraryMedia</h3>
     <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:63:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolvePhotoLibraryAssetKind src/mediaPicker/photoLibraryPicker.ts ">
+</article><article class="item" data-search="resolvePhotoLibraryAssetKind src/mediaPicker/photoLibraryPicker.ts ">
     <h3>resolvePhotoLibraryAssetKind</h3>
     <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:84:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-mediapicker-readselectedbytes-ts" class="view" data-view="src/mediaPicker/readSelectedBytes.ts" hidden>
     <section class="panel">
@@ -5002,13 +4880,11 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>readSelectedMediaBytes</h3>
     <p class="muted"><code>src/mediaPicker/readSelectedBytes.ts:10:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="isArrayBufferReadable src/mediaPicker/readSelectedBytes.ts ">
+</article><article class="item" data-search="isArrayBufferReadable src/mediaPicker/readSelectedBytes.ts ">
     <h3>isArrayBufferReadable</h3>
     <p class="muted"><code>src/mediaPicker/readSelectedBytes.ts:24:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-nativelinkingplanning-ts" class="view" data-view="src/nativeLinkingPlanning.ts" hidden>
     <section class="panel">
@@ -5017,8 +4893,7 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolveExpoRuntimeNativeSchemeMap</h3>
     <p class="muted"><code>src/nativeLinkingPlanning.ts:9:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-oauthbrowserruntime-ts" class="view" data-view="src/oauthBrowserRuntime.ts" hidden>
     <section class="panel">
@@ -5027,8 +4902,7 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolveExpoOAuthBrowserRuntimeReadiness</h3>
     <p class="muted"><code>src/oauthBrowserRuntime.ts:10:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-oauthbrowserruntimecore-ts" class="view" data-view="src/oauthBrowserRuntimeCore.ts" hidden>
     <section class="panel">
@@ -5037,8 +4911,7 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolveExpoOAuthBrowserRuntimeReadinessFromEnvironment</h3>
     <p class="muted"><code>src/oauthBrowserRuntimeCore.ts:15:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-oauthbrowsertransport-ts" class="view" data-view="src/oauthBrowserTransport.ts" hidden>
     <section class="panel">
@@ -5047,23 +4920,19 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolveExpoOAuthBrowserResult</h3>
     <p class="muted"><code>src/oauthBrowserTransport.ts:3:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="resolveExpoOAuthBrowserException src/oauthBrowserTransport.ts ">
+</article><article class="item" data-search="resolveExpoOAuthBrowserException src/oauthBrowserTransport.ts ">
     <h3>resolveExpoOAuthBrowserException</h3>
     <p class="muted"><code>src/oauthBrowserTransport.ts:23:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="transportFailed src/oauthBrowserTransport.ts ">
+</article><article class="item" data-search="transportFailed src/oauthBrowserTransport.ts ">
     <h3>transportFailed</h3>
     <p class="muted"><code>src/oauthBrowserTransport.ts:33:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="isRecord src/oauthBrowserTransport.ts ">
+</article><article class="item" data-search="isRecord src/oauthBrowserTransport.ts ">
     <h3>isRecord</h3>
     <p class="muted"><code>src/oauthBrowserTransport.ts:40:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-plainexpoappscaffold-ts" class="view" data-view="src/plainExpoAppScaffold.ts" hidden>
     <section class="panel">
@@ -5072,23 +4941,19 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolveExpoRuntimePlainExpoAppScaffold</h3>
     <p class="muted"><code>src/plainExpoAppScaffold.ts:17:1</code></p>
     <p>Emit the complete filesystem-independent inventory for a minimal universal Expo application from its explicit name, slug, and version.</p>
-    
-  </article><article class="item" data-search="createExpoConfigSource src/plainExpoAppScaffold.ts Render the universal Expo configuration without manifest-driven native configuration.">
+</article><article class="item" data-search="createExpoConfigSource src/plainExpoAppScaffold.ts Render the universal Expo configuration without manifest-driven native configuration.">
     <h3>createExpoConfigSource</h3>
     <p class="muted"><code>src/plainExpoAppScaffold.ts:34:1</code></p>
     <p>Render the universal Expo configuration without manifest-driven native configuration.</p>
-    
-  </article><article class="item" data-search="createPlainScreenSource src/plainExpoAppScaffold.ts Render the minimal cross-platform React Native route without Runtime or application dependencies.">
+</article><article class="item" data-search="createPlainScreenSource src/plainExpoAppScaffold.ts Render the minimal cross-platform React Native route without Runtime or application dependencies.">
     <h3>createPlainScreenSource</h3>
     <p class="muted"><code>src/plainExpoAppScaffold.ts:47:1</code></p>
     <p>Render the minimal cross-platform React Native route without Runtime or application dependencies.</p>
-    
-  </article><article class="item" data-search="toSourceStringLiteral src/plainExpoAppScaffold.ts Render a generated TypeScript string without relying on consumer-local formatting.">
+</article><article class="item" data-search="toSourceStringLiteral src/plainExpoAppScaffold.ts Render a generated TypeScript string without relying on consumer-local formatting.">
     <h3>toSourceStringLiteral</h3>
     <p class="muted"><code>src/plainExpoAppScaffold.ts:78:1</code></p>
     <p>Render a generated TypeScript string without relying on consumer-local formatting.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-platform-ts" class="view" data-view="src/platform.ts" hidden>
     <section class="panel">
@@ -5097,8 +4962,7 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>definePackage</h3>
     <p class="muted"><code>src/platform.ts:6:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-readauthenticatedmediaresponseasync-ts" class="view" data-view="src/readAuthenticatedMediaResponseAsync.ts" hidden>
     <section class="panel">
@@ -5107,18 +4971,15 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>readAuthenticatedMediaResponseAsync</h3>
     <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:2:1</code></p>
     <p>Decode JSON operation responses or expose authenticated browser media as a token-free object URL.</p>
-    
-  </article><article class="item" data-search="isJsonResponse src/readAuthenticatedMediaResponseAsync.ts Identify JSON responses before selecting the browser Blob rendering path.">
+</article><article class="item" data-search="isJsonResponse src/readAuthenticatedMediaResponseAsync.ts Identify JSON responses before selecting the browser Blob rendering path.">
     <h3>isJsonResponse</h3>
     <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:9:1</code></p>
     <p>Identify JSON responses before selecting the browser Blob rendering path.</p>
-    
-  </article><article class="item" data-search="createBrowserObjectUrl src/readAuthenticatedMediaResponseAsync.ts Create a browser-local media URL without disclosing an authenticated request credential in the URL.">
+</article><article class="item" data-search="createBrowserObjectUrl src/readAuthenticatedMediaResponseAsync.ts Create a browser-local media URL without disclosing an authenticated request credential in the URL.">
     <h3>createBrowserObjectUrl</h3>
     <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:15:1</code></p>
     <p>Create a browser-local media URL without disclosing an authenticated request credential in the URL.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-resolveexporuntimeplan-ts" class="view" data-view="src/resolveExpoRuntimePlan.ts" hidden>
     <section class="panel">
@@ -5127,73 +4988,59 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>resolveExpoRuntimePlan</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:75:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="createExpoRuntimePlanningState src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="createExpoRuntimePlanningState src/resolveExpoRuntimePlan.ts ">
     <h3>createExpoRuntimePlanningState</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:95:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="addImpliedPermissions src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="addImpliedPermissions src/resolveExpoRuntimePlan.ts ">
     <h3>addImpliedPermissions</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:113:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="planPermissions src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="planPermissions src/resolveExpoRuntimePlan.ts ">
     <h3>planPermissions</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:129:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="planPermission src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="planPermission src/resolveExpoRuntimePlan.ts ">
     <h3>planPermission</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:135:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="planCapabilities src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="planCapabilities src/resolveExpoRuntimePlan.ts ">
     <h3>planCapabilities</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:159:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="applyConfigHint src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="applyConfigHint src/resolveExpoRuntimePlan.ts ">
     <h3>applyConfigHint</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:177:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="addDependency src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="addDependency src/resolveExpoRuntimePlan.ts ">
     <h3>addDependency</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:195:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="addProvider src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="addProvider src/resolveExpoRuntimePlan.ts ">
     <h3>addProvider</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:220:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="addPlugin src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="addPlugin src/resolveExpoRuntimePlan.ts ">
     <h3>addPlugin</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:235:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="buildPlan src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="buildPlan src/resolveExpoRuntimePlan.ts ">
     <h3>buildPlan</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:240:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="findPermissionSupport src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="findPermissionSupport src/resolveExpoRuntimePlan.ts ">
     <h3>findPermissionSupport</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:271:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="findDependencyVersion src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="findDependencyVersion src/resolveExpoRuntimePlan.ts ">
     <h3>findDependencyVersion</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:282:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="isUnsupported src/resolveExpoRuntimePlan.ts ">
+</article><article class="item" data-search="isUnsupported src/resolveExpoRuntimePlan.ts ">
     <h3>isUnsupported</h3>
     <p class="muted"><code>src/resolveExpoRuntimePlan.ts:289:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article>
+</article>
     </section>
   </section><section id="view-src-serializeuploadassetinputasync-ts" class="view" data-view="src/serializeUploadAssetInputAsync.ts" hidden>
     <section class="panel">
@@ -5202,78 +5049,63 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <h3>serializeUploadAssetInputAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:19:1</code></p>
     <p>Serialize local ZORA upload assets to the broker&#39;s declared base64 input while leaving all other input for server validation.</p>
-    
-  </article><article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts ">
+</article><article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts ">
     <h3>serializeUploadAssetInputAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:23:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts ">
+</article><article class="item" data-search="serializeUploadAssetInputAsync src/serializeUploadAssetInputAsync.ts ">
     <h3>serializeUploadAssetInputAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:27:1</code></p>
     <p class="empty">No description available.</p>
-    
-  </article><article class="item" data-search="serializeUploadAssetArrayAsync src/serializeUploadAssetInputAsync.ts Serialize every value in one operation-input array without changing its order.">
+</article><article class="item" data-search="serializeUploadAssetArrayAsync src/serializeUploadAssetInputAsync.ts Serialize every value in one operation-input array without changing its order.">
     <h3>serializeUploadAssetArrayAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:38:1</code></p>
     <p>Serialize every value in one operation-input array without changing its order.</p>
-    
-  </article><article class="item" data-search="serializeUploadAssetRecordAsync src/serializeUploadAssetInputAsync.ts Serialize every value in one JSON object without adding client-side validation or transport behavior.">
+</article><article class="item" data-search="serializeUploadAssetRecordAsync src/serializeUploadAssetInputAsync.ts Serialize every value in one JSON object without adding client-side validation or transport behavior.">
     <h3>serializeUploadAssetRecordAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:49:1</code></p>
     <p>Serialize every value in one JSON object without adding client-side validation or transport behavior.</p>
-    
-  </article><article class="item" data-search="serializeLocalUploadAssetAsync src/serializeUploadAssetInputAsync.ts Convert one bounded local upload asset to the existing authenticated broker payload shape.">
+</article><article class="item" data-search="serializeLocalUploadAssetAsync src/serializeUploadAssetInputAsync.ts Convert one bounded local upload asset to the existing authenticated broker payload shape.">
     <h3>serializeLocalUploadAssetAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:62:1</code></p>
     <p>Convert one bounded local upload asset to the existing authenticated broker payload shape.</p>
-    
-  </article><article class="item" data-search="resolveMaximumByteLength src/serializeUploadAssetInputAsync.ts Resolve the actual-byte ceiling before base64 encoding can increase an upload&#39;s memory footprint.">
+</article><article class="item" data-search="resolveMaximumByteLength src/serializeUploadAssetInputAsync.ts Resolve the actual-byte ceiling before base64 encoding can increase an upload&#39;s memory footprint.">
     <h3>resolveMaximumByteLength</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:76:1</code></p>
     <p>Resolve the actual-byte ceiling before base64 encoding can increase an upload&#39;s memory footprint.</p>
-    
-  </article><article class="item" data-search="readLocalUploadAssetBytesAsync src/serializeUploadAssetInputAsync.ts Read only a browser object URL or platform-local URI; remote and data URIs are never fetched.">
+</article><article class="item" data-search="readLocalUploadAssetBytesAsync src/serializeUploadAssetInputAsync.ts Read only a browser object URL or platform-local URI; remote and data URIs are never fetched.">
     <h3>readLocalUploadAssetBytesAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:81:1</code></p>
     <p>Read only a browser object URL or platform-local URI; remote and data URIs are never fetched.</p>
-    
-  </article><article class="item" data-search="readBrowserObjectUrlBytesAsync src/serializeUploadAssetInputAsync.ts Read a browser-created object URL through its in-memory Blob without treating arbitrary URLs as upload sources.">
+</article><article class="item" data-search="readBrowserObjectUrlBytesAsync src/serializeUploadAssetInputAsync.ts Read a browser-created object URL through its in-memory Blob without treating arbitrary URLs as upload sources.">
     <h3>readBrowserObjectUrlBytesAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:92:1</code></p>
     <p>Read a browser-created object URL through its in-memory Blob without treating arbitrary URLs as upload sources.</p>
-    
-  </article><article class="item" data-search="readExpoLocalBytesAsync src/serializeUploadAssetInputAsync.ts Read a selected platform-local URI through Expo File&#39;s native byte API.">
+</article><article class="item" data-search="readExpoLocalBytesAsync src/serializeUploadAssetInputAsync.ts Read a selected platform-local URI through Expo File&#39;s native byte API.">
     <h3>readExpoLocalBytesAsync</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:105:1</code></p>
     <p>Read a selected platform-local URI through Expo File&#39;s native byte API.</p>
-    
-  </article><article class="item" data-search="isNativeLocalUri src/serializeUploadAssetInputAsync.ts Accept URI schemes Expo can resolve as local platform assets.">
+</article><article class="item" data-search="isNativeLocalUri src/serializeUploadAssetInputAsync.ts Accept URI schemes Expo can resolve as local platform assets.">
     <h3>isNativeLocalUri</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:115:1</code></p>
     <p>Accept URI schemes Expo can resolve as local platform assets.</p>
-    
-  </article><article class="item" data-search="isLocalUploadAsset src/serializeUploadAssetInputAsync.ts Identify the one local UploadAsset variant this client boundary is allowed to resolve.">
+</article><article class="item" data-search="isLocalUploadAsset src/serializeUploadAssetInputAsync.ts Identify the one local UploadAsset variant this client boundary is allowed to resolve.">
     <h3>isLocalUploadAsset</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:120:1</code></p>
     <p>Identify the one local UploadAsset variant this client boundary is allowed to resolve.</p>
-    
-  </article><article class="item" data-search="isRecord src/serializeUploadAssetInputAsync.ts Identify JSON object input without accepting arrays as upload-asset records.">
+</article><article class="item" data-search="isRecord src/serializeUploadAssetInputAsync.ts Identify JSON object input without accepting arrays as upload-asset records.">
     <h3>isRecord</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:131:1</code></p>
     <p>Identify JSON object input without accepting arrays as upload-asset records.</p>
-    
-  </article><article class="item" data-search="encodeBase64 src/serializeUploadAssetInputAsync.ts Encode upload bytes as standard base64 without relying on Node-only globals in generated Expo applications.">
+</article><article class="item" data-search="encodeBase64 src/serializeUploadAssetInputAsync.ts Encode upload bytes as standard base64 without relying on Node-only globals in generated Expo applications.">
     <h3>encodeBase64</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:136:1</code></p>
     <p>Encode upload bytes as standard base64 without relying on Node-only globals in generated Expo applications.</p>
-    
-  </article><article class="item" data-search="createBinaryString src/serializeUploadAssetInputAsync.ts Build a browser-compatible binary string in bounded chunks before native base64 encoding.">
+</article><article class="item" data-search="createBinaryString src/serializeUploadAssetInputAsync.ts Build a browser-compatible binary string in bounded chunks before native base64 encoding.">
     <h3>createBinaryString</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:141:1</code></p>
     <p>Build a browser-compatible binary string in bounded chunks before native base64 encoding.</p>
-    
-  </article>
+</article>
     </section>
   </section>
       </main>

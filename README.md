@@ -3,23 +3,13 @@
 
 # EXPO-RUNTIME
 
-![license: MIT](././paradox/badges/license.svg) ![npm: v7.12.2](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: checked](././paradox/badges/eslint.svg) ![prettier: checked](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: warnings](././paradox/badges/docs.svg)
+![license: MIT](././paradox/badges/license.svg) ![npm: v7.12.3](././paradox/badges/npm.svg) ![runtime: bun](././paradox/badges/runtime.svg) ![typescript: strict](././paradox/badges/typescript.svg) ![eslint: checked](././paradox/badges/eslint.svg) ![prettier: checked](././paradox/badges/prettier.svg) ![build: checked](././paradox/badges/build.svg) ![tests: configured](././paradox/badges/tests.svg) ![paradox: warnings](././paradox/badges/docs.svg)
 
-Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters
+Provides declarative Expo runtime integration that maps application capabilities to permissions, packages, config plugins, providers, and adapters.
+
+Enable independently authored applications to realize declared capabilities in Expo environments without coupling portable application definitions to Expo implementation code.
 
 ## Usage
-
-### CLI
-
-Ankhorage packages expose their command-line interface through `ankh`. Use `ankh --help` to discover available package commands, or run a package command with `--help` for package-specific usage.
-
-```zsh
-# Install the Ankhorage CLI
-bun add --global @ankhorage/ankh
-
-# Show usage information for expo-runtime
-ankh expo-runtime --help
-```
 
 ### Basic Usage
 
@@ -46,18 +36,21 @@ export function createBasicExpoRuntimePlan() {
 }
 ```
 
-## Generated documentation
+## Documentation
 
-- [Interactive documentation app](././paradox/index.html)
-- [Public API reference](././paradox/exports.md)
-- [Component registry](././paradox/components.md)
-- [Architecture overview](././paradox/diagrams/architecture-overview.mmd)
-- [Module relationships](././paradox/diagrams/module-relationships.mmd)
-- [Export graph](././paradox/diagrams/export-graph.mmd)
-- [createExpoRuntimeRegistry sequence](././paradox/diagrams/sequences/create-expo-runtime-registry.mmd)
-- [ExpoBarcodeScannerAdapter sequence](././paradox/diagrams/sequences/expo-barcode-scanner-adapter.mmd)
-- [ExpoZoraIconFontProvider sequence](././paradox/diagrams/sequences/expo-zora-icon-font-provider.mmd)
-- [getExpoBundledMediaRegistrySource sequence](././paradox/diagrams/sequences/get-expo-bundled-media-registry-source.mmd)
-- [resolveExpoRuntimeGeneratedAppOutput sequence](././paradox/diagrams/sequences/resolve-expo-runtime-generated-app-output.mmd)
-- [resolveExpoRuntimeNativeOutput sequence](././paradox/diagrams/sequences/resolve-expo-runtime-native-output.mmd)
-- [resolveExpoRuntimePlainExpoAppScaffold sequence](././paradox/diagrams/sequences/resolve-expo-runtime-plain-expo-app-scaffold.mmd)
+Open `./paradox/index.html` locally in your browser to browse the complete documentation.
+
+## Contributors
+
+<a href="https://github.com/ankhorage-renovate-sync%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/323340348?s=64" width="40" height="40" alt="ankhorage-renovate-sync%5Bbot%5D" /></a>
+<a href="https://github.com/artiphishle"><img src="https://avatars.githubusercontent.com/u/137318798?s=64" width="40" height="40" alt="artiphishle" /></a>
+<a href="https://github.com/github-actions%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/41898282?s=64" width="40" height="40" alt="github-actions%5Bbot%5D" /></a>
+<a href="https://github.com/renovate%5Bbot%5D"><img src="https://avatars.githubusercontent.com/u/29139614?s=64" width="40" height="40" alt="renovate%5Bbot%5D" /></a>
+<a href="https://github.com/faeb187"><img src="https://avatars.githubusercontent.com/u/389333?s=64" width="40" height="40" alt="faeb187" /></a>
+<a href="https://github.com/claude"><img src="https://avatars.githubusercontent.com/u/81847?s=64" width="40" height="40" alt="claude" /></a>
+
+## Donation
+
+If this project is useful to you, you can support its continued development.
+
+[Support @ankhorage](https://github.com/sponsors/ankhorage)

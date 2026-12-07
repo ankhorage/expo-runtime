@@ -1,9 +1,13 @@
 {
   "packageName": "EXPO-RUNTIME",
   "packageId": "@ankhorage/expo-runtime",
-  "description": "Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters",
-  "collaborators": null,
-  "donation": null,
+  "description": "Provides declarative Expo runtime integration that maps application capabilities to permissions, packages, config plugins, providers, and adapters.",
+  "purpose": "Enable independently authored applications to realize declared capabilities in Expo environments without coupling portable application definitions to Expo implementation code.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
   "badges": [
     {
       "id": "license",
@@ -14,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.12.2",
+      "value": "v7.12.3",
       "color": "cb3837"
     },
     {
@@ -62,7 +66,7 @@
   ],
   "usage": {
     "packageName": "@ankhorage/expo-runtime",
-    "command": "ankh expo-runtime --help"
+    "command": null
   },
   "usageEntries": [
     {
