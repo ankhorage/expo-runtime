@@ -3,14 +3,14 @@ import { describe, expect, test } from 'bun:test';
 import { EXPO_PLATFORM } from './platform';
 
 describe('EXPO_PLATFORM', () => {
-  test('represents the supported Expo 57 native platform without a tvOS claim', () => {
-    expect(EXPO_PLATFORM.sdk).toBe(57);
+  test('represents the supported Expo 58 native platform without a tvOS claim', () => {
+    expect(EXPO_PLATFORM.sdk).toBe(58);
     expect(EXPO_PLATFORM.architecture).toBe('new-architecture-only');
     expect(EXPO_PLATFORM.platforms).toEqual({
       android: {
         minimumVersion: 7,
         minimumApiLevel: 24,
-        compileSdk: 36,
+        compileSdk: 37,
         targetSdk: 36,
         edgeToEdge: true,
       },
@@ -33,10 +33,10 @@ describe('EXPO_PLATFORM', () => {
     expect(EXPO_PLATFORM.tooling.expoDoctor.version).toBe('1.21.8');
     expect(EXPO_PLATFORM.tooling.reactTypes.name).toBe('@types/react');
     expect(EXPO_PLATFORM.animation.worklets.name).toBe('react-native-worklets');
-    expect(EXPO_PLATFORM.navigation.expoRouter.version).toMatch(/^~57\./u);
-    expect(EXPO_PLATFORM.packages.metroRuntime.version).toMatch(/^~57\./u);
-    expect(EXPO_PLATFORM.packages.constants.version).toMatch(/^~57\./u);
-    expect(EXPO_PLATFORM.packages.imagePicker.version).toMatch(/^~57\./u);
+    expect(EXPO_PLATFORM.navigation.expoRouter.version).toMatch(/^~58\./u);
+    expect(EXPO_PLATFORM.packages.metroRuntime.version).toMatch(/^~58\./u);
+    expect(EXPO_PLATFORM.packages.constants.version).toMatch(/^~58\./u);
+    expect(EXPO_PLATFORM.packages.imagePicker.version).toMatch(/^~58\./u);
   });
 });
 
