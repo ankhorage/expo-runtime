@@ -3,6 +3,7 @@ import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 import { expect, test } from 'bun:test';
 
 import { createExpoRuntimeEventCapabilityResolver } from './capabilityBridge';
+import { GENERATED_RUNTIME_DEPENDENCY_VERSIONS } from './expoRuntimePlanningMetadata';
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
@@ -156,7 +157,9 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(`"expo-constants": "${EXPO_PLATFORM.packages.constants.version}"`);
   expect(source).toContain(`"expo-linking": "${EXPO_PLATFORM.packages.linking.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
-  expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
+  expect(source).toContain(
+    `"@ankhorage/expo-runtime": "${GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime']}"`,
+  );
   expect(source).toContain('"@ankhorage/contracts": "^28.0.0"');
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(source).toContain('"@ankhorage/runtime": "^5.7.7"');
