@@ -37,7 +37,7 @@ const MANIFEST: AppManifest = {
 
 const PLAN: ExpoRuntimePlan = {
   capabilities: [],
-  dependencies: [{ name: 'expo-camera', version: '~57.0.6', reasons: [] }],
+  dependencies: [{ name: 'expo-camera', version: EXPO_PLATFORM.packages.camera.version, reasons: [] }],
   diagnostics: [],
   impliedPermissions: [],
   nativeConfig: {
