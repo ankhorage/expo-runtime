@@ -153,6 +153,8 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
   expect(source).toContain(`"expo-updates": "${EXPO_PLATFORM.packages.updates.version}"`);
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
+  expect(source).toContain(`"expo-constants": "${EXPO_PLATFORM.packages.constants.version}"`);
+  expect(source).toContain(`"expo-linking": "${EXPO_PLATFORM.packages.linking.version}"`);
   expect(source).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
   expect(source).toContain('"@ankhorage/expo-runtime": "^7.8.3"');
   expect(source).toContain('"@ankhorage/contracts": "^28.0.0"');
@@ -167,6 +169,7 @@ function expectGeneratedExpoConfigSource(source: string) {
   expect(source).toContain("name: 'Generated App'");
   expect(source).toContain("slug: 'generated-app'");
   expect(source).toContain("permissions: ['android.permission.CAMERA']");
+  expect(source).toContain("web: { output: 'static' }");
 }
 
 function expectGeneratedExpoConfigPackageConsistency(packageSource: string, configSource: string) {

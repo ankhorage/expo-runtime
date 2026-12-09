@@ -102,6 +102,7 @@ function createExpoConfigSource(
     android: {
       permissions: ${createSourceStringArray(native.androidPermissions)},
     },
+    web: { output: 'static' },
     plugins: ${createConfigPluginSource(native.configPlugins)},
   },
 } as const;\n`;

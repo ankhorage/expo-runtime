@@ -22,11 +22,14 @@ test('emits a complete deterministic plain universal Expo application inventory'
     `"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`,
   );
   expect(packageSource).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
+  expect(packageSource).toContain(`"expo-constants": "${EXPO_PLATFORM.packages.constants.version}"`);
+  expect(packageSource).toContain(`"expo-linking": "${EXPO_PLATFORM.packages.linking.version}"`);
   expect(packageSource).not.toContain('@ankhorage/');
   expect(packageSource).not.toContain('@ankhorage/zora');
   expect(packageSource).not.toContain('@ankhorage/surface');
 
   expect(result.files[1]?.source).toContain("platforms: ['ios', 'android', 'web']");
+  expect(result.files[1]?.source).toContain("web: { output: 'static' }");
   expect(result.files[1]?.source).toContain("name: 'Plain Expo App'");
   expect(result.files[4]?.source).toContain("from 'react-native'");
   expect(result.files[4]?.source).not.toContain('@ankhorage/');
