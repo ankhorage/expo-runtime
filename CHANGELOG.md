@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 7.12.8
+
+### Patch Changes
+
+- 4698b2e: Update dependencies: `@ankhorage/studio-authoring`.
+
 ## 7.12.7
 
 ### Patch Changes
