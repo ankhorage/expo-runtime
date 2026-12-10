@@ -72,6 +72,15 @@ describe('platform patch ranges', () => {
     expect(isForwardPlatformPatchRange('~1.2.4-beta.1', '~1.2.3')).toBe(false);
   });
 
+  test('permits exact forward development patches only when explicitly requested', () => {
+    expect(isForwardPlatformPatchRange('1.2.4', '1.2.3', true)).toBe(true);
+    expect(isForwardPlatformPatchRange('1.2.3', '1.2.4', true)).toBe(false);
+    expect(isForwardPlatformPatchRange('1.3.0', '1.2.3', true)).toBe(false);
+    expect(isForwardPlatformPatchRange('2.0.0', '1.2.3', true)).toBe(false);
+    expect(isForwardPlatformPatchRange('~1.2.4', '1.2.3', true)).toBe(false);
+    expect(isForwardPlatformPatchRange('1.2.4-beta.1', '1.2.3', true)).toBe(false);
+  });
+
   test('keeps the native renderer baseline exact and permits SVG fixes within its minor', () => {
     expect(EXPO_PLATFORM.runtime.react.version).toMatch(/^\d+\.\d+\.\d+$/u);
     expect(EXPO_PLATFORM.runtime.reactDom.version).toBe(EXPO_PLATFORM.runtime.react.version);
