@@ -318,6 +318,11 @@
       <small>3 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/mediaPicker/normalizeSelectedMediaAsync.ts">
+      src/mediaPicker/normalizeSelectedMediaAsync.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/mediaPicker/photoLibraryPicker.ts">
       src/mediaPicker/photoLibraryPicker.ts
       <small>4 functions</small>
@@ -384,7 +389,7 @@
       <div class="summary">
         <div><strong>68</strong><span class="muted">public exports</span></div>
         <div><strong>4</strong><span class="muted">components</span></div>
-        <div><strong>65</strong><span class="muted">modules</span></div>
+        <div><strong>66</strong><span class="muted">modules</span></div>
         <div><strong>2</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -693,10 +698,10 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/mediaPicker/documentPicker.ts</code>, <code>src/mediaPicker/photoLibraryPicker.ts</code>, <code>src/mediaPicker/types.ts</code></p>
     <p><strong>Exports:</strong> <code>createExpoMediaPickerAdapter</code></p>
-  </article><article class="item" data-search="src/mediaPicker/documentPicker.ts src/mediaPicker/mediaKinds.ts src/mediaPicker/readSelectedBytes.ts src/mediaPicker/types.ts normalizeDocumentPickerResult pickDocumentMedia">
+  </article><article class="item" data-search="src/mediaPicker/documentPicker.ts src/mediaPicker/mediaKinds.ts src/mediaPicker/normalizeSelectedMediaAsync.ts src/mediaPicker/readSelectedBytes.ts src/mediaPicker/types.ts normalizeDocumentPickerResult pickDocumentMedia">
     <h3>src/mediaPicker/documentPicker.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/mediaPicker/mediaKinds.ts</code>, <code>src/mediaPicker/readSelectedBytes.ts</code>, <code>src/mediaPicker/types.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/mediaPicker/mediaKinds.ts</code>, <code>src/mediaPicker/normalizeSelectedMediaAsync.ts</code>, <code>src/mediaPicker/readSelectedBytes.ts</code>, <code>src/mediaPicker/types.ts</code></p>
     <p><strong>Exports:</strong> <code>normalizeDocumentPickerResult</code>, <code>pickDocumentMedia</code></p>
   </article><article class="item" data-search="src/mediaPicker/index.ts createExpoMediaPickerAdapter EXPO_MEDIA_PICKER_SOURCES ExpoMediaPickerAdapter ExpoMediaPickerFailureReason ExpoMediaPickerInput ExpoMediaPickerResult ExpoMediaPickerSelection ExpoMediaPickerSource">
     <h3>src/mediaPicker/index.ts</h3>
@@ -708,10 +713,15 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>inferMediaAssetKind</code>, <code>isRequestedMediaKind</code>, <code>resolveDocumentPickerMimeTypes</code></p>
-  </article><article class="item" data-search="src/mediaPicker/photoLibraryPicker.ts src/mediaPicker/mediaKinds.ts src/mediaPicker/readSelectedBytes.ts src/mediaPicker/types.ts ExpoPhotoLibraryMediaType normalizePhotoLibraryResult pickPhotoLibraryMedia resolvePhotoLibraryMediaTypes">
-    <h3>src/mediaPicker/photoLibraryPicker.ts</h3>
+  </article><article class="item" data-search="src/mediaPicker/normalizeSelectedMediaAsync.ts src/mediaPicker/mediaKinds.ts src/mediaPicker/readSelectedBytes.ts src/mediaPicker/types.ts normalizeSelectedMediaAsync">
+    <h3>src/mediaPicker/normalizeSelectedMediaAsync.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/mediaPicker/mediaKinds.ts</code>, <code>src/mediaPicker/readSelectedBytes.ts</code>, <code>src/mediaPicker/types.ts</code></p>
+    <p><strong>Exports:</strong> <code>normalizeSelectedMediaAsync</code></p>
+  </article><article class="item" data-search="src/mediaPicker/photoLibraryPicker.ts src/mediaPicker/normalizeSelectedMediaAsync.ts src/mediaPicker/readSelectedBytes.ts src/mediaPicker/types.ts ExpoPhotoLibraryMediaType normalizePhotoLibraryResult pickPhotoLibraryMedia resolvePhotoLibraryMediaTypes">
+    <h3>src/mediaPicker/photoLibraryPicker.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/mediaPicker/normalizeSelectedMediaAsync.ts</code>, <code>src/mediaPicker/readSelectedBytes.ts</code>, <code>src/mediaPicker/types.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoPhotoLibraryMediaType</code>, <code>normalizePhotoLibraryResult</code>, <code>pickPhotoLibraryMedia</code>, <code>resolvePhotoLibraryMediaTypes</code></p>
   </article><article class="item" data-search="src/mediaPicker/readSelectedBytes.ts readSelectedMediaBytes SelectedMediaByteSource">
     <h3>src/mediaPicker/readSelectedBytes.ts</h3>
@@ -2985,15 +2995,21 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_documentPicker_ts[&quot;src/mediaPicker/documentPicker.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_documentPicker_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_index_ts[&quot;src/mediaPicker/index.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_index_ts
   module_src_mediaPicker_mediaKinds_ts[&quot;src/mediaPicker/mediaKinds.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts[&quot;src/mediaPicker/normalizeSelectedMediaAsync.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_photoLibraryPicker_ts[&quot;src/mediaPicker/photoLibraryPicker.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_photoLibraryPicker_ts
-  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_readSelectedBytes_ts[&quot;src/mediaPicker/readSelectedBytes.ts&quot;]
@@ -3176,15 +3192,21 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_documentPicker_ts[&quot;src/mediaPicker/documentPicker.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_documentPicker_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_index_ts[&quot;src/mediaPicker/index.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_index_ts
   module_src_mediaPicker_mediaKinds_ts[&quot;src/mediaPicker/mediaKinds.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts[&quot;src/mediaPicker/normalizeSelectedMediaAsync.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_photoLibraryPicker_ts[&quot;src/mediaPicker/photoLibraryPicker.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_mediaPicker_photoLibraryPicker_ts
-  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_readSelectedBytes_ts[&quot;src/mediaPicker/readSelectedBytes.ts&quot;]
@@ -3281,6 +3303,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_documentPicker_ts[&quot;src/mediaPicker/documentPicker.ts&quot;]
   module_src_mediaPicker_index_ts[&quot;src/mediaPicker/index.ts&quot;]
   module_src_mediaPicker_mediaKinds_ts[&quot;src/mediaPicker/mediaKinds.ts&quot;]
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts[&quot;src/mediaPicker/normalizeSelectedMediaAsync.ts&quot;]
   module_src_mediaPicker_photoLibraryPicker_ts[&quot;src/mediaPicker/photoLibraryPicker.ts&quot;]
   module_src_mediaPicker_readSelectedBytes_ts[&quot;src/mediaPicker/readSelectedBytes.ts&quot;]
   module_src_mediaPicker_types_ts[&quot;src/mediaPicker/types.ts&quot;]
@@ -3344,9 +3367,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_photoLibraryPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_types_ts
-  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_types_ts
+  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_types_ts
   module_src_oauthBrowserRuntime_ts --&gt; module_src_oauthBrowserRuntimeCore_ts
@@ -3404,6 +3431,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_documentPicker_ts[&quot;src/mediaPicker/documentPicker.ts&quot;]
   module_src_mediaPicker_index_ts[&quot;src/mediaPicker/index.ts&quot;]
   module_src_mediaPicker_mediaKinds_ts[&quot;src/mediaPicker/mediaKinds.ts&quot;]
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts[&quot;src/mediaPicker/normalizeSelectedMediaAsync.ts&quot;]
   module_src_mediaPicker_photoLibraryPicker_ts[&quot;src/mediaPicker/photoLibraryPicker.ts&quot;]
   module_src_mediaPicker_readSelectedBytes_ts[&quot;src/mediaPicker/readSelectedBytes.ts&quot;]
   module_src_mediaPicker_types_ts[&quot;src/mediaPicker/types.ts&quot;]
@@ -3467,9 +3495,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_photoLibraryPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_types_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_documentPicker_ts --&gt; module_src_mediaPicker_types_ts
-  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_mediaKinds_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts --&gt; module_src_mediaPicker_types_ts
+  module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_normalizeSelectedMediaAsync_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_readSelectedBytes_ts
   module_src_mediaPicker_photoLibraryPicker_ts --&gt; module_src_mediaPicker_types_ts
   module_src_oauthBrowserRuntime_ts --&gt; module_src_oauthBrowserRuntimeCore_ts
@@ -3529,6 +3561,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_documentPicker_ts[&quot;src/mediaPicker/documentPicker.ts&quot;]
   module_src_mediaPicker_index_ts[&quot;src/mediaPicker/index.ts&quot;]
   module_src_mediaPicker_mediaKinds_ts[&quot;src/mediaPicker/mediaKinds.ts&quot;]
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts[&quot;src/mediaPicker/normalizeSelectedMediaAsync.ts&quot;]
   module_src_mediaPicker_photoLibraryPicker_ts[&quot;src/mediaPicker/photoLibraryPicker.ts&quot;]
   module_src_mediaPicker_readSelectedBytes_ts[&quot;src/mediaPicker/readSelectedBytes.ts&quot;]
   module_src_mediaPicker_types_ts[&quot;src/mediaPicker/types.ts&quot;]
@@ -3778,6 +3811,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_mediaPicker_documentPicker_ts[&quot;src/mediaPicker/documentPicker.ts&quot;]
   module_src_mediaPicker_index_ts[&quot;src/mediaPicker/index.ts&quot;]
   module_src_mediaPicker_mediaKinds_ts[&quot;src/mediaPicker/mediaKinds.ts&quot;]
+  module_src_mediaPicker_normalizeSelectedMediaAsync_ts[&quot;src/mediaPicker/normalizeSelectedMediaAsync.ts&quot;]
   module_src_mediaPicker_photoLibraryPicker_ts[&quot;src/mediaPicker/photoLibraryPicker.ts&quot;]
   module_src_mediaPicker_readSelectedBytes_ts[&quot;src/mediaPicker/readSelectedBytes.ts&quot;]
   module_src_mediaPicker_types_ts[&quot;src/mediaPicker/types.ts&quot;]
@@ -4831,11 +4865,11 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
       <h2>src/mediaPicker/documentPicker.ts</h2>
       <article class="item" data-search="normalizeDocumentPickerResult src/mediaPicker/documentPicker.ts ">
     <h3>normalizeDocumentPickerResult</h3>
-    <p class="muted"><code>src/mediaPicker/documentPicker.ts:24:1</code></p>
+    <p class="muted"><code>src/mediaPicker/documentPicker.ts:21:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="pickDocumentMedia src/mediaPicker/documentPicker.ts ">
     <h3>pickDocumentMedia</h3>
-    <p class="muted"><code>src/mediaPicker/documentPicker.ts:48:1</code></p>
+    <p class="muted"><code>src/mediaPicker/documentPicker.ts:34:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>
@@ -4856,6 +4890,15 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <p class="empty">No description available.</p>
 </article>
     </section>
+  </section><section id="view-src-mediapicker-normalizeselectedmediaasync-ts" class="view" data-view="src/mediaPicker/normalizeSelectedMediaAsync.ts" hidden>
+    <section class="panel">
+      <h2>src/mediaPicker/normalizeSelectedMediaAsync.ts</h2>
+      <article class="item" data-search="normalizeSelectedMediaAsync src/mediaPicker/normalizeSelectedMediaAsync.ts Normalize a picker selection with its provider-specific metadata and transient byte source.">
+    <h3>normalizeSelectedMediaAsync</h3>
+    <p class="muted"><code>src/mediaPicker/normalizeSelectedMediaAsync.ts:8:1</code></p>
+    <p>Normalize a picker selection with its provider-specific metadata and transient byte source.</p>
+</article>
+    </section>
   </section><section id="view-src-mediapicker-photolibrarypicker-ts" class="view" data-view="src/mediaPicker/photoLibraryPicker.ts" hidden>
     <section class="panel">
       <h2>src/mediaPicker/photoLibraryPicker.ts</h2>
@@ -4869,11 +4912,11 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="pickPhotoLibraryMedia src/mediaPicker/photoLibraryPicker.ts ">
     <h3>pickPhotoLibraryMedia</h3>
-    <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:63:1</code></p>
+    <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:55:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolvePhotoLibraryAssetKind src/mediaPicker/photoLibraryPicker.ts ">
     <h3>resolvePhotoLibraryAssetKind</h3>
-    <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:84:1</code></p>
+    <p class="muted"><code>src/mediaPicker/photoLibraryPicker.ts:76:1</code></p>
     <p class="empty">No description available.</p>
 </article>
     </section>

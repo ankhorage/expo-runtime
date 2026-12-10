@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.12.10",
+      "value": "v8.0.0",
       "color": "cb3837"
     },
     {
@@ -745,6 +745,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/mediaPicker/mediaKinds.ts",
+        "src/mediaPicker/normalizeSelectedMediaAsync.ts",
         "src/mediaPicker/readSelectedBytes.ts",
         "src/mediaPicker/types.ts"
       ],
@@ -779,10 +780,22 @@
       ]
     },
     {
-      "path": "src/mediaPicker/photoLibraryPicker.ts",
+      "path": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/mediaPicker/mediaKinds.ts",
+        "src/mediaPicker/readSelectedBytes.ts",
+        "src/mediaPicker/types.ts"
+      ],
+      "exports": [
+        "normalizeSelectedMediaAsync"
+      ]
+    },
+    {
+      "path": "src/mediaPicker/photoLibraryPicker.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/mediaPicker/normalizeSelectedMediaAsync.ts",
         "src/mediaPicker/readSelectedBytes.ts",
         "src/mediaPicker/types.ts"
       ],
@@ -5139,7 +5152,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/mediaPicker/documentPicker.ts",
-        "line": 24,
+        "line": 21,
         "column": 1
       }
     },
@@ -5150,7 +5163,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/mediaPicker/documentPicker.ts",
-        "line": 48,
+        "line": 34,
         "column": 1
       }
     },
@@ -5188,6 +5201,17 @@
       }
     },
     {
+      "name": "normalizeSelectedMediaAsync",
+      "description": "Normalize a picker selection with its provider-specific metadata and transient byte source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "resolvePhotoLibraryMediaTypes",
       "description": null,
       "see": [],
@@ -5216,7 +5240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/mediaPicker/photoLibraryPicker.ts",
-        "line": 63,
+        "line": 55,
         "column": 1
       }
     },
@@ -5227,7 +5251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/mediaPicker/photoLibraryPicker.ts",
-        "line": 84,
+        "line": 76,
         "column": 1
       }
     },
@@ -6364,6 +6388,11 @@
       },
       {
         "fromPath": "src/mediaPicker/documentPicker.ts",
+        "toPath": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
+        "sourcePath": "src/mediaPicker/documentPicker.ts"
+      },
+      {
+        "fromPath": "src/mediaPicker/documentPicker.ts",
         "toPath": "src/mediaPicker/readSelectedBytes.ts",
         "sourcePath": "src/mediaPicker/documentPicker.ts"
       },
@@ -6383,8 +6412,23 @@
         "sourcePath": "src/mediaPicker/index.ts"
       },
       {
-        "fromPath": "src/mediaPicker/photoLibraryPicker.ts",
+        "fromPath": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
         "toPath": "src/mediaPicker/mediaKinds.ts",
+        "sourcePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts"
+      },
+      {
+        "fromPath": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
+        "toPath": "src/mediaPicker/readSelectedBytes.ts",
+        "sourcePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts"
+      },
+      {
+        "fromPath": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
+        "toPath": "src/mediaPicker/types.ts",
+        "sourcePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts"
+      },
+      {
+        "fromPath": "src/mediaPicker/photoLibraryPicker.ts",
+        "toPath": "src/mediaPicker/normalizeSelectedMediaAsync.ts",
         "sourcePath": "src/mediaPicker/photoLibraryPicker.ts"
       },
       {
@@ -7266,20 +7310,14 @@
       },
       {
         "fromSymbol": "normalizeDocumentPickerResult",
+        "toSymbol": "normalizeSelectedMediaAsync",
+        "callExpression": "normalizeSelectedMediaAsync",
+        "sourcePath": "src/mediaPicker/documentPicker.ts"
+      },
+      {
+        "fromSymbol": "src/mediaPicker/documentPicker.ts",
         "toSymbol": "inferMediaAssetKind",
         "callExpression": "inferMediaAssetKind",
-        "sourcePath": "src/mediaPicker/documentPicker.ts"
-      },
-      {
-        "fromSymbol": "normalizeDocumentPickerResult",
-        "toSymbol": "isRequestedMediaKind",
-        "callExpression": "isRequestedMediaKind",
-        "sourcePath": "src/mediaPicker/documentPicker.ts"
-      },
-      {
-        "fromSymbol": "normalizeDocumentPickerResult",
-        "toSymbol": "readBytes",
-        "callExpression": "readBytes",
         "sourcePath": "src/mediaPicker/documentPicker.ts"
       },
       {
@@ -7295,21 +7333,33 @@
         "sourcePath": "src/mediaPicker/documentPicker.ts"
       },
       {
-        "fromSymbol": "normalizePhotoLibraryResult",
-        "toSymbol": "resolvePhotoLibraryAssetKind",
-        "callExpression": "resolvePhotoLibraryAssetKind",
-        "sourcePath": "src/mediaPicker/photoLibraryPicker.ts"
+        "fromSymbol": "normalizeSelectedMediaAsync",
+        "toSymbol": "describeAsset",
+        "callExpression": "describeAsset",
+        "sourcePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts"
       },
       {
-        "fromSymbol": "normalizePhotoLibraryResult",
+        "fromSymbol": "normalizeSelectedMediaAsync",
         "toSymbol": "isRequestedMediaKind",
         "callExpression": "isRequestedMediaKind",
-        "sourcePath": "src/mediaPicker/photoLibraryPicker.ts"
+        "sourcePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts"
+      },
+      {
+        "fromSymbol": "normalizeSelectedMediaAsync",
+        "toSymbol": "readBytes",
+        "callExpression": "readBytes",
+        "sourcePath": "src/mediaPicker/normalizeSelectedMediaAsync.ts"
       },
       {
         "fromSymbol": "normalizePhotoLibraryResult",
-        "toSymbol": "readBytes",
-        "callExpression": "readBytes",
+        "toSymbol": "normalizeSelectedMediaAsync",
+        "callExpression": "normalizeSelectedMediaAsync",
+        "sourcePath": "src/mediaPicker/photoLibraryPicker.ts"
+      },
+      {
+        "fromSymbol": "src/mediaPicker/photoLibraryPicker.ts",
+        "toSymbol": "resolvePhotoLibraryAssetKind",
+        "callExpression": "resolvePhotoLibraryAssetKind",
         "sourcePath": "src/mediaPicker/photoLibraryPicker.ts"
       },
       {
