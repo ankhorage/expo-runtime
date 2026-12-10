@@ -22,7 +22,9 @@ test('emits a complete deterministic plain universal Expo application inventory'
     `"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`,
   );
   expect(packageSource).toContain(`"react-native": "${EXPO_PLATFORM.runtime.reactNative.version}"`);
-  expect(packageSource).toContain(`"expo-constants": "${EXPO_PLATFORM.packages.constants.version}"`);
+  expect(packageSource).toContain(
+    `"expo-constants": "${EXPO_PLATFORM.packages.constants.version}"`,
+  );
   expect(packageSource).toContain(`"expo-linking": "${EXPO_PLATFORM.packages.linking.version}"`);
   expect(packageSource).not.toContain('@ankhorage/');
   expect(packageSource).not.toContain('@ankhorage/zora');

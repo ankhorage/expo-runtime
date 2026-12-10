@@ -530,6 +530,7 @@
       "path": "src/generatedAppScaffold.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/expoRuntimePlanningMetadata.ts",
         "src/generatedAppOutput.ts",
         "src/generatedAppSources.ts",
         "src/generatedAuthProvider.ts",
@@ -1124,11 +1125,11 @@
       ],
       "signatures": [
         {
-          "label": "(registry: Readonly<Record<string, ImageSourcePropType>>) => ExpoBundledMediaResolver",
+          "label": "(registry: Readonly<Record<string, import(\"react-native\").ImageSource>>) => ExpoBundledMediaResolver",
           "parameters": [
             {
               "name": "registry",
-              "type": "Readonly<Record<string, ImageSourcePropType>>",
+              "type": "Readonly<Record<string, import(\"react-native\").ImageSource>>",
               "required": true,
               "description": null
             }
@@ -2217,7 +2218,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -2249,7 +2250,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -2286,7 +2287,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -3146,7 +3147,7 @@
       "relatedSymbols": [],
       "signatures": [
         {
-          "label": "(registry: Readonly<Record<string, ImageSourcePropType>>, asset: MediaAsset) => ImageSourcePropType | null",
+          "label": "(registry: Readonly<Record<string, import(\"react-native\").ImageSource>>, asset: MediaAsset) => import(\"react-native\").ImageSource | null",
           "parameters": [
             {
               "name": "asset",
@@ -3156,12 +3157,12 @@
             },
             {
               "name": "registry",
-              "type": "Readonly<Record<string, ImageSourcePropType>>",
+              "type": "Readonly<Record<string, import(\"react-native\").ImageSource>>",
               "required": true,
               "description": null
             }
           ],
-          "returnType": "ImageSourcePropType | null",
+          "returnType": "import(\"react-native\").ImageSource | null",
           "returnDescription": null
         }
       ],
@@ -3295,7 +3296,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 35,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -4522,7 +4523,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 35,
+        "line": 36,
         "column": 1
       }
     },
@@ -4533,7 +4534,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -4544,7 +4545,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 93,
+        "line": 94,
         "column": 1
       }
     },
@@ -4555,7 +4556,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 111,
+        "line": 113,
         "column": 1
       }
     },
@@ -4566,7 +4567,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 116,
+        "line": 118,
         "column": 1
       }
     },
@@ -4577,7 +4578,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 121,
+        "line": 123,
         "column": 1
       }
     },
@@ -4588,7 +4589,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 130,
+        "line": 132,
         "column": 1
       }
     },
@@ -4599,7 +4600,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 146,
+        "line": 148,
         "column": 1
       }
     },
@@ -4610,7 +4611,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 162,
+        "line": 164,
         "column": 1
       }
     },
@@ -5358,7 +5359,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/plainExpoAppScaffold.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -5369,7 +5370,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/plainExpoAppScaffold.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -6050,6 +6051,11 @@
         "fromPath": "src/generatedAppOutput.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
         "sourcePath": "src/generatedAppOutput.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/expoRuntimePlanningMetadata.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
@@ -7558,7 +7564,7 @@
       },
       {
         "fromSymbol": "createExpoBundledMediaResolver",
-        "toType": "ImageSourcePropType",
+        "toType": "ImageSource",
         "sourcePath": "src/bundledMediaResolver.ts"
       },
       {
@@ -7573,7 +7579,7 @@
       },
       {
         "fromSymbol": "resolveExpoBundledMediaAsset",
-        "toType": "ImageSourcePropType",
+        "toType": "ImageSource",
         "sourcePath": "src/bundledMediaResolver.ts"
       },
       {

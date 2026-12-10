@@ -32,8 +32,8 @@ Source: `src/bundledMediaResolver.ts:16:1`
 
 ### Signatures
 
-- `(registry: Readonly<Record<string, ImageSourcePropType>>) => ExpoBundledMediaResolver`
-  - registry: `Readonly<Record<string, ImageSourcePropType>>`
+- `(registry: Readonly<Record<string, import("react-native").ImageSource>>) => ExpoBundledMediaResolver`
+  - registry: `Readonly<Record<string, import("react-native").ImageSource>>`
   - returns: `ExpoBundledMediaResolver`
 
 ## createExpoRuntimeEventCapabilityResolver
@@ -370,7 +370,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:30:1`
+Source: `src/generatedAppScaffold.ts:31:1`
 
 ### Members
 
@@ -382,7 +382,7 @@ Source: `src/generatedAppScaffold.ts:30:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:14:1`
+Source: `src/generatedAppScaffold.ts:15:1`
 
 ### Members
 
@@ -395,7 +395,7 @@ Source: `src/generatedAppScaffold.ts:14:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:26:1`
+Source: `src/generatedAppScaffold.ts:27:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -672,10 +672,10 @@ Source: `src/bundledMediaResolver.ts:22:1`
 
 ### Signatures
 
-- `(registry: Readonly<Record<string, ImageSourcePropType>>, asset: MediaAsset) => ImageSourcePropType | null`
+- `(registry: Readonly<Record<string, import("react-native").ImageSource>>, asset: MediaAsset) => import("react-native").ImageSource | null`
   - asset: `MediaAsset`
-  - registry: `Readonly<Record<string, ImageSourcePropType>>`
-  - returns: `ImageSourcePropType | null`
+  - registry: `Readonly<Record<string, import("react-native").ImageSource>>`
+  - returns: `import("react-native").ImageSource | null`
 
 ## resolveExpoRuntimeConfigPluginOutput
 
@@ -717,7 +717,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:35:1`
+Source: `src/generatedAppScaffold.ts:36:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
