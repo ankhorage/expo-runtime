@@ -1,5 +1,6 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
+import { GENERATED_RUNTIME_DEPENDENCY_VERSIONS } from './expoRuntimePlanningMetadata';
 import { resolveExpoRuntimeGeneratedAppOutput } from './generatedAppOutput';
 import { GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES } from './generatedAppSources';
 import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
@@ -57,7 +58,7 @@ function createGeneratedAppScaffoldFiles(
     ...output.dependencies,
     ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
     ...resolveAuthDependencies(authProvider),
-    '@ankhorage/expo-runtime': '^7.8.3',
+    '@ankhorage/expo-runtime': GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
     'expo-updates': EXPO_PLATFORM.packages.updates.version,
   });
 
@@ -102,6 +103,7 @@ function createExpoConfigSource(
     android: {
       permissions: ${createSourceStringArray(native.androidPermissions)},
     },
+    web: { output: 'static' },
     plugins: ${createConfigPluginSource(native.configPlugins)},
   },
 } as const;\n`;

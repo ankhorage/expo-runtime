@@ -24,6 +24,8 @@ export function resolveExpoRuntimeExpoProjectSources(
           ...dependencies,
           '@expo/metro-runtime': EXPO_PLATFORM.packages.metroRuntime.version,
           expo: EXPO_PLATFORM.runtime.expo.version,
+          'expo-constants': EXPO_PLATFORM.packages.constants.version,
+          'expo-linking': EXPO_PLATFORM.packages.linking.version,
           'expo-router': EXPO_PLATFORM.navigation.expoRouter.version,
           react: EXPO_PLATFORM.runtime.react.version,
           'react-dom': EXPO_PLATFORM.runtime.reactDom.version,

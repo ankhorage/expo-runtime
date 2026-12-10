@@ -5,6 +5,7 @@ import bwipjs from 'bwip-js/node';
 import { PNG } from 'pngjs';
 
 import { EXPO_PLATFORM } from '../../src/platform';
+import { getExpoFixtureRuntimeDependencies } from '../packedAcceptance/getExpoFixtureRuntimeDependencies';
 import type { BarcodeAcceptanceImage, BarcodeAcceptanceScenario } from './types';
 import { writeBarcodeVideo } from './video';
 
@@ -62,14 +63,8 @@ async function writeManifest(
     '@ankhorage/permissions': requiredVersion(repositoryDependencies, '@ankhorage/permissions'),
     '@ankhorage/zora': requiredVersion(repositoryDependencies, '@ankhorage/zora'),
     ...iconProviderDependencies,
-    [EXPO_PLATFORM.packages.metroRuntime.name]: EXPO_PLATFORM.packages.metroRuntime.version,
     [EXPO_PLATFORM.packages.camera.name]: EXPO_PLATFORM.packages.camera.version,
-    [EXPO_PLATFORM.navigation.safeArea.name]: EXPO_PLATFORM.navigation.safeArea.version,
-    [EXPO_PLATFORM.runtime.expo.name]: EXPO_PLATFORM.runtime.expo.version,
-    [EXPO_PLATFORM.runtime.react.name]: EXPO_PLATFORM.runtime.react.version,
-    [EXPO_PLATFORM.runtime.reactDom.name]: EXPO_PLATFORM.runtime.reactDom.version,
-    [EXPO_PLATFORM.runtime.reactNative.name]: EXPO_PLATFORM.runtime.reactNative.version,
-    [EXPO_PLATFORM.runtime.reactNativeWeb.name]: EXPO_PLATFORM.runtime.reactNativeWeb.version,
+    ...getExpoFixtureRuntimeDependencies(),
   };
   await writeJson(join(fixtureRoot, 'package.json'), {
     name: 'ankhorage-expo-web-barcode-acceptance',

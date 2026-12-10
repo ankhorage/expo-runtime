@@ -10,19 +10,19 @@ function definePackage(name: string, version: string): ExpoPlatformPackage {
 /**
  * The canonical Ankhorage projection of the supported Expo platform.
  *
- * Package versions come from Expo SDK 57's bundled native module map. Keep this
+ * Package versions come from Expo SDK 58's bundled native module map. Keep this
  * structure as the only hand-maintained Expo compatibility authority in this
  * repository; generated manifests and runtime planning derive from it.
  */
 export const EXPO_PLATFORM = {
-  sdk: 57,
+  sdk: 58,
   architecture: 'new-architecture-only',
   runtime: {
-    expo: definePackage('expo', '57.0.34'),
-    react: definePackage('react', '19.2.3'),
-    reactDom: definePackage('react-dom', '19.2.3'),
-    reactNative: definePackage('react-native', '0.86.3'),
-    reactNativeWeb: definePackage('react-native-web', '~0.21.3'),
+    expo: definePackage('expo', '58.1.2'),
+    react: definePackage('react', '19.3.0'),
+    reactDom: definePackage('react-dom', '19.3.0'),
+    reactNative: definePackage('react-native', '0.88.2'),
+    reactNativeWeb: definePackage('react-native-web', '~0.21.4'),
   },
   tooling: {
     node: {
@@ -30,22 +30,26 @@ export const EXPO_PLATFORM = {
       version: '24.x',
     },
     nodeTypes: definePackage('@types/node', '^24.13.3'),
-    reactTypes: definePackage('@types/react', '~19.2.4'),
+    reactTypes: definePackage('@types/react', '~19.3.3'),
     typescript: definePackage('typescript', '~6.0.3'),
     expoDoctor: definePackage('expo-doctor', '1.21.8'),
   },
   navigation: {
-    expoRouter: definePackage('expo-router', '~57.0.32'),
-    screens: definePackage('react-native-screens', '~4.26.0'),
-    safeArea: definePackage('react-native-safe-area-context', '~5.7.0'),
+    expoRouter: definePackage('expo-router', '~58.0.35'),
+    screens: definePackage('react-native-screens', '~4.31.0'),
+    safeArea: definePackage('react-native-safe-area-context', '~5.11.1'),
   },
   animation: {
-    reanimated: definePackage('react-native-reanimated', '4.5.1'),
-    worklets: definePackage('react-native-worklets', '0.10.1'),
-    gestureHandler: definePackage('react-native-gesture-handler', '~2.32.0'),
+    reanimated: definePackage('react-native-reanimated', '4.7.1'),
+    worklets: definePackage('react-native-worklets', '0.13.0'),
+    gestureHandler: definePackage('react-native-gesture-handler', '~3.3.0'),
   },
   ui: {
-    svg: definePackage('react-native-svg', '15.15.4'),
+    svg: {
+      ...definePackage('react-native-svg', '~15.16.2'),
+      // Expo 58 still recommends the patch with the upstream web export defects.
+      expoInstallExclude: 'react-native-svg@15.16.0',
+    },
     iconProviders: {
       Ionicons: definePackage('@react-native-vector-icons/ionicons', '^13.1.4'),
       FontAwesome: definePackage('@react-native-vector-icons/fontawesome', '^13.1.4'),
@@ -58,36 +62,36 @@ export const EXPO_PLATFORM = {
     },
   },
   packages: {
-    metroRuntime: definePackage('@expo/metro-runtime', '~57.0.19'),
-    asset: definePackage('expo-asset', '~57.0.22'),
-    audio: definePackage('expo-audio', '~57.0.5'),
-    authSession: definePackage('expo-auth-session', '~57.0.17'),
-    camera: definePackage('expo-camera', '~57.0.6'),
-    clipboard: definePackage('expo-clipboard', '~57.0.2'),
-    constants: definePackage('expo-constants', '~57.0.25'),
-    crypto: definePackage('expo-crypto', '~57.0.4'),
-    devClient: definePackage('expo-dev-client', '~57.0.22'),
-    documentPicker: definePackage('expo-document-picker', '~57.0.3'),
-    fileSystem: definePackage('expo-file-system', '~57.0.7'),
-    font: definePackage('expo-font', '~57.0.4'),
-    imagePicker: definePackage('expo-image-picker', '~57.0.22'),
-    linearGradient: definePackage('expo-linear-gradient', '~57.0.2'),
-    linking: definePackage('expo-linking', '~57.0.14'),
-    localization: definePackage('expo-localization', '~57.0.2'),
-    location: definePackage('expo-location', '~57.0.24'),
-    mediaLibrary: definePackage('expo-media-library', '~57.0.6'),
-    notifications: definePackage('expo-notifications', '~57.0.26'),
-    secureStore: definePackage('expo-secure-store', '~57.0.4'),
-    splashScreen: definePackage('expo-splash-screen', '~57.0.12'),
-    statusBar: definePackage('expo-status-bar', '~57.0.1'),
-    updates: definePackage('expo-updates', '~57.0.29'),
-    webBrowser: definePackage('expo-web-browser', '~57.0.3'),
+    metroRuntime: definePackage('@expo/metro-runtime', '~58.0.19'),
+    asset: definePackage('expo-asset', '~58.0.21'),
+    audio: definePackage('expo-audio', '~58.0.12'),
+    authSession: definePackage('expo-auth-session', '~58.0.20'),
+    camera: definePackage('expo-camera', '~58.0.14'),
+    clipboard: definePackage('expo-clipboard', '~58.0.4'),
+    constants: definePackage('expo-constants', '~58.0.16'),
+    crypto: definePackage('expo-crypto', '~58.0.9'),
+    devClient: definePackage('expo-dev-client', '~58.0.22'),
+    documentPicker: definePackage('expo-document-picker', '~58.0.5'),
+    fileSystem: definePackage('expo-file-system', '~58.0.17'),
+    font: definePackage('expo-font', '~58.0.12'),
+    imagePicker: definePackage('expo-image-picker', '~58.0.10'),
+    linearGradient: definePackage('expo-linear-gradient', '~58.0.4'),
+    linking: definePackage('expo-linking', '~58.0.17'),
+    localization: definePackage('expo-localization', '~58.0.5'),
+    location: definePackage('expo-location', '~58.0.24'),
+    mediaLibrary: definePackage('expo-media-library', '~58.0.15'),
+    notifications: definePackage('expo-notifications', '~58.1.11'),
+    secureStore: definePackage('expo-secure-store', '~58.0.4'),
+    splashScreen: definePackage('expo-splash-screen', '~58.0.15'),
+    statusBar: definePackage('expo-status-bar', '~58.0.6'),
+    updates: definePackage('expo-updates', '~58.0.23'),
+    webBrowser: definePackage('expo-web-browser', '~58.1.0'),
   },
   platforms: {
     android: {
       minimumVersion: 7,
       minimumApiLevel: 24,
-      compileSdk: 36,
+      compileSdk: 37,
       targetSdk: 36,
       edgeToEdge: true,
     },

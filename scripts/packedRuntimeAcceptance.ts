@@ -1,8 +1,9 @@
-import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { packCandidateAsync } from './packedAcceptance/packCandidateAsync';
+import { assertInstalledSvgVersionAsync } from './assertInstalledSvgVersionAsync';
+import { preparePackedConsumerAsync } from './packedAcceptance/preparePackedConsumerAsync';
 import { readJsonFileAsync } from './packedAcceptance/readJsonFileAsync';
 import { runCommandAsync } from './packedAcceptance/runCommandAsync';
 import { writePackedRuntimeFixtureAsync } from './packedRuntimeAcceptance/writePackedRuntimeFixtureAsync';
@@ -17,14 +18,7 @@ const repositoryRoot = path.resolve(import.meta.dir, '..');
 const scratchRoot = await mkdtemp(path.join(tmpdir(), 'expo-runtime-packed-root-'));
 
 try {
-  const candidateDirectory = path.join(scratchRoot, 'candidate');
-  const consumerRoot = path.join(scratchRoot, 'consumer');
-  await mkdir(candidateDirectory, { recursive: true });
-  const candidate = await packCandidateAsync(
-    repositoryRoot,
-    candidateDirectory,
-    path.join(scratchRoot, 'npm-cache'),
-  );
+  const { candidate, consumerRoot } = await preparePackedConsumerAsync(repositoryRoot, scratchRoot);
   await writePackedRuntimeFixtureAsync(
     consumerRoot,
     repositoryRoot,
@@ -33,6 +27,7 @@ try {
   );
   await runCommandAsync('bun', ['install'], consumerRoot);
   await assertInstalledGraphAsync(consumerRoot, candidate.name, candidate.version);
+  await assertInstalledSvgVersionAsync(consumerRoot);
   await assertNodeEsmPublicImportsAsync(consumerRoot);
   await assertPublishedTypesNodeNextAsync(consumerRoot);
   await runCommandAsync('bun', ['run', 'src/authoringRouteDelivery.ts'], consumerRoot);

@@ -2,6 +2,7 @@ import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
 import { EXPO_PLATFORM } from '../../src/platform';
+import { getExpoFixtureRuntimeDependencies } from '../packedAcceptance/getExpoFixtureRuntimeDependencies';
 import { readJsonFileAsync } from '../packedAcceptance/readJsonFileAsync';
 import { writeGeneratedAppSourcesConsumptionAsync } from './writeGeneratedAppSourcesConsumptionAsync';
 
@@ -113,6 +114,7 @@ async function writePackageAsync(
       zoraPeers,
     ),
     devDependencies: createPackedRuntimeDevDependencies(runtimeDevDependencies),
+    expo: { install: { exclude: [EXPO_PLATFORM.ui.svg.expoInstallExclude] } },
   };
   await Bun.write(
     path.join(consumerRoot, 'package.json'),
@@ -142,15 +144,9 @@ function createPackedRuntimeDependencies(
     [EXPO_PLATFORM.packages.clipboard.name]: EXPO_PLATFORM.packages.clipboard.version,
     [EXPO_PLATFORM.packages.constants.name]: EXPO_PLATFORM.packages.constants.version,
     [EXPO_PLATFORM.packages.linking.name]: EXPO_PLATFORM.packages.linking.version,
-    [EXPO_PLATFORM.packages.metroRuntime.name]: EXPO_PLATFORM.packages.metroRuntime.version,
     [EXPO_PLATFORM.navigation.expoRouter.name]: EXPO_PLATFORM.navigation.expoRouter.version,
-    [EXPO_PLATFORM.navigation.safeArea.name]: EXPO_PLATFORM.navigation.safeArea.version,
     [EXPO_PLATFORM.navigation.screens.name]: EXPO_PLATFORM.navigation.screens.version,
-    [EXPO_PLATFORM.runtime.expo.name]: EXPO_PLATFORM.runtime.expo.version,
-    [EXPO_PLATFORM.runtime.react.name]: EXPO_PLATFORM.runtime.react.version,
-    [EXPO_PLATFORM.runtime.reactDom.name]: EXPO_PLATFORM.runtime.reactDom.version,
-    [EXPO_PLATFORM.runtime.reactNative.name]: EXPO_PLATFORM.runtime.reactNative.version,
-    [EXPO_PLATFORM.runtime.reactNativeWeb.name]: EXPO_PLATFORM.runtime.reactNativeWeb.version,
+    ...getExpoFixtureRuntimeDependencies(),
   };
 }
 
@@ -274,10 +270,14 @@ if (
   );
 }
 
+/*** Use the canonical SDK animation and SVG dependencies instead of inherited platform peers. */
 function resolvePackedPeerDependencies(): Record<string, string> {
-  return {
-    [EXPO_PLATFORM.ui.svg.name]: EXPO_PLATFORM.ui.svg.version,
-  };
+  return Object.fromEntries(
+    [...Object.values(EXPO_PLATFORM.animation), EXPO_PLATFORM.ui.svg].map(({ name, version }) => [
+      name,
+      version,
+    ]),
+  );
 }
 
 function requireVersion(versions: Readonly<Record<string, string>>, packageName: string): string {

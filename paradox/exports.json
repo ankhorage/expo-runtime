@@ -103,11 +103,11 @@
     ],
     "signatures": [
       {
-        "label": "(registry: Readonly<Record<string, ImageSourcePropType>>) => ExpoBundledMediaResolver",
+        "label": "(registry: Readonly<Record<string, import(\"react-native\").ImageSource>>) => ExpoBundledMediaResolver",
         "parameters": [
           {
             "name": "registry",
-            "type": "Readonly<Record<string, ImageSourcePropType>>",
+            "type": "Readonly<Record<string, import(\"react-native\").ImageSource>>",
             "required": true,
             "description": null
           }
@@ -821,7 +821,7 @@
     "modulePath": "src/platform.ts",
     "sourceLocation": {
       "filePath": "src/platform.ts",
-      "line": 101,
+      "line": 105,
       "column": 1
     },
     "exportPaths": [
@@ -1196,7 +1196,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 30,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -1228,7 +1228,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -1265,7 +1265,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 26,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -2125,7 +2125,7 @@
     "relatedSymbols": [],
     "signatures": [
       {
-        "label": "(registry: Readonly<Record<string, ImageSourcePropType>>, asset: MediaAsset) => ImageSourcePropType | null",
+        "label": "(registry: Readonly<Record<string, import(\"react-native\").ImageSource>>, asset: MediaAsset) => import(\"react-native\").ImageSource | null",
         "parameters": [
           {
             "name": "asset",
@@ -2135,12 +2135,12 @@
           },
           {
             "name": "registry",
-            "type": "Readonly<Record<string, ImageSourcePropType>>",
+            "type": "Readonly<Record<string, import(\"react-native\").ImageSource>>",
             "required": true,
             "description": null
           }
         ],
-        "returnType": "ImageSourcePropType | null",
+        "returnType": "import(\"react-native\").ImageSource | null",
         "returnDescription": null
       }
     ],
@@ -2274,7 +2274,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 35,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [

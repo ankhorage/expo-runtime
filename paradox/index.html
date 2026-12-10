@@ -628,10 +628,10 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/layoutIntegrationPlanning.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeConfigPluginOutput</code>, <code>ExpoRuntimeDependencyMap</code>, <code>ExpoRuntimeGeneratedAppOutputPlan</code>, <code>ExpoRuntimeNativeOutputPlan</code>, <code>resolveExpoRuntimeConfigPluginOutput</code>, <code>resolveExpoRuntimeDependencyMap</code>, <code>resolveExpoRuntimeGeneratedAppOutput</code>, <code>resolveExpoRuntimeNativeOutput</code></p>
-  </article><article class="item" data-search="src/generatedAppScaffold.ts src/generatedAppOutput.ts src/generatedAppSources.ts src/generatedAuthProvider.ts src/generatedExpoProjectSources.ts src/generatedRuntimeShellSource.ts src/platform.ts src/resolveExpoRuntimePlan.ts ExpoRuntimeGeneratedAppScaffold ExpoRuntimeGeneratedAppScaffoldFile ExpoRuntimeGeneratedAppScaffoldOptions resolveExpoRuntimeGeneratedAppScaffold">
+  </article><article class="item" data-search="src/generatedAppScaffold.ts src/expoRuntimePlanningMetadata.ts src/generatedAppOutput.ts src/generatedAppSources.ts src/generatedAuthProvider.ts src/generatedExpoProjectSources.ts src/generatedRuntimeShellSource.ts src/platform.ts src/resolveExpoRuntimePlan.ts ExpoRuntimeGeneratedAppScaffold ExpoRuntimeGeneratedAppScaffoldFile ExpoRuntimeGeneratedAppScaffoldOptions resolveExpoRuntimeGeneratedAppScaffold">
     <h3>src/generatedAppScaffold.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/generatedAppOutput.ts</code>, <code>src/generatedAppSources.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedExpoProjectSources.ts</code>, <code>src/generatedRuntimeShellSource.ts</code>, <code>src/platform.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/expoRuntimePlanningMetadata.ts</code>, <code>src/generatedAppOutput.ts</code>, <code>src/generatedAppSources.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedExpoProjectSources.ts</code>, <code>src/generatedRuntimeShellSource.ts</code>, <code>src/platform.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeGeneratedAppScaffold</code>, <code>ExpoRuntimeGeneratedAppScaffoldFile</code>, <code>ExpoRuntimeGeneratedAppScaffoldOptions</code>, <code>resolveExpoRuntimeGeneratedAppScaffold</code></p>
   </article><article class="item" data-search="src/generatedAppSources.ts src/bundledMediaRegistrySource.ts src/generatedAppOutput.ts src/resolveExpoRuntimePlan.ts ExpoRuntimeGeneratedAppSourceDiagnostic ExpoRuntimeGeneratedAppSourceFile ExpoRuntimeGeneratedAppSources GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES resolveExpoRuntimeGeneratedAppSources ResolveExpoRuntimeGeneratedAppSourcesOptions">
     <h3>src/generatedAppSources.ts</h3>
@@ -915,7 +915,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
             </section>
             <section>
               <h3>src/bundledMediaResolver.ts</h3>
-              <article class="item" id="symbol-createexpobundledmediaresolver" data-search="createExpoBundledMediaResolver  function src/bundledMediaResolver.ts  ExpoBundledMediaResolver (registry: Readonly&lt;Record&lt;string, ImageSourcePropType&gt;&gt;) =&gt; ExpoBundledMediaResolver">
+              <article class="item" id="symbol-createexpobundledmediaresolver" data-search="createExpoBundledMediaResolver  function src/bundledMediaResolver.ts  ExpoBundledMediaResolver (registry: Readonly&lt;Record&lt;string, import(&quot;react-native&quot;).ImageSource&gt;&gt;) =&gt; ExpoBundledMediaResolver">
     <h4>createExpoBundledMediaResolver</h4>
     
     <p class="muted">function • <code>src/bundledMediaResolver.ts:16:1</code></p>
@@ -925,13 +925,13 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">ExpoBundledMediaResolver</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>(registry: Readonly&lt;Record&lt;string, ImageSourcePropType&gt;&gt;) =&gt; ExpoBundledMediaResolver</pre>
+        <pre>(registry: Readonly&lt;Record&lt;string, import(&quot;react-native&quot;).ImageSource&gt;&gt;) =&gt; ExpoBundledMediaResolver</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
                   <tr>
                         <td><code>registry</code></td>
-                        <td><code>Readonly&lt;Record&lt;string, ImageSourcePropType&gt;&gt;</code></td>
+                        <td><code>Readonly&lt;Record&lt;string, import(&quot;react-native&quot;).ImageSource&gt;&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
@@ -991,7 +991,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     
     
-  </article><article class="item" id="symbol-resolveexpobundledmediaasset" data-search="resolveExpoBundledMediaAsset  function src/bundledMediaResolver.ts  (registry: Readonly&lt;Record&lt;string, ImageSourcePropType&gt;&gt;, asset: MediaAsset) =&gt; ImageSourcePropType | null">
+  </article><article class="item" id="symbol-resolveexpobundledmediaasset" data-search="resolveExpoBundledMediaAsset  function src/bundledMediaResolver.ts  (registry: Readonly&lt;Record&lt;string, import(&quot;react-native&quot;).ImageSource&gt;&gt;, asset: MediaAsset) =&gt; import(&quot;react-native&quot;).ImageSource | null">
     <h4>resolveExpoBundledMediaAsset</h4>
     
     <p class="muted">function • <code>src/bundledMediaResolver.ts:22:1</code></p>
@@ -1001,7 +1001,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
     <div>
         <h5>Signature</h5>
-        <pre>(registry: Readonly&lt;Record&lt;string, ImageSourcePropType&gt;&gt;, asset: MediaAsset) =&gt; ImageSourcePropType | null</pre>
+        <pre>(registry: Readonly&lt;Record&lt;string, import(&quot;react-native&quot;).ImageSource&gt;&gt;, asset: MediaAsset) =&gt; import(&quot;react-native&quot;).ImageSource | null</pre>
         <table>
                 <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
                 <tbody>
@@ -1012,13 +1012,13 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
                         <td></td>
                       </tr><tr>
                         <td><code>registry</code></td>
-                        <td><code>Readonly&lt;Record&lt;string, ImageSourcePropType&gt;&gt;</code></td>
+                        <td><code>Readonly&lt;Record&lt;string, import(&quot;react-native&quot;).ImageSource&gt;&gt;</code></td>
                         <td>yes</td>
                         <td></td>
                       </tr>
                 </tbody>
               </table>
-        <p><strong>Returns:</strong> <code>ImageSourcePropType | null</code></p>
+        <p><strong>Returns:</strong> <code>import(&quot;react-native&quot;).ImageSource | null</code></p>
       </div>
     
   </article>
@@ -1769,7 +1769,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
               <article class="item" id="symbol-exporuntimegeneratedappscaffold" data-search="ExpoRuntimeGeneratedAppScaffold  type src/generatedAppScaffold.ts  ExpoRuntimeGeneratedAppScaffoldFile">
     <h4>ExpoRuntimeGeneratedAppScaffold</h4>
     
-    <p class="muted">type • <code>src/generatedAppScaffold.ts:30:1</code></p>
+    <p class="muted">type • <code>src/generatedAppScaffold.ts:31:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1790,7 +1790,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
   </article><article class="item" id="symbol-exporuntimegeneratedappscaffoldfile" data-search="ExpoRuntimeGeneratedAppScaffoldFile  type src/generatedAppScaffold.ts ">
     <h4>ExpoRuntimeGeneratedAppScaffoldFile</h4>
     
-    <p class="muted">type • <code>src/generatedAppScaffold.ts:14:1</code></p>
+    <p class="muted">type • <code>src/generatedAppScaffold.ts:15:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1817,7 +1817,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
   </article><article class="item" id="symbol-exporuntimegeneratedappscaffoldoptions" data-search="ExpoRuntimeGeneratedAppScaffoldOptions  type src/generatedAppScaffold.ts Select the manifest environment whose Auth provider the generated client composes.">
     <h4>ExpoRuntimeGeneratedAppScaffoldOptions</h4>
     
-    <p class="muted">type • <code>src/generatedAppScaffold.ts:26:1</code></p>
+    <p class="muted">type • <code>src/generatedAppScaffold.ts:27:1</code></p>
     <p>Select the manifest environment whose Auth provider the generated client composes.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -1838,7 +1838,7 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
   </article><article class="item" id="symbol-resolveexporuntimegeneratedappscaffold" data-search="resolveExpoRuntimeGeneratedAppScaffold  function src/generatedAppScaffold.ts Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk. ExpoRuntimeGeneratedAppScaffold ExpoRuntimeGeneratedAppScaffoldOptions ExpoRuntimePlan (manifest: Pick&lt;AppManifest, &quot;metadata&quot;&gt; &amp; Partial&lt;Pick&lt;AppManifest, &quot;infra&quot;&gt;&gt;, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) =&gt; ExpoRuntimeGeneratedAppScaffold">
     <h4>resolveExpoRuntimeGeneratedAppScaffold</h4>
     
-    <p class="muted">function • <code>src/generatedAppScaffold.ts:35:1</code></p>
+    <p class="muted">function • <code>src/generatedAppScaffold.ts:36:1</code></p>
     <p>Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
@@ -2284,7 +2284,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   </article><article class="item" id="symbol-expoplatform" data-search="ExpoPlatform  unknown src/platform.ts ">
     <h4>ExpoPlatform</h4>
     
-    <p class="muted">unknown • <code>src/platform.ts:101:1</code></p>
+    <p class="muted">unknown • <code>src/platform.ts:105:1</code></p>
     
     
     <p><strong>Export paths:</strong> <code>src/platform.ts</code></p>
@@ -2936,6 +2936,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppOutput_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppScaffold_ts[&quot;src/generatedAppScaffold.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedAppScaffold_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAuthProvider_ts
@@ -3126,6 +3127,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppOutput_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppScaffold_ts[&quot;src/generatedAppScaffold.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedAppScaffold_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAuthProvider_ts
@@ -3318,6 +3320,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_generatedAppOutput_ts --&gt; module_src_layoutIntegrationPlanning_ts
   module_src_generatedAppOutput_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAuthProvider_ts
@@ -3440,6 +3443,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --&gt; module_src_types_expoRuntimeRoute_ts
   module_src_generatedAppOutput_ts --&gt; module_src_layoutIntegrationPlanning_ts
   module_src_generatedAppOutput_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedAuthProvider_ts
@@ -4537,39 +4541,39 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/generatedAppScaffold.ts</h2>
       <article class="item" data-search="resolveExpoRuntimeGeneratedAppScaffold src/generatedAppScaffold.ts Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.">
     <h3>resolveExpoRuntimeGeneratedAppScaffold</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:35:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:36:1</code></p>
     <p>Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.</p>
 </article><article class="item" data-search="createGeneratedAppScaffoldFiles src/generatedAppScaffold.ts Assemble the deterministic manifest-owned file inventory after planning and Auth selection.">
     <h3>createGeneratedAppScaffoldFiles</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:49:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:50:1</code></p>
     <p>Assemble the deterministic manifest-owned file inventory after planning and Auth selection.</p>
 </article><article class="item" data-search="createExpoConfigSource src/generatedAppScaffold.ts Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.">
     <h3>createExpoConfigSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:93:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:94:1</code></p>
     <p>Render the native Expo configuration fragment from Runtime&#39;s resolved plugin and permission plan.</p>
 </article><article class="item" data-search="toSourceStringLiteral src/generatedAppScaffold.ts Render a generated TypeScript string without relying on consumer-local formatting.">
     <h3>toSourceStringLiteral</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:111:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:113:1</code></p>
     <p>Render a generated TypeScript string without relying on consumer-local formatting.</p>
 </article><article class="item" data-search="createSourceStringArray src/generatedAppScaffold.ts Render the bounded string arrays used by Expo&#39;s generated configuration.">
     <h3>createSourceStringArray</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:116:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:118:1</code></p>
     <p>Render the bounded string arrays used by Expo&#39;s generated configuration.</p>
 </article><article class="item" data-search="createConfigPluginSource src/generatedAppScaffold.ts Render Runtime&#39;s bounded Expo plugin declarations in canonical TypeScript source form.">
     <h3>createConfigPluginSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:121:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:123:1</code></p>
     <p>Render Runtime&#39;s bounded Expo plugin declarations in canonical TypeScript source form.</p>
 </article><article class="item" data-search="createCompactConfigPluginSource src/generatedAppScaffold.ts Render one Expo plugin declaration when it fits on the generated property line.">
     <h3>createCompactConfigPluginSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:130:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:132:1</code></p>
     <p>Render one Expo plugin declaration when it fits on the generated property line.</p>
 </article><article class="item" data-search="createExpandedConfigPluginSource src/generatedAppScaffold.ts Render one Expo plugin declaration beneath a wrapped generated property line.">
     <h3>createExpandedConfigPluginSource</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:146:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:148:1</code></p>
     <p>Render one Expo plugin declaration beneath a wrapped generated property line.</p>
 </article><article class="item" data-search="resolveAuthDependencies src/generatedAppScaffold.ts Select the released standalone Auth adapter packages composed into the generated client.">
     <h3>resolveAuthDependencies</h3>
-    <p class="muted"><code>src/generatedAppScaffold.ts:162:1</code></p>
+    <p class="muted"><code>src/generatedAppScaffold.ts:164:1</code></p>
     <p>Select the released standalone Auth adapter packages composed into the generated client.</p>
 </article>
     </section>
@@ -4947,11 +4951,11 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
     <p>Render the universal Expo configuration without manifest-driven native configuration.</p>
 </article><article class="item" data-search="createPlainScreenSource src/plainExpoAppScaffold.ts Render the minimal cross-platform React Native route without Runtime or application dependencies.">
     <h3>createPlainScreenSource</h3>
-    <p class="muted"><code>src/plainExpoAppScaffold.ts:47:1</code></p>
+    <p class="muted"><code>src/plainExpoAppScaffold.ts:48:1</code></p>
     <p>Render the minimal cross-platform React Native route without Runtime or application dependencies.</p>
 </article><article class="item" data-search="toSourceStringLiteral src/plainExpoAppScaffold.ts Render a generated TypeScript string without relying on consumer-local formatting.">
     <h3>toSourceStringLiteral</h3>
-    <p class="muted"><code>src/plainExpoAppScaffold.ts:78:1</code></p>
+    <p class="muted"><code>src/plainExpoAppScaffold.ts:79:1</code></p>
     <p>Render a generated TypeScript string without relying on consumer-local formatting.</p>
 </article>
     </section>

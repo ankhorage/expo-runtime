@@ -1,10 +1,10 @@
-import { access, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { access, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { chromium, type Page } from 'playwright-core';
 
-import { packCandidateAsync } from './packedAcceptance/packCandidateAsync';
+import { preparePackedConsumerAsync } from './packedAcceptance/preparePackedConsumerAsync';
 import { runCommandAsync } from './packedAcceptance/runCommandAsync';
 import { writePackedRuntimeFixtureAsync } from './packedRuntimeAcceptance/writePackedRuntimeFixtureAsync';
 import { startStaticServer } from './webBarcodeAcceptance/server';
@@ -19,15 +19,8 @@ const repositoryRoot = path.resolve(import.meta.dir, '..');
 const scratchRoot = await mkdtemp(path.join(tmpdir(), 'expo-runtime-icon-font-web-'));
 
 try {
-  const candidateDirectory = path.join(scratchRoot, 'candidate');
-  const consumerRoot = path.join(scratchRoot, 'consumer');
+  const { candidate, consumerRoot } = await preparePackedConsumerAsync(repositoryRoot, scratchRoot);
   const outputDirectory = path.join(consumerRoot, 'dist-web');
-  await mkdir(candidateDirectory, { recursive: true });
-  const candidate = await packCandidateAsync(
-    repositoryRoot,
-    candidateDirectory,
-    path.join(scratchRoot, 'npm-cache'),
-  );
   await writePackedRuntimeFixtureAsync(
     consumerRoot,
     repositoryRoot,

@@ -38,6 +38,7 @@ function createExpoConfigSource(identity: ExpoRuntimeExpoProjectIdentity): strin
     slug: ${toSourceStringLiteral(identity.slug)},
     scheme: ${toSourceStringLiteral(identity.slug)},
     platforms: ['ios', 'android', 'web'],
+    web: { output: 'static' },
   },
 } as const;
 `;
