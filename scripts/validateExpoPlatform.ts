@@ -231,7 +231,10 @@ function assertVersion(
   allowExactPatch = false,
 ): void {
   const actual = dependencies[expected.name];
-  if (actual === undefined || !isForwardPlatformPatchRange(actual, expected.version, allowExactPatch)) {
+  if (
+    actual === undefined ||
+    !isForwardPlatformPatchRange(actual, expected.version, allowExactPatch)
+  ) {
     const requirement = allowExactPatch
       ? `an exact forward patch of '${expected.version}'`
       : `'${expected.version}'`;
