@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EXPO_PLATFORM, type ExpoPlatformPackage } from '../src/platform';
+import { assertInstalledSvgVersionAsync } from './assertInstalledSvgVersionAsync';
 import { isForwardPlatformPatchRange } from './isForwardPlatformPatchRange';
 
 const repositoryRoot = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -43,6 +44,7 @@ try {
         main: 'expo-router/entry',
         engines: { node: EXPO_PLATFORM.tooling.node.version },
         dependencies: fixtureDependencies,
+        expo: { install: { exclude: [EXPO_PLATFORM.ui.svg.expoInstallExclude] } },
         devDependencies: toDependencyMap([
           EXPO_PLATFORM.tooling.expoDoctor,
           EXPO_PLATFORM.tooling.nodeTypes,
@@ -87,6 +89,7 @@ try {
 
   await run('bun', ['install'], fixtureRoot);
   await validateBundledNativeModules(fixtureRoot);
+  await assertInstalledSvgVersionAsync(fixtureRoot);
   await run(join(fixtureRoot, 'node_modules/.bin/expo'), ['install', '--check'], fixtureRoot);
   await run(join(fixtureRoot, 'node_modules/.bin/expo-doctor'), [], fixtureRoot);
 } finally {

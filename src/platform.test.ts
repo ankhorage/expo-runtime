@@ -86,5 +86,10 @@ describe('platform patch ranges', () => {
     expect(EXPO_PLATFORM.runtime.reactDom.version).toBe(EXPO_PLATFORM.runtime.react.version);
     expect(EXPO_PLATFORM.runtime.reactNative.version).toMatch(/^\d+\.\d+\.\d+$/u);
     expect(EXPO_PLATFORM.ui.svg.version).toMatch(/^~\d+\.\d+\.\d+$/u);
+    const svg = EXPO_PLATFORM.ui.svg;
+    expect(svg.expoInstallExclude).toMatch(/^react-native-svg@\d+\.\d+\.\d+$/u);
+    expect(isForwardPlatformPatchRange(svg.version, `~${svg.expoInstallExclude.split('@')[1]}`)).toBe(
+      true,
+    );
   });
 });

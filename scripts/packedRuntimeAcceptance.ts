@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
+import { assertInstalledSvgVersionAsync } from './assertInstalledSvgVersionAsync';
 import { packCandidateAsync } from './packedAcceptance/packCandidateAsync';
 import { readJsonFileAsync } from './packedAcceptance/readJsonFileAsync';
 import { runCommandAsync } from './packedAcceptance/runCommandAsync';
@@ -33,6 +34,7 @@ try {
   );
   await runCommandAsync('bun', ['install'], consumerRoot);
   await assertInstalledGraphAsync(consumerRoot, candidate.name, candidate.version);
+  await assertInstalledSvgVersionAsync(consumerRoot);
   await assertNodeEsmPublicImportsAsync(consumerRoot);
   await assertPublishedTypesNodeNextAsync(consumerRoot);
   await runCommandAsync('bun', ['run', 'src/authoringRouteDelivery.ts'], consumerRoot);

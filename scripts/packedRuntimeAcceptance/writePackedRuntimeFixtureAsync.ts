@@ -113,6 +113,7 @@ async function writePackageAsync(
       zoraPeers,
     ),
     devDependencies: createPackedRuntimeDevDependencies(runtimeDevDependencies),
+    expo: { install: { exclude: [EXPO_PLATFORM.ui.svg.expoInstallExclude] } },
   };
   await Bun.write(
     path.join(consumerRoot, 'package.json'),
