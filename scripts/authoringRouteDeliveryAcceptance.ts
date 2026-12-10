@@ -2,21 +2,14 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
-import { packCandidateAsync } from './packedAcceptance/packCandidateAsync';
+import { preparePackedConsumerAsync } from './packedAcceptance/preparePackedConsumerAsync';
 import { runCommandAsync } from './packedAcceptance/runCommandAsync';
 
 const repositoryRoot = path.resolve(import.meta.dir, '..');
 const scratchRoot = await mkdtemp(path.join(tmpdir(), 'expo-runtime-authoring-routes-'));
 
 try {
-  const candidateDirectory = path.join(scratchRoot, 'candidate');
-  const consumerRoot = path.join(scratchRoot, 'consumer');
-  await mkdir(candidateDirectory, { recursive: true });
-  const candidate = await packCandidateAsync(
-    repositoryRoot,
-    candidateDirectory,
-    path.join(scratchRoot, 'npm-cache'),
-  );
+  const { candidate, consumerRoot } = await preparePackedConsumerAsync(repositoryRoot, scratchRoot);
   await writeConsumerAsync(consumerRoot, candidate.name, candidate.path);
   await runCommandAsync('bun', ['install'], consumerRoot);
   await runCommandAsync('bun', ['run', 'authoringRouteDelivery.ts'], consumerRoot);

@@ -1,10 +1,7 @@
 import type { MediaAssetKind } from '@ankhorage/contracts';
 
-import {
-  inferMediaAssetKind,
-  isRequestedMediaKind,
-  resolveDocumentPickerMimeTypes,
-} from './mediaKinds';
+import { inferMediaAssetKind, resolveDocumentPickerMimeTypes } from './mediaKinds';
+import { normalizeSelectedMediaAsync } from './normalizeSelectedMediaAsync';
 import { readSelectedMediaBytes, type SelectedMediaByteSource } from './readSelectedBytes';
 import type { ExpoMediaPickerInput, ExpoMediaPickerResult } from './types';
 
@@ -26,23 +23,12 @@ export async function normalizeDocumentPickerResult(
   mediaKinds: readonly MediaAssetKind[] | undefined,
   readBytes: ByteReader = readSelectedMediaBytes,
 ): Promise<ExpoMediaPickerResult> {
-  if (result.canceled) return { ok: false, reason: 'cancelled' };
-  const asset = result.assets?.[0];
-  if (!asset) return { ok: false, reason: 'empty-selection' };
-  const kind = inferMediaAssetKind(asset.mimeType, asset.name);
-  if (!isRequestedMediaKind(kind, mediaKinds)) return { ok: false, reason: 'unsupported-kind' };
-  const body = await readBytes(asset);
-  if (!body) return { ok: false, reason: 'read-failed' };
-  return {
-    ok: true,
-    selection: {
-      kind,
-      name: asset.name,
-      body,
-      contentType: asset.mimeType,
-      sizeBytes: asset.size ?? body.byteLength,
-    },
-  };
+  return normalizeSelectedMediaAsync(result, mediaKinds, readBytes, (asset) => ({
+    kind: inferMediaAssetKind(asset.mimeType, asset.name),
+    name: asset.name,
+    contentType: asset.mimeType,
+    sizeBytes: asset.size,
+  }));
 }
 
 export async function pickDocumentMedia(

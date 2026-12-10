@@ -1,6 +1,6 @@
 import type { MediaAssetKind } from '@ankhorage/contracts';
 
-import { isRequestedMediaKind } from './mediaKinds';
+import { normalizeSelectedMediaAsync } from './normalizeSelectedMediaAsync';
 import { readSelectedMediaBytes, type SelectedMediaByteSource } from './readSelectedBytes';
 import type { ExpoMediaPickerInput, ExpoMediaPickerResult } from './types';
 
@@ -38,26 +38,18 @@ export async function normalizePhotoLibraryResult(
   mediaKinds: readonly MediaAssetKind[] | undefined,
   readBytes: ByteReader = readSelectedMediaBytes,
 ): Promise<ExpoMediaPickerResult> {
-  if (result.canceled) return { ok: false, reason: 'cancelled' };
-  const asset = result.assets?.[0];
-  if (!asset) return { ok: false, reason: 'empty-selection' };
-  const kind = resolvePhotoLibraryAssetKind(asset);
-  if (!isRequestedMediaKind(kind, mediaKinds)) return { ok: false, reason: 'unsupported-kind' };
-  const body = await readBytes(asset);
-  if (!body) return { ok: false, reason: 'read-failed' };
-  return {
-    ok: true,
-    selection: {
+  return normalizeSelectedMediaAsync(result, mediaKinds, readBytes, (asset) => {
+    const kind = resolvePhotoLibraryAssetKind(asset);
+    return {
       kind,
       name: asset.fileName?.trim() ?? `selected-${kind}`,
-      body,
       contentType: asset.mimeType ?? undefined,
-      sizeBytes: asset.fileSize ?? body.byteLength,
+      sizeBytes: asset.fileSize,
       width: asset.width,
       height: asset.height,
       durationMs: asset.duration ?? undefined,
-    },
-  };
+    };
+  });
 }
 
 export async function pickPhotoLibraryMedia(
