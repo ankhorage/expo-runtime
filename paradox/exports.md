@@ -254,7 +254,7 @@ Installs Expo Clipboard as the native host writer for Runtime consumers.
 
 Kind: `unknown`
 Module: `src/platform.ts`
-Source: `src/platform.ts:101:1`
+Source: `src/platform.ts:105:1`
 
 ## ExpoPlatformPackage
 
