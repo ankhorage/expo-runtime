@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 
+import { isForwardPlatformPatchRange } from '../scripts/isForwardPlatformPatchRange';
 import { EXPO_PLATFORM } from './platform';
 
 describe('EXPO_PLATFORM', () => {
@@ -56,5 +57,25 @@ describe('EXPO_PLATFORM icon providers', () => {
       FontAwesome6: '@react-native-vector-icons/fontawesome6',
       MaterialDesignIcons: '@react-native-vector-icons/material-design-icons',
     });
+  });
+});
+
+describe('platform patch ranges', () => {
+  test('accepts only forward patches of declared tilde or caret ranges', () => {
+    expect(isForwardPlatformPatchRange('~1.2.4', '~1.2.3')).toBe(true);
+    expect(isForwardPlatformPatchRange('^1.2.4', '^1.2.3')).toBe(true);
+    expect(isForwardPlatformPatchRange('~1.2.3', '~1.2.4')).toBe(false);
+    expect(isForwardPlatformPatchRange('~1.3.0', '~1.2.3')).toBe(false);
+    expect(isForwardPlatformPatchRange('~2.0.0', '~1.2.3')).toBe(false);
+    expect(isForwardPlatformPatchRange('^1.2.4', '~1.2.3')).toBe(false);
+    expect(isForwardPlatformPatchRange('1.2.4', '1.2.3')).toBe(false);
+    expect(isForwardPlatformPatchRange('~1.2.4-beta.1', '~1.2.3')).toBe(false);
+  });
+
+  test('keeps the native renderer baseline exact and permits SVG fixes within its minor', () => {
+    expect(EXPO_PLATFORM.runtime.react.version).toMatch(/^\d+\.\d+\.\d+$/u);
+    expect(EXPO_PLATFORM.runtime.reactDom.version).toBe(EXPO_PLATFORM.runtime.react.version);
+    expect(EXPO_PLATFORM.runtime.reactNative.version).toMatch(/^\d+\.\d+\.\d+$/u);
+    expect(EXPO_PLATFORM.ui.svg.version).toMatch(/^~\d+\.\d+\.\d+$/u);
   });
 });

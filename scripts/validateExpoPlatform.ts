@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EXPO_PLATFORM, type ExpoPlatformPackage } from '../src/platform';
+import { isForwardPlatformPatchRange } from './isForwardPlatformPatchRange';
 
 const repositoryRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const fixtureRoot = await mkdtemp(join(tmpdir(), 'ankhorage-expo-platform-'));
@@ -112,17 +113,12 @@ async function validateBundledNativeModules(fixtureRoot: string): Promise<void> 
   }
 }
 
-/*** Accepts a current tilde patch range when Expo's bundled manifest still names an older patch. */
+/*** Accepts an explicit forward tilde patch policy within Expo's bundled minor version. */
 function isCompatibleBundledNativeModuleRange(policy: string, bundled: string): boolean {
   if (policy === bundled) return true;
-  const policyRange = /^~(\d+)\.(\d+)\.(\d+)$/u.exec(policy);
-  const bundledRange = /^~(\d+)\.(\d+)\.(\d+)$/u.exec(bundled);
-  if (policyRange === null || bundledRange === null) return false;
-  return (
-    policyRange[1] === bundledRange[1] &&
-    policyRange[2] === bundledRange[2] &&
-    Number(policyRange[3]) >= Number(bundledRange[3])
-  );
+  if (!policy.startsWith('~')) return false;
+  const bundledRange = /^\d+\.\d+\.\d+$/u.test(bundled) ? `~${bundled}` : bundled;
+  return isForwardPlatformPatchRange(policy, bundledRange);
 }
 
 async function validateRepositoryManifest(): Promise<void> {
@@ -226,7 +222,7 @@ function assertVersion(
   field: string,
 ): void {
   const actual = dependencies[expected.name];
-  if (actual !== expected.version) {
+  if (actual === undefined || !isForwardPlatformPatchRange(actual, expected.version)) {
     throw new Error(
       `package.json ${field}.${expected.name} must be '${expected.version}', received '${actual ?? 'missing'}'.`,
     );

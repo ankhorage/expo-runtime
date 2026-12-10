@@ -45,7 +45,7 @@ export const EXPO_PLATFORM = {
     gestureHandler: definePackage('react-native-gesture-handler', '~3.3.0'),
   },
   ui: {
-    svg: definePackage('react-native-svg', '15.16.0'),
+    svg: definePackage('react-native-svg', '~15.16.2'),
     iconProviders: {
       Ionicons: definePackage('@react-native-vector-icons/ionicons', '^13.1.4'),
       FontAwesome: definePackage('@react-native-vector-icons/fontawesome', '^13.1.4'),
