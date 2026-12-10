@@ -13,7 +13,7 @@
         "@ankhorage/devtools": "^2.17.0",
         "@ankhorage/paradox": "^0.7.2",
         "@ankhorage/permissions": "^0.3.35",
-        "@ankhorage/runtime": "^5.10.2",
+        "@ankhorage/runtime": "^5.10.3",
         "@ankhorage/zora": "^28.12.3",
         "@react-native-vector-icons/fontawesome": "^13.1.4",
         "@react-native-vector-icons/fontawesome5": "^13.1.4",
@@ -44,7 +44,7 @@
       },
       "peerDependencies": {
         "@ankhorage/permissions": "^0.3.35",
-        "@ankhorage/runtime": "^5.10.2",
+        "@ankhorage/runtime": "^5.10.3",
         "@ankhorage/zora": "^28.12.3",
         "@react-native-vector-icons/fontawesome": "^13.1.4",
         "@react-native-vector-icons/fontawesome5": "^13.1.4",
