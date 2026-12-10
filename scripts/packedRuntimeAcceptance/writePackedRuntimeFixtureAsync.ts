@@ -270,10 +270,14 @@ if (
   );
 }
 
+/*** Use the canonical SDK animation and SVG dependencies instead of inherited platform peers. */
 function resolvePackedPeerDependencies(): Record<string, string> {
-  return {
-    [EXPO_PLATFORM.ui.svg.name]: EXPO_PLATFORM.ui.svg.version,
-  };
+  return Object.fromEntries(
+    [...Object.values(EXPO_PLATFORM.animation), EXPO_PLATFORM.ui.svg].map(({ name, version }) => [
+      name,
+      version,
+    ]),
+  );
 }
 
 function requireVersion(versions: Readonly<Record<string, string>>, packageName: string): string {
