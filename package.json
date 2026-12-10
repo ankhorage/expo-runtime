@@ -1,7 +1,7 @@
 {
   "name": "@ankhorage/expo-runtime",
   "type": "module",
-  "version": "7.12.7",
+  "version": "7.12.10",
   "description": "Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters",
   "homepage": "https://github.com/ankhorage/expo-runtime#readme",
   "bugs": {
@@ -220,7 +220,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "peerDependencies": {
-    "@ankhorage/runtime": "^5.10.1",
+    "@ankhorage/runtime": "^5.10.3",
     "@ankhorage/permissions": "^0.3.35",
     "@ankhorage/zora": "^28.12.3",
     "@react-native-vector-icons/fontawesome": "^13.1.4",

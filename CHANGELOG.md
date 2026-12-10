@@ -1,5 +1,23 @@
 # @ankhorage/expo-runtime
 
+## 7.12.10
+
+### Patch Changes
+
+- 74ff7b7: Update dependencies: `@ankhorage/runtime`.
+
+## 7.12.9
+
+### Patch Changes
+
+- 8256961: Update dependencies: `@ankhorage/runtime`.
+
+## 7.12.8
+
+### Patch Changes
+
+- 4698b2e: Update dependencies: `@ankhorage/studio-authoring`.
+
 ## 7.12.7
 
 ### Patch Changes
