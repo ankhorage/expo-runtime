@@ -10,7 +10,7 @@
         "@ankhorage/studio-authoring": "^0.11.0",
       },
       "devDependencies": {
-        "@ankhorage/devtools": "^2.17.8",
+        "@ankhorage/devtools": "^2.17.9",
         "@ankhorage/paradox": "^0.7.2",
         "@ankhorage/permissions": "^0.3.35",
         "@ankhorage/runtime": "^5.10.3",
