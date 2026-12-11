@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.0.0
+
+### Major Changes
+
+- bb5fcba: Require ZORA 29 for Expo Runtime and generated Expo applications.
+
 ## 8.0.0
 
 ### Major Changes
