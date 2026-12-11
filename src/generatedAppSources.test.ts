@@ -21,7 +21,7 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
   expect(first.dependencies['@ankhorage/contracts']).toMatch(/^\^28\./u);
   expect(first.dependencies['@ankhorage/permissions']).toMatch(/^\^0\.2\./u);
   expect(first.dependencies['@ankhorage/surface']).toBeUndefined();
-  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^28\./u);
+  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^29\./u);
   expect(first.navigatorBindings).toEqual({
     brandingMediaResolver: {
       exportName: 'resolveNavigatorBrandingMedia',
