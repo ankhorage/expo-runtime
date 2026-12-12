@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 
 import { isForwardPlatformPatchRange } from '../scripts/isForwardPlatformPatchRange';
+import { isSupportedPeerRange } from '../scripts/isSupportedPeerRange';
 import { EXPO_PLATFORM } from './platform';
 
 describe('EXPO_PLATFORM', () => {
@@ -91,5 +92,23 @@ describe('platform patch ranges', () => {
     expect(
       isForwardPlatformPatchRange(svg.version, `~${svg.expoInstallExclude.split('@')[1]}`),
     ).toBe(true);
+  });
+});
+
+describe('platform peer ranges', () => {
+  test('admits the platform version through its own or an earlier patch of the same minor', () => {
+    expect(isSupportedPeerRange('58.1.3', '58.1.3')).toBe(true);
+    expect(isSupportedPeerRange('~58.1.2', '58.1.3')).toBe(true);
+    expect(isSupportedPeerRange('~58.0.14', '~58.0.15')).toBe(true);
+    expect(isSupportedPeerRange('^13.1.4', '^13.1.4')).toBe(true);
+  });
+
+  test('rejects peers that exclude the platform version or leave its minor', () => {
+    expect(isSupportedPeerRange('~58.1.4', '58.1.3')).toBe(false);
+    expect(isSupportedPeerRange('~58.0.2', '58.1.3')).toBe(false);
+    expect(isSupportedPeerRange('~59.1.2', '58.1.3')).toBe(false);
+    expect(isSupportedPeerRange('58.1.2', '58.1.3')).toBe(false);
+    expect(isSupportedPeerRange('^58.1.2', '58.1.3')).toBe(false);
+    expect(isSupportedPeerRange('~58.1.2-beta.1', '58.1.3')).toBe(false);
   });
 });

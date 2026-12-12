@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { EXPO_PLATFORM, type ExpoPlatformPackage } from '../src/platform';
 import { assertInstalledSvgVersionAsync } from './assertInstalledSvgVersionAsync';
 import { isForwardPlatformPatchRange } from './isForwardPlatformPatchRange';
+import { isSupportedPeerRange } from './isSupportedPeerRange';
 
 const repositoryRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const fixtureRoot = await mkdtemp(join(tmpdir(), 'ankhorage-expo-platform-'));
@@ -147,7 +148,7 @@ async function validateRepositoryManifest(): Promise<void> {
   ];
 
   for (const dependency of ownedPeers) {
-    assertVersion(peerDependencies, dependency, 'peerDependencies');
+    assertPeerRange(peerDependencies, dependency);
     assertVersion(
       devDependencies,
       dependency,
@@ -224,6 +225,19 @@ function assertOptionalPeer(
   const metadata = asRecord(Reflect.get(peerDependenciesMeta, packageName));
   if (metadata.optional !== true) {
     throw new Error(`package.json peerDependenciesMeta.${packageName}.optional must be true.`);
+  }
+}
+
+/*** Requires each peer to admit the canonical platform version without raising the supported floor above it. */
+function assertPeerRange(
+  peerDependencies: Readonly<Record<string, string>>,
+  expected: ExpoPlatformPackage,
+): void {
+  const actual = peerDependencies[expected.name];
+  if (actual === undefined || !isSupportedPeerRange(actual, expected.version)) {
+    throw new Error(
+      `package.json peerDependencies.${expected.name} must be '${expected.version}' or a tilde range within the same minor that it satisfies, received '${actual ?? 'missing'}'.`,
+    );
   }
 }
 
