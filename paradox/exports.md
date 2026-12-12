@@ -176,11 +176,11 @@ Source: `src/ExpoBarcodeScannerAdapter.tsx:14:1`
 | camera | property | `React.ReactNode` | no |  |
 | children | property | `React.ReactNode` | no |  |
 | cornerLabel | property | `React.ReactNode` | no |  |
-| deniedPermissionLabel | property | `React.ReactNode` | no |  |
+| deniedPermissionLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | description | property | `React.ReactNode` | no |  |
 | interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
 | inverted | property | `boolean \| undefined` | no |  |
-| manualEntryLabel | property | `React.ReactNode` | no |  |
+| manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onBarcodeScanned | property | `((scanningResult: import("expo-camera").BarcodeScanningResult) => void) \| undefined` | no |  |
 | onManualEntry | property | `(() => void \| Promise<void>) \| undefined` | no |  |
@@ -188,7 +188,7 @@ Source: `src/ExpoBarcodeScannerAdapter.tsx:14:1`
 | overlayDescription | property | `React.ReactNode` | no |  |
 | overlayTitle | property | `React.ReactNode` | no |  |
 | permissionStatus | property | `CameraPermissionStatus` | yes |  |
-| requestPermissionLabel | property | `React.ReactNode` | no |  |
+| requestPermissionLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | testID | property | `string \| undefined` | no |  |
 | themeId | property | `string \| undefined` | no |  |
 | title | property | `React.ReactNode` | no |  |

@@ -529,7 +529,7 @@
       {
         "name": "deniedPermissionLabel",
         "kind": "property",
-        "type": "React.ReactNode",
+        "type": "ZoraButtonLabel | undefined",
         "required": false,
         "description": null
       },
@@ -557,7 +557,7 @@
       {
         "name": "manualEntryLabel",
         "kind": "property",
-        "type": "React.ReactNode",
+        "type": "ZoraButtonLabel | undefined",
         "required": false,
         "description": null
       },
@@ -613,7 +613,7 @@
       {
         "name": "requestPermissionLabel",
         "kind": "property",
-        "type": "React.ReactNode",
+        "type": "ZoraButtonLabel | undefined",
         "required": false,
         "description": null
       },

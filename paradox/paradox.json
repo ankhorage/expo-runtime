@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.0.3",
+      "value": "v9.0.4",
       "color": "cb3837"
     },
     {
@@ -1564,7 +1564,7 @@
         {
           "name": "deniedPermissionLabel",
           "kind": "property",
-          "type": "React.ReactNode",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -1592,7 +1592,7 @@
         {
           "name": "manualEntryLabel",
           "kind": "property",
-          "type": "React.ReactNode",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -1648,7 +1648,7 @@
         {
           "name": "requestPermissionLabel",
           "kind": "property",
-          "type": "React.ReactNode",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -3682,7 +3682,7 @@
         },
         {
           "name": "deniedPermissionLabel",
-          "type": "React.ReactNode | undefined",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -3706,7 +3706,7 @@
         },
         {
           "name": "manualEntryLabel",
-          "type": "React.ReactNode | undefined",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -3754,7 +3754,7 @@
         },
         {
           "name": "requestPermissionLabel",
-          "type": "React.ReactNode | undefined",
+          "type": "ZoraButtonLabel | undefined",
           "required": false,
           "description": null
         },
@@ -7735,6 +7735,11 @@
       {
         "fromSymbol": "ExpoBarcodeScannerAdapterProps",
         "toType": "ReactNode",
+        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
+      },
+      {
+        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
+        "toType": "ZoraButtonLabel",
         "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
       },
       {

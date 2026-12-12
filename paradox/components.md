@@ -13,11 +13,11 @@ Export paths: `src/index.ts`
 | camera | `React.ReactNode \| undefined` | no | — |  |
 | children | `React.ReactNode \| undefined` | no | — |  |
 | cornerLabel | `React.ReactNode \| undefined` | no | — |  |
-| deniedPermissionLabel | `React.ReactNode \| undefined` | no | — |  |
+| deniedPermissionLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | description | `React.ReactNode \| undefined` | no | — |  |
 | interactionPolicy | `InteractionPolicy \| undefined` | no | — |  |
 | inverted | `boolean \| undefined` | no | — |  |
-| manualEntryLabel | `React.ReactNode \| undefined` | no | — |  |
+| manualEntryLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onBarcodeScanned | `CameraViewProps['onBarcodeScanned'] \| undefined` | no | — |  |
 | onManualEntry | `() => void \| Promise<void> \| undefined` | no | — |  |
@@ -25,7 +25,7 @@ Export paths: `src/index.ts`
 | overlayDescription | `React.ReactNode \| undefined` | no | — |  |
 | overlayTitle | `React.ReactNode \| undefined` | no | — |  |
 | permissionStatus | `CameraPermissionStatus` | yes | — |  |
-| requestPermissionLabel | `React.ReactNode \| undefined` | no | — |  |
+| requestPermissionLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | testID | `string \| undefined` | no | — |  |
 | themeId | `ZoraThemeId \| undefined` | no | — |  |
 | title | `React.ReactNode \| undefined` | no | — |  |
