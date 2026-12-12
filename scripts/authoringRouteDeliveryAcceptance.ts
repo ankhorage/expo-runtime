@@ -51,10 +51,10 @@ function writePackageAsync(
         type: 'module',
         dependencies: {
           [candidateName]: `file:${candidatePath}`,
-          '@ankhorage/studio-authoring': '0.4.0',
-          '@ankhorage/zora': '^28.5.0',
-          react: '19.2.3',
-          'react-native': '0.86.3',
+          '@ankhorage/studio-authoring': '0.11.0',
+          '@ankhorage/zora': '^29.0.0',
+          react: '19.3.0',
+          'react-native': '0.88.2',
         },
         devDependencies: {
           typescript: '~6.0.3',

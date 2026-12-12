@@ -86,7 +86,7 @@ const output = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
   screenModuleSpecifier: '../generated/runtimeManifestScreens',
 });
 const navigator = generateNavigator(
-  createNavigatorPlan(manifest.navigator, { expoRouterVersion: '57.0.31', platform: 'web' }),
+  createNavigatorPlan(manifest.navigator, { expoRouterVersion: '58.1.0', platform: 'web' }),
   output.navigatorBindings,
 );
 await mkdir('src/generated', { recursive: true });
