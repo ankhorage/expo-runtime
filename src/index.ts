@@ -63,6 +63,7 @@ export {
   type ExpoRuntimePlainExpoAppScaffoldFile,
   resolveExpoRuntimePlainExpoAppScaffold,
 } from './plainExpoAppScaffold';
+export {
   type ExpoAuthoringRouteFile,
   type ExpoAuthoringRouteHostPort,
   type ExpoAuthoringRouteHostPorts,

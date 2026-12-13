@@ -35,6 +35,35 @@ describe('capability-scoped adapter entrypoints', () => {
     expect(packageJson.exports).not.toHaveProperty('./reader');
   });
 
+  it('keeps document renderer ownership out of the providers entrypoint', async () => {
+    const entrypoint = await Bun.file(
+      new URL('./ExpoRuntimeProviders.tsx', import.meta.url),
+    ).text();
+
+    expect(entrypoint).not.toContain('@readium/');
+    expect(entrypoint).not.toContain('@zip.js/zip.js');
+    expect(entrypoint).not.toContain('pdfjs-dist');
+  });
+});
+
+describe('optional peer root isolation', () => {
+  it('publishes existing Clipboard and icon-font subpaths', async () => {
+    const packageJson = (await Bun.file(
+      new URL('../package.json', import.meta.url),
+    ).json()) as PackageJson;
+
+    expect(packageJson.exports['./clipboard']).toMatchObject({
+      import: './dist/ExpoClipboardWriterProvider.js',
+      'react-native': './src/ExpoClipboardWriterProvider.tsx',
+      types: './dist/ExpoClipboardWriterProvider.d.ts',
+    });
+    expect(packageJson.exports['./icon-fonts']).toMatchObject({
+      import: './dist/ExpoZoraIconFontProvider.js',
+      'react-native': './src/ExpoZoraIconFontProvider.tsx',
+      types: './dist/ExpoZoraIconFontProvider.d.ts',
+    });
+  });
+
   it('keeps optional-peer-backed exports out of the root entrypoint', async () => {
     const rootEntrypoint = await Bun.file(new URL('./index.ts', import.meta.url)).text();
     const scannerEntrypoint = await Bun.file(
@@ -49,16 +78,6 @@ describe('capability-scoped adapter entrypoints', () => {
     expect(rootEntrypoint).not.toContain("from './resolveExpoRuntimePlan'");
     expect(scannerEntrypoint).toContain("from './ExpoBarcodeScannerAdapter'");
     expect(scannerEntrypoint).toContain("from './createExpoRuntimeRegistry'");
-  });
-
-  it('keeps document renderer ownership out of the providers entrypoint', async () => {
-    const entrypoint = await Bun.file(
-      new URL('./ExpoRuntimeProviders.tsx', import.meta.url),
-    ).text();
-
-    expect(entrypoint).not.toContain('@readium/');
-    expect(entrypoint).not.toContain('@zip.js/zip.js');
-    expect(entrypoint).not.toContain('pdfjs-dist');
   });
 });
 

@@ -134,7 +134,6 @@ async function writeJson(path: string, value: unknown): Promise<void> {
 const APP_SOURCE = `
 import { Permission, PermissionsProvider } from '@ankhorage/permissions';
 import { createFakePermissionClient } from '@ankhorage/permissions/testing';
-<<<<<<< HEAD
 import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';
 import { ZoraProvider } from '@ankhorage/zora';
 import { registerRootComponent } from 'expo';

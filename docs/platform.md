@@ -17,13 +17,15 @@ npm peer metadata applies to a whole package even though Expo Runtime has multip
 | Dependency                                        | Classification         | Requiring entrypoint or capability                   | Required by `./platform`                                            |
 | ------------------------------------------------- | ---------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
 | `@ankhorage/contracts`                            | package type contract  | public planning, action, media, and OAuth types      | no; retained as a lightweight dependency for published declarations |
+| `@ankhorage/runtime`                              | feature runtime        | `./clipboard` clipboard writer                       | no                                                                  |
 | `@ankhorage/permissions`                          | feature runtime        | `./providers` and `./planning` permission resolution | no                                                                  |
 | `@ankhorage/zora`                                 | feature runtime        | `./barcode-scanner` adapter and component registry   | no                                                                  |
 | `expo`, `expo-camera`, React, React Native        | feature runtime        | `./barcode-scanner` and its Expo Camera environment  | no                                                                  |
+| `expo-clipboard`                                  | feature runtime        | `./clipboard` clipboard writer                       | no                                                                  |
 | `expo-constants`                                  | feature subpath        | `./oauth-browser-runtime`                            | no                                                                  |
 | Document Picker, File System, Image Picker        | optional capabilities  | `./media-picker` operations                          | no                                                                  |
 | Devtools, Paradox, and the ZORA 3/Surface 3 graph | development validation | repository tooling and packed runtime acceptance     | no                                                                  |
-| Scoped React Native Vector Icons packages         | optional UI peers      | Surface/ZORA static icon rendering                   | no                                                                  |
+| Scoped React Native Vector Icons packages, Expo Font | optional UI peers    | `./icon-fonts` static icon rendering                 | no                                                                  |
 
 Generated layouts import `ExpoRuntimeProviders` from the focused `@ankhorage/expo-runtime/providers` subpath. Scanner, icon-font, and planning APIs are likewise capability-scoped. The root entrypoint contains only peer-independent runtime utilities, so it can load without optional Expo UI peers.
 
