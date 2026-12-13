@@ -1,7 +1,7 @@
 export interface BarcodeAcceptanceScenario {
   readonly asset: string;
   readonly generator: string;
-  readonly type: 'ean13' | 'ean8' | 'qr';
+  readonly type: 'ean8' | 'ean13' | 'qr';
   readonly value: string;
 }
 
@@ -12,8 +12,8 @@ export interface BarcodeAcceptanceImage {
 }
 
 interface CanonicalBarcodeResult {
-  readonly type?: string;
   readonly value: string;
+  readonly type?: string;
 }
 
 export interface BarcodeAcceptanceWindow extends Window {

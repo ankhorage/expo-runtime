@@ -16,20 +16,20 @@ export type ExpoRuntimeProviderId = 'permissions';
 export type ExpoRuntimeAdapterId = 'ExpoBarcodeScannerAdapter';
 
 export interface ExpoRuntimeDiagnostic {
-  readonly severity: 'error' | 'warning';
-  readonly requirementType: 'capability' | 'configHint' | 'package' | 'permission';
-  readonly requirement: string;
   readonly message: string;
+  readonly requirement: string;
+  readonly requirementType: 'capability' | 'configHint' | 'package' | 'permission';
+  readonly severity: 'error' | 'warning';
   readonly support?: PermissionSupport;
 }
 
 export interface ExpoRuntimeCapabilityMetadata {
-  readonly impliedPermissions?: SerializableSet<AnkhoragePermissionName>;
-  readonly requiredPackages?: readonly string[];
-  readonly providers?: readonly ExpoRuntimeProviderId[];
-  readonly runtimeAdapters?: readonly ExpoRuntimeAdapterId[];
   readonly androidPermissions?: readonly string[];
+  readonly impliedPermissions?: SerializableSet<AnkhoragePermissionName>;
   readonly plugins?: readonly ExpoRuntimeConfigPlugin[];
+  readonly providers?: readonly ExpoRuntimeProviderId[];
+  readonly requiredPackages?: readonly string[];
+  readonly runtimeAdapters?: readonly ExpoRuntimeAdapterId[];
 }
 
 export interface ExpoRuntimeHintMetadata {
@@ -38,8 +38,8 @@ export interface ExpoRuntimeHintMetadata {
 }
 
 const GENERATED_ANKHORAGE_DEPENDENCY_VERSIONS = {
-  '@ankhorage/permissions': '^0.2.64',
   '@ankhorage/expo-runtime': '^8.0.0',
+  '@ankhorage/permissions': '^0.2.64',
   '@ankhorage/reader': '^0.1.0',
 } as const satisfies Record<string, string>;
 
@@ -117,10 +117,10 @@ const EXPO_RUNTIME_CONFIG_HINTS = {
     plugin: {
       name: EXPO_PLATFORM.packages.location.name,
       options: {
-        locationAlwaysAndWhenInUsePermission: 'Allow location access.',
         isAndroidBackgroundLocationEnabled: true,
         isAndroidForegroundServiceEnabled: true,
         isIosBackgroundLocationEnabled: true,
+        locationAlwaysAndWhenInUsePermission: 'Allow location access.',
       },
     },
   },
@@ -141,8 +141,8 @@ export const EXPO_CAPABILITY_RUNTIME_REGISTRY = {
       {
         name: EXPO_PLATFORM.packages.camera.name,
         options: {
-          cameraPermission: 'Allow camera access to scan barcodes.',
           barcodeScannerEnabled: true,
+          cameraPermission: 'Allow camera access to scan barcodes.',
           microphonePermission: false,
           recordAudioAndroid: false,
         },

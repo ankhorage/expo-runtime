@@ -1,9 +1,10 @@
+import { expect, test } from 'bun:test';
+
 import type { NavigatorNode } from '@ankhorage/contracts';
 import type {
   RuntimeCapabilityExecutionArgs,
   RuntimeCapabilityExecutionResult,
 } from '@ankhorage/runtime';
-import { expect, test } from 'bun:test';
 
 import { createExpoRuntimeNavigationExecutor } from './createExpoRuntimeNavigationExecutor';
 import { createExpoRuntimeRouterAdapter } from './createExpoRuntimeRouterAdapter';
@@ -86,7 +87,7 @@ test('reports a router failure as a diagnostic', async () => {
 test('adapts a generated typed host router while preserving resolved dynamic paths', () => {
   const navigations: unknown[] = [];
   const host = {
-    navigate: (target: { readonly pathname: `/projects/${string}`; readonly params: object }) =>
+    navigate: (target: { readonly params: object; readonly pathname: `/projects/${string}` }) =>
       void navigations.push(target),
   };
   const router = createExpoRuntimeRouterAdapter(host);

@@ -1,10 +1,10 @@
 export type ExpoOAuthBrowserRuntimeReadiness =
-  | { readonly status: 'ready' }
   | {
-      readonly status: 'unsupported';
-      readonly reason: 'expo-go';
       readonly message: string;
-    };
+      readonly reason: 'expo-go';
+      readonly status: 'unsupported';
+    }
+  | { readonly status: 'ready' };
 
 export interface ExpoOAuthBrowserRuntimeEnvironment {
   readonly appOwnership: unknown;

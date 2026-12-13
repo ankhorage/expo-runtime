@@ -1,6 +1,7 @@
+import type { BarcodeType } from 'expo-camera';
+
 import type { PermissionStatus } from '@ankhorage/permissions';
 import type { CameraPermissionStatus } from '@ankhorage/zora';
-import type { BarcodeType } from 'expo-camera';
 
 export const BARCODE_SCANNER_TYPES = [
   'aztec',

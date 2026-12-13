@@ -1,7 +1,8 @@
 import { runInNewContext } from 'node:vm';
 
-import type { AppManifest } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
+
+import type { AppManifest } from '@ankhorage/contracts';
 
 import { createGeneratedRuntimeShellSource } from './generatedRuntimeShellSource';
 

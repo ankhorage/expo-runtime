@@ -6,9 +6,9 @@ import type { ExpoMediaPickerResult, ExpoMediaPickerSelection } from './types';
 
 /*** Normalize a picker selection with its provider-specific metadata and transient byte source. */
 export async function normalizeSelectedMediaAsync<T extends SelectedMediaByteSource>(
-  result: { readonly canceled: boolean; readonly assets: readonly T[] | null },
+  result: { readonly assets: null | readonly T[]; readonly canceled: boolean },
   mediaKinds: readonly MediaAssetKind[] | undefined,
-  readBytes: (source: SelectedMediaByteSource) => Promise<Uint8Array | null>,
+  readBytes: (source: SelectedMediaByteSource) => Promise<null | Uint8Array>,
   describeAsset: (asset: T) => Omit<ExpoMediaPickerSelection, 'body'>,
 ): Promise<ExpoMediaPickerResult> {
   if (result.canceled) return { ok: false, reason: 'cancelled' };

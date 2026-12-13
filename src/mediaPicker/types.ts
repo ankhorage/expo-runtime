@@ -10,22 +10,22 @@ export interface ExpoMediaPickerInput {
 }
 
 export interface ExpoMediaPickerSelection {
+  readonly body: Uint8Array;
   readonly kind: MediaAssetKind;
   readonly name: string;
-  readonly body: Uint8Array;
   readonly contentType?: string;
+  readonly durationMs?: number;
+  readonly height?: number;
   readonly sizeBytes?: number;
   readonly width?: number;
-  readonly height?: number;
-  readonly durationMs?: number;
 }
 
 export type ExpoMediaPickerFailureReason =
   'cancelled' | 'empty-selection' | 'picker-failed' | 'read-failed' | 'unsupported-kind';
 
 export type ExpoMediaPickerResult =
-  | { readonly ok: true; readonly selection: ExpoMediaPickerSelection }
-  | { readonly ok: false; readonly reason: ExpoMediaPickerFailureReason };
+  | { readonly ok: false; readonly reason: ExpoMediaPickerFailureReason }
+  | { readonly ok: true; readonly selection: ExpoMediaPickerSelection };
 
 export interface ExpoMediaPickerAdapter {
   pick(input: ExpoMediaPickerInput): Promise<ExpoMediaPickerResult>;

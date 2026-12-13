@@ -3,6 +3,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 
 import { EXPO_PLATFORM } from '../src/platform';
+
 import { preparePackedConsumerAsync } from './packedAcceptance/preparePackedConsumerAsync';
 import { runCommandAsync } from './packedAcceptance/runCommandAsync';
 import { verifyStandalonePackedConsumerAsync } from './packedAcceptance/verifyStandalonePackedConsumerAsync';

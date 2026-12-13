@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 
 import { isForwardPlatformPatchRange } from '../scripts/isForwardPlatformPatchRange';
 import { isSupportedPeerRange } from '../scripts/isSupportedPeerRange';
+
 import { EXPO_PLATFORM } from './platform';
 
 describe('EXPO_PLATFORM', () => {
@@ -10,11 +11,11 @@ describe('EXPO_PLATFORM', () => {
     expect(EXPO_PLATFORM.architecture).toBe('new-architecture-only');
     expect(EXPO_PLATFORM.platforms).toEqual({
       android: {
-        minimumVersion: 7,
-        minimumApiLevel: 24,
         compileSdk: 37,
-        targetSdk: 36,
         edgeToEdge: true,
+        minimumApiLevel: 24,
+        minimumVersion: 7,
+        targetSdk: 36,
       },
       ios: {
         minimumVersion: '16.4',

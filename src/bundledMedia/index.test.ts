@@ -1,5 +1,6 @@
-import type { MediaAsset } from '@ankhorage/contracts';
 import { describe, expect, test } from 'bun:test';
+
+import type { MediaAsset } from '@ankhorage/contracts';
 
 import { createExpoBundledMediaResolver, getExpoBundledMediaRegistrySource } from './index';
 

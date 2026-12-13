@@ -1,5 +1,6 @@
-import type { MediaAsset } from '@ankhorage/contracts';
 import type { ImageSourcePropType } from 'react-native';
+
+import type { MediaAsset } from '@ankhorage/contracts';
 
 export type ExpoBundledMediaValue = ImageSourcePropType;
 

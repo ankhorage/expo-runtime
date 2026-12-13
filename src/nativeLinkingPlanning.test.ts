@@ -1,5 +1,6 @@
-import type { AppDeployTargets } from '@ankhorage/contracts/deploy';
 import { describe, expect, test } from 'bun:test';
+
+import type { AppDeployTargets } from '@ankhorage/contracts/deploy';
 
 import { resolveExpoRuntimeNativeSchemeMap } from './nativeLinkingPlanning';
 
@@ -12,7 +13,7 @@ const TARGET_CASES: readonly [string, AppDeployTargets, Readonly<Record<string, 
   ],
   [
     'ios',
-    { ios: { enabled: true, bundleIdentifier: 'com.ankh.ios', scheme: 'ankh-ios' } },
+    { ios: { bundleIdentifier: 'com.ankh.ios', enabled: true, scheme: 'ankh-ios' } },
     { ios: 'ankh-ios' },
   ],
   [
@@ -27,7 +28,7 @@ const TARGET_CASES: readonly [string, AppDeployTargets, Readonly<Record<string, 
     'web + ios',
     {
       web: { enabled: true },
-      ios: { enabled: true, bundleIdentifier: 'com.ankh.ios', scheme: 'ankh-ios' },
+      ios: { bundleIdentifier: 'com.ankh.ios', enabled: true, scheme: 'ankh-ios' },
     },
     { ios: 'ankh-ios' },
   ],
@@ -35,7 +36,7 @@ const TARGET_CASES: readonly [string, AppDeployTargets, Readonly<Record<string, 
     'android + ios',
     {
       android: { enabled: true, package: 'com.ankh.android', scheme: 'ankh-android' },
-      ios: { enabled: true, bundleIdentifier: 'com.ankh.ios', scheme: 'ankh-ios' },
+      ios: { bundleIdentifier: 'com.ankh.ios', enabled: true, scheme: 'ankh-ios' },
     },
     { android: 'ankh-android', ios: 'ankh-ios' },
   ],
@@ -44,7 +45,7 @@ const TARGET_CASES: readonly [string, AppDeployTargets, Readonly<Record<string, 
     {
       web: { enabled: true },
       android: { enabled: true, package: 'com.ankh.android', scheme: 'ankh-android' },
-      ios: { enabled: true, bundleIdentifier: 'com.ankh.ios', scheme: 'ankh-ios' },
+      ios: { bundleIdentifier: 'com.ankh.ios', enabled: true, scheme: 'ankh-ios' },
     },
     { android: 'ankh-android', ios: 'ankh-ios' },
   ],
@@ -61,7 +62,7 @@ describe('resolveExpoRuntimeNativeSchemeMap', () => {
     expect(
       resolveExpoRuntimeNativeSchemeMap({
         android: { enabled: true, package: 'com.ankh.android' },
-        ios: { enabled: true, bundleIdentifier: 'com.ankh.ios' },
+        ios: { bundleIdentifier: 'com.ankh.ios', enabled: true },
       }),
     ).toEqual({});
   });
@@ -70,7 +71,7 @@ describe('resolveExpoRuntimeNativeSchemeMap', () => {
     expect(
       resolveExpoRuntimeNativeSchemeMap({
         android: { enabled: false, package: 'com.ankh.android', scheme: 'ankh-android' },
-        ios: { enabled: false, bundleIdentifier: 'com.ankh.ios', scheme: 'ankh-ios' },
+        ios: { bundleIdentifier: 'com.ankh.ios', enabled: false, scheme: 'ankh-ios' },
       }),
     ).toEqual({});
   });

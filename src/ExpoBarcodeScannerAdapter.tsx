@@ -1,8 +1,9 @@
-import { Permission, usePermission } from '@ankhorage/permissions';
-import { BarcodeScannerView, type BarcodeScannerViewProps } from '@ankhorage/zora';
 import { type BarcodeType, CameraView, type CameraViewProps } from 'expo-camera';
 import React from 'react';
 import { StyleSheet } from 'react-native';
+
+import { Permission, usePermission } from '@ankhorage/permissions';
+import { BarcodeScannerView, type BarcodeScannerViewProps } from '@ankhorage/zora';
 
 import {
   BARCODE_SCANNER_TYPES,
@@ -40,8 +41,8 @@ export function ExpoBarcodeScannerAdapter(props: ExpoBarcodeScannerAdapterProps)
     permissionStatus === 'granted' ? (
       <CameraView
         barcodeScannerSettings={{ barcodeTypes: CAMERA_BARCODE_TYPES }}
-        onBarcodeScanned={onBarcodeScanned}
         style={styles.camera}
+        onBarcodeScanned={onBarcodeScanned}
       />
     ) : undefined;
 
@@ -49,8 +50,8 @@ export function ExpoBarcodeScannerAdapter(props: ExpoBarcodeScannerAdapterProps)
     <BarcodeScannerView
       {...viewProps}
       camera={camera}
-      onRequestPermission={handleRequestPermission}
       permissionStatus={permissionStatus}
+      onRequestPermission={handleRequestPermission}
     />
   );
 }

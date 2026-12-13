@@ -1,6 +1,7 @@
-import { type ClipboardWriter, ClipboardWriterProvider } from '@ankhorage/runtime';
 import * as Clipboard from 'expo-clipboard';
 import React from 'react';
+
+import { type ClipboardWriter, ClipboardWriterProvider } from '@ankhorage/runtime';
 
 const expoClipboardWriter: ClipboardWriter = {
   writeTextAsync: async (text) => {

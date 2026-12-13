@@ -1,10 +1,10 @@
-import fontAwesome from '@react-native-vector-icons/fontawesome/fonts/FontAwesome.ttf';
 import fontAwesome5Brands from '@react-native-vector-icons/fontawesome5/fonts/FontAwesome5_Brands.ttf';
 import fontAwesome5Regular from '@react-native-vector-icons/fontawesome5/fonts/FontAwesome5_Regular.ttf';
 import fontAwesome5Solid from '@react-native-vector-icons/fontawesome5/fonts/FontAwesome5_Solid.ttf';
 import fontAwesome6Brands from '@react-native-vector-icons/fontawesome6/fonts/FontAwesome6_Brands.ttf';
 import fontAwesome6Regular from '@react-native-vector-icons/fontawesome6/fonts/FontAwesome6_Regular.ttf';
 import fontAwesome6Solid from '@react-native-vector-icons/fontawesome6/fonts/FontAwesome6_Solid.ttf';
+import fontAwesome from '@react-native-vector-icons/fontawesome/fonts/FontAwesome.ttf';
 import ionicons from '@react-native-vector-icons/ionicons/fonts/Ionicons.ttf';
 import materialDesignIcons from '@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf';
 import { useFonts } from 'expo-font';

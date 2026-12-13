@@ -1,12 +1,13 @@
-import { AUTHORING_ANKH_ROUTE_DELIVERIES } from '@ankhorage/studio-authoring';
 import { describe, expect, test } from 'bun:test';
+
+import { AUTHORING_ANKH_ROUTE_DELIVERIES } from '@ankhorage/studio-authoring';
 
 import { getExpoAuthoringRouteFiles } from './getExpoAuthoringRouteFiles';
 
 const screensHost = {
   screens: {
-    moduleSpecifier: '../../authoring/screensHost',
     getPropsExportName: 'getScreensAuthoringScreenProps',
+    moduleSpecifier: '../../authoring/screensHost',
   },
 } as const;
 

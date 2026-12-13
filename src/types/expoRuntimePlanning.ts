@@ -19,28 +19,28 @@ export interface ExpoRuntimeCapabilityRequirement {
 
 export interface ExpoRuntimeDependency {
   readonly name: string;
-  readonly version: string;
   readonly reasons: readonly string[];
+  readonly version: string;
 }
 
 export interface ExpoRuntimePlanningState {
-  readonly permissions: Map<AnkhoragePermissionName, ExpoRuntimePermissionRequirement>;
-  readonly impliedPermissions: Map<AnkhoragePermissionName, ExpoRuntimePermissionRequirement>;
-  readonly capabilities: Map<AnkhorageCapabilityName, ExpoRuntimeCapabilityRequirement>;
-  readonly diagnostics: ExpoRuntimeDiagnostic[];
-  readonly dependencies: Map<string, ExpoRuntimeDependency>;
-  readonly pluginOptions: Map<string, Record<string, boolean | string>>;
-  readonly configHints: Set<string>;
   readonly androidPermissions: Set<string>;
+  readonly capabilities: Map<AnkhorageCapabilityName, ExpoRuntimeCapabilityRequirement>;
+  readonly configHints: Set<string>;
+  readonly dependencies: Map<string, ExpoRuntimeDependency>;
+  readonly diagnostics: ExpoRuntimeDiagnostic[];
+  readonly impliedPermissions: Map<AnkhoragePermissionName, ExpoRuntimePermissionRequirement>;
+  readonly permissions: Map<AnkhoragePermissionName, ExpoRuntimePermissionRequirement>;
+  readonly pluginOptions: Map<string, Record<string, boolean | string>>;
   readonly providers: Set<ExpoRuntimeProviderId>;
   readonly runtimeAdapters: Set<ExpoRuntimeAdapterId>;
 }
 
 export interface ExpoRuntimePlanningContext {
-  readonly state: ExpoRuntimePlanningState;
   readonly capabilityRegistry: Readonly<
     Partial<Record<AnkhorageCapabilityName, ExpoRuntimeCapabilityMetadata>>
   >;
   readonly dependencyVersions: Readonly<Record<string, string>>;
   readonly permissionSupport: Readonly<Record<Permission, ExpoPermissionMetadata>>;
+  readonly state: ExpoRuntimePlanningState;
 }

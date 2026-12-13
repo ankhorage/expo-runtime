@@ -12,11 +12,11 @@ interface DocumentPickerAssetLike extends SelectedMediaByteSource {
 }
 
 interface DocumentPickerResultLike {
+  readonly assets: null | readonly DocumentPickerAssetLike[];
   readonly canceled: boolean;
-  readonly assets: readonly DocumentPickerAssetLike[] | null;
 }
 
-type ByteReader = (source: SelectedMediaByteSource) => Promise<Uint8Array | null>;
+type ByteReader = (source: SelectedMediaByteSource) => Promise<null | Uint8Array>;
 
 export async function normalizeDocumentPickerResult(
   result: DocumentPickerResultLike,

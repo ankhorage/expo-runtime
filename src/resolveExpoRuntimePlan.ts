@@ -46,20 +46,20 @@ export interface ExpoRuntimePlanningManifest {
 }
 
 export interface ExpoRuntimePlan {
-  readonly permissions: readonly ExpoRuntimePermissionRequirement[];
   readonly capabilities: readonly ExpoRuntimeCapabilityRequirement[];
-  readonly impliedPermissions: readonly ExpoRuntimePermissionRequirement[];
   readonly dependencies: readonly ExpoRuntimeDependency[];
+  readonly diagnostics: readonly ExpoRuntimeDiagnostic[];
+  readonly impliedPermissions: readonly ExpoRuntimePermissionRequirement[];
   readonly nativeConfig: {
     readonly androidPermissions: readonly string[];
     readonly configHints: readonly string[];
     readonly plugins: readonly ExpoRuntimeConfigPlugin[];
   };
+  readonly needsPermissionsProvider: boolean;
+  readonly permissions: readonly ExpoRuntimePermissionRequirement[];
   readonly providers: readonly ExpoRuntimeProviderId[];
   readonly runtimeAdapters: readonly ExpoRuntimeAdapterId[];
   readonly usesExpoRuntimeRegistry: boolean;
-  readonly needsPermissionsProvider: boolean;
-  readonly diagnostics: readonly ExpoRuntimeDiagnostic[];
 }
 
 interface ResolveExpoRuntimePlanOptions {

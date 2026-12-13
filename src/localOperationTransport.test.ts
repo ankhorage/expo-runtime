@@ -1,5 +1,6 @@
-import type { ApiDefinitionRegistry } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
+
+import type { ApiDefinitionRegistry } from '@ankhorage/contracts';
 
 import { createLocalRuntimeOperationTransport } from './localOperationTransport';
 

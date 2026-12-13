@@ -1,5 +1,6 @@
-import type { AppManifest } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
+
+import type { AppManifest } from '@ankhorage/contracts';
 
 import { resolveExpoRuntimeGeneratedAppSources } from './generatedAppSources';
 
