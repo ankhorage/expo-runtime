@@ -1,5 +1,6 @@
-import type { NavigatorNode } from '@ankhorage/contracts';
 import { expect, test } from 'bun:test';
+
+import type { NavigatorNode } from '@ankhorage/contracts';
 
 import {
   parseExpoRuntimeRouteParams,

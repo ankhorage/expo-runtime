@@ -4,6 +4,7 @@ import path from 'node:path';
 import { EXPO_PLATFORM } from '../../src/platform';
 import { getExpoFixtureRuntimeDependencies } from '../packedAcceptance/getExpoFixtureRuntimeDependencies';
 import { readJsonFileAsync } from '../packedAcceptance/readJsonFileAsync';
+
 import { writeGeneratedAppSourcesConsumptionAsync } from './writeGeneratedAppSourcesConsumptionAsync';
 
 interface PackageManifest {

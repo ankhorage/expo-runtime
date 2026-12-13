@@ -10,7 +10,7 @@ interface LocalUploadAsset {
 interface UploadAssetSerializationOptions {
   readonly fetch?: typeof fetch | undefined;
   readonly maximumByteLength?: number | undefined;
-  readonly readNativeBytes?: ((uri: string) => Promise<Uint8Array | null>) | undefined;
+  readonly readNativeBytes?: ((uri: string) => Promise<null | Uint8Array>) | undefined;
 }
 
 const MAXIMUM_UPLOAD_ASSET_BYTE_LENGTH = 2_000_000_000;
@@ -102,7 +102,7 @@ async function readBrowserObjectUrlBytesAsync(
 }
 
 /*** Read a selected platform-local URI through Expo File's native byte API. */
-async function readExpoLocalBytesAsync(uri: string): Promise<Uint8Array | null> {
+async function readExpoLocalBytesAsync(uri: string): Promise<null | Uint8Array> {
   try {
     const { File } = await import('expo-file-system');
     return await new File(uri).bytes();

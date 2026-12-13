@@ -6,6 +6,7 @@ import { PNG } from 'pngjs';
 
 import { EXPO_PLATFORM } from '../../src/platform';
 import { getExpoFixtureRuntimeDependencies } from '../packedAcceptance/getExpoFixtureRuntimeDependencies';
+
 import type { BarcodeAcceptanceImage, BarcodeAcceptanceScenario } from './types';
 import { writeBarcodeVideo } from './video';
 

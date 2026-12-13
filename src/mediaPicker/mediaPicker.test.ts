@@ -22,10 +22,10 @@ describe('Expo media picker boundary', () => {
         canceled: false,
         assets: [
           {
-            uri: 'content://temporary/logo',
-            name: 'logo.svg',
             mimeType: 'image/svg+xml',
+            name: 'logo.svg',
             size: 3,
+            uri: 'content://temporary/logo',
           },
         ],
       },
@@ -49,7 +49,7 @@ describe('Expo media picker boundary', () => {
     const result = await normalizeDocumentPickerResult(
       {
         canceled: false,
-        assets: [{ uri: 'file:///tmp/song.mp3', name: 'song.mp3', mimeType: 'audio/mpeg' }],
+        assets: [{ mimeType: 'audio/mpeg', name: 'song.mp3', uri: 'file:///tmp/song.mp3' }],
       },
       ['image'],
       readBytes,
@@ -70,14 +70,14 @@ describe('Expo media picker boundary', () => {
         canceled: false,
         assets: [
           {
-            uri: 'file:///tmp/clip.mov',
+            duration: 2400,
             fileName: 'clip.mov',
             fileSize: 3,
-            mimeType: 'video/quicktime',
-            width: 1920,
             height: 1080,
-            duration: 2400,
+            mimeType: 'video/quicktime',
             type: 'video',
+            uri: 'file:///tmp/clip.mov',
+            width: 1920,
           },
         ],
       },

@@ -1,6 +1,7 @@
+import { expect, test } from 'bun:test';
+
 import type { AppManifest } from '@ankhorage/contracts';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
-import { expect, test } from 'bun:test';
 
 import { createExpoRuntimeEventCapabilityResolver } from './capabilityBridge';
 import { GENERATED_RUNTIME_DEPENDENCY_VERSIONS } from './expoRuntimePlanningMetadata';

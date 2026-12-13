@@ -1,5 +1,6 @@
-import type { Capability } from '@ankhorage/contracts/capability';
 import { describe, expect, test } from 'bun:test';
+
+import type { Capability } from '@ankhorage/contracts/capability';
 
 import { CAPABILITIES } from './capabilities';
 import { executeExpoRuntimeCapabilityAsync, resolveExpoRuntimeRoutePath } from './capabilityBridge';

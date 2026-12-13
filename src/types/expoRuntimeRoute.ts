@@ -5,25 +5,25 @@ export interface ExpoRuntimeRouteResolution {
 
 /** Observed Expo Router location: the actual pathname and its safe serializable parameters. */
 export interface ExpoRuntimeRouteSnapshot {
+  readonly params: Readonly<Record<string, readonly string[] | string | undefined>>;
   readonly pathname: string;
-  readonly params: Readonly<Record<string, string | readonly string[] | undefined>>;
 }
 
 /** Serializable value exposed to Runtime bindings as `navigator.route`. */
 export interface ExpoRuntimeRouteContext {
-  readonly [key: string]:
-    string | null | readonly string[] | Readonly<Record<string, string | readonly string[]>>;
-  /** Stable manifest route name, or null when the pathname matches no declared route. */
-  readonly route: string | null;
+  readonly params: Readonly<Record<string, readonly string[] | string>>;
   readonly path: string;
-  readonly params: Readonly<Record<string, string | readonly string[]>>;
+  /** Stable manifest route name, or null when the pathname matches no declared route. */
+  readonly route: null | string;
+  readonly [key: string]:
+    null | Readonly<Record<string, readonly string[] | string>> | readonly string[] | string;
 }
 
 /** Minimal host router surface; the host supplies its one existing Expo Router instance. */
 export interface ExpoRuntimeRouterAdapter {
   readonly navigate: (target: {
-    readonly pathname: string;
     readonly params: Readonly<Record<string, number | string>>;
+    readonly pathname: string;
   }) => void;
 }
 

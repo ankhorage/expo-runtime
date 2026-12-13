@@ -49,8 +49,8 @@ const CAMERA_PLAN: ExpoRuntimePlan = {
       {
         name: 'expo-camera',
         options: {
-          cameraPermission: 'Allow camera access to scan barcodes.',
           barcodeScannerEnabled: true,
+          cameraPermission: 'Allow camera access to scan barcodes.',
           microphonePermission: false,
           recordAudioAndroid: false,
         },

@@ -3,8 +3,8 @@ import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 export interface ExpoRuntimeLayoutIntegrationPlan {
   readonly imports: readonly string[];
   readonly moduleDeclarations: readonly string[];
-  readonly providerStart: readonly string[];
   readonly providerEnd: readonly string[];
+  readonly providerStart: readonly string[];
 }
 
 export function resolveExpoRuntimeLayoutIntegration(

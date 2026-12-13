@@ -15,15 +15,15 @@ import { readAuthenticatedMediaResponseAsync, serializeUploadAssetInputAsync } f
 
 export interface CreateLocalRuntimeOperationTransportOptions {
   readonly apis: ApiDefinitionRegistry;
-  readonly bearerToken?: string | undefined;
   readonly host: string | undefined;
+  readonly bearerToken?: string | undefined;
   readonly fetch?: typeof fetch;
-  readonly readNativeBytes?: ((uri: string) => Promise<Uint8Array | null>) | undefined;
+  readonly readNativeBytes?: ((uri: string) => Promise<null | Uint8Array>) | undefined;
 }
 
 interface LocalRuntimeOperationRequest {
-  readonly body: string | undefined;
   readonly bearerToken: string | undefined;
+  readonly body: string | undefined;
   readonly method: string;
   readonly url: URL;
 }
@@ -108,7 +108,7 @@ function hasLocalUploadAsset(value: unknown): boolean {
 function resolveLocalRuntimeOperationUrl(
   target: LocalRuntimeOperationTarget,
   input: Readonly<Record<string, BindingValue>>,
-): URL | undefined {
+): undefined | URL {
   const operationPath = target.operation.operation.path ?? target.operation.endpointPath;
   if (operationPath === undefined) return undefined;
   const resolvedOperationPath = resolveOperationPath(
@@ -173,7 +173,7 @@ function resolveDeclaredInternalOperation(
 }
 
 /*** Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment. */
-function resolveLocalHost(host: string | undefined): URL | undefined {
+function resolveLocalHost(host: string | undefined): undefined | URL {
   try {
     const url = new URL(host ?? '');
     return url.protocol === 'http:' &&
@@ -270,7 +270,7 @@ function resolveOperationSearch(
 ): string | undefined {
   const search = parameters
     .filter((parameter) => parameter.location === 'query')
-    .reduce<URLSearchParams | undefined>((current, parameter) => {
+    .reduce<undefined | URLSearchParams>((current, parameter) => {
       if (current === undefined) return undefined;
       const value = resolveParameterValue(parameter, input);
       if (value === undefined) return parameter.required ? undefined : current;
@@ -284,7 +284,7 @@ function appendQueryParameter(
   search: URLSearchParams,
   name: string,
   value: BindingValue,
-): URLSearchParams | undefined {
+): undefined | URLSearchParams {
   const values = Array.isArray(value) ? value : [value];
   const serializedValues = values.map(serializeQueryValue);
   const next = new URLSearchParams(search);

@@ -1,5 +1,6 @@
-import { type BarcodeScannerViewProps } from '@ankhorage/zora';
 import React from 'react';
+
+import { type BarcodeScannerViewProps } from '@ankhorage/zora';
 
 import { type ComponentRegistry, createComponentRegistry } from './componentRegistry';
 import { ExpoBarcodeScannerAdapter } from './ExpoBarcodeScannerAdapter';

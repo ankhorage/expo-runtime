@@ -6,14 +6,15 @@ import type {
 } from '@ankhorage/runtime';
 
 import type { ExpoRuntimeRouterAdapter } from '../../types/expoRuntimeRoute';
+
 import { collectExpoRuntimeRoutes } from './collectExpoRuntimeRoutes';
 import { resolveExpoRuntimeRoutePath } from './resolveExpoRuntimeRoutePath';
 
 export interface CreateExpoRuntimeNavigationExecutorOptions {
-  readonly navigator: NavigatorNode;
-  readonly router: ExpoRuntimeRouterAdapter;
   /** Executes every capability this executor does not own, preserving API and application execution. */
   readonly fallback: RuntimeCapabilityExecutor;
+  readonly navigator: NavigatorNode;
+  readonly router: ExpoRuntimeRouterAdapter;
 }
 
 /*** Execute `navigator.navigate` once on the host's existing router and delegate every other capability unchanged. */
@@ -59,7 +60,7 @@ function navigate(
 /*** Accept only a route string and primitive params that Expo Router can serialize. */
 function readNavigateInput(
   input: unknown,
-): { readonly route: string; readonly params: Record<string, number | string> } | undefined {
+): undefined | { readonly params: Record<string, number | string>; readonly route: string } {
   if (typeof input !== 'object' || input === null || Array.isArray(input)) return undefined;
   const route: unknown = Reflect.get(input, 'route');
   const params: unknown = Reflect.get(input, 'params') ?? {};

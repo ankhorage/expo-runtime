@@ -1,6 +1,7 @@
+import { describe, expect, test } from 'bun:test';
+
 import { Permission } from '@ankhorage/permissions';
 import { EXPO_PERMISSION_SUPPORT } from '@ankhorage/permissions/expo/manifest';
-import { describe, expect, test } from 'bun:test';
 
 import { GENERATED_RUNTIME_DEPENDENCY_VERSIONS } from './expoRuntimePlanningMetadata';
 import { EXPO_PLATFORM } from './platform';
@@ -146,11 +147,11 @@ describe('resolveExpoRuntimePlan Expo 57 plugin coverage', () => {
     const plan = resolveExpoRuntimePlan(
       withFirstScreenRequirements({
         permissions: {
-          microphone: true,
+          locationBackground: true,
+          locationForeground: true,
           mediaLibrary: true,
           mediaLibraryWrite: true,
-          locationForeground: true,
-          locationBackground: true,
+          microphone: true,
           notifications: true,
         },
       }),

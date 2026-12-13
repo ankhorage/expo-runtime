@@ -14,12 +14,12 @@ import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly relativePath:
-    | 'package.json'
     | 'app.config.ts'
     | 'expo-env.d.ts'
-    | 'tsconfig.json'
+    | 'package.json'
     | 'src/generated/runtimeAuth.ts'
-    | 'src/generated/runtimeShell.tsx';
+    | 'src/generated/runtimeShell.tsx'
+    | 'tsconfig.json';
   readonly source: string;
 }
 

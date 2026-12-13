@@ -11,9 +11,9 @@ export interface ExpoRuntimeCapabilityHandler {
 }
 
 export type ExpoRuntimeCapabilityDiagnosticCode =
+  | 'capability-handler-failed'
   | 'invalid-capability-descriptor'
   | 'invalid-expo-alert-input'
-  | 'capability-handler-failed'
   | 'missing-capability-handler'
   | 'missing-expo-alert-handler';
 
@@ -23,15 +23,15 @@ export interface ExpoRuntimeCapabilityDiagnostic {
 }
 
 export type ExpoRuntimeCapabilityExecutionResult =
-  | { readonly ok: true }
   | {
-      readonly ok: false;
       readonly diagnostics: readonly ExpoRuntimeCapabilityDiagnostic[];
-    };
+      readonly ok: false;
+    }
+  | { readonly ok: true };
 
 export interface ExecuteExpoRuntimeCapabilityArgs {
   readonly capability: unknown;
-  readonly input?: unknown;
   readonly capabilityHandlers?: readonly ExpoRuntimeCapabilityHandler[];
+  readonly input?: unknown;
   readonly alertImpl?: (message: string) => void;
 }

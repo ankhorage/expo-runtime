@@ -7,21 +7,21 @@ import type { ExpoMediaPickerInput, ExpoMediaPickerResult } from './types';
 export type ExpoPhotoLibraryMediaType = 'images' | 'videos';
 
 interface PhotoLibraryAssetLike extends SelectedMediaByteSource {
-  readonly fileName?: string | null;
-  readonly fileSize?: number;
-  readonly mimeType?: string | null;
-  readonly width: number;
   readonly height: number;
-  readonly duration?: number | null;
-  readonly type?: 'image' | 'video' | 'livePhoto' | 'pairedVideo' | null;
+  readonly width: number;
+  readonly duration?: null | number;
+  readonly fileName?: null | string;
+  readonly fileSize?: number;
+  readonly mimeType?: null | string;
+  readonly type?: 'image' | 'livePhoto' | 'pairedVideo' | 'video' | null;
 }
 
 interface PhotoLibraryResultLike {
+  readonly assets: null | readonly PhotoLibraryAssetLike[];
   readonly canceled: boolean;
-  readonly assets: readonly PhotoLibraryAssetLike[] | null;
 }
 
-type ByteReader = (source: SelectedMediaByteSource) => Promise<Uint8Array | null>;
+type ByteReader = (source: SelectedMediaByteSource) => Promise<null | Uint8Array>;
 
 export function resolvePhotoLibraryMediaTypes(
   mediaKinds?: readonly MediaAssetKind[],

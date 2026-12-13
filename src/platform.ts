@@ -89,11 +89,11 @@ export const EXPO_PLATFORM = {
   },
   platforms: {
     android: {
-      minimumVersion: 7,
-      minimumApiLevel: 24,
       compileSdk: 37,
-      targetSdk: 36,
       edgeToEdge: true,
+      minimumApiLevel: 24,
+      minimumVersion: 7,
+      targetSdk: 36,
     },
     ios: {
       minimumVersion: '16.4',

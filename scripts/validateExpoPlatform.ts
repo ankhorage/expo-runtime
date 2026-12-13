@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { EXPO_PLATFORM, type ExpoPlatformPackage } from '../src/platform';
+
 import { assertInstalledSvgVersionAsync } from './assertInstalledSvgVersionAsync';
 import { isForwardPlatformPatchRange } from './isForwardPlatformPatchRange';
 import { isSupportedPeerRange } from './isSupportedPeerRange';

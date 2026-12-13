@@ -27,10 +27,10 @@ export interface ExpoRuntimeGeneratedAppSourceFile {
 
 export interface ExpoRuntimeGeneratedAppSourceDiagnostic {
   readonly code:
-    'invalid-manifest-module-specifier' | 'missing-manifest-screen' | 'invalid-bundled-media-path';
+    'invalid-bundled-media-path' | 'invalid-manifest-module-specifier' | 'missing-manifest-screen';
+  readonly message: string;
   readonly severity: 'error';
   readonly screenId?: string;
-  readonly message: string;
 }
 
 export interface ExpoRuntimeGeneratedAppSources extends ExpoRuntimeGeneratedAppOutputPlan {
@@ -195,7 +195,7 @@ function isStaticModuleSpecifier(value: string): boolean {
   return (
     value.trim().length > 0 &&
     Array.from(value).every(
-      (character) => character.charCodeAt(0) >= 32 && !["'", '"', '`', '\\'].includes(character),
+      (character) => character.charCodeAt(0) >= 32 && !['"', "'", '\\', '`'].includes(character),
     )
   );
 }
@@ -207,8 +207,8 @@ function createNavigatorBindings(
 ): NavigatorGenerationBindings {
   return {
     brandingMediaResolver: {
-      module: '@/generated/runtimeNavigatorAppearance',
       exportName: 'resolveNavigatorBrandingMedia',
+      module: '@/generated/runtimeNavigatorAppearance',
     },
     guards: {},
     screens: Object.fromEntries(
@@ -221,8 +221,8 @@ function createNavigatorBindings(
       ]),
     ),
     themeRoleResolver: {
-      module: '@/generated/runtimeNavigatorAppearance',
       exportName: 'resolveNavigatorThemeRole',
+      module: '@/generated/runtimeNavigatorAppearance',
     },
   };
 }

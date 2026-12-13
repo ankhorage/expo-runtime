@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 
 import { EXPO_PLATFORM } from '../src/platform';
+
 import { isForwardPlatformPatchRange } from './isForwardPlatformPatchRange';
 
 /*** Verify the installed SVG patch against the canonical range before Expo compatibility checks. */

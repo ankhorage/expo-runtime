@@ -9,7 +9,7 @@ export interface SelectedMediaByteSource {
 
 export async function readSelectedMediaBytes(
   source: SelectedMediaByteSource,
-): Promise<Uint8Array | null> {
+): Promise<null | Uint8Array> {
   try {
     if (isArrayBufferReadable(source.file)) {
       return new Uint8Array(await source.file.arrayBuffer());

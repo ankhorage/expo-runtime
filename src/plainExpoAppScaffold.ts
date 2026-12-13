@@ -5,7 +5,7 @@ import {
 
 export interface ExpoRuntimePlainExpoAppScaffoldFile {
   readonly relativePath:
-    'package.json' | 'app.config.ts' | 'expo-env.d.ts' | 'tsconfig.json' | 'app/index.tsx';
+    'app.config.ts' | 'app/index.tsx' | 'expo-env.d.ts' | 'package.json' | 'tsconfig.json';
   readonly source: string;
 }
 

@@ -1,5 +1,6 @@
-import { ClipboardWriterProvider } from '@ankhorage/runtime';
 import React from 'react';
+
+import { ClipboardWriterProvider } from '@ankhorage/runtime';
 
 import { createBrowserClipboardWriter } from './createBrowserClipboardWriter';
 

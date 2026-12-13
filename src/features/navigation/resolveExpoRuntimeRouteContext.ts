@@ -5,6 +5,7 @@ import type {
   ExpoRuntimeRouteContext,
   ExpoRuntimeRouteSnapshot,
 } from '../../types/expoRuntimeRoute';
+
 import { collectExpoRuntimeRoutes } from './collectExpoRuntimeRoutes';
 
 /*** Project the observed Expo Router location onto the manifest's stable route identity and safe parameters. */
@@ -55,7 +56,7 @@ export function parseExpoRuntimeRouteParams(
   const parsed: unknown = JSON.parse(serialized);
   if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) return {};
   return Object.fromEntries(
-    Object.entries(parsed).flatMap(([key, value]): [string, string | readonly string[]][] =>
+    Object.entries(parsed).flatMap(([key, value]): [string, readonly string[] | string][] =>
       typeof value === 'string'
         ? [[key, value]]
         : Array.isArray(value) && value.every((item) => typeof item === 'string')
