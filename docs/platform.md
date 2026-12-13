@@ -27,7 +27,7 @@ npm peer metadata applies to a whole package even though Expo Runtime has multip
 | Devtools, Paradox, and the ZORA 3/Surface 3 graph | development validation | repository tooling and packed runtime acceptance     | no                                                                  |
 | Scoped React Native Vector Icons packages, Expo Font | optional UI peers    | `./icon-fonts` static icon rendering                 | no                                                                  |
 
-Generated layouts import `ExpoRuntimeProviders` from the focused `@ankhorage/expo-runtime/providers` subpath. Scanner, icon-font, and planning APIs are likewise capability-scoped. The root entrypoint contains only peer-independent runtime utilities, so it can load without optional Expo UI peers.
+Generated layouts import `ExpoRuntimeProviders` from the focused `@ankhorage/expo-runtime/providers` subpath. Scanner and icon-font APIs are likewise capability-scoped, as is runtime plan resolution through `@ankhorage/expo-runtime/planning`. The peer-independent layout integration helper and its types remain available from the root, as do the type-only runtime-plan identifiers. The root entrypoint can therefore load without optional Expo UI peers.
 
 All application/runtime peers are optional at package-install time so a Node planner can install the released package and import the root or `@ankhorage/expo-runtime/platform` without materializing the Expo UI graph. Invoking a capability subpath still requires that capability's peers; consumers must install the peers for every feature they use.
 

@@ -2,6 +2,13 @@ import { describe, expect, it } from 'bun:test';
 
 import { resolveExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
+import {
+  type ExpoRuntimeAdapterId,
+  type ExpoRuntimePlan,
+  type ExpoRuntimeProviderId,
+  resolveExpoRuntimeLayoutIntegration,
+} from './index';
+
 interface PackageJson {
   readonly exports: Readonly<Record<string, Readonly<Record<string, string>>>>;
 }
@@ -64,7 +71,7 @@ describe('optional peer root isolation', () => {
     });
   });
 
-  it('keeps optional-peer-backed exports out of the root entrypoint', async () => {
+  it('keeps only peer-independent planning exports at the root', async () => {
     const rootEntrypoint = await Bun.file(new URL('./index.ts', import.meta.url)).text();
     const scannerEntrypoint = await Bun.file(
       new URL('./barcodeScanner.ts', import.meta.url),
@@ -75,9 +82,42 @@ describe('optional peer root isolation', () => {
     expect(rootEntrypoint).not.toContain("from './ExpoClipboardWriterProvider'");
     expect(rootEntrypoint).not.toContain("from './ExpoRuntimeProviders'");
     expect(rootEntrypoint).not.toContain("from './ExpoZoraIconFontProvider'");
-    expect(rootEntrypoint).not.toContain("from './resolveExpoRuntimePlan'");
+    expect(rootEntrypoint).not.toMatch(
+      /export\s*\{\s*resolveExpoRuntimePlan\s*\}\s*from '\.\/resolveExpoRuntimePlan'/,
+    );
+    expect(rootEntrypoint).toContain("from './layoutIntegrationPlanning'");
+    expect(rootEntrypoint).toContain('export type {');
+    expect(rootEntrypoint).toContain('ExpoRuntimeAdapterId');
+    expect(rootEntrypoint).toContain('ExpoRuntimePlan');
+    expect(rootEntrypoint).toContain('ExpoRuntimeProviderId');
     expect(scannerEntrypoint).toContain("from './ExpoBarcodeScannerAdapter'");
     expect(scannerEntrypoint).toContain("from './createExpoRuntimeRegistry'");
+  });
+});
+
+describe('peer-independent root planning exports', () => {
+  it('loads layout planning and runtime-plan types from the root', () => {
+    const adapterId: ExpoRuntimeAdapterId = 'ExpoBarcodeScannerAdapter';
+    const providerId: ExpoRuntimeProviderId = 'permissions';
+    const plan: ExpoRuntimePlan = {
+      capabilities: [],
+      dependencies: [],
+      diagnostics: [],
+      impliedPermissions: [],
+      nativeConfig: { androidPermissions: [], configHints: [], plugins: [] },
+      needsPermissionsProvider: true,
+      permissions: [],
+      providers: [providerId],
+      runtimeAdapters: [adapterId],
+      usesExpoRuntimeRegistry: false,
+    };
+
+    expect(resolveExpoRuntimeLayoutIntegration(plan)).toEqual({
+      imports: ["import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';"],
+      moduleDeclarations: [],
+      providerEnd: ['</ExpoRuntimeProviders>'],
+      providerStart: ["<ExpoRuntimeProviders providers={['permissions']}>"],
+    });
   });
 });
 
