@@ -183,8 +183,8 @@ Source: `src/ExpoBarcodeScannerAdapter.tsx:15:1`
 | manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
 | mode | property | `ZoraThemeMode \| undefined` | no |  |
 | onBarcodeScanned | property | `((scanningResult: import("expo-camera").BarcodeScanningResult) => void) \| undefined` | no |  |
-| onManualEntry | property | `(() => void \| Promise<void>) \| undefined` | no |  |
-| onRequestPermission | property | `(() => void \| Promise<void>) \| undefined` | no |  |
+| onManualEntry | property | `(() => Promise<void> \| void) \| undefined` | no |  |
+| onRequestPermission | property | `(() => Promise<void> \| void) \| undefined` | no |  |
 | overlayDescription | property | `React.ReactNode` | no |  |
 | overlayTitle | property | `React.ReactNode` | no |  |
 | permissionStatus | property | `CameraPermissionStatus` | yes |  |

@@ -20,8 +20,8 @@ Export paths: `src/index.ts`
 | manualEntryLabel | `ZoraButtonLabel \| undefined` | no | — |  |
 | mode | `ZoraThemeMode \| undefined` | no | — |  |
 | onBarcodeScanned | `CameraViewProps['onBarcodeScanned'] \| undefined` | no | — |  |
-| onManualEntry | `() => void \| Promise<void> \| undefined` | no | — |  |
-| onRequestPermission | `() => void \| Promise<void> \| undefined` | no | — |  |
+| onManualEntry | `() => Promise<void> \| void \| undefined` | no | — |  |
+| onRequestPermission | `() => Promise<void> \| void \| undefined` | no | — |  |
 | overlayDescription | `React.ReactNode \| undefined` | no | — |  |
 | overlayTitle | `React.ReactNode \| undefined` | no | — |  |
 | permissionStatus | `CameraPermissionStatus` | yes | — |  |

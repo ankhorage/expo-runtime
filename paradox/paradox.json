@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.0.19",
+      "value": "v9.0.20",
       "color": "cb3837"
     },
     {
@@ -1613,14 +1613,14 @@
         {
           "name": "onManualEntry",
           "kind": "property",
-          "type": "(() => void | Promise<void>) | undefined",
+          "type": "(() => Promise<void> | void) | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "onRequestPermission",
           "kind": "property",
-          "type": "(() => void | Promise<void>) | undefined",
+          "type": "(() => Promise<void> | void) | undefined",
           "required": false,
           "description": null
         },
@@ -3724,13 +3724,13 @@
         },
         {
           "name": "onManualEntry",
-          "type": "() => void | Promise<void> | undefined",
+          "type": "() => Promise<void> | void | undefined",
           "required": false,
           "description": null
         },
         {
           "name": "onRequestPermission",
-          "type": "() => void | Promise<void> | undefined",
+          "type": "() => Promise<void> | void | undefined",
           "required": false,
           "description": null
         },
