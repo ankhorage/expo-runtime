@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.0.18",
+      "value": "v9.0.19",
       "color": "cb3837"
     },
     {
@@ -95,14 +95,14 @@
       "severity": "warning",
       "message": "Exported function createExpoBundledMediaResolver has no documentation description.",
       "sourcePath": "src/bundledMediaResolver.ts",
-      "line": 16
+      "line": 17
     },
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
       "message": "Exported function resolveExpoBundledMediaAsset has no documentation description.",
       "sourcePath": "src/bundledMediaResolver.ts",
-      "line": 22
+      "line": 23
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -116,7 +116,7 @@
       "severity": "warning",
       "message": "Exported function createExpoRuntimeRegistry has no documentation description.",
       "sourcePath": "src/createExpoRuntimeRegistry.tsx",
-      "line": 11
+      "line": 12
     },
     {
       "ruleId": "documentation.public-function.description",
@@ -1045,7 +1045,7 @@
       "modulePath": "src/barcodeScanRuntime.ts",
       "sourceLocation": {
         "filePath": "src/barcodeScanRuntime.ts",
-        "line": 5,
+        "line": 6,
         "column": 14
       },
       "exportPaths": [
@@ -1127,7 +1127,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -1201,7 +1201,7 @@
       "modulePath": "src/createExpoRuntimeRegistry.tsx",
       "sourceLocation": {
         "filePath": "src/createExpoRuntimeRegistry.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -1493,7 +1493,7 @@
       "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
       "sourceLocation": {
         "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -1531,7 +1531,7 @@
       "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
       "sourceLocation": {
         "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 14,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
@@ -1687,7 +1687,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 6,
+        "line": 7,
         "column": 1
       },
       "exportPaths": [
@@ -1746,7 +1746,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 12,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -1768,7 +1768,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 8,
+        "line": 9,
         "column": 1
       },
       "exportPaths": [
@@ -1798,7 +1798,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 4,
+        "line": 5,
         "column": 1
       },
       "exportPaths": [
@@ -1820,7 +1820,7 @@
       "modulePath": "src/ExpoClipboardWriterProvider.tsx",
       "sourceLocation": {
         "filePath": "src/ExpoClipboardWriterProvider.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -2275,7 +2275,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
+          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
           "required": true,
           "description": null
         },
@@ -2342,7 +2342,7 @@
         {
           "name": "code",
           "kind": "property",
-          "type": "\"invalid-manifest-module-specifier\" | \"missing-manifest-screen\" | \"invalid-bundled-media-path\"",
+          "type": "\"invalid-bundled-media-path\" | \"invalid-manifest-module-specifier\" | \"missing-manifest-screen\"",
           "required": true,
           "description": null
         },
@@ -2622,7 +2622,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"app/index.tsx\"",
+          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"tsconfig.json\" | \"app/index.tsx\"",
           "required": true,
           "description": null
         },
@@ -3109,7 +3109,7 @@
       "modulePath": "src/barcodeScanRuntime.ts",
       "sourceLocation": {
         "filePath": "src/barcodeScanRuntime.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -3151,7 +3151,7 @@
       "modulePath": "src/bundledMediaResolver.ts",
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       },
       "exportPaths": [
@@ -3655,7 +3655,7 @@
       "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
       "sourceLocation": {
         "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -3787,7 +3787,7 @@
       "modulePath": "src/ExpoClipboardWriterProvider.tsx",
       "sourceLocation": {
         "filePath": "src/ExpoClipboardWriterProvider.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -3865,7 +3865,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/barcodeScanRuntime.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -3909,7 +3909,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
@@ -3920,7 +3920,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/bundledMediaResolver.ts",
-        "line": 22,
+        "line": 23,
         "column": 1
       }
     },
@@ -3986,7 +3986,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createExpoRuntimeRegistry.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -3997,7 +3997,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createExpoRuntimeRegistry.tsx",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -4008,7 +4008,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 19,
+        "line": 20,
         "column": 1
       }
     },
@@ -4019,7 +4019,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ExpoClipboardWriterProvider.tsx",
-        "line": 17,
+        "line": 18,
         "column": 1
       }
     },
@@ -4030,7 +4030,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ExpoClipboardWriterProvider.web.tsx",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -4228,7 +4228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       }
     },
@@ -4239,7 +4239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 30,
+        "line": 31,
         "column": 1
       }
     },
@@ -4250,7 +4250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -4261,7 +4261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -4426,7 +4426,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
-        "line": 11,
+        "line": 12,
         "column": 1
       }
     },
@@ -4437,7 +4437,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       }
     },
@@ -4448,7 +4448,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       }
     },
@@ -4459,7 +4459,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
-        "line": 52,
+        "line": 53,
         "column": 1
       }
     },
@@ -8062,13 +8062,13 @@
       {
         "fromComponent": "ExpoBarcodeScannerAdapter",
         "toComponent": "CameraView",
-        "jsxElement": "<CameraView\n        barcodeScannerSettings={{ barcodeTypes: CAMERA_BARCODE_TYPES }}\n        onBarcodeScanned={onBarcodeScanned}\n        style={styles.camera}\n      />",
+        "jsxElement": "<CameraView\n        barcodeScannerSettings={{ barcodeTypes: CAMERA_BARCODE_TYPES }}\n        style={styles.camera}\n        onBarcodeScanned={onBarcodeScanned}\n      />",
         "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
       },
       {
         "fromComponent": "ExpoBarcodeScannerAdapter",
         "toComponent": "BarcodeScannerView",
-        "jsxElement": "<BarcodeScannerView\n      {...viewProps}\n      camera={camera}\n      onRequestPermission={handleRequestPermission}\n      permissionStatus={permissionStatus}\n    />",
+        "jsxElement": "<BarcodeScannerView\n      {...viewProps}\n      camera={camera}\n      permissionStatus={permissionStatus}\n      onRequestPermission={handleRequestPermission}\n    />",
         "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
       },
       {

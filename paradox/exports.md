@@ -4,7 +4,7 @@
 
 Kind: `value`
 Module: `src/barcodeScanRuntime.ts`
-Source: `src/barcodeScanRuntime.ts:5:14`
+Source: `src/barcodeScanRuntime.ts:6:14`
 
 ## ComponentRegistry
 
@@ -28,7 +28,7 @@ Source: `src/componentRegistry.ts:5:1`
 
 Kind: `function`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:16:1`
+Source: `src/bundledMediaResolver.ts:17:1`
 
 ### Signatures
 
@@ -54,7 +54,7 @@ Bind the Runtime event resolver to the supplied ZORA component metadata.
 
 Kind: `function`
 Module: `src/createExpoRuntimeRegistry.tsx`
-Source: `src/createExpoRuntimeRegistry.tsx:11:1`
+Source: `src/createExpoRuntimeRegistry.tsx:12:1`
 
 ### Signatures
 
@@ -153,7 +153,7 @@ Source: `src/features/navigation/getExpoAuthoringRoutePlanning.ts:6:1`
 
 Kind: `function`
 Module: `src/ExpoBarcodeScannerAdapter.tsx`
-Source: `src/ExpoBarcodeScannerAdapter.tsx:19:1`
+Source: `src/ExpoBarcodeScannerAdapter.tsx:20:1`
 
 Renders the ZORA scanner surface with Expo Camera and its native scan callback.
 
@@ -167,7 +167,7 @@ Renders the ZORA scanner surface with Expo Camera and its native scan callback.
 
 Kind: `type`
 Module: `src/ExpoBarcodeScannerAdapter.tsx`
-Source: `src/ExpoBarcodeScannerAdapter.tsx:14:1`
+Source: `src/ExpoBarcodeScannerAdapter.tsx:15:1`
 
 ### Members
 
@@ -197,7 +197,7 @@ Source: `src/ExpoBarcodeScannerAdapter.tsx:14:1`
 
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:6:1`
+Source: `src/bundledMediaResolver.ts:7:1`
 
 ## ExpoBundledMediaRegistrySourceEntry
 
@@ -216,13 +216,13 @@ Source: `src/bundledMediaRegistrySource.ts:1:1`
 
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:12:1`
+Source: `src/bundledMediaResolver.ts:13:1`
 
 ## ExpoBundledMediaResolverArgs
 
 Kind: `type`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:8:1`
+Source: `src/bundledMediaResolver.ts:9:1`
 
 ### Members
 
@@ -234,13 +234,13 @@ Source: `src/bundledMediaResolver.ts:8:1`
 
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:4:1`
+Source: `src/bundledMediaResolver.ts:5:1`
 
 ## ExpoClipboardWriterProvider
 
 Kind: `function`
 Module: `src/ExpoClipboardWriterProvider.tsx`
-Source: `src/ExpoClipboardWriterProvider.tsx:17:1`
+Source: `src/ExpoClipboardWriterProvider.tsx:18:1`
 
 Installs Expo Clipboard as the native host writer for Runtime consumers.
 
@@ -388,7 +388,7 @@ Source: `src/generatedAppScaffold.ts:15:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"package.json" \| "app.config.ts" \| "expo-env.d.ts" \| "tsconfig.json" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeShell.tsx"` | yes |  |
+| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimeGeneratedAppScaffoldOptions
@@ -415,7 +415,7 @@ Source: `src/generatedAppSources.ts:28:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| code | property | `"invalid-manifest-module-specifier" \| "missing-manifest-screen" \| "invalid-bundled-media-path"` | yes |  |
+| code | property | `"invalid-bundled-media-path" \| "invalid-manifest-module-specifier" \| "missing-manifest-screen"` | yes |  |
 | message | property | `string` | yes |  |
 | screenId | property | `string \| undefined` | no |  |
 | severity | property | `"error"` | yes |  |
@@ -500,7 +500,7 @@ Source: `src/plainExpoAppScaffold.ts:6:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"package.json" \| "app.config.ts" \| "expo-env.d.ts" \| "tsconfig.json" \| "app/index.tsx"` | yes |  |
+| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "tsconfig.json" \| "app/index.tsx"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimePlan
@@ -653,7 +653,7 @@ Source: `src/bundledMediaRegistrySource.ts:6:1`
 
 Kind: `function`
 Module: `src/barcodeScanRuntime.ts`
-Source: `src/barcodeScanRuntime.ts:22:1`
+Source: `src/barcodeScanRuntime.ts:23:1`
 
 Maps the Permissions owner status to ZORA's documented camera UI status.
 
@@ -668,7 +668,7 @@ Maps the Permissions owner status to ZORA's documented camera UI status.
 
 Kind: `function`
 Module: `src/bundledMediaResolver.ts`
-Source: `src/bundledMediaResolver.ts:22:1`
+Source: `src/bundledMediaResolver.ts:23:1`
 
 ### Signatures
 

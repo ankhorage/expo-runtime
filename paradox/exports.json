@@ -10,7 +10,7 @@
     "modulePath": "src/barcodeScanRuntime.ts",
     "sourceLocation": {
       "filePath": "src/barcodeScanRuntime.ts",
-      "line": 5,
+      "line": 6,
       "column": 14
     },
     "exportPaths": [
@@ -92,7 +92,7 @@
     "modulePath": "src/bundledMediaResolver.ts",
     "sourceLocation": {
       "filePath": "src/bundledMediaResolver.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -166,7 +166,7 @@
     "modulePath": "src/createExpoRuntimeRegistry.tsx",
     "sourceLocation": {
       "filePath": "src/createExpoRuntimeRegistry.tsx",
-      "line": 11,
+      "line": 12,
       "column": 1
     },
     "exportPaths": [
@@ -458,7 +458,7 @@
     "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
     "sourceLocation": {
       "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-      "line": 19,
+      "line": 20,
       "column": 1
     },
     "exportPaths": [
@@ -496,7 +496,7 @@
     "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
     "sourceLocation": {
       "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-      "line": 14,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -652,7 +652,7 @@
     "modulePath": "src/bundledMediaResolver.ts",
     "sourceLocation": {
       "filePath": "src/bundledMediaResolver.ts",
-      "line": 6,
+      "line": 7,
       "column": 1
     },
     "exportPaths": [
@@ -711,7 +711,7 @@
     "modulePath": "src/bundledMediaResolver.ts",
     "sourceLocation": {
       "filePath": "src/bundledMediaResolver.ts",
-      "line": 12,
+      "line": 13,
       "column": 1
     },
     "exportPaths": [
@@ -733,7 +733,7 @@
     "modulePath": "src/bundledMediaResolver.ts",
     "sourceLocation": {
       "filePath": "src/bundledMediaResolver.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
     "exportPaths": [
@@ -763,7 +763,7 @@
     "modulePath": "src/bundledMediaResolver.ts",
     "sourceLocation": {
       "filePath": "src/bundledMediaResolver.ts",
-      "line": 4,
+      "line": 5,
       "column": 1
     },
     "exportPaths": [
@@ -785,7 +785,7 @@
     "modulePath": "src/ExpoClipboardWriterProvider.tsx",
     "sourceLocation": {
       "filePath": "src/ExpoClipboardWriterProvider.tsx",
-      "line": 17,
+      "line": 18,
       "column": 1
     },
     "exportPaths": [
@@ -1240,7 +1240,7 @@
       {
         "name": "relativePath",
         "kind": "property",
-        "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\"",
+        "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
         "required": true,
         "description": null
       },
@@ -1307,7 +1307,7 @@
       {
         "name": "code",
         "kind": "property",
-        "type": "\"invalid-manifest-module-specifier\" | \"missing-manifest-screen\" | \"invalid-bundled-media-path\"",
+        "type": "\"invalid-bundled-media-path\" | \"invalid-manifest-module-specifier\" | \"missing-manifest-screen\"",
         "required": true,
         "description": null
       },
@@ -1587,7 +1587,7 @@
       {
         "name": "relativePath",
         "kind": "property",
-        "type": "\"package.json\" | \"app.config.ts\" | \"expo-env.d.ts\" | \"tsconfig.json\" | \"app/index.tsx\"",
+        "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"tsconfig.json\" | \"app/index.tsx\"",
         "required": true,
         "description": null
       },
@@ -2074,7 +2074,7 @@
     "modulePath": "src/barcodeScanRuntime.ts",
     "sourceLocation": {
       "filePath": "src/barcodeScanRuntime.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -2116,7 +2116,7 @@
     "modulePath": "src/bundledMediaResolver.ts",
     "sourceLocation": {
       "filePath": "src/bundledMediaResolver.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [

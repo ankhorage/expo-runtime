@@ -2,7 +2,7 @@
 
 ## ExpoBarcodeScannerAdapter
 
-Source: `src/ExpoBarcodeScannerAdapter.tsx:19:1`
+Source: `src/ExpoBarcodeScannerAdapter.tsx:20:1`
 
 Renders the ZORA scanner surface with Expo Camera and its native scan callback.
 
@@ -32,7 +32,7 @@ Export paths: `src/index.ts`
 
 ## ExpoClipboardWriterProvider
 
-Source: `src/ExpoClipboardWriterProvider.tsx:17:1`
+Source: `src/ExpoClipboardWriterProvider.tsx:18:1`
 
 Installs Expo Clipboard as the native host writer for Runtime consumers.
 
