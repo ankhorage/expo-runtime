@@ -34,7 +34,7 @@ export interface ExpoRuntimeGeneratedAppScaffold {
 
 /*** Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk. */
 export function resolveExpoRuntimeGeneratedAppScaffold(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+  manifest: Pick<AppManifest, 'metadata' | 'screens'> & Partial<Pick<AppManifest, 'infra'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
   options: ExpoRuntimeGeneratedAppScaffoldOptions = {},
 ): ExpoRuntimeGeneratedAppScaffold {
@@ -48,7 +48,7 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
 
 /*** Assemble the deterministic manifest-owned file inventory after planning and Auth selection. */
 function createGeneratedAppScaffoldFiles(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+  manifest: Pick<AppManifest, 'metadata' | 'screens'> & Partial<Pick<AppManifest, 'infra'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
   options: ExpoRuntimeGeneratedAppScaffoldOptions,
   output: ReturnType<typeof resolveExpoRuntimeGeneratedAppOutput>,

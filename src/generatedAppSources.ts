@@ -10,6 +10,7 @@ import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
 } from './generatedAppOutput';
+import { createGeneratedZoraComponentRegistrySource } from './generatedZoraComponentRegistrySource';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
@@ -17,7 +18,7 @@ export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
   '@ankhorage/contracts': '^28.0.0',
   '@ankhorage/permissions': '^0.2.64',
   '@ankhorage/runtime': '^5.7.7',
-  '@ankhorage/zora': '^29.0.0',
+  '@ankhorage/zora': '^32.0.1',
 } as const;
 
 export interface ExpoRuntimeGeneratedAppSourceFile {
@@ -243,6 +244,7 @@ function createRuntimeManifestScreensSource(
   manifestModuleSpecifier: string,
 ): string {
   const screenIds = collectNavigatorScreenIds(manifest.navigator);
+  const zoraRegistry = createGeneratedZoraComponentRegistrySource(manifest);
   const exports = screenIds
     .map(
       (screenId, index) =>
@@ -251,12 +253,13 @@ function createRuntimeManifestScreensSource(
     .join('\n');
   return `import type { AppManifest } from '@ankhorage/contracts';
 import { RuntimeScreen } from '@ankhorage/runtime';
-import { createZoraComponentRegistry } from '@ankhorage/zora';
+import { createZoraComponentRegistry } from '@ankhorage/zora/registry';
+${zoraRegistry.imports}
 
 import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};
 
 const manifest: AppManifest = runtimeManifest;
-const registry = createZoraComponentRegistry();
+const registry = ${zoraRegistry.registry};
 
 function createManifestScreen(screenId: string) {
   const screen = Object.entries(manifest.screens).find(([id]) => id === screenId)?.[1];

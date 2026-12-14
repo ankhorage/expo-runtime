@@ -70,8 +70,9 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   );
   expect(shell).not.toContain('@ankhorage/surface');
   expect(shell).toContain(
-    "import { createZoraComponentRegistry, ZoraProvider } from '@ankhorage/zora';",
+    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
   );
+  expect(shell).toContain("import { ZoraProvider } from '@ankhorage/zora/theme';");
   expect(shell).toContain('  createExpoRuntimeEventCapabilityResolver,');
   expect(shell).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
   expect(shell).toContain("} from '@ankhorage/runtime';");
@@ -130,7 +131,7 @@ test('imports adapter-backed components only through their declared public subpa
     "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';",
   );
   expect(shell).toContain(
-    'createComponentRegistry(createZoraComponentRegistry(), { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
+    'createComponentRegistry(createZoraComponentRegistry({}), { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
   );
   expect(shell).toContain('  createComponentRegistry,');
   expect(shell).toContain("} from '@ankhorage/runtime';");
@@ -167,7 +168,7 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(source).toContain('"@ankhorage/runtime": "^5.7.7"');
   expect(source).not.toContain('@ankhorage/surface');
-  expect(source).toContain('"@ankhorage/zora": "^29.0.0"');
+  expect(source).toContain('"@ankhorage/zora": "^32.0.1"');
 }
 
 function expectGeneratedExpoConfigSource(source: string) {
