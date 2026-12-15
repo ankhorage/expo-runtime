@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.2.2
+
+### Patch Changes
+
+- a2d57be: Update dependencies: `@ankhorage/runtime`.
+
 ## 9.2.1
 
 ### Patch Changes
