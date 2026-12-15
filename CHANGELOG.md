@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 9.2.4
+
+### Patch Changes
+
+- 56e4e4b: Inject host-owned web Map style and worker URLs through generated Runtime node props.
+- a333f68: Update dependencies: `@ankhorage/zora`.
+
 ## 9.2.3
 
 ### Patch Changes
