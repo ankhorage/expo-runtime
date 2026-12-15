@@ -168,7 +168,7 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain('"@ankhorage/permissions": "^0.2.64"');
   expect(source).toContain('"@ankhorage/runtime": "^5.7.7"');
   expect(source).not.toContain('@ankhorage/surface');
-  expect(source).toContain('"@ankhorage/zora": "^32.0.1"');
+  expect(source).toContain('"@ankhorage/zora": "^32.2.0"');
 }
 
 function expectGeneratedExpoConfigSource(source: string) {
