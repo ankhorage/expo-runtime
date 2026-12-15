@@ -110,8 +110,9 @@ test('composes application-owned static component entries into equivalent shell 
   }).files.at(-1)?.source;
 
   const applicationImport =
-    "import { EmbeddedTargetRuntime as EmbeddedTargetApplication } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';";
-  const selectedRegistry = 'createZoraComponentRegistry({ Screen, EmbeddedTargetApplication })';
+    "import { EmbeddedTargetRuntime as GeneratedApplicationComponent0 } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';";
+  const selectedRegistry =
+    "createZoraComponentRegistry({ Screen, 'EmbeddedTargetApplication': GeneratedApplicationComponent0 })";
   expect(screenSource).toContain(applicationImport);
   expect(shellSource).toContain(applicationImport);
   expect(screenSource).toContain(selectedRegistry);

@@ -39,12 +39,12 @@ export function createGeneratedZoraComponentRegistrySource(
         : left.entrypoint.localeCompare(right.entrypoint),
     );
 
-  const applicationComponents = [...componentRegistryEntries].sort((left, right) =>
-    left.type.localeCompare(right.type),
-  );
+  const applicationComponents = [...componentRegistryEntries]
+    .sort((left, right) => left.type.localeCompare(right.type))
+    .map((entry, index) => ({ entry, bindingName: `GeneratedApplicationComponent${index}` }));
   const registryComponents = [
     ...components.map(({ component }) => component),
-    ...applicationComponents.map(({ type }) => type),
+    ...applicationComponents.map(({ bindingName, entry }) => `'${entry.type}': ${bindingName}`),
   ];
   return {
     imports: [
@@ -137,13 +137,15 @@ function createComponentImports(
 
 /*** Render deterministic static imports for application-owned components without dynamic module loading. */
 function createApplicationComponentImports(
-  entries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[],
+  entries: readonly {
+    readonly bindingName: string;
+    readonly entry: ExpoRuntimeGeneratedAppComponentRegistryEntry;
+  }[],
 ): string {
   return entries
-    .map(({ exportName, moduleSpecifier, type }) =>
-      exportName === type
-        ? `import { ${exportName} } from '${moduleSpecifier}';`
-        : `import { ${exportName} as ${type} } from '${moduleSpecifier}';`,
+    .map(
+      ({ bindingName, entry: { exportName, moduleSpecifier } }) =>
+        `import { ${exportName} as ${bindingName} } from '${moduleSpecifier}';`,
     )
     .join('\n');
 }
