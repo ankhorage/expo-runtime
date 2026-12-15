@@ -7,7 +7,7 @@ export interface GeneratedZoraComponentRegistrySource {
 
 /*** Render static ZORA entrypoint imports and a selected registry for every component reachable from an AppManifest. */
 export function createGeneratedZoraComponentRegistrySource(
-  manifest: Pick<AppManifest, 'screens'>,
+  manifest: Partial<Pick<AppManifest, 'screens'>>,
 ): GeneratedZoraComponentRegistrySource {
   const components = Array.from(collectManifestComponentTypes(manifest))
     .flatMap((component) => {
@@ -33,9 +33,11 @@ export function createGeneratedZoraComponentRegistrySource(
 
 /*** Collect ZORA component types from every screen root, nested child, and repeat-empty fallback. */
 function collectManifestComponentTypes(
-  manifest: Pick<AppManifest, 'screens'>,
+  manifest: Partial<Pick<AppManifest, 'screens'>>,
 ): ReadonlySet<string> {
-  return new Set(Object.values(manifest.screens).flatMap(({ root }) => collectNodeTypes(root)));
+  return new Set(
+    Object.values(manifest.screens ?? {}).flatMap(({ root }) => collectNodeTypes(root)),
+  );
 }
 
 /*** Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI. */
@@ -112,6 +114,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   GameInputZone: 'game',
   GameMeasurementProbe: 'game',
   GameOverlay: 'game',
+  Gantt: 'gantt',
   Gradient: 'gradient',
   Grid: 'layout',
   GridInteractions: 'grid-interactions',
@@ -149,6 +152,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   Popover: 'popover',
   PopoverMenu: 'popover-menu',
   PostCard: 'card',
+  Pressable: 'pressable',
   ProductCard: 'card',
   Progress: 'progress',
   ProgressRing: 'progress',
@@ -160,12 +164,14 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   ScanOverlay: 'scanner',
   Screen: 'layout',
   ScreenSection: 'section',
+  ScrollView: 'layout',
   SearchInput: 'search-input',
   SectionHeader: 'section',
   SectionList: 'list',
   SegmentedControl: 'segmented-control',
   Select: 'select',
   SelectableItem: 'selection',
+  SelectionProvider: 'selection',
   SignInForm: 'auth',
   SignUpForm: 'auth',
   Skeleton: 'skeleton',
@@ -188,6 +194,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   Timeline: 'timeline',
   TimePicker: 'time-picker',
   Toast: 'toast',
+  ToastProvider: 'toast',
   Toolbar: 'toolbar',
   TreeItem: 'tree-view',
   TreeView: 'tree-view',

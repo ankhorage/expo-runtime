@@ -8,7 +8,7 @@ export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
-  manifest: Pick<AppManifest, 'metadata' | 'screens'> & Partial<Pick<AppManifest, 'infra'>>,
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
