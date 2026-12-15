@@ -30,6 +30,7 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'localRuntimeOperationTransport',
   'createUnavailableRuntimeOperationTransport',
   'createGeneratedRuntimeOperationTransport',
+  'resolveGeneratedRuntimeNodeProps',
   'useGeneratedRuntimeConfig',
   'useGeneratedRuntimeCapabilityExecutor',
   'useGeneratedRuntimeRouteContext',

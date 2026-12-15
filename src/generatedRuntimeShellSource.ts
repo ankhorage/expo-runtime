@@ -194,6 +194,18 @@ function useGeneratedRuntimeRouteContext() {
   );
   return routeContext;
 }
+/** Inject the host-owned web provider configuration required by published Map nodes. */
+function resolveGeneratedRuntimeNodeProps({ node, props }) {
+  if (node.type !== 'Map') return props;
+
+  const styleUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL?.trim();
+  const workerUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL?.trim();
+  if (styleUrl === undefined || styleUrl === '' || workerUrl === undefined || workerUrl === '') {
+    return props;
+  }
+
+  return { ...props, web: { styleUrl, workerUrl } };
+}
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
@@ -204,6 +216,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
       resolveEventCapability,
+      resolveNodeProps: resolveGeneratedRuntimeNodeProps,
     }),
     [executeCapability, routeContext],
   );
