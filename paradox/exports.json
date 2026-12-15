@@ -1295,7 +1295,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 28,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -1346,7 +1346,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 23,
+      "line": 24,
       "column": 1
     },
     "exportPaths": [
@@ -1383,7 +1383,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 36,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -1909,7 +1909,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 16,
+      "line": 17,
       "column": 14
     },
     "exportPaths": [
@@ -2287,11 +2287,11 @@
     ],
     "signatures": [
       {
-        "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
+        "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\" | \"screens\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
         "parameters": [
           {
             "name": "manifest",
-            "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\">>",
+            "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\" | \"screens\">>",
             "required": true,
             "description": null
           },
@@ -2326,7 +2326,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 55,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -2378,7 +2378,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 42,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [

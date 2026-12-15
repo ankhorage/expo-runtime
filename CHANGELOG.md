@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.1.0
+
+### Minor Changes
+
+- dbae8ae: Generate explicit ZORA component entrypoint imports and selected registries from AppManifest screen trees.
+
 ## 9.0.23
 
 ### Patch Changes

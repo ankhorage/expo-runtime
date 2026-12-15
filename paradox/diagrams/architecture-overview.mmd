@@ -95,6 +95,7 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedAppSources_ts
   module_src_generatedAppSources_ts --> module_src_bundledMediaRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
+  module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAuthProvider_ts
@@ -115,8 +116,11 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedSources_ts["src/generatedSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedSources_ts
+  module_src_generatedZoraComponentRegistrySource_ts["src/generatedZoraComponentRegistrySource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedZoraComponentRegistrySource_ts
   module_src_index_ts["src/index.ts"]
   module_src_layoutIntegrationPlanning_ts["src/layoutIntegrationPlanning.ts"]
   package__ankhorage_expo_runtime -.-> module_src_layoutIntegrationPlanning_ts

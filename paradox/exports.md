@@ -409,7 +409,7 @@ Select the manifest environment whose Auth provider the generated client compose
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:28:1`
+Source: `src/generatedAppSources.ts:29:1`
 
 ### Members
 
@@ -424,7 +424,7 @@ Source: `src/generatedAppSources.ts:28:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:23:1`
+Source: `src/generatedAppSources.ts:24:1`
 
 ### Members
 
@@ -437,7 +437,7 @@ Source: `src/generatedAppSources.ts:23:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:36:1`
+Source: `src/generatedAppSources.ts:37:1`
 
 ### Members
 
@@ -596,7 +596,7 @@ Source: `src/ExpoZoraIconFontProvider.tsx:3:1`
 
 Kind: `value`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:16:14`
+Source: `src/generatedAppSources.ts:17:14`
 
 ## getExpoAuthoringRouteFiles
 
@@ -723,8 +723,8 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 ### Signatures
 
-- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold`
-  - manifest: `Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra">>`
+- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra" | "screens">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold`
+  - manifest: `Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra" | "screens">>`
   - options: `ExpoRuntimeGeneratedAppScaffoldOptions` (optional)
   - runtimePlan: `ExpoRuntimePlan | undefined`
   - returns: `ExpoRuntimeGeneratedAppScaffold`
@@ -733,7 +733,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:55:1`
+Source: `src/generatedAppSources.ts:56:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -752,7 +752,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:42:1`
+Source: `src/generatedAppSources.ts:43:1`
 
 ### Members
 
