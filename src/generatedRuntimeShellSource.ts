@@ -2,7 +2,10 @@ import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
-import { createGeneratedZoraComponentRegistrySource } from './generatedZoraComponentRegistrySource';
+import {
+  createGeneratedZoraComponentRegistrySource,
+  type ExpoRuntimeGeneratedAppComponentRegistryEntry,
+} from './generatedZoraComponentRegistrySource';
 
 export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
@@ -12,12 +15,13 @@ export function createGeneratedRuntimeShellSource(
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
+  componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[],
 ): string {
   const authProvider = resolveGeneratedAuthProvider(manifest, environment);
   const authEnabled = authProvider !== undefined;
   const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
-  const zoraRegistry = createGeneratedZoraComponentRegistrySource(manifest);
+  const zoraRegistry = createRuntimeZoraComponentRegistrySource(manifest, componentRegistryEntries);
   const authenticatedTransport = authEnabled
     ? 'createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)'
     : 'undefined';
@@ -65,6 +69,14 @@ function createRuntimeComponentRegistrySource(
   return barcodeScannerEnabled
     ? `createComponentRegistry(${registry}, { BarcodeScannerView: ExpoBarcodeScannerAdapter })`
     : registry;
+}
+
+/*** Select the static registry shared by the Runtime shell and generated manifest screens. */
+function createRuntimeZoraComponentRegistrySource(
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
+  componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined,
+) {
+  return createGeneratedZoraComponentRegistrySource(manifest, componentRegistryEntries);
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `import {

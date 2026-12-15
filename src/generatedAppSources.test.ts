@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import type { AppManifest } from '@ankhorage/contracts';
 
+import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { resolveExpoRuntimeGeneratedAppSources } from './generatedAppSources';
 
 test('emits deterministic Runtime source and Navigator bindings for every referenced manifest screen', () => {
@@ -87,6 +88,36 @@ test('imports nested repeat fallback Map references through the published compon
 
   expect(result.files[0]?.source).toContain("import { Map } from '@ankhorage/zora/map';");
   expect(result.files[0]?.source).toContain('createZoraComponentRegistry({ Screen, Map, View })');
+});
+
+test('composes application-owned static component entries into equivalent shell and manifest screen registries', () => {
+  const manifest = createManifest();
+  const componentRegistryEntries = [
+    {
+      exportName: 'EmbeddedTargetRuntime',
+      moduleSpecifier:
+        '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime',
+      type: 'EmbeddedTargetApplication',
+    },
+  ] as const;
+  const screenSource = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
+    componentRegistryEntries,
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  }).files[0]?.source;
+  const shellSource = resolveExpoRuntimeGeneratedAppScaffold(manifest, undefined, {
+    componentRegistryEntries,
+  }).files.at(-1)?.source;
+
+  const applicationImport =
+    "import { EmbeddedTargetRuntime as EmbeddedTargetApplication } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';";
+  const selectedRegistry = 'createZoraComponentRegistry({ Screen, EmbeddedTargetApplication })';
+  expect(screenSource).toContain(applicationImport);
+  expect(shellSource).toContain(applicationImport);
+  expect(screenSource).toContain(selectedRegistry);
+  expect(shellSource).toContain(selectedRegistry);
+  expect(screenSource).not.toContain('import(');
+  expect(shellSource).not.toContain('import(');
 });
 
 test('fails closed with deterministic diagnostics when Navigator references no manifest screen', () => {

@@ -10,7 +10,10 @@ import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
 } from './generatedAppOutput';
-import { createGeneratedZoraComponentRegistrySource } from './generatedZoraComponentRegistrySource';
+import {
+  createGeneratedZoraComponentRegistrySource,
+  type ExpoRuntimeGeneratedAppComponentRegistryEntry,
+} from './generatedZoraComponentRegistrySource';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
@@ -45,6 +48,8 @@ export interface ResolveExpoRuntimeGeneratedAppSourcesOptions {
   readonly manifestModuleSpecifier: string;
   /** Static module specifier Navigator uses to import the generated manifest screen exports. */
   readonly screenModuleSpecifier: string;
+  /** Explicit static application-owned registry entries composed with manifest-selected ZORA components. */
+  readonly componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[];
 }
 
 /***
@@ -75,7 +80,11 @@ export function resolveExpoRuntimeGeneratedAppSources(
         ? [
             {
               relativePath: 'src/generated/runtimeManifestScreens.tsx',
-              source: createRuntimeManifestScreensSource(manifest, options.manifestModuleSpecifier),
+              source: createRuntimeManifestScreensSource(
+                manifest,
+                options.manifestModuleSpecifier,
+                options.componentRegistryEntries,
+              ),
             },
             {
               relativePath: 'src/generated/runtimeBundledMedia.ts',
@@ -242,9 +251,13 @@ function toSingleQuotedSourceLiteral(value: string): string {
 function createRuntimeManifestScreensSource(
   manifest: AppManifest,
   manifestModuleSpecifier: string,
+  componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined,
 ): string {
   const screenIds = collectNavigatorScreenIds(manifest.navigator);
-  const zoraRegistry = createGeneratedZoraComponentRegistrySource(manifest);
+  const zoraRegistry = createGeneratedZoraComponentRegistrySource(
+    manifest,
+    componentRegistryEntries,
+  );
   const exports = screenIds
     .map(
       (screenId, index) =>

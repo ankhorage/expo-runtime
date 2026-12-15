@@ -9,6 +9,7 @@ import {
   createGeneratedRuntimeAuthSource,
   createGeneratedRuntimeShellSource,
 } from './generatedRuntimeShellSource';
+import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
@@ -25,6 +26,8 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
 
 /*** Select the manifest environment whose Auth provider the generated client composes. */
 export interface ExpoRuntimeGeneratedAppScaffoldOptions {
+  /** Explicit static application-owned registry entries composed with manifest-selected ZORA components. */
+  readonly componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[];
   readonly environment?: string;
 }
 
@@ -85,6 +88,7 @@ function createGeneratedAppScaffoldFiles(
         runtimePlan?.providers ?? [],
         runtimePlan?.runtimeAdapters ?? [],
         options.environment,
+        options.componentRegistryEntries,
       ),
     },
   ];

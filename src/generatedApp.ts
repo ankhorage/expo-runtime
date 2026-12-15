@@ -14,6 +14,7 @@ export {
   type ResolveExpoRuntimeGeneratedAppSourcesOptions,
 } from './generatedAppSources';
 export { type ExpoRuntimeExpoProjectIdentity } from './generatedExpoProjectSources';
+export { type ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 export {
   type ExpoRuntimePlainExpoAppScaffold,
   type ExpoRuntimePlainExpoAppScaffoldFile,

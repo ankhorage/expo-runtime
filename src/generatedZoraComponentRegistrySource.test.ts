@@ -14,6 +14,53 @@ test('keeps metadata-only scaffolds free of selected component imports', () => {
   });
 });
 
+test('adds an application-owned component through an explicit static import beside selected ZORA components', () => {
+  const source = createGeneratedZoraComponentRegistrySource(
+    {
+      screens: {
+        home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+      },
+    },
+    [
+      {
+        exportName: 'EmbeddedTargetRuntime',
+        moduleSpecifier:
+          '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime',
+        type: 'EmbeddedTargetApplication',
+      },
+    ],
+  );
+
+  expect(source).toEqual({
+    imports: [
+      "import { Screen } from '@ankhorage/zora/layout';",
+      "import { EmbeddedTargetRuntime as EmbeddedTargetApplication } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';",
+    ].join('\n'),
+    registry: 'createZoraComponentRegistry({ Screen, EmbeddedTargetApplication })',
+  });
+});
+
+test('refuses an application entry that shadows a manifest-selected ZORA component', () => {
+  expect(() =>
+    createGeneratedZoraComponentRegistrySource(
+      {
+        screens: {
+          home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+        },
+      },
+      [
+        {
+          exportName: 'ApplicationScreen',
+          moduleSpecifier: '@/components/ApplicationScreen',
+          type: 'Screen',
+        },
+      ],
+    ),
+  ).toThrow(
+    "Generated application component registry entry 'Screen' shadows a selected ZORA component.",
+  );
+});
+
 test('preserves the metadata-only scaffold API without selecting manifest components', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(
     {
