@@ -1,5 +1,7 @@
 import type { AppManifest, UiNode } from '@ankhorage/contracts';
 
+import { isGeneratedSourceIdentifier, isStaticModuleSpecifier } from './generatedSourceValidation';
+
 export interface GeneratedZoraComponentRegistrySource {
   readonly imports: string;
   readonly registry: string;
@@ -16,9 +18,14 @@ export interface ExpoRuntimeGeneratedAppComponentRegistryEntry {
 export function createGeneratedZoraComponentRegistrySource(
   manifest: Partial<Pick<AppManifest, 'screens'>>,
   componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] = [],
+  reservedBindingNames: ReadonlySet<string> = new Set(),
 ): GeneratedZoraComponentRegistrySource {
   const manifestComponentTypes = collectManifestComponentTypes(manifest);
-  assertStaticComponentRegistryEntries(componentRegistryEntries, manifestComponentTypes);
+  assertStaticComponentRegistryEntries(
+    componentRegistryEntries,
+    manifestComponentTypes,
+    reservedBindingNames,
+  );
   const components = Array.from(manifestComponentTypes)
     .flatMap((component) => {
       const entrypoint = Object.entries(ZORA_COMPONENT_ENTRYPOINTS).find(
@@ -57,10 +64,14 @@ export function createGeneratedZoraComponentRegistrySource(
 function assertStaticComponentRegistryEntries(
   entries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[],
   manifestComponentTypes: ReadonlySet<string>,
+  reservedBindingNames: ReadonlySet<string>,
 ): void {
   const seenTypes = new Set<string>();
   for (const entry of entries) {
-    if (!isSourceIdentifier(entry.type) || !isSourceIdentifier(entry.exportName)) {
+    if (
+      !isGeneratedSourceIdentifier(entry.type) ||
+      !isGeneratedSourceIdentifier(entry.exportName)
+    ) {
       throw new Error(
         'Generated application component registry entries require identifier type and exportName values.',
       );
@@ -73,6 +84,11 @@ function assertStaticComponentRegistryEntries(
     if (seenTypes.has(entry.type)) {
       throw new Error(
         `Generated application component registry entry '${entry.type}' is declared more than once.`,
+      );
+    }
+    if (reservedBindingNames.has(entry.type)) {
+      throw new Error(
+        `Generated application component registry entry '${entry.type}' collides with an existing generated module binding.`,
       );
     }
     if (
@@ -130,21 +146,6 @@ function createApplicationComponentImports(
         : `import { ${exportName} as ${type} } from '${moduleSpecifier}';`,
     )
     .join('\n');
-}
-
-/*** Keep application-owned module imports static and source-safe. */
-function isStaticModuleSpecifier(value: string): boolean {
-  return (
-    value.trim().length > 0 &&
-    Array.from(value).every(
-      (character) => character.charCodeAt(0) >= 32 && !['"', "'", '\\', '`'].includes(character),
-    )
-  );
-}
-
-/*** Restrict generated bindings to portable TypeScript identifier syntax. */
-function isSourceIdentifier(value: string): boolean {
-  return /^[A-Za-z_$][A-Za-z0-9_$]*$/u.test(value);
 }
 
 const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {

@@ -120,6 +120,24 @@ test('composes application-owned static component entries into equivalent shell 
   expect(shellSource).not.toContain('import(');
 });
 
+test('refuses an application component binding that collides with a generated manifest screen import', () => {
+  expect(() =>
+    resolveExpoRuntimeGeneratedAppSources(createManifest(), undefined, {
+      componentRegistryEntries: [
+        {
+          exportName: 'ApplicationRuntimeScreen',
+          moduleSpecifier: '@/components/ApplicationRuntimeScreen',
+          type: 'RuntimeScreen',
+        },
+      ],
+      manifestModuleSpecifier: '../ankh.config.json',
+      screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+    }),
+  ).toThrow(
+    "Generated application component registry entry 'RuntimeScreen' collides with an existing generated module binding.",
+  );
+});
+
 test('fails closed with deterministic diagnostics when Navigator references no manifest screen', () => {
   const manifest = createManifest({ navigatorScreenId: 'missing' });
 

@@ -10,6 +10,7 @@ import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
 } from './generatedAppOutput';
+import { isStaticModuleSpecifier } from './generatedSourceValidation';
 import {
   createGeneratedZoraComponentRegistrySource,
   type ExpoRuntimeGeneratedAppComponentRegistryEntry,
@@ -200,16 +201,6 @@ function collectBundledMediaEntries(manifest: AppManifest) {
   );
 }
 
-/*** Keep generated static imports safe without imposing a filesystem layout on the caller. */
-function isStaticModuleSpecifier(value: string): boolean {
-  return (
-    value.trim().length > 0 &&
-    Array.from(value).every(
-      (character) => character.charCodeAt(0) >= 32 && !['"', "'", '\\', '`'].includes(character),
-    )
-  );
-}
-
 /*** Map each actual Navigator screen identity onto a stable named export in the generated Runtime module. */
 function createNavigatorBindings(
   screenIds: readonly string[],
@@ -257,6 +248,16 @@ function createRuntimeManifestScreensSource(
   const zoraRegistry = createGeneratedZoraComponentRegistrySource(
     manifest,
     componentRegistryEntries,
+    new Set([
+      'AppManifest',
+      'RuntimeScreen',
+      'createZoraComponentRegistry',
+      'runtimeManifest',
+      'manifest',
+      'registry',
+      'createManifestScreen',
+      ...screenIds.map((_, index) => getManifestScreenExportName(index)),
+    ]),
   );
   const exports = screenIds
     .map(

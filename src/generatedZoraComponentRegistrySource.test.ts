@@ -61,6 +61,62 @@ test('refuses an application entry that shadows a manifest-selected ZORA compone
   );
 });
 
+test('refuses reserved JavaScript identifiers in application-owned import bindings', () => {
+  expect(() =>
+    createGeneratedZoraComponentRegistrySource({}, [
+      { exportName: 'class', moduleSpecifier: '@/components/ApplicationScreen', type: 'Screen' },
+    ]),
+  ).toThrow(
+    'Generated application component registry entries require identifier type and exportName values.',
+  );
+});
+
+test('refuses application bindings that collide with the generated module', () => {
+  expect(() =>
+    createGeneratedZoraComponentRegistrySource(
+      {},
+      [
+        {
+          exportName: 'ApplicationScreen',
+          moduleSpecifier: '@/components/ApplicationScreen',
+          type: 'RuntimeScreen',
+        },
+      ],
+      new Set(['RuntimeScreen']),
+    ),
+  ).toThrow(
+    "Generated application component registry entry 'RuntimeScreen' collides with an existing generated module binding.",
+  );
+});
+
+test('refuses an application component binding that collides with the generated Runtime shell', () => {
+  expect(() =>
+    resolveExpoRuntimeGeneratedAppScaffold(
+      {
+        metadata: {
+          category: 'utilities_tools',
+          name: 'Generated Runtime shell collision',
+          slug: 'generated-runtime-shell-collision',
+          themeId: 'default',
+          version: '1.0.0',
+        },
+      },
+      undefined,
+      {
+        componentRegistryEntries: [
+          {
+            exportName: 'ApplicationShell',
+            moduleSpecifier: '@/components/ApplicationShell',
+            type: 'GeneratedRuntimeShell',
+          },
+        ],
+      },
+    ),
+  ).toThrow(
+    "Generated application component registry entry 'GeneratedRuntimeShell' collides with an existing generated module binding.",
+  );
+});
+
 test('preserves the metadata-only scaffold API without selecting manifest components', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(
     {

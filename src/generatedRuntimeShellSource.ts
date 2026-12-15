@@ -2,6 +2,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
+import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
 import {
   createGeneratedZoraComponentRegistrySource,
   type ExpoRuntimeGeneratedAppComponentRegistryEntry,
@@ -21,15 +22,12 @@ export function createGeneratedRuntimeShellSource(
   const authEnabled = authProvider !== undefined;
   const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
-  const zoraRegistry = createRuntimeZoraComponentRegistrySource(manifest, componentRegistryEntries);
-  const authenticatedTransport = authEnabled
-    ? 'createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)'
-    : 'undefined';
-  const operationTransport = authEnabled
-    ? `operationTransport: createGeneratedRuntimeOperationTransport(
-          ${authenticatedTransport},
-        ),`
-    : 'operationTransport: createGeneratedRuntimeOperationTransport(undefined),';
+  const zoraRegistry = createRuntimeZoraComponentRegistrySource(
+    manifest,
+    componentRegistryEntries,
+    createGeneratedRuntimeShellBindingNames(authEnabled, barcodeScannerEnabled),
+  );
+  const operationTransport = createRuntimeOperationTransportSource(authEnabled);
   const authenticatedSources = authEnabled
     ? [createAuthenticatedTransportSource(authProvider), AUTH_CAPABILITY_EXECUTOR_SOURCE].join('\n')
     : '';
@@ -71,12 +69,24 @@ function createRuntimeComponentRegistrySource(
     : registry;
 }
 
+/*** Render the generated operation transport property without referencing the optional Auth binding when absent. */
+function createRuntimeOperationTransportSource(authEnabled: boolean): string {
+  return authEnabled
+    ? 'operationTransport: createGeneratedRuntimeOperationTransport(createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)),'
+    : 'operationTransport: createGeneratedRuntimeOperationTransport(undefined),';
+}
+
 /*** Select the static registry shared by the Runtime shell and generated manifest screens. */
 function createRuntimeZoraComponentRegistrySource(
   manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
   componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined,
+  reservedBindingNames: ReadonlySet<string>,
 ) {
-  return createGeneratedZoraComponentRegistrySource(manifest, componentRegistryEntries);
+  return createGeneratedZoraComponentRegistrySource(
+    manifest,
+    componentRegistryEntries,
+    reservedBindingNames,
+  );
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `import {
