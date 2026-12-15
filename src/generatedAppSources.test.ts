@@ -22,7 +22,7 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
   expect(first.dependencies['@ankhorage/contracts']).toMatch(/^\^28\./u);
   expect(first.dependencies['@ankhorage/permissions']).toMatch(/^\^0\.2\./u);
   expect(first.dependencies['@ankhorage/surface']).toBeUndefined();
-  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^29\./u);
+  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^32\./u);
   expect(first.navigatorBindings).toEqual({
     brandingMediaResolver: {
       exportName: 'resolveNavigatorBrandingMedia',
@@ -56,6 +56,8 @@ function expectGeneratedSources(
     expect.objectContaining({ relativePath: 'src/generated/runtimeNavigatorAppearance.ts' }),
   ]);
   expect(result.files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
+  expect(result.files[0]?.source).toContain("import { Screen } from '@ankhorage/zora/layout';");
+  expect(result.files[0]?.source).toContain('createZoraComponentRegistry({ Screen })');
   expect(result.files[0]?.source).toContain("createManifestScreen('detail')");
   expect(result.files[0]?.source).toContain("createManifestScreen('home')");
   expect(result.files[1]?.source).toContain('export const bundledMediaRegistry');
@@ -64,6 +66,28 @@ function expectGeneratedSources(
     "'navigation.background': activeTheme.semantics.brand.strong",
   );
 }
+
+test('imports nested repeat fallback Map references through the published component entrypoint', () => {
+  const manifest = createManifest();
+  manifest.screens.home.root.children = [
+    {
+      id: 'map-fallback-host',
+      type: 'View',
+      repeat: {
+        empty: [{ id: 'map', type: 'Map' }],
+        source: { kind: 'state', path: 'markers' },
+      },
+    },
+  ];
+
+  const result = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  });
+
+  expect(result.files[0]?.source).toContain("import { Map } from '@ankhorage/zora/map';");
+  expect(result.files[0]?.source).toContain('createZoraComponentRegistry({ Screen, Map, View })');
+});
 
 test('fails closed with deterministic diagnostics when Navigator references no manifest screen', () => {
   const manifest = createManifest({ navigatorScreenId: 'missing' });

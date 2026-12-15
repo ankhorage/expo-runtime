@@ -42,6 +42,7 @@ const MANIFEST: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra
     themeId: 'default',
     version: '1.2.3',
   },
+  screens: {},
 };
 
 test('emits explicit local transport configuration while keeping external requests unavailable without Auth', () => {
