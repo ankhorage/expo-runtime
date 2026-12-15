@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 
 import type { AppManifest } from '@ankhorage/contracts';
 
+import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { resolveExpoRuntimeGeneratedAppSources } from './generatedAppSources';
 
 test('emits deterministic Runtime source and Navigator bindings for every referenced manifest screen', () => {
@@ -87,6 +88,55 @@ test('imports nested repeat fallback Map references through the published compon
 
   expect(result.files[0]?.source).toContain("import { Map } from '@ankhorage/zora/map';");
   expect(result.files[0]?.source).toContain('createZoraComponentRegistry({ Screen, Map, View })');
+});
+
+test('composes application-owned static component entries into equivalent shell and manifest screen registries', () => {
+  const manifest = createManifest();
+  const componentRegistryEntries = [
+    {
+      exportName: 'EmbeddedTargetRuntime',
+      moduleSpecifier:
+        '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime',
+      type: 'EmbeddedTargetApplication',
+    },
+  ] as const;
+  const screenSource = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
+    componentRegistryEntries,
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  }).files[0]?.source;
+  const shellSource = resolveExpoRuntimeGeneratedAppScaffold(manifest, undefined, {
+    componentRegistryEntries,
+  }).files.at(-1)?.source;
+
+  const applicationImport =
+    "import { EmbeddedTargetRuntime as GeneratedApplicationComponent0 } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';";
+  const selectedRegistry =
+    "createZoraComponentRegistry({ Screen, 'EmbeddedTargetApplication': GeneratedApplicationComponent0 })";
+  expect(screenSource).toContain(applicationImport);
+  expect(shellSource).toContain(applicationImport);
+  expect(screenSource).toContain(selectedRegistry);
+  expect(shellSource).toContain(selectedRegistry);
+  expect(screenSource).not.toContain('import(');
+  expect(shellSource).not.toContain('import(');
+});
+
+test('refuses an application component binding that collides with a generated manifest screen import', () => {
+  expect(() =>
+    resolveExpoRuntimeGeneratedAppSources(createManifest(), undefined, {
+      componentRegistryEntries: [
+        {
+          exportName: 'ApplicationRuntimeScreen',
+          moduleSpecifier: '@/components/ApplicationRuntimeScreen',
+          type: 'RuntimeScreen',
+        },
+      ],
+      manifestModuleSpecifier: '../ankh.config.json',
+      screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+    }),
+  ).toThrow(
+    "Generated application component registry entry 'RuntimeScreen' collides with an existing generated module binding.",
+  );
 });
 
 test('fails closed with deterministic diagnostics when Navigator references no manifest screen', () => {

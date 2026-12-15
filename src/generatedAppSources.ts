@@ -10,7 +10,11 @@ import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
 } from './generatedAppOutput';
-import { createGeneratedZoraComponentRegistrySource } from './generatedZoraComponentRegistrySource';
+import { isStaticModuleSpecifier } from './generatedSourceValidation';
+import {
+  createGeneratedZoraComponentRegistrySource,
+  type ExpoRuntimeGeneratedAppComponentRegistryEntry,
+} from './generatedZoraComponentRegistrySource';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
@@ -45,6 +49,8 @@ export interface ResolveExpoRuntimeGeneratedAppSourcesOptions {
   readonly manifestModuleSpecifier: string;
   /** Static module specifier Navigator uses to import the generated manifest screen exports. */
   readonly screenModuleSpecifier: string;
+  /** Explicit static application-owned registry entries composed with manifest-selected ZORA components. */
+  readonly componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[];
 }
 
 /***
@@ -75,7 +81,11 @@ export function resolveExpoRuntimeGeneratedAppSources(
         ? [
             {
               relativePath: 'src/generated/runtimeManifestScreens.tsx',
-              source: createRuntimeManifestScreensSource(manifest, options.manifestModuleSpecifier),
+              source: createRuntimeManifestScreensSource(
+                manifest,
+                options.manifestModuleSpecifier,
+                options.componentRegistryEntries,
+              ),
             },
             {
               relativePath: 'src/generated/runtimeBundledMedia.ts',
@@ -191,16 +201,6 @@ function collectBundledMediaEntries(manifest: AppManifest) {
   );
 }
 
-/*** Keep generated static imports safe without imposing a filesystem layout on the caller. */
-function isStaticModuleSpecifier(value: string): boolean {
-  return (
-    value.trim().length > 0 &&
-    Array.from(value).every(
-      (character) => character.charCodeAt(0) >= 32 && !['"', "'", '\\', '`'].includes(character),
-    )
-  );
-}
-
 /*** Map each actual Navigator screen identity onto a stable named export in the generated Runtime module. */
 function createNavigatorBindings(
   screenIds: readonly string[],
@@ -242,9 +242,23 @@ function toSingleQuotedSourceLiteral(value: string): string {
 function createRuntimeManifestScreensSource(
   manifest: AppManifest,
   manifestModuleSpecifier: string,
+  componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined,
 ): string {
   const screenIds = collectNavigatorScreenIds(manifest.navigator);
-  const zoraRegistry = createGeneratedZoraComponentRegistrySource(manifest);
+  const zoraRegistry = createGeneratedZoraComponentRegistrySource(
+    manifest,
+    componentRegistryEntries,
+    new Set([
+      'AppManifest',
+      'RuntimeScreen',
+      'createZoraComponentRegistry',
+      'runtimeManifest',
+      'manifest',
+      'registry',
+      'createManifestScreen',
+      ...screenIds.map((_, index) => getManifestScreenExportName(index)),
+    ]),
+  );
   const exports = screenIds
     .map(
       (screenId, index) =>

@@ -14,6 +14,110 @@ test('keeps metadata-only scaffolds free of selected component imports', () => {
   });
 });
 
+test('adds an application-owned component through an explicit static import beside selected ZORA components', () => {
+  const source = createGeneratedZoraComponentRegistrySource(
+    {
+      screens: {
+        home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+      },
+    },
+    [
+      {
+        exportName: 'EmbeddedTargetRuntime',
+        moduleSpecifier:
+          '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime',
+        type: 'EmbeddedTargetApplication',
+      },
+    ],
+  );
+
+  expect(source).toEqual({
+    imports: [
+      "import { Screen } from '@ankhorage/zora/layout';",
+      "import { EmbeddedTargetRuntime as GeneratedApplicationComponent0 } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';",
+    ].join('\n'),
+    registry:
+      "createZoraComponentRegistry({ Screen, 'EmbeddedTargetApplication': GeneratedApplicationComponent0 })",
+  });
+});
+
+test('refuses an application entry that shadows a manifest-selected ZORA component', () => {
+  expect(() =>
+    createGeneratedZoraComponentRegistrySource(
+      {
+        screens: {
+          home: { id: 'home', name: 'Home', root: { id: 'home-root', type: 'Screen' } },
+        },
+      },
+      [
+        {
+          exportName: 'ApplicationScreen',
+          moduleSpecifier: '@/components/ApplicationScreen',
+          type: 'Screen',
+        },
+      ],
+    ),
+  ).toThrow(
+    "Generated application component registry entry 'Screen' shadows a selected ZORA component.",
+  );
+});
+
+test('refuses reserved JavaScript identifiers in application-owned import bindings', () => {
+  expect(() =>
+    createGeneratedZoraComponentRegistrySource({}, [
+      { exportName: 'class', moduleSpecifier: '@/components/ApplicationScreen', type: 'Screen' },
+    ]),
+  ).toThrow(
+    'Generated application component registry entries require identifier type and exportName values.',
+  );
+});
+
+test('refuses application bindings that collide with the generated module', () => {
+  expect(() =>
+    createGeneratedZoraComponentRegistrySource(
+      {},
+      [
+        {
+          exportName: 'ApplicationScreen',
+          moduleSpecifier: '@/components/ApplicationScreen',
+          type: 'RuntimeScreen',
+        },
+      ],
+      new Set(['RuntimeScreen']),
+    ),
+  ).toThrow(
+    "Generated application component registry entry 'RuntimeScreen' collides with an existing generated module binding.",
+  );
+});
+
+test('refuses an application component binding that collides with the generated Runtime shell', () => {
+  expect(() =>
+    resolveExpoRuntimeGeneratedAppScaffold(
+      {
+        metadata: {
+          category: 'utilities_tools',
+          name: 'Generated Runtime shell collision',
+          slug: 'generated-runtime-shell-collision',
+          themeId: 'default',
+          version: '1.0.0',
+        },
+      },
+      undefined,
+      {
+        componentRegistryEntries: [
+          {
+            exportName: 'ApplicationShell',
+            moduleSpecifier: '@/components/ApplicationShell',
+            type: 'GeneratedRuntimeShell',
+          },
+        ],
+      },
+    ),
+  ).toThrow(
+    "Generated application component registry entry 'GeneratedRuntimeShell' collides with an existing generated module binding.",
+  );
+});
+
 test('preserves the metadata-only scaffold API without selecting manifest components', () => {
   const result = resolveExpoRuntimeGeneratedAppScaffold(
     {

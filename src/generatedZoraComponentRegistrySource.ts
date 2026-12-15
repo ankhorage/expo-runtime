@@ -1,15 +1,32 @@
 import type { AppManifest, UiNode } from '@ankhorage/contracts';
 
+import { isGeneratedSourceIdentifier, isStaticModuleSpecifier } from './generatedSourceValidation';
+
 export interface GeneratedZoraComponentRegistrySource {
   readonly imports: string;
   readonly registry: string;
 }
 
+/** A static application component binding included with manifest-selected ZORA components. */
+export interface ExpoRuntimeGeneratedAppComponentRegistryEntry {
+  readonly exportName: string;
+  readonly moduleSpecifier: string;
+  readonly type: string;
+}
+
 /*** Render static ZORA entrypoint imports and a selected registry for every component reachable from an AppManifest. */
 export function createGeneratedZoraComponentRegistrySource(
   manifest: Partial<Pick<AppManifest, 'screens'>>,
+  componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] = [],
+  reservedBindingNames: ReadonlySet<string> = new Set(),
 ): GeneratedZoraComponentRegistrySource {
-  const components = Array.from(collectManifestComponentTypes(manifest))
+  const manifestComponentTypes = collectManifestComponentTypes(manifest);
+  assertStaticComponentRegistryEntries(
+    componentRegistryEntries,
+    manifestComponentTypes,
+    reservedBindingNames,
+  );
+  const components = Array.from(manifestComponentTypes)
     .flatMap((component) => {
       const entrypoint = Object.entries(ZORA_COMPONENT_ENTRYPOINTS).find(
         ([name]) => name === component,
@@ -22,13 +39,68 @@ export function createGeneratedZoraComponentRegistrySource(
         : left.entrypoint.localeCompare(right.entrypoint),
     );
 
+  const applicationComponents = [...componentRegistryEntries]
+    .sort((left, right) => left.type.localeCompare(right.type))
+    .map((entry, index) => ({ entry, bindingName: `GeneratedApplicationComponent${index}` }));
+  const registryComponents = [
+    ...components.map(({ component }) => component),
+    ...applicationComponents.map(({ bindingName, entry }) => `'${entry.type}': ${bindingName}`),
+  ];
   return {
-    imports: createComponentImports(components),
+    imports: [
+      createComponentImports(components),
+      createApplicationComponentImports(applicationComponents),
+    ]
+      .filter((imports) => imports.length > 0)
+      .join('\n'),
     registry:
-      components.length === 0
+      registryComponents.length === 0
         ? 'createZoraComponentRegistry({})'
-        : `createZoraComponentRegistry({ ${components.map(({ component }) => component).join(', ')} })`,
+        : `createZoraComponentRegistry({ ${registryComponents.join(', ')} })`,
   };
+}
+
+/*** Refuse source-unsafe, duplicate, and ZORA-shadowing application registry entries. */
+function assertStaticComponentRegistryEntries(
+  entries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[],
+  manifestComponentTypes: ReadonlySet<string>,
+  reservedBindingNames: ReadonlySet<string>,
+): void {
+  const seenTypes = new Set<string>();
+  for (const entry of entries) {
+    if (
+      !isGeneratedSourceIdentifier(entry.type) ||
+      !isGeneratedSourceIdentifier(entry.exportName)
+    ) {
+      throw new Error(
+        'Generated application component registry entries require identifier type and exportName values.',
+      );
+    }
+    if (!isStaticModuleSpecifier(entry.moduleSpecifier)) {
+      throw new Error(
+        'Generated application component registry entries require a non-empty static moduleSpecifier.',
+      );
+    }
+    if (seenTypes.has(entry.type)) {
+      throw new Error(
+        `Generated application component registry entry '${entry.type}' is declared more than once.`,
+      );
+    }
+    if (reservedBindingNames.has(entry.type)) {
+      throw new Error(
+        `Generated application component registry entry '${entry.type}' collides with an existing generated module binding.`,
+      );
+    }
+    if (
+      manifestComponentTypes.has(entry.type) &&
+      ZORA_COMPONENT_ENTRYPOINTS[entry.type] !== undefined
+    ) {
+      throw new Error(
+        `Generated application component registry entry '${entry.type}' shadows a selected ZORA component.`,
+      );
+    }
+    seenTypes.add(entry.type);
+  }
 }
 
 /*** Collect ZORA component types from every screen root, nested child, and repeat-empty fallback. */
@@ -61,6 +133,21 @@ function createComponentImports(
   return Array.from(componentsByEntrypoint, ([entrypoint, names]) => {
     return `import { ${names.join(', ')} } from '@ankhorage/zora/${entrypoint}';`;
   }).join('\n');
+}
+
+/*** Render deterministic static imports for application-owned components without dynamic module loading. */
+function createApplicationComponentImports(
+  entries: readonly {
+    readonly bindingName: string;
+    readonly entry: ExpoRuntimeGeneratedAppComponentRegistryEntry;
+  }[],
+): string {
+  return entries
+    .map(
+      ({ bindingName, entry: { exportName, moduleSpecifier } }) =>
+        `import { ${exportName} as ${bindingName} } from '${moduleSpecifier}';`,
+    )
+    .join('\n');
 }
 
 const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
