@@ -273,7 +273,7 @@ Source: `src/platform.ts:1:1`
 
 Kind: `unknown`
 Module: `src/expoRuntimePlanningMetadata.ts`
-Source: `src/expoRuntimePlanningMetadata.ts:16:1`
+Source: `src/expoRuntimePlanningMetadata.ts:13:1`
 
 ## ExpoRuntimeCapabilityDiagnostic
 
@@ -529,7 +529,7 @@ Source: `src/resolveExpoRuntimePlan.ts:48:1`
 
 Kind: `unknown`
 Module: `src/expoRuntimePlanningMetadata.ts`
-Source: `src/expoRuntimePlanningMetadata.ts:15:1`
+Source: `src/expoRuntimePlanningMetadata.ts:12:1`
 
 ## ExpoRuntimeProviders
 
