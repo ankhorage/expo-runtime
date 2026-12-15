@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.2.1
+
+### Patch Changes
+
+- 40f7bdf: Update dependencies: `@ankhorage/contracts`, `@ankhorage/structure`.
+
 ## 9.2.0
 
 ### Minor Changes

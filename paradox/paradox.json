@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.2.0",
+      "value": "v9.2.1",
       "color": "cb3837"
     },
     {
@@ -1950,7 +1950,7 @@
       "modulePath": "src/expoRuntimePlanningMetadata.ts",
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 16,
+        "line": 13,
         "column": 1
       },
       "exportPaths": [
@@ -2784,7 +2784,7 @@
       "modulePath": "src/expoRuntimePlanningMetadata.ts",
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 15,
+        "line": 12,
         "column": 1
       },
       "exportPaths": [
@@ -4090,7 +4090,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 159,
+        "line": 156,
         "column": 1
       }
     },
@@ -4101,7 +4101,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 166,
+        "line": 163,
         "column": 1
       }
     },
@@ -4112,7 +4112,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 170,
+        "line": 167,
         "column": 1
       }
     },
@@ -4123,7 +4123,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 179,
+        "line": 176,
         "column": 1
       }
     },
@@ -4134,7 +4134,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 192,
+        "line": 189,
         "column": 1
       }
     },
