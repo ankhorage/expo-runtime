@@ -1196,7 +1196,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 31,
+      "line": 34,
       "column": 1
     },
     "exportPaths": [
@@ -1228,7 +1228,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 15,
+      "line": 16,
       "column": 1
     },
     "exportPaths": [
@@ -1265,7 +1265,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 27,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -1274,6 +1274,13 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [
+      {
+        "name": "componentRegistryEntries",
+        "kind": "property",
+        "type": "readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "environment",
         "kind": "property",
@@ -1295,7 +1302,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 29,
+      "line": 33,
       "column": 1
     },
     "exportPaths": [
@@ -1346,7 +1353,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 24,
+      "line": 28,
       "column": 1
     },
     "exportPaths": [
@@ -1383,7 +1390,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 37,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -1909,7 +1916,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 17,
+      "line": 21,
       "column": 14
     },
     "exportPaths": [
@@ -2274,7 +2281,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 36,
+      "line": 39,
       "column": 1
     },
     "exportPaths": [
@@ -2326,7 +2333,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 56,
+      "line": 62,
       "column": 1
     },
     "exportPaths": [
@@ -2378,7 +2385,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 43,
+      "line": 47,
       "column": 1
     },
     "exportPaths": [
@@ -2387,6 +2394,13 @@
     "relatedSymbols": [],
     "signatures": [],
     "members": [
+      {
+        "name": "componentRegistryEntries",
+        "kind": "property",
+        "type": "readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined",
+        "required": false,
+        "description": null
+      },
       {
         "name": "manifestModuleSpecifier",
         "kind": "property",

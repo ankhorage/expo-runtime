@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.1.0",
+      "value": "v9.2.0",
       "color": "cb3837"
     },
     {
@@ -493,6 +493,7 @@
       "dependencies": [],
       "exports": [
         "ExpoRuntimeExpoProjectIdentity",
+        "ExpoRuntimeGeneratedAppComponentRegistryEntry",
         "ExpoRuntimeGeneratedAppScaffold",
         "ExpoRuntimeGeneratedAppScaffoldFile",
         "ExpoRuntimeGeneratedAppScaffoldOptions",
@@ -536,6 +537,7 @@
         "src/generatedAuthProvider.ts",
         "src/generatedExpoProjectSources.ts",
         "src/generatedRuntimeShellSource.ts",
+        "src/generatedZoraComponentRegistrySource.ts",
         "src/platform.ts",
         "src/resolveExpoRuntimePlan.ts"
       ],
@@ -552,6 +554,7 @@
       "dependencies": [
         "src/bundledMediaRegistrySource.ts",
         "src/generatedAppOutput.ts",
+        "src/generatedSourceValidation.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/resolveExpoRuntimePlan.ts"
       ],
@@ -616,11 +619,20 @@
       ]
     },
     {
+      "path": "src/generatedRuntimeShellBindingNames.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeShellBindingNames"
+      ]
+    },
+    {
       "path": "src/generatedRuntimeShellSource.ts",
       "isEntrypoint": false,
       "dependencies": [
         "src/generatedAuthProvider.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
+        "src/generatedRuntimeShellBindingNames.ts",
         "src/generatedZoraComponentRegistrySource.ts"
       ],
       "exports": [
@@ -637,11 +649,23 @@
       ]
     },
     {
-      "path": "src/generatedZoraComponentRegistrySource.ts",
+      "path": "src/generatedSourceValidation.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "isGeneratedSourceIdentifier",
+        "isStaticModuleSpecifier"
+      ]
+    },
+    {
+      "path": "src/generatedZoraComponentRegistrySource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedSourceValidation.ts"
+      ],
+      "exports": [
         "createGeneratedZoraComponentRegistrySource",
+        "ExpoRuntimeGeneratedAppComponentRegistryEntry",
         "GeneratedZoraComponentRegistrySource"
       ]
     },
@@ -2242,7 +2266,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 31,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -2274,7 +2298,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       },
       "exportPaths": [
@@ -2311,7 +2335,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 27,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2320,6 +2344,13 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "componentRegistryEntries",
+          "kind": "property",
+          "type": "readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "environment",
           "kind": "property",
@@ -2341,7 +2372,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 29,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -2392,7 +2423,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 24,
+        "line": 28,
         "column": 1
       },
       "exportPaths": [
@@ -2429,7 +2460,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 37,
+        "line": 41,
         "column": 1
       },
       "exportPaths": [
@@ -2955,7 +2986,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 17,
+        "line": 21,
         "column": 14
       },
       "exportPaths": [
@@ -3320,7 +3351,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 36,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -3372,7 +3403,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 56,
+        "line": 62,
         "column": 1
       },
       "exportPaths": [
@@ -3424,7 +3455,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 43,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -3433,6 +3464,13 @@
       "relatedSymbols": [],
       "signatures": [],
       "members": [
+        {
+          "name": "componentRegistryEntries",
+          "kind": "property",
+          "type": "readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined",
+          "required": false,
+          "description": null
+        },
         {
           "name": "manifestModuleSpecifier",
           "kind": "property",
@@ -4547,7 +4585,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 36,
+        "line": 39,
         "column": 1
       }
     },
@@ -4558,7 +4596,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 50,
+        "line": 53,
         "column": 1
       }
     },
@@ -4569,7 +4607,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 94,
+        "line": 98,
         "column": 1
       }
     },
@@ -4580,7 +4618,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 113,
+        "line": 117,
         "column": 1
       }
     },
@@ -4591,7 +4629,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 118,
+        "line": 122,
         "column": 1
       }
     },
@@ -4602,7 +4640,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 123,
+        "line": 127,
         "column": 1
       }
     },
@@ -4613,7 +4651,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 132,
+        "line": 136,
         "column": 1
       }
     },
@@ -4624,7 +4662,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 148,
+        "line": 152,
         "column": 1
       }
     },
@@ -4635,7 +4673,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 164,
+        "line": 168,
         "column": 1
       }
     },
@@ -4646,7 +4684,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 56,
+        "line": 62,
         "column": 1
       }
     },
@@ -4657,7 +4695,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 95,
+        "line": 105,
         "column": 1
       }
     },
@@ -4668,7 +4706,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 100,
+        "line": 110,
         "column": 1
       }
     },
@@ -4679,7 +4717,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 122,
+        "line": 132,
         "column": 1
       }
     },
@@ -4690,7 +4728,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 165,
+        "line": 175,
         "column": 1
       }
     },
@@ -4701,7 +4739,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 181,
+        "line": 191,
         "column": 1
       }
     },
@@ -4712,18 +4750,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 186,
-        "column": 1
-      }
-    },
-    {
-      "name": "isStaticModuleSpecifier",
-      "description": "Keep generated static imports safe without imposing a filesystem layout on the caller.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedAppSources.ts",
-        "line": 195,
+        "line": 196,
         "column": 1
       }
     },
@@ -4778,7 +4805,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 279,
+        "line": 293,
         "column": 1
       }
     },
@@ -4860,13 +4887,24 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeShellBindingNames",
+      "description": "List bindings emitted by the Runtime shell before composing application-owned component imports.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellBindingNames.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeShellSource",
       "description": "Render the one standalone Runtime composition root used by generated Expo applications.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 10,
+        "line": 14,
         "column": 1
       }
     },
@@ -4877,7 +4915,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 61,
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeOperationTransportSource",
+      "description": "Render the generated operation transport property without referencing the optional Auth binding when absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeZoraComponentRegistrySource",
+      "description": "Select the static registry shared by the Runtime shell and generated manifest screens.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 80,
         "column": 1
       }
     },
@@ -4888,7 +4948,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 267,
+        "line": 289,
         "column": 1
       }
     },
@@ -4904,13 +4964,46 @@
       }
     },
     {
+      "name": "isStaticModuleSpecifier",
+      "description": "Keep generated static imports safe without imposing a filesystem layout on the caller.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedSourceValidation.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "isGeneratedSourceIdentifier",
+      "description": "Accept binding names that remain valid in every generated TypeScript module.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedSourceValidation.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedZoraComponentRegistrySource",
       "description": "Render static ZORA entrypoint imports and a selected registry for every component reachable from an AppManifest.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 9,
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertStaticComponentRegistryEntries",
+      "description": "Refuse source-unsafe, duplicate, and ZORA-shadowing application registry entries.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedZoraComponentRegistrySource.ts",
+        "line": 64,
         "column": 1
       }
     },
@@ -4921,7 +5014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 35,
+        "line": 107,
         "column": 1
       }
     },
@@ -4932,7 +5025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 44,
+        "line": 116,
         "column": 1
       }
     },
@@ -4943,7 +5036,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 53,
+        "line": 125,
+        "column": 1
+      }
+    },
+    {
+      "name": "createApplicationComponentImports",
+      "description": "Render deterministic static imports for application-owned components without dynamic module loading.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedZoraComponentRegistrySource.ts",
+        "line": 139,
         "column": 1
       }
     },
@@ -6129,6 +6233,11 @@
       },
       {
         "fromPath": "src/generatedApp.ts",
+        "toPath": "src/generatedZoraComponentRegistrySource.ts",
+        "sourcePath": "src/generatedApp.ts"
+      },
+      {
+        "fromPath": "src/generatedApp.ts",
         "toPath": "src/plainExpoAppScaffold.ts",
         "sourcePath": "src/generatedApp.ts"
       },
@@ -6174,6 +6283,11 @@
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/generatedZoraComponentRegistrySource.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/platform.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
@@ -6190,6 +6304,11 @@
       {
         "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/generatedAppOutput.ts",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromPath": "src/generatedAppSources.ts",
+        "toPath": "src/generatedSourceValidation.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -6239,6 +6358,11 @@
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeShellBindingNames.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedZoraComponentRegistrySource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
@@ -6246,6 +6370,11 @@
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedRuntimeAuthSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedZoraComponentRegistrySource.ts",
+        "toPath": "src/generatedSourceValidation.ts",
+        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
       },
       {
         "fromPath": "src/index.ts",
@@ -6918,8 +7047,20 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
-        "toSymbol": "createGeneratedZoraComponentRegistrySource",
-        "callExpression": "createGeneratedZoraComponentRegistrySource",
+        "toSymbol": "createRuntimeZoraComponentRegistrySource",
+        "callExpression": "createRuntimeZoraComponentRegistrySource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeShellBindingNames",
+        "callExpression": "createGeneratedRuntimeShellBindingNames",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createRuntimeOperationTransportSource",
+        "callExpression": "createRuntimeOperationTransportSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6932,6 +7073,12 @@
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createRuntimeComponentRegistrySource",
         "callExpression": "createRuntimeComponentRegistrySource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeZoraComponentRegistrySource",
+        "toSymbol": "createGeneratedZoraComponentRegistrySource",
+        "callExpression": "createGeneratedZoraComponentRegistrySource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6948,8 +7095,32 @@
       },
       {
         "fromSymbol": "createGeneratedZoraComponentRegistrySource",
+        "toSymbol": "assertStaticComponentRegistryEntries",
+        "callExpression": "assertStaticComponentRegistryEntries",
+        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedZoraComponentRegistrySource",
         "toSymbol": "createComponentImports",
         "callExpression": "createComponentImports",
+        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedZoraComponentRegistrySource",
+        "toSymbol": "createApplicationComponentImports",
+        "callExpression": "createApplicationComponentImports",
+        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
+      },
+      {
+        "fromSymbol": "assertStaticComponentRegistryEntries",
+        "toSymbol": "isGeneratedSourceIdentifier",
+        "callExpression": "isGeneratedSourceIdentifier",
+        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
+      },
+      {
+        "fromSymbol": "assertStaticComponentRegistryEntries",
+        "toSymbol": "isStaticModuleSpecifier",
+        "callExpression": "isStaticModuleSpecifier",
         "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
       },
       {
@@ -7985,6 +8156,11 @@
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
+        "fromSymbol": "ExpoRuntimeGeneratedAppScaffoldOptions",
+        "toType": "ExpoRuntimeGeneratedAppComponentRegistryEntry",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toType": "AppManifest",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -8062,6 +8238,11 @@
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
         "toType": "ResolveExpoRuntimeGeneratedAppSourcesOptions",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "ResolveExpoRuntimeGeneratedAppSourcesOptions",
+        "toType": "ExpoRuntimeGeneratedAppComponentRegistryEntry",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {

@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.2.0
+
+### Minor Changes
+
+- 8b9587b: Add static application-owned component registry entries to generated Expo runtime sources.
+
 ## 9.1.0
 
 ### Minor Changes

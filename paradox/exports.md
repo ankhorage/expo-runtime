@@ -370,7 +370,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:31:1`
+Source: `src/generatedAppScaffold.ts:34:1`
 
 ### Members
 
@@ -382,7 +382,7 @@ Source: `src/generatedAppScaffold.ts:31:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:15:1`
+Source: `src/generatedAppScaffold.ts:16:1`
 
 ### Members
 
@@ -395,7 +395,7 @@ Source: `src/generatedAppScaffold.ts:15:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:27:1`
+Source: `src/generatedAppScaffold.ts:28:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -403,13 +403,14 @@ Select the manifest environment whose Auth provider the generated client compose
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] \| undefined` | no |  |
 | environment | property | `string \| undefined` | no |  |
 
 ## ExpoRuntimeGeneratedAppSourceDiagnostic
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:29:1`
+Source: `src/generatedAppSources.ts:33:1`
 
 ### Members
 
@@ -424,7 +425,7 @@ Source: `src/generatedAppSources.ts:29:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:24:1`
+Source: `src/generatedAppSources.ts:28:1`
 
 ### Members
 
@@ -437,7 +438,7 @@ Source: `src/generatedAppSources.ts:24:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:37:1`
+Source: `src/generatedAppSources.ts:41:1`
 
 ### Members
 
@@ -596,7 +597,7 @@ Source: `src/ExpoZoraIconFontProvider.tsx:3:1`
 
 Kind: `value`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:17:14`
+Source: `src/generatedAppSources.ts:21:14`
 
 ## getExpoAuthoringRouteFiles
 
@@ -717,7 +718,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:36:1`
+Source: `src/generatedAppScaffold.ts:39:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
@@ -733,7 +734,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:56:1`
+Source: `src/generatedAppSources.ts:62:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -752,12 +753,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:43:1`
+Source: `src/generatedAppSources.ts:47:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] \| undefined` | no |  |
 | manifestModuleSpecifier | property | `string` | yes |  |
 | screenModuleSpecifier | property | `string` | yes |  |
 
