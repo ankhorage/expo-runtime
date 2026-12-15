@@ -1,9 +1,6 @@
-import type {
-  AnkhorageCapabilityName,
-  AnkhoragePermissionName,
-  SerializableSet,
-} from '@ankhorage/contracts';
+import type { AnkhorageCapabilityName, AnkhoragePermissionName } from '@ankhorage/contracts';
 import type { PermissionSupport } from '@ankhorage/permissions/expo/manifest';
+import type { SerializableSet } from '@ankhorage/structure';
 
 import { EXPO_PLATFORM, type ExpoPlatformPackage } from './platform';
 
