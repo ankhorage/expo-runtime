@@ -1,5 +1,16 @@
 # @ankhorage/expo-runtime
 
+## 9.3.0
+
+### Minor Changes
+
+- be86e38: Register the ZORA Waveform, AudioProgress, LevelMeter, SpectrumAnalyzer and Spectrogram components in the generated static component registry through their individual entrypoints.
+
+### Patch Changes
+
+- b617718: Update dependencies: `@ankhorage/runtime`.
+- be86e38: Update dependencies: `@ankhorage/zora`.
+
 ## 9.2.10
 
 ### Patch Changes
