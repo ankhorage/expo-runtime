@@ -158,3 +158,39 @@ test('selects every published ZORA component metadata type through its public en
   expect(source.imports).toContain("import { Toast, ToastProvider } from '@ankhorage/zora/toast';");
   expect(source.imports).toContain("SelectionProvider } from '@ankhorage/zora/selection';");
 });
+
+test('selects each audio visualization component through its individual entrypoint', () => {
+  const components = [
+    'Waveform',
+    'AudioProgress',
+    'LevelMeter',
+    'SpectrumAnalyzer',
+    'Spectrogram',
+  ] as const;
+  const source = createGeneratedZoraComponentRegistrySource({
+    screens: {
+      home: {
+        id: 'home',
+        name: 'Home',
+        root: {
+          id: 'home-root',
+          type: 'Screen',
+          children: components.map((type) => ({ id: `${type}-node`, type })),
+        },
+      },
+    },
+  });
+
+  expect(source.imports).toContain(
+    "import { AudioProgress } from '@ankhorage/zora/audio-progress';",
+  );
+  expect(source.imports).toContain("import { LevelMeter } from '@ankhorage/zora/level-meter';");
+  expect(source.imports).toContain("import { Spectrogram } from '@ankhorage/zora/spectrogram';");
+  expect(source.imports).toContain(
+    "import { SpectrumAnalyzer } from '@ankhorage/zora/spectrum-analyzer';",
+  );
+  expect(source.imports).toContain("import { Waveform } from '@ankhorage/zora/waveform';");
+  for (const component of components) {
+    expect(source.registry).toContain(component);
+  }
+});
