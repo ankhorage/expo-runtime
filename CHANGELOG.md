@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.2.10
+
+### Patch Changes
+
+- 6b064ed: Update dependencies: `@ankhorage/contracts`.
+
 ## 9.2.9
 
 ### Patch Changes
