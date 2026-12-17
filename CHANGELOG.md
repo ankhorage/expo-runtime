@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.0.1
+
+### Patch Changes
+
+- 5180c22: Update dependencies: `@ankhorage/permissions`.
+
 ## 10.0.0
 
 ### Major Changes
