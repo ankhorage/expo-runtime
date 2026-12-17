@@ -103,7 +103,7 @@ function assertStaticComponentRegistryEntries(
   }
 }
 
-/*** Collect ZORA component types from every screen root, nested child, and repeat-empty fallback. */
+/*** Collect ZORA component types from every screen root, nested child, declared slot, and repeat-empty fallback. */
 function collectManifestComponentTypes(
   manifest: Partial<Pick<AppManifest, 'screens'>>,
 ): ReadonlySet<string> {
@@ -117,6 +117,7 @@ function collectNodeTypes(node: UiNode): readonly string[] {
   return [
     node.type,
     ...(node.children?.flatMap(collectNodeTypes) ?? []),
+    ...Object.values(node.slots ?? {}).flatMap((slotNodes) => slotNodes.flatMap(collectNodeTypes)),
     ...(node.repeat?.empty?.flatMap(collectNodeTypes) ?? []),
   ];
 }

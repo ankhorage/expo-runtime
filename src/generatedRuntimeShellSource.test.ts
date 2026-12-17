@@ -268,3 +268,10 @@ function readGeneratedFunctionSource(source: string, name: string): string {
 
   return source.slice(functionDeclaration, bodyEnd + 2);
 }
+
+test('passes the published ZORA component metadata to the Runtime renderer configuration', () => {
+  const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
+
+  expect(source).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
+  expect(source).toContain('componentMeta: ZORA_COMPONENT_META,');
+});
