@@ -101,11 +101,9 @@ async function assertPublishedTypesNodeNextAsync(consumerRoot: string): Promise<
   );
   await Bun.write(
     path.join(consumerRoot, 'src/publishedTypes.ts'),
-    `import {
-  resolveExpoRuntimeGeneratedAppScaffold,
-  resolveExpoRuntimePlan,
-} from '@ankhorage/expo-runtime';
+    `import { resolveExpoRuntimeGeneratedAppScaffold } from '@ankhorage/expo-runtime';
 import { resolveExpoRuntimeGeneratedAppScaffold as resolveGeneratedApp } from '@ankhorage/expo-runtime/generated-app';
+import { resolveExpoRuntimePlan } from '@ankhorage/expo-runtime/planning';
 
 const manifest = { screens: {} };
 resolveExpoRuntimePlan(manifest);

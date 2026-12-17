@@ -28,17 +28,6 @@ export {
 } from './capabilityBridge';
 export type { ComponentRegistry } from './componentRegistry';
 export { createComponentRegistry } from './componentRegistry';
-export { createExpoRuntimeRegistry } from './createExpoRuntimeRegistry';
-export {
-  ExpoBarcodeScannerAdapter,
-  type ExpoBarcodeScannerAdapterProps,
-} from './ExpoBarcodeScannerAdapter';
-export { ExpoClipboardWriterProvider } from './ExpoClipboardWriterProvider';
-export { ExpoRuntimeProviders, type ExpoRuntimeProvidersProps } from './ExpoRuntimeProviders';
-export {
-  ExpoZoraIconFontProvider,
-  type ExpoZoraIconFontProviderProps,
-} from './ExpoZoraIconFontProvider';
 export {
   type ExpoAuthoringRoutePlanning,
   getExpoAuthoringRoutePlanning,
@@ -83,7 +72,6 @@ export type {
   ExpoRuntimePlan,
   ExpoRuntimeProviderId,
 } from './resolveExpoRuntimePlan';
-export { resolveExpoRuntimePlan } from './resolveExpoRuntimePlan';
 export {
   type ExpoAuthoringRouteFile,
   type ExpoAuthoringRouteHostPort,
