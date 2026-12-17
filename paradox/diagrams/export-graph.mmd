@@ -80,9 +80,6 @@ graph LR
   export_createExpoBundledMediaResolver -.-> export_ExpoBundledMediaResolver
   export_createExpoRuntimeEventCapabilityResolver["createExpoRuntimeEventCapabilityResolver"]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts --> export_createExpoRuntimeEventCapabilityResolver
-  export_createExpoRuntimeRegistry["createExpoRuntimeRegistry"]
-  module_src_createExpoRuntimeRegistry_tsx --> export_createExpoRuntimeRegistry
-  export_createExpoRuntimeRegistry -.-> export_ComponentRegistry
   export_ExecuteExpoRuntimeCapabilityArgs["ExecuteExpoRuntimeCapabilityArgs"]
   module_src_types_expoRuntimeCapability_ts --> export_ExecuteExpoRuntimeCapabilityArgs
   export_ExecuteExpoRuntimeCapabilityArgs -.-> export_ExpoRuntimeCapabilityHandler
@@ -100,11 +97,6 @@ graph LR
   module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteHostPorts
   export_ExpoAuthoringRoutePlanning["ExpoAuthoringRoutePlanning"]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts --> export_ExpoAuthoringRoutePlanning
-  export_ExpoBarcodeScannerAdapter["ExpoBarcodeScannerAdapter"]
-  module_src_ExpoBarcodeScannerAdapter_tsx --> export_ExpoBarcodeScannerAdapter
-  export_ExpoBarcodeScannerAdapter -.-> export_ExpoBarcodeScannerAdapterProps
-  export_ExpoBarcodeScannerAdapterProps["ExpoBarcodeScannerAdapterProps"]
-  module_src_ExpoBarcodeScannerAdapter_tsx --> export_ExpoBarcodeScannerAdapterProps
   export_ExpoBundledMediaRegistry["ExpoBundledMediaRegistry"]
   module_src_bundledMediaResolver_ts --> export_ExpoBundledMediaRegistry
   export_ExpoBundledMediaRegistrySourceEntry["ExpoBundledMediaRegistrySourceEntry"]
@@ -115,8 +107,6 @@ graph LR
   module_src_bundledMediaResolver_ts --> export_ExpoBundledMediaResolverArgs
   export_ExpoBundledMediaValue["ExpoBundledMediaValue"]
   module_src_bundledMediaResolver_ts --> export_ExpoBundledMediaValue
-  export_ExpoClipboardWriterProvider["ExpoClipboardWriterProvider"]
-  module_src_ExpoClipboardWriterProvider_tsx --> export_ExpoClipboardWriterProvider
   export_ExpoPlatform["ExpoPlatform"]
   module_src_platform_ts --> export_ExpoPlatform
   export_ExpoPlatformPackage["ExpoPlatformPackage"]
@@ -174,21 +164,10 @@ graph LR
   module_src_plainExpoAppScaffold_ts --> export_ExpoRuntimePlainExpoAppScaffoldFile
   export_ExpoRuntimePlan["ExpoRuntimePlan"]
   module_src_resolveExpoRuntimePlan_ts --> export_ExpoRuntimePlan
-  export_ExpoRuntimePlan -.-> export_ExpoBarcodeScannerAdapter
   export_ExpoRuntimeProviderId["ExpoRuntimeProviderId"]
   module_src_expoRuntimePlanningMetadata_ts --> export_ExpoRuntimeProviderId
-  export_ExpoRuntimeProviders["ExpoRuntimeProviders"]
-  module_src_ExpoRuntimeProviders_tsx --> export_ExpoRuntimeProviders
-  export_ExpoRuntimeProviders -.-> export_ExpoRuntimeProvidersProps
-  export_ExpoRuntimeProvidersProps["ExpoRuntimeProvidersProps"]
-  module_src_ExpoRuntimeProviders_tsx --> export_ExpoRuntimeProvidersProps
   export_ExpoRuntimeRouteResolution["ExpoRuntimeRouteResolution"]
   module_src_types_expoRuntimeRoute_ts --> export_ExpoRuntimeRouteResolution
-  export_ExpoZoraIconFontProvider["ExpoZoraIconFontProvider"]
-  module_src_ExpoZoraIconFontProvider_tsx --> export_ExpoZoraIconFontProvider
-  export_ExpoZoraIconFontProvider -.-> export_ExpoZoraIconFontProviderProps
-  export_ExpoZoraIconFontProviderProps["ExpoZoraIconFontProviderProps"]
-  module_src_ExpoZoraIconFontProvider_tsx --> export_ExpoZoraIconFontProviderProps
   export_GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES["GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES"]
   module_src_generatedAppSources_ts --> export_GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES
   export_getExpoAuthoringRouteFiles["getExpoAuthoringRouteFiles"]
@@ -242,9 +221,6 @@ graph LR
   module_src_plainExpoAppScaffold_ts --> export_resolveExpoRuntimePlainExpoAppScaffold
   export_resolveExpoRuntimePlainExpoAppScaffold -.-> export_ExpoRuntimeExpoProjectIdentity
   export_resolveExpoRuntimePlainExpoAppScaffold -.-> export_ExpoRuntimePlainExpoAppScaffold
-  export_resolveExpoRuntimePlan["resolveExpoRuntimePlan"]
-  module_src_resolveExpoRuntimePlan_ts --> export_resolveExpoRuntimePlan
-  export_resolveExpoRuntimePlan -.-> export_ExpoRuntimePlan
   export_resolveExpoRuntimeRoutePath["resolveExpoRuntimeRoutePath"]
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts --> export_resolveExpoRuntimeRoutePath
   export_resolveExpoRuntimeRoutePath -.-> export_ExpoRuntimeRouteResolution

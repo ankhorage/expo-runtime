@@ -50,18 +50,6 @@ Bind the Runtime event resolver to the supplied ZORA component metadata.
   - metadata: `Readonly<Record<string, import("@ankhorage/zora").ZoraComponentMeta>>`
   - returns: `RuntimeEventCapabilityResolver`
 
-## createExpoRuntimeRegistry
-
-Kind: `function`
-Module: `src/createExpoRuntimeRegistry.tsx`
-Source: `src/createExpoRuntimeRegistry.tsx:12:1`
-
-### Signatures
-
-- `(baseRegistry: ComponentRegistry) => ComponentRegistry`
-  - baseRegistry: `ComponentRegistry`
-  - returns: `ComponentRegistry`
-
 ## ExecuteExpoRuntimeCapabilityArgs
 
 Kind: `type`
@@ -149,50 +137,6 @@ Source: `src/features/navigation/getExpoAuthoringRoutePlanning.ts:6:1`
 | route | property | `AuthoringRouteDeliveryDefinition` | yes |  |
 | status | property | `"requires-host-composition" \| "unresolved"` | yes |  |
 
-## ExpoBarcodeScannerAdapter
-
-Kind: `function`
-Module: `src/ExpoBarcodeScannerAdapter.tsx`
-Source: `src/ExpoBarcodeScannerAdapter.tsx:20:1`
-
-Renders the ZORA scanner surface with Expo Camera and its native scan callback.
-
-### Signatures
-
-- `(props: ExpoBarcodeScannerAdapterProps) => React.JSX.Element`
-  - props: `ExpoBarcodeScannerAdapterProps`
-  - returns: `React.JSX.Element`
-
-## ExpoBarcodeScannerAdapterProps
-
-Kind: `type`
-Module: `src/ExpoBarcodeScannerAdapter.tsx`
-Source: `src/ExpoBarcodeScannerAdapter.tsx:15:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| camera | property | `React.ReactNode` | no |  |
-| children | property | `React.ReactNode` | no |  |
-| cornerLabel | property | `React.ReactNode` | no |  |
-| deniedPermissionLabel | property | `ZoraButtonLabel \| undefined` | no |  |
-| description | property | `React.ReactNode` | no |  |
-| interactionPolicy | property | `InteractionPolicy \| undefined` | no |  |
-| inverted | property | `boolean \| undefined` | no |  |
-| manualEntryLabel | property | `ZoraButtonLabel \| undefined` | no |  |
-| mode | property | `ZoraThemeMode \| undefined` | no |  |
-| onBarcodeScanned | property | `((scanningResult: import("expo-camera").BarcodeScanningResult) => void) \| undefined` | no |  |
-| onManualEntry | property | `(() => Promise<void> \| void) \| undefined` | no |  |
-| onRequestPermission | property | `(() => Promise<void> \| void) \| undefined` | no |  |
-| overlayDescription | property | `React.ReactNode` | no |  |
-| overlayTitle | property | `React.ReactNode` | no |  |
-| permissionStatus | property | `CameraPermissionStatus` | yes |  |
-| requestPermissionLabel | property | `ZoraButtonLabel \| undefined` | no |  |
-| testID | property | `string \| undefined` | no |  |
-| themeId | property | `string \| undefined` | no |  |
-| title | property | `React.ReactNode` | no |  |
-
 ## ExpoBundledMediaRegistry
 
 Kind: `unknown`
@@ -235,20 +179,6 @@ Source: `src/bundledMediaResolver.ts:9:1`
 Kind: `unknown`
 Module: `src/bundledMediaResolver.ts`
 Source: `src/bundledMediaResolver.ts:5:1`
-
-## ExpoClipboardWriterProvider
-
-Kind: `function`
-Module: `src/ExpoClipboardWriterProvider.tsx`
-Source: `src/ExpoClipboardWriterProvider.tsx:18:1`
-
-Installs Expo Clipboard as the native host writer for Runtime consumers.
-
-### Signatures
-
-- `(props: { readonly children: React.ReactNode; }) => React.JSX.Element`
-  - props: `{ readonly children: React.ReactNode; }`
-  - returns: `React.JSX.Element`
 
 ## ExpoPlatform
 
@@ -531,31 +461,6 @@ Kind: `unknown`
 Module: `src/expoRuntimePlanningMetadata.ts`
 Source: `src/expoRuntimePlanningMetadata.ts:12:1`
 
-## ExpoRuntimeProviders
-
-Kind: `function`
-Module: `src/ExpoRuntimeProviders.tsx`
-Source: `src/ExpoRuntimeProviders.tsx:13:1`
-
-### Signatures
-
-- `(props: ExpoRuntimeProvidersProps) => React.JSX.Element`
-  - props: `ExpoRuntimeProvidersProps`
-  - returns: `React.JSX.Element`
-
-## ExpoRuntimeProvidersProps
-
-Kind: `type`
-Module: `src/ExpoRuntimeProviders.tsx`
-Source: `src/ExpoRuntimeProviders.tsx:8:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| children | property | `React.ReactNode` | yes |  |
-| providers | property | `readonly "permissions"[] \| undefined` | no |  |
-
 ## ExpoRuntimeRouteResolution
 
 Kind: `type`
@@ -568,30 +473,6 @@ Source: `src/types/expoRuntimeRoute.ts:1:1`
 | --- | --- | --- | --- | --- |
 | resolvedPath | property | `string` | yes |  |
 | unusedParams | property | `Record<string, string \| number>` | yes |  |
-
-## ExpoZoraIconFontProvider
-
-Kind: `function`
-Module: `src/ExpoZoraIconFontProvider.tsx`
-Source: `src/ExpoZoraIconFontProvider.tsx:7:1`
-
-### Signatures
-
-- `(props: ExpoZoraIconFontProviderProps) => React.JSX.Element`
-  - props: `ExpoZoraIconFontProviderProps`
-  - returns: `React.JSX.Element`
-
-## ExpoZoraIconFontProviderProps
-
-Kind: `type`
-Module: `src/ExpoZoraIconFontProvider.tsx`
-Source: `src/ExpoZoraIconFontProvider.tsx:3:1`
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| children | property | `React.ReactNode` | yes |  |
 
 ## GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES
 
@@ -800,19 +681,6 @@ Emit the complete filesystem-independent inventory for a minimal universal Expo 
 - `(identity: ExpoRuntimeExpoProjectIdentity) => ExpoRuntimePlainExpoAppScaffold`
   - identity: `ExpoRuntimeExpoProjectIdentity`
   - returns: `ExpoRuntimePlainExpoAppScaffold`
-
-## resolveExpoRuntimePlan
-
-Kind: `function`
-Module: `src/resolveExpoRuntimePlan.ts`
-Source: `src/resolveExpoRuntimePlan.ts:75:1`
-
-### Signatures
-
-- `(manifest: ExpoRuntimePlanningManifest, options?: ResolveExpoRuntimePlanOptions) => ExpoRuntimePlan`
-  - manifest: `ExpoRuntimePlanningManifest`
-  - options: `ResolveExpoRuntimePlanOptions` (optional)
-  - returns: `ExpoRuntimePlan`
 
 ## resolveExpoRuntimeRoutePath
 

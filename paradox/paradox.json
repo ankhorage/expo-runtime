@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.3.12",
+      "value": "v10.0.0",
       "color": "cb3837"
     },
     {
@@ -114,27 +114,6 @@
     {
       "ruleId": "documentation.public-function.description",
       "severity": "warning",
-      "message": "Exported function createExpoRuntimeRegistry has no documentation description.",
-      "sourcePath": "src/createExpoRuntimeRegistry.tsx",
-      "line": 12
-    },
-    {
-      "ruleId": "documentation.public-function.description",
-      "severity": "warning",
-      "message": "Exported function ExpoRuntimeProviders has no documentation description.",
-      "sourcePath": "src/ExpoRuntimeProviders.tsx",
-      "line": 13
-    },
-    {
-      "ruleId": "documentation.public-function.description",
-      "severity": "warning",
-      "message": "Exported function ExpoZoraIconFontProvider has no documentation description.",
-      "sourcePath": "src/ExpoZoraIconFontProvider.tsx",
-      "line": 7
-    },
-    {
-      "ruleId": "documentation.public-function.description",
-      "severity": "warning",
       "message": "Exported function resolveExpoRuntimeConfigPluginOutput has no documentation description.",
       "sourcePath": "src/generatedAppOutput.ts",
       "line": 31
@@ -173,13 +152,6 @@
       "message": "Exported function resolveExpoRuntimeLayoutIntegration has no documentation description.",
       "sourcePath": "src/layoutIntegrationPlanning.ts",
       "line": 10
-    },
-    {
-      "ruleId": "documentation.public-function.description",
-      "severity": "warning",
-      "message": "Exported function resolveExpoRuntimePlan has no documentation description.",
-      "sourcePath": "src/resolveExpoRuntimePlan.ts",
-      "line": 75
     }
   ],
   "config": null,
@@ -193,7 +165,9 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "ExpoBarcodeScannerAdapter"
+        "createExpoRuntimeRegistry",
+        "ExpoBarcodeScannerAdapter",
+        "ExpoBarcodeScannerAdapterProps"
       ]
     },
     {
@@ -679,21 +653,17 @@
         "createComponentRegistry",
         "createExpoBundledMediaResolver",
         "createExpoRuntimeEventCapabilityResolver",
-        "createExpoRuntimeRegistry",
         "ExecuteExpoRuntimeCapabilityArgs",
         "executeExpoRuntimeCapabilityAsync",
         "ExpoAuthoringRouteFile",
         "ExpoAuthoringRouteHostPort",
         "ExpoAuthoringRouteHostPorts",
         "ExpoAuthoringRoutePlanning",
-        "ExpoBarcodeScannerAdapter",
-        "ExpoBarcodeScannerAdapterProps",
         "ExpoBundledMediaRegistry",
         "ExpoBundledMediaRegistrySourceEntry",
         "ExpoBundledMediaResolver",
         "ExpoBundledMediaResolverArgs",
         "ExpoBundledMediaValue",
-        "ExpoClipboardWriterProvider",
         "ExpoRuntimeAdapterId",
         "ExpoRuntimeCapabilityDiagnostic",
         "ExpoRuntimeCapabilityDiagnosticCode",
@@ -716,11 +686,7 @@
         "ExpoRuntimePlainExpoAppScaffoldFile",
         "ExpoRuntimePlan",
         "ExpoRuntimeProviderId",
-        "ExpoRuntimeProviders",
-        "ExpoRuntimeProvidersProps",
         "ExpoRuntimeRouteResolution",
-        "ExpoZoraIconFontProvider",
-        "ExpoZoraIconFontProviderProps",
         "GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES",
         "getExpoAuthoringRouteFiles",
         "getExpoAuthoringRoutePlanning",
@@ -737,7 +703,6 @@
         "resolveExpoRuntimeLayoutIntegration",
         "resolveExpoRuntimeNativeOutput",
         "resolveExpoRuntimePlainExpoAppScaffold",
-        "resolveExpoRuntimePlan",
         "resolveExpoRuntimeRoutePath"
       ]
     },
@@ -1226,44 +1191,6 @@
       "structuredRows": []
     },
     {
-      "name": "createExpoRuntimeRegistry",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "function",
-      "modulePath": "src/createExpoRuntimeRegistry.tsx",
-      "sourceLocation": {
-        "filePath": "src/createExpoRuntimeRegistry.tsx",
-        "line": 12,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "ComponentRegistry"
-      ],
-      "signatures": [
-        {
-          "label": "(baseRegistry: ComponentRegistry) => ComponentRegistry",
-          "parameters": [
-            {
-              "name": "baseRegistry",
-              "type": "ComponentRegistry",
-              "required": true,
-              "description": null
-            }
-          ],
-          "returnType": "ComponentRegistry",
-          "returnDescription": null
-        }
-      ],
-      "members": [],
-      "structuredRows": []
-    },
-    {
       "name": "ExecuteExpoRuntimeCapabilityArgs",
       "title": null,
       "description": null,
@@ -1518,200 +1445,6 @@
       "structuredRows": []
     },
     {
-      "name": "ExpoBarcodeScannerAdapter",
-      "title": null,
-      "description": "Renders the ZORA scanner surface with Expo Camera and its native scan callback.",
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "function",
-      "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 20,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "ExpoBarcodeScannerAdapterProps"
-      ],
-      "signatures": [
-        {
-          "label": "(props: ExpoBarcodeScannerAdapterProps) => React.JSX.Element",
-          "parameters": [
-            {
-              "name": "props",
-              "type": "ExpoBarcodeScannerAdapterProps",
-              "required": true,
-              "description": null
-            }
-          ],
-          "returnType": "React.JSX.Element",
-          "returnDescription": null
-        }
-      ],
-      "members": [],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoBarcodeScannerAdapterProps",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 15,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "camera",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "children",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "cornerLabel",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "deniedPermissionLabel",
-          "kind": "property",
-          "type": "ZoraButtonLabel | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "description",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "interactionPolicy",
-          "kind": "property",
-          "type": "InteractionPolicy | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "inverted",
-          "kind": "property",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "manualEntryLabel",
-          "kind": "property",
-          "type": "ZoraButtonLabel | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "mode",
-          "kind": "property",
-          "type": "ZoraThemeMode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onBarcodeScanned",
-          "kind": "property",
-          "type": "((scanningResult: import(\"expo-camera\").BarcodeScanningResult) => void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onManualEntry",
-          "kind": "property",
-          "type": "(() => Promise<void> | void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onRequestPermission",
-          "kind": "property",
-          "type": "(() => Promise<void> | void) | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "overlayDescription",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "overlayTitle",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "permissionStatus",
-          "kind": "property",
-          "type": "CameraPermissionStatus",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "requestPermissionLabel",
-          "kind": "property",
-          "type": "ZoraButtonLabel | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "testID",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "themeId",
-          "kind": "property",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "title",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": false,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
       "name": "ExpoBundledMediaRegistry",
       "title": null,
       "description": null,
@@ -1841,42 +1574,6 @@
       ],
       "relatedSymbols": [],
       "signatures": [],
-      "members": [],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoClipboardWriterProvider",
-      "title": null,
-      "description": "Installs Expo Clipboard as the native host writer for Runtime consumers.",
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "function",
-      "modulePath": "src/ExpoClipboardWriterProvider.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoClipboardWriterProvider.tsx",
-        "line": 18,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [
-        {
-          "label": "(props: { readonly children: React.ReactNode; }) => React.JSX.Element",
-          "parameters": [
-            {
-              "name": "props",
-              "type": "{ readonly children: React.ReactNode; }",
-              "required": true,
-              "description": null
-            }
-          ],
-          "returnType": "React.JSX.Element",
-          "returnDescription": null
-        }
-      ],
       "members": [],
       "structuredRows": []
     },
@@ -2695,9 +2392,7 @@
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [
-        "ExpoBarcodeScannerAdapter"
-      ],
+      "relatedSymbols": [],
       "signatures": [],
       "members": [
         {
@@ -2796,81 +2491,6 @@
       "structuredRows": []
     },
     {
-      "name": "ExpoRuntimeProviders",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "function",
-      "modulePath": "src/ExpoRuntimeProviders.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoRuntimeProviders.tsx",
-        "line": 13,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "ExpoRuntimeProvidersProps"
-      ],
-      "signatures": [
-        {
-          "label": "(props: ExpoRuntimeProvidersProps) => React.JSX.Element",
-          "parameters": [
-            {
-              "name": "props",
-              "type": "ExpoRuntimeProvidersProps",
-              "required": true,
-              "description": null
-            }
-          ],
-          "returnType": "React.JSX.Element",
-          "returnDescription": null
-        }
-      ],
-      "members": [],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoRuntimeProvidersProps",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/ExpoRuntimeProviders.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoRuntimeProviders.tsx",
-        "line": 8,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "children",
-          "kind": "property",
-          "type": "React.ReactNode",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "providers",
-          "kind": "property",
-          "type": "readonly \"permissions\"[] | undefined",
-          "required": false,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
       "name": "ExpoRuntimeRouteResolution",
       "title": null,
       "description": null,
@@ -2901,74 +2521,6 @@
           "name": "unusedParams",
           "kind": "property",
           "type": "Record<string, string | number>",
-          "required": true,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoZoraIconFontProvider",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "function",
-      "modulePath": "src/ExpoZoraIconFontProvider.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoZoraIconFontProvider.tsx",
-        "line": 7,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "ExpoZoraIconFontProviderProps"
-      ],
-      "signatures": [
-        {
-          "label": "(props: ExpoZoraIconFontProviderProps) => React.JSX.Element",
-          "parameters": [
-            {
-              "name": "props",
-              "type": "ExpoZoraIconFontProviderProps",
-              "required": true,
-              "description": null
-            }
-          ],
-          "returnType": "React.JSX.Element",
-          "returnDescription": null
-        }
-      ],
-      "members": [],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoZoraIconFontProviderProps",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/ExpoZoraIconFontProvider.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoZoraIconFontProvider.tsx",
-        "line": 3,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "children",
-          "kind": "property",
-          "type": "React.ReactNode",
           "required": true,
           "description": null
         }
@@ -3606,50 +3158,6 @@
       "structuredRows": []
     },
     {
-      "name": "resolveExpoRuntimePlan",
-      "title": null,
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "function",
-      "modulePath": "src/resolveExpoRuntimePlan.ts",
-      "sourceLocation": {
-        "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 75,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [
-        "ExpoRuntimePlan"
-      ],
-      "signatures": [
-        {
-          "label": "(manifest: ExpoRuntimePlanningManifest, options?: ResolveExpoRuntimePlanOptions) => ExpoRuntimePlan",
-          "parameters": [
-            {
-              "name": "manifest",
-              "type": "ExpoRuntimePlanningManifest",
-              "required": true,
-              "description": null
-            },
-            {
-              "name": "options",
-              "type": "ResolveExpoRuntimePlanOptions",
-              "required": false,
-              "description": null
-            }
-          ],
-          "returnType": "ExpoRuntimePlan",
-          "returnDescription": null
-        }
-      ],
-      "members": [],
-      "structuredRows": []
-    },
-    {
       "name": "resolveExpoRuntimeRoutePath",
       "title": null,
       "description": "Resolve Expo Router path parameters before passing the remaining values to the router.",
@@ -3694,218 +3202,7 @@
       "structuredRows": []
     }
   ],
-  "components": [
-    {
-      "name": "ExpoBarcodeScannerAdapter",
-      "description": "Renders the ZORA scanner surface with Expo Camera and its native scan callback.",
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "modulePath": "src/ExpoBarcodeScannerAdapter.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 20,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "props": [
-        {
-          "name": "camera",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "children",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "cornerLabel",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "deniedPermissionLabel",
-          "type": "ZoraButtonLabel | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "description",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "interactionPolicy",
-          "type": "InteractionPolicy | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "inverted",
-          "type": "boolean | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "manualEntryLabel",
-          "type": "ZoraButtonLabel | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "mode",
-          "type": "ZoraThemeMode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onBarcodeScanned",
-          "type": "CameraViewProps['onBarcodeScanned'] | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onManualEntry",
-          "type": "() => Promise<void> | void | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "onRequestPermission",
-          "type": "() => Promise<void> | void | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "overlayDescription",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "overlayTitle",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "permissionStatus",
-          "type": "CameraPermissionStatus",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "requestPermissionLabel",
-          "type": "ZoraButtonLabel | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "testID",
-          "type": "string | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "themeId",
-          "type": "ZoraThemeId | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "title",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        }
-      ]
-    },
-    {
-      "name": "ExpoClipboardWriterProvider",
-      "description": "Installs Expo Clipboard as the native host writer for Runtime consumers.",
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "modulePath": "src/ExpoClipboardWriterProvider.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoClipboardWriterProvider.tsx",
-        "line": 18,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "props": [
-        {
-          "name": "children",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        }
-      ]
-    },
-    {
-      "name": "ExpoRuntimeProviders",
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "modulePath": "src/ExpoRuntimeProviders.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoRuntimeProviders.tsx",
-        "line": 13,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "props": [
-        {
-          "name": "children",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        },
-        {
-          "name": "providers",
-          "type": "readonly ExpoRuntimeProviderId[] | undefined",
-          "required": false,
-          "description": null
-        }
-      ]
-    },
-    {
-      "name": "ExpoZoraIconFontProvider",
-      "description": null,
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "modulePath": "src/ExpoZoraIconFontProvider.tsx",
-      "sourceLocation": {
-        "filePath": "src/ExpoZoraIconFontProvider.tsx",
-        "line": 7,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "props": [
-        {
-          "name": "children",
-          "type": "React.ReactNode | undefined",
-          "required": false,
-          "description": null
-        }
-      ]
-    }
-  ],
+  "components": [],
   "sourceFunctions": [
     {
       "name": "mapPermissionStatusToCameraPermissionStatus",
@@ -5959,50 +5256,10 @@
     },
     {
       "kind": "export",
-      "name": "createExpoRuntimeRegistry",
-      "sourcePath": "src/createExpoRuntimeRegistry.tsx",
-      "symbolName": "createExpoRuntimeRegistry",
-      "description": null,
-      "isReadme": false
-    },
-    {
-      "kind": "export",
       "name": "executeExpoRuntimeCapabilityAsync",
       "sourcePath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts",
       "symbolName": "executeExpoRuntimeCapabilityAsync",
       "description": "Execute an Expo-owned capability or delegate another canonical capability to its runtime handler.",
-      "isReadme": false
-    },
-    {
-      "kind": "export",
-      "name": "ExpoBarcodeScannerAdapter",
-      "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx",
-      "symbolName": "ExpoBarcodeScannerAdapter",
-      "description": "Renders the ZORA scanner surface with Expo Camera and its native scan callback.",
-      "isReadme": false
-    },
-    {
-      "kind": "export",
-      "name": "ExpoClipboardWriterProvider",
-      "sourcePath": "src/ExpoClipboardWriterProvider.tsx",
-      "symbolName": "ExpoClipboardWriterProvider",
-      "description": "Installs Expo Clipboard as the native host writer for Runtime consumers.",
-      "isReadme": false
-    },
-    {
-      "kind": "export",
-      "name": "ExpoRuntimeProviders",
-      "sourcePath": "src/ExpoRuntimeProviders.tsx",
-      "symbolName": "ExpoRuntimeProviders",
-      "description": null,
-      "isReadme": false
-    },
-    {
-      "kind": "export",
-      "name": "ExpoZoraIconFontProvider",
-      "sourcePath": "src/ExpoZoraIconFontProvider.tsx",
-      "symbolName": "ExpoZoraIconFontProvider",
-      "description": null,
       "isReadme": false
     },
     {
@@ -6119,14 +5376,6 @@
     },
     {
       "kind": "export",
-      "name": "resolveExpoRuntimePlan",
-      "sourcePath": "src/resolveExpoRuntimePlan.ts",
-      "symbolName": "resolveExpoRuntimePlan",
-      "description": null,
-      "isReadme": false
-    },
-    {
-      "kind": "export",
       "name": "resolveExpoRuntimeRoutePath",
       "sourcePath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
       "symbolName": "resolveExpoRuntimeRoutePath",
@@ -6136,6 +5385,11 @@
   ],
   "graphs": {
     "imports": [
+      {
+        "fromPath": "src/barcodeScanner.ts",
+        "toPath": "src/createExpoRuntimeRegistry.tsx",
+        "sourcePath": "src/barcodeScanner.ts"
+      },
       {
         "fromPath": "src/barcodeScanner.ts",
         "toPath": "src/ExpoBarcodeScannerAdapter.tsx",
@@ -6399,31 +5653,6 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/componentRegistry.ts",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
-        "toPath": "src/createExpoRuntimeRegistry.tsx",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
-        "toPath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
-        "toPath": "src/ExpoClipboardWriterProvider.tsx",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
-        "toPath": "src/ExpoRuntimeProviders.tsx",
-        "sourcePath": "src/index.ts"
-      },
-      {
-        "fromPath": "src/index.ts",
-        "toPath": "src/ExpoZoraIconFontProvider.tsx",
         "sourcePath": "src/index.ts"
       },
       {
@@ -7981,106 +7210,6 @@
         "sourcePath": "src/componentRegistry.ts"
       },
       {
-        "fromSymbol": "createExpoRuntimeRegistry",
-        "toType": "ComponentRegistry",
-        "sourcePath": "src/createExpoRuntimeRegistry.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapter",
-        "toType": "ExpoBarcodeScannerAdapterProps",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapter",
-        "toType": "React",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "BarcodeScanningResult",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "CameraPermissionStatus",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "InteractionPolicy",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "React",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "ZoraButtonLabel",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoBarcodeScannerAdapterProps",
-        "toType": "ZoraThemeMode",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromSymbol": "ExpoClipboardWriterProvider",
-        "toType": "React",
-        "sourcePath": "src/ExpoClipboardWriterProvider.tsx"
-      },
-      {
-        "fromSymbol": "ExpoClipboardWriterProvider",
-        "toType": "ReactNode",
-        "sourcePath": "src/ExpoClipboardWriterProvider.tsx"
-      },
-      {
-        "fromSymbol": "ExpoRuntimeProviders",
-        "toType": "ExpoRuntimeProvidersProps",
-        "sourcePath": "src/ExpoRuntimeProviders.tsx"
-      },
-      {
-        "fromSymbol": "ExpoRuntimeProviders",
-        "toType": "React",
-        "sourcePath": "src/ExpoRuntimeProviders.tsx"
-      },
-      {
-        "fromSymbol": "ExpoRuntimeProvidersProps",
-        "toType": "React",
-        "sourcePath": "src/ExpoRuntimeProviders.tsx"
-      },
-      {
-        "fromSymbol": "ExpoRuntimeProvidersProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/ExpoRuntimeProviders.tsx"
-      },
-      {
-        "fromSymbol": "ExpoZoraIconFontProvider",
-        "toType": "ExpoZoraIconFontProviderProps",
-        "sourcePath": "src/ExpoZoraIconFontProvider.tsx"
-      },
-      {
-        "fromSymbol": "ExpoZoraIconFontProvider",
-        "toType": "React",
-        "sourcePath": "src/ExpoZoraIconFontProvider.tsx"
-      },
-      {
-        "fromSymbol": "ExpoZoraIconFontProviderProps",
-        "toType": "React",
-        "sourcePath": "src/ExpoZoraIconFontProvider.tsx"
-      },
-      {
-        "fromSymbol": "ExpoZoraIconFontProviderProps",
-        "toType": "ReactNode",
-        "sourcePath": "src/ExpoZoraIconFontProvider.tsx"
-      },
-      {
         "fromSymbol": "ExpoAuthoringRoutePlanning",
         "toType": "AuthoringRouteDeliveryDefinition",
         "sourcePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts"
@@ -8301,21 +7430,6 @@
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
       },
       {
-        "fromSymbol": "resolveExpoRuntimePlan",
-        "toType": "ExpoRuntimePlan",
-        "sourcePath": "src/resolveExpoRuntimePlan.ts"
-      },
-      {
-        "fromSymbol": "resolveExpoRuntimePlan",
-        "toType": "ExpoRuntimePlanningManifest",
-        "sourcePath": "src/resolveExpoRuntimePlan.ts"
-      },
-      {
-        "fromSymbol": "resolveExpoRuntimePlan",
-        "toType": "ResolveExpoRuntimePlanOptions",
-        "sourcePath": "src/resolveExpoRuntimePlan.ts"
-      },
-      {
         "fromSymbol": "ExpoAuthoringRouteFile",
         "toType": "AuthoringRouteDeliveryDefinition",
         "sourcePath": "src/types/expoAuthoringRouteDelivery.ts"
@@ -8351,31 +7465,6 @@
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
       }
     ],
-    "componentComposition": [
-      {
-        "fromComponent": "ExpoBarcodeScannerAdapter",
-        "toComponent": "CameraView",
-        "jsxElement": "<CameraView\n        barcodeScannerSettings={{ barcodeTypes: CAMERA_BARCODE_TYPES }}\n        style={styles.camera}\n        onBarcodeScanned={onBarcodeScanned}\n      />",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromComponent": "ExpoBarcodeScannerAdapter",
-        "toComponent": "BarcodeScannerView",
-        "jsxElement": "<BarcodeScannerView\n      {...viewProps}\n      camera={camera}\n      permissionStatus={permissionStatus}\n      onRequestPermission={handleRequestPermission}\n    />",
-        "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
-      },
-      {
-        "fromComponent": "ExpoClipboardWriterProvider",
-        "toComponent": "ClipboardWriterProvider",
-        "jsxElement": "<ClipboardWriterProvider writer={expoClipboardWriter}>",
-        "sourcePath": "src/ExpoClipboardWriterProvider.tsx"
-      },
-      {
-        "fromComponent": "ExpoRuntimeProviders",
-        "toComponent": "PermissionsProvider",
-        "jsxElement": "<PermissionsProvider client={permissionClient}>",
-        "sourcePath": "src/ExpoRuntimeProviders.tsx"
-      }
-    ]
+    "componentComposition": []
   }
 }
