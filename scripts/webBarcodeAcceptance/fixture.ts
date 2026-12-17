@@ -88,7 +88,7 @@ async function readRepositoryDependencies(repositoryRoot: string): Promise<Recor
 function requiredVersion(versions: Readonly<Record<string, string>>, name: string): string {
   const version = Object.entries(versions).find(([candidate]) => candidate === name)?.[1];
   if (version === undefined) {
-    throw new Error(`Expo SDK 57 does not declare a bundled version for '${name}'.`);
+    throw new Error(`Expo SDK 58 does not declare a bundled version for '${name}'.`);
   }
   return version;
 }

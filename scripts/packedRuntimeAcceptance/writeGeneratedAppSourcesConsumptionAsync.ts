@@ -1,5 +1,7 @@
 import path from 'node:path';
 
+import { EXPO_PLATFORM } from '../../src/platform';
+
 /*** Write the packed consumer script that composes published Templates, Runtime, and Navigator APIs. */
 export async function writeGeneratedAppSourcesConsumptionAsync(
   consumerRoot: string,
@@ -86,7 +88,7 @@ const output = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
   screenModuleSpecifier: '../generated/runtimeManifestScreens',
 });
 const navigator = generateNavigator(
-  createNavigatorPlan(manifest.navigator, { expoRouterVersion: '57.0.31', platform: 'web' }),
+  createNavigatorPlan(manifest.navigator, { expoRouterVersion: '${EXPO_PLATFORM.navigation.expoRouter.version}', platform: 'web' }),
   output.navigatorBindings,
 );
 await mkdir('src/generated', { recursive: true });

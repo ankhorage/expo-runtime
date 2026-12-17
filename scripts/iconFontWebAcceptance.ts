@@ -38,7 +38,7 @@ try {
   );
   await assertStaticMarkupAsync(outputDirectory);
   await assertHydrationAsync(outputDirectory);
-  console.log('Packed Expo 57 icon-font web acceptance passed.');
+  console.log('Packed Expo 58 icon-font web acceptance passed.');
 } finally {
   await rm(scratchRoot, { recursive: true, force: true });
 }

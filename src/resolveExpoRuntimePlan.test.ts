@@ -119,7 +119,7 @@ describe('resolveExpoRuntimePlan ebook reader capability', () => {
   });
 });
 
-describe('resolveExpoRuntimePlan Expo 57 plugin coverage', () => {
+describe('resolveExpoRuntimePlan Expo 58 plugin coverage', () => {
   test('keeps microphone-only native configuration free of background audio behavior', () => {
     const plan = resolveExpoRuntimePlan(
       withFirstScreenRequirements({ permissions: { microphone: true } }),
@@ -143,7 +143,7 @@ describe('resolveExpoRuntimePlan Expo 57 plugin coverage', () => {
     });
   });
 
-  test('translates every supported permission into current Expo 57 packages and plugins', () => {
+  test('translates every supported permission into current Expo 58 packages and plugins', () => {
     const plan = resolveExpoRuntimePlan(
       withFirstScreenRequirements({
         permissions: {
