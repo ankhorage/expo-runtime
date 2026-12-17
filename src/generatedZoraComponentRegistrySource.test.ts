@@ -194,3 +194,37 @@ test('selects each audio visualization component through its individual entrypoi
     expect(source.registry).toContain(component);
   }
 });
+
+test('registers components reachable only through declared nested UiNode slots', () => {
+  const source = createGeneratedZoraComponentRegistrySource({
+    screens: {
+      home: {
+        id: 'home',
+        name: 'Home',
+        root: {
+          id: 'home-root',
+          type: 'Screen',
+          slots: {
+            header: [
+              {
+                id: 'header-wrapper',
+                type: 'View',
+                slots: { trailing: [{ id: 'header-action', type: 'IconButton' }] },
+                repeat: {
+                  source: { kind: 'state', path: 'items' },
+                  empty: [{ id: 'header-empty', type: 'Badge' }],
+                },
+              },
+            ],
+          },
+        },
+      },
+    },
+  });
+
+  expect(source.imports).toContain("import { IconButton } from '@ankhorage/zora/button';");
+  expect(source.imports).toContain("import { Badge } from '@ankhorage/zora/badge';");
+  expect(source.imports).toContain("import { View } from '@ankhorage/zora/view';");
+  expect(source.registry).toContain('IconButton');
+  expect(source.registry).toContain('Badge');
+});

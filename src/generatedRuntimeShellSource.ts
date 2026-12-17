@@ -217,6 +217,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
+      componentMeta: ZORA_COMPONENT_META,
       executeCapability,
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
