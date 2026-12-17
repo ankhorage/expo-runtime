@@ -46,7 +46,7 @@ const MANIFEST: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra
 };
 
 test('emits explicit local transport configuration while keeping external requests unavailable without Auth', () => {
-  const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
+  const source = createGeneratedRuntimeShellSource(MANIFEST, [], [], 'local');
 
   expect(source).toContain(
     "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
@@ -56,7 +56,29 @@ test('emits explicit local transport configuration while keeping external reques
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
   expect(source).toContain('process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
   expect(source).toContain("origin === 'internal'");
-  expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined)');
+  expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined, true)');
+});
+
+test('routes declared internal APIs through the authenticated transport outside the local target', () => {
+  const source = createGeneratedRuntimeShellSource(
+    {
+      ...MANIFEST,
+      infra: {
+        ...MANIFEST.infra,
+        environments: { production: { auth: { provider: 'neon' } } },
+      },
+    },
+    [],
+    [],
+    'production',
+  );
+
+  expect(source).toContain(
+    'createGeneratedRuntimeOperationTransport(createAuthenticatedRuntimeOperationTransport(runtimeAuthPort), false)',
+  );
+  expect(source).toContain(
+    "localInternalTransportEnabled && manifest.infra.apis?.[input.apiId]?.origin === 'internal'",
+  );
 });
 
 test('keeps the Acquisition shell without barcode overrides at canonical import owners', () => {

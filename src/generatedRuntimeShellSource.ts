@@ -27,7 +27,7 @@ export function createGeneratedRuntimeShellSource(
     componentRegistryEntries,
     createGeneratedRuntimeShellBindingNames(authEnabled, barcodeScannerEnabled),
   );
-  const operationTransport = createRuntimeOperationTransportSource(authEnabled);
+  const operationTransport = createRuntimeOperationTransportSource(authEnabled, environment);
   const authenticatedSources = authEnabled
     ? [createAuthenticatedTransportSource(authProvider), AUTH_CAPABILITY_EXECUTOR_SOURCE].join('\n')
     : '';
@@ -70,10 +70,14 @@ function createRuntimeComponentRegistrySource(
 }
 
 /*** Render the generated operation transport property without referencing the optional Auth binding when absent. */
-function createRuntimeOperationTransportSource(authEnabled: boolean): string {
+function createRuntimeOperationTransportSource(
+  authEnabled: boolean,
+  environment: string | undefined,
+): string {
+  const localInternalTransportEnabled = environment === 'local';
   return authEnabled
-    ? 'operationTransport: createGeneratedRuntimeOperationTransport(createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)),'
-    : 'operationTransport: createGeneratedRuntimeOperationTransport(undefined),';
+    ? `operationTransport: createGeneratedRuntimeOperationTransport(createAuthenticatedRuntimeOperationTransport(runtimeAuthPort), ${localInternalTransportEnabled}),`
+    : `operationTransport: createGeneratedRuntimeOperationTransport(undefined, ${localInternalTransportEnabled}),`;
 }
 
 /*** Select the static registry shared by the Runtime shell and generated manifest screens. */
@@ -140,12 +144,13 @@ function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransp
     });
 }
 __AUTHENTICATED_SOURCES__
-/** Route declared internal operations to the explicit local host and external operations to an authenticated broker. */
+/** Route declared internal operations to the explicit local host only for the local target; all other declared APIs require the authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
   authenticatedTransport: RuntimeApiOperationTransport | undefined,
+  localInternalTransportEnabled: boolean,
 ): RuntimeApiOperationTransport {
   return (input) =>
-    manifest.infra.apis?.[input.apiId]?.origin === 'internal'
+    localInternalTransportEnabled && manifest.infra.apis?.[input.apiId]?.origin === 'internal'
       ? localRuntimeOperationTransport(input)
       : (authenticatedTransport?.(input) ?? createUnavailableRuntimeOperationTransport()(input));
 }
