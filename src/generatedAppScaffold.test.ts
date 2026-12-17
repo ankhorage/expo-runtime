@@ -184,6 +184,9 @@ function expectGeneratedExpoConfigPackageConsistency(packageSource: string, conf
 
   expect(configSource).toContain("'expo-camera'");
   expect(packageJson.dependencies['expo-camera']).toBe(EXPO_PLATFORM.packages.camera.version);
+  expect(packageJson.dependencies['expo-status-bar']).toBe(
+    EXPO_PLATFORM.packages.statusBar.version,
+  );
   expect(packageJson.dependencies['expo-updates']).toBe(EXPO_PLATFORM.packages.updates.version);
 }
 

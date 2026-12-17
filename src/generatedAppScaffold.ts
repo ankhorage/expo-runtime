@@ -62,6 +62,7 @@ function createGeneratedAppScaffoldFiles(
     ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
     ...resolveAuthDependencies(authProvider),
     '@ankhorage/expo-runtime': GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
+    'expo-status-bar': EXPO_PLATFORM.packages.statusBar.version,
     'expo-updates': EXPO_PLATFORM.packages.updates.version,
   });
 
