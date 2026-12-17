@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v9.3.10",
+      "value": "v9.3.11",
       "color": "cb3837"
     },
     {
@@ -4937,7 +4937,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 80,
+        "line": 84,
         "column": 1
       }
     },
@@ -4948,7 +4948,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 302,
+        "line": 307,
         "column": 1
       }
     },

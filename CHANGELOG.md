@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.3.11
+
+### Patch Changes
+
+- 0713520: Route declared internal APIs through the authenticated production transport while preserving the explicit local development transport.
+
 ## 9.3.10
 
 ### Patch Changes
