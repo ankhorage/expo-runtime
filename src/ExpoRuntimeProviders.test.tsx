@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, mock } from 'bun:test';
-
 import React from 'react';
 
 describe('ExpoRuntimeProviders', () => {

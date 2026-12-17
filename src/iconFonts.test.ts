@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-
 import React from 'react';
 
 import { ExpoZoraIconFontProvider } from './ExpoZoraIconFontProvider';

@@ -1,5 +1,4 @@
 import { afterEach, describe, expect, it, mock } from 'bun:test';
-
 import React from 'react';
 
 const BaseBarcodeScannerView = (): React.ReactElement => React.createElement(React.Fragment);
