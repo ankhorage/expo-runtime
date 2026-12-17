@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.1.0
+
+### Minor Changes
+
+- 9a80a11: Support declarative `UiNode` slots in generated apps: components reachable through any declared slot are included in the static ZORA registry, and the published ZORA component metadata is passed to the Runtime renderer configuration. Requires `@ankhorage/runtime` `^6.2.0`.
+
 ## 10.0.9
 
 ### Patch Changes
