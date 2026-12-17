@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 9.3.8
+
+### Patch Changes
+
+- cd517e5: Update dependencies: `@ankhorage/runtime`.
+
 ## 9.3.7
 
 ### Patch Changes
