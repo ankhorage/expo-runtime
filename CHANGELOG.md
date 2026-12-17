@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.1.3
+
+### Patch Changes
+
+- 7341f33: Update dependencies: `@ankhorage/studio-authoring`.
+
 ## 10.1.2
 
 ### Patch Changes
