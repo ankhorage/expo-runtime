@@ -220,7 +220,7 @@
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.7.0",
     "@ankhorage/structure": "^0.3.0",
-    "@ankhorage/studio-authoring": "^0.11.0"
+    "@ankhorage/studio-authoring": "^0.12.0"
   },
   "peerDependencies": {
     "@ankhorage/permissions": "^0.3.37",
