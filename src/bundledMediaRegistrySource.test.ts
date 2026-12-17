@@ -1,9 +1,8 @@
+import { describe, expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { describe, expect, test } from 'bun:test';
 
 import { getExpoBundledMediaRegistrySource } from './bundledMediaRegistrySource';
 
