@@ -18,7 +18,7 @@ export const EXPO_PLATFORM = {
   sdk: 58,
   architecture: 'new-architecture-only',
   runtime: {
-    expo: definePackage('expo', '58.1.3'),
+    expo: definePackage('expo', '58.1.4'),
     react: definePackage('react', '19.3.0'),
     reactDom: definePackage('react-dom', '19.3.0'),
     reactNative: definePackage('react-native', '0.88.2'),
@@ -35,13 +35,13 @@ export const EXPO_PLATFORM = {
     expoDoctor: definePackage('expo-doctor', '1.21.8'),
   },
   navigation: {
-    expoRouter: definePackage('expo-router', '~58.1.0'),
+    expoRouter: definePackage('expo-router', '~58.1.1'),
     screens: definePackage('react-native-screens', '~4.31.0'),
     safeArea: definePackage('react-native-safe-area-context', '~5.11.1'),
   },
   animation: {
     reanimated: definePackage('react-native-reanimated', '4.7.1'),
-    worklets: definePackage('react-native-worklets', '0.13.0'),
+    worklets: definePackage('react-native-worklets', '0.13.3'),
     gestureHandler: definePackage('react-native-gesture-handler', '~3.3.0'),
   },
   ui: {
@@ -80,11 +80,11 @@ export const EXPO_PLATFORM = {
     localization: definePackage('expo-localization', '~58.0.5'),
     location: definePackage('expo-location', '~58.0.24'),
     mediaLibrary: definePackage('expo-media-library', '~58.0.15'),
-    notifications: definePackage('expo-notifications', '~58.1.11'),
+    notifications: definePackage('expo-notifications', '~58.1.12'),
     secureStore: definePackage('expo-secure-store', '~58.0.4'),
     splashScreen: definePackage('expo-splash-screen', '~58.0.15'),
     statusBar: definePackage('expo-status-bar', '~58.0.6'),
-    updates: definePackage('expo-updates', '~58.0.23'),
+    updates: definePackage('expo-updates', '~58.0.24'),
     webBrowser: definePackage('expo-web-browser', '~58.1.0'),
   },
   platforms: {
