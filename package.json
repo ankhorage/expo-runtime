@@ -195,14 +195,16 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun build src/generatedApp.ts --outdir dist --target node --format esm --external '@ankhorage/*' --silent >&2 && bun build src/planning.ts --outdir dist --target node --format esm --external '@ankhorage/expo-runtime' --silent >&2",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun test src",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json && bun x tsc --noEmit -p tsconfig.scripts.json",
@@ -212,8 +214,7 @@
     "validate:headless-platform": "bun scripts/headlessPlatformAcceptance.ts",
     "validate:icon-fonts-web": "bun scripts/iconFontWebAcceptance.ts",
     "validate:packed-runtime": "bun scripts/packedRuntimeAcceptance.ts && bun scripts/iconFontWebAcceptance.ts",
-    "validate:web-barcode": "bun scripts/webBarcodeAcceptance.ts",
-    "version-packages": "ankhorage-changeset version"
+    "validate:web-barcode": "bun scripts/webBarcodeAcceptance.ts"
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
