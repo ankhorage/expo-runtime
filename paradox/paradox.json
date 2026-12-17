@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.1.5",
+      "value": "v10.2.0",
       "color": "cb3837"
     },
     {
@@ -245,9 +245,12 @@
         "ExpoRuntimeRouteResolution",
         "ExpoRuntimeRouterHost",
         "ExpoRuntimeRouteSnapshot",
+        "ExpoRuntimeStatusBarContext",
+        "ExpoRuntimeStatusBarState",
         "parseExpoRuntimeRouteParams",
         "resolveExpoRuntimeRouteContext",
-        "resolveExpoRuntimeRoutePath"
+        "resolveExpoRuntimeRoutePath",
+        "resolveExpoRuntimeStatusBar"
       ]
     },
     {
@@ -459,6 +462,16 @@
       ],
       "exports": [
         "resolveExpoRuntimeRoutePath"
+      ]
+    },
+    {
+      "path": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/expoRuntimeStatusBar.ts"
+      ],
+      "exports": [
+        "resolveExpoRuntimeStatusBar"
       ]
     },
     {
@@ -1021,6 +1034,15 @@
         "ExpoRuntimeRouteResolution",
         "ExpoRuntimeRouterHost",
         "ExpoRuntimeRouteSnapshot"
+      ]
+    },
+    {
+      "path": "src/types/expoRuntimeStatusBar.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ExpoRuntimeStatusBarContext",
+        "ExpoRuntimeStatusBarState"
       ]
     },
     {
@@ -3832,6 +3854,50 @@
       }
     },
     {
+      "name": "resolveExpoRuntimeStatusBar",
+      "description": "Resolve the native status bar for the active route: app defaults, overridden field by field by the screen, with `auto` following the effective light or dark theme.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAutoStyle",
+      "description": "Light status bar content is needed on a dark theme and dark content on a light one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "findScreenStatusBar",
+      "description": "Read the status bar override of the screen declared by the active route, if any.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "findRouteScreenId",
+      "description": "Depth-first search for the screen declared by the named route in nested navigators.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveExpoRuntimeDependencyMap",
       "description": null,
       "see": [],
@@ -3904,7 +3970,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 98,
+        "line": 99,
         "column": 1
       }
     },
@@ -3915,7 +3981,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 117,
+        "line": 118,
         "column": 1
       }
     },
@@ -3926,7 +3992,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -3937,7 +4003,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 127,
+        "line": 128,
         "column": 1
       }
     },
@@ -3948,7 +4014,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 136,
+        "line": 137,
         "column": 1
       }
     },
@@ -3959,7 +4025,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 152,
+        "line": 153,
         "column": 1
       }
     },
@@ -3970,7 +4036,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 168,
+        "line": 169,
         "column": 1
       }
     },
@@ -4190,7 +4256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellBindingNames.ts",
-        "line": 41,
+        "line": 45,
         "column": 1
       }
     },
@@ -4245,7 +4311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 308,
+        "line": 318,
         "column": 1
       }
     },
@@ -5427,12 +5493,22 @@
       },
       {
         "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/types/expoRuntimeCapability.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
       {
         "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/types/expoRuntimeRoute.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/types/expoRuntimeStatusBar.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
       {
@@ -5929,6 +6005,11 @@
         "fromPath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts",
         "toPath": "src/types/expoRuntimeRoute.ts",
         "sourcePath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts"
+      },
+      {
+        "fromPath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts",
+        "toPath": "src/types/expoRuntimeStatusBar.ts",
+        "sourcePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts"
       }
     ],
     "calls": [
@@ -7101,6 +7182,30 @@
         "toSymbol": "resolveRouteParameter",
         "callExpression": "resolveRouteParameter",
         "sourcePath": "src/features/navigation/resolveExpoRuntimeRoutePath.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeStatusBar",
+        "toSymbol": "findScreenStatusBar",
+        "callExpression": "findScreenStatusBar",
+        "sourcePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeStatusBar",
+        "toSymbol": "resolveAutoStyle",
+        "callExpression": "resolveAutoStyle",
+        "sourcePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts"
+      },
+      {
+        "fromSymbol": "findScreenStatusBar",
+        "toSymbol": "findRouteScreenId",
+        "callExpression": "findRouteScreenId",
+        "sourcePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts"
+      },
+      {
+        "fromSymbol": "findRouteScreenId",
+        "toSymbol": "findRouteScreenId",
+        "callExpression": "findRouteScreenId",
+        "sourcePath": "src/features/statusBar/resolveExpoRuntimeStatusBar.ts"
       }
     ],
     "typeReferences": [

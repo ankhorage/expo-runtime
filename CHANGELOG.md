@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.2.0
+
+### Minor Changes
+
+- 8d60240: Apply the manifest `StatusBarSpec` in generated Expo apps: app-level defaults with field-wise screen overrides, `auto` resolved against the effective light or dark theme, and restoration on navigation through the native `expo-status-bar`. Web renders no status bar. Generated apps now depend on `expo-status-bar`, and `@ankhorage/expo-runtime/capability-bridge` exports `resolveExpoRuntimeStatusBar`.
+
 ## 10.1.5
 
 ### Patch Changes
