@@ -4,6 +4,7 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'createExpoRuntimeRouterAdapter',
   'parseExpoRuntimeRouteParams',
   'resolveExpoRuntimeRouteContext',
+  'resolveExpoRuntimeStatusBar',
   'createLocalRuntimeOperationTransport',
   'readAuthenticatedMediaResponseAsync',
   'serializeUploadAssetInputAsync',
@@ -21,6 +22,8 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'useGlobalSearchParams',
   'usePathname',
   'useRouter',
+  'StatusBar',
+  'useColorScheme',
   'ReactNode',
   'useMemo',
   'runtimeManifest',
@@ -34,6 +37,7 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'useGeneratedRuntimeConfig',
   'useGeneratedRuntimeCapabilityExecutor',
   'useGeneratedRuntimeRouteContext',
+  'GeneratedRuntimeStatusBar',
   'GeneratedRuntimeShell',
 ] as const;
 

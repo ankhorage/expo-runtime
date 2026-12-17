@@ -99,6 +99,7 @@ const GENERATED_RUNTIME_SHELL_SOURCE = `import {
   createExpoRuntimeRouterAdapter,
   parseExpoRuntimeRouteParams,
   resolveExpoRuntimeRouteContext,
+  resolveExpoRuntimeStatusBar,
 } from '@ankhorage/expo-runtime/capability-bridge';
 __RUNTIME_ADAPTER_IMPORTS__import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
 import {
@@ -120,8 +121,10 @@ import { ZoraProvider } from '@ankhorage/zora/theme';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 __ZORA_COMPONENT_IMPORTS__
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 import { useMemo } from 'react';
+import { useColorScheme } from 'react-native';
 
 import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
@@ -211,6 +214,12 @@ function resolveGeneratedRuntimeNodeProps({ node, props }) {
 
   return { ...props, web: { styleUrl, workerUrl } };
 }
+/** Apply the manifest status bar for the active route; expo-status-bar renders nothing on web. */
+function GeneratedRuntimeStatusBar({ route }: { readonly route: string | null }) {
+  const systemColorScheme = useColorScheme();
+  const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, { route, systemColorScheme });
+  return <StatusBar hidden={hidden} style={style} />;
+}
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
@@ -231,6 +240,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       mode={manifest.activeThemeMode}
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
+      <GeneratedRuntimeStatusBar route={routeContext.route} />
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider value={runtimeConfig}>

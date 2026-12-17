@@ -1,6 +1,5 @@
-import { runInNewContext } from 'node:vm';
-
 import { expect, test } from 'bun:test';
+import { runInNewContext } from 'node:vm';
 
 import type { AppManifest } from '@ankhorage/contracts';
 
@@ -188,6 +187,15 @@ test('applies the manifest theme, owns one application state adapter and compose
   expect(source).toContain('createExpoRuntimeRouterAdapter(router)');
   expect(source).not.toContain('router.navigate(target)');
   expect(source.match(/createExpoRuntimeNavigationExecutor\(/gu)).toHaveLength(1);
+});
+
+test('applies the route-resolved native status bar through expo-status-bar', () => {
+  const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
+
+  expect(source).toContain("import { StatusBar } from 'expo-status-bar';");
+  expect(source).toContain('resolveExpoRuntimeStatusBar(manifest, { route, systemColorScheme })');
+  expect(source).toContain('<StatusBar hidden={hidden} style={style} />');
+  expect(source).toContain('<GeneratedRuntimeStatusBar route={routeContext.route} />');
 });
 
 test('injects complete host-owned web Map configuration through Runtime node props', () => {

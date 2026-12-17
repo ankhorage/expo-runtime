@@ -10,6 +10,7 @@ export {
   resolveExpoRuntimeRouteContext,
 } from './features/navigation/resolveExpoRuntimeRouteContext';
 export { resolveExpoRuntimeRoutePath } from './features/navigation/resolveExpoRuntimeRoutePath';
+export { resolveExpoRuntimeStatusBar } from './features/statusBar/resolveExpoRuntimeStatusBar';
 export type {
   ExecuteExpoRuntimeCapabilityArgs,
   ExpoRuntimeCapabilityDiagnostic,
@@ -25,3 +26,7 @@ export type {
   ExpoRuntimeRouterHost,
   ExpoRuntimeRouteSnapshot,
 } from './types/expoRuntimeRoute';
+export type {
+  ExpoRuntimeStatusBarContext,
+  ExpoRuntimeStatusBarState,
+} from './types/expoRuntimeStatusBar';
