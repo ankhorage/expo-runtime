@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.2.18
+
+### Patch Changes
+
+- f74d7d6: Emit Prettier-stable generated Runtime registry and source formatting.
+
 ## 10.2.17
 
 ### Patch Changes

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.2.17",
+      "value": "v10.2.18",
       "color": "cb3837"
     },
     {
@@ -4341,7 +4341,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 281,
+        "line": 288,
         "column": 1
       }
     },
@@ -4396,7 +4396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 64,
+        "line": 66,
         "column": 1
       }
     },
@@ -4407,7 +4407,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 107,
+        "line": 109,
         "column": 1
       }
     },
@@ -4418,7 +4418,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 116,
+        "line": 118,
         "column": 1
       }
     },
@@ -4429,7 +4429,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 126,
+        "line": 128,
         "column": 1
       }
     },
@@ -4440,7 +4440,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 140,
+        "line": 142,
         "column": 1
       }
     },
