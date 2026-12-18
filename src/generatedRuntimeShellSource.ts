@@ -117,7 +117,7 @@ import {
   RuntimeRendererConfigProvider,
 } from '@ankhorage/runtime';
 import { createZoraComponentRegistry } from '@ankhorage/zora/registry';
-import { ZoraProvider } from '@ankhorage/zora/theme';
+import { ZoraProvider } from '@ankhorage/zora';
 import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
 __ZORA_COMPONENT_IMPORTS__
 import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
