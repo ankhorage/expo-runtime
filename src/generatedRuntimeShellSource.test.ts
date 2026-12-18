@@ -74,7 +74,10 @@ test('routes declared internal APIs through the authenticated transport outside 
   );
 
   expect(source).toContain(
-    'createGeneratedRuntimeOperationTransport(createAuthenticatedRuntimeOperationTransport(runtimeAuthPort), false)',
+    `createGeneratedRuntimeOperationTransport(
+          createAuthenticatedRuntimeOperationTransport(runtimeAuthPort),
+          false,
+        ),`,
   );
   expect(source).toContain(
     "localInternalTransportEnabled && manifest.infra.apis?.[input.apiId]?.origin === 'internal'",
@@ -279,7 +282,7 @@ function readGeneratedFunctionSource(source: string, name: string): string {
   const functionDeclaration = source.indexOf(`function ${name}`);
   if (functionDeclaration === -1) throw new Error(`Generated function '${name}' was not found.`);
 
-  const bodyEnd = source.indexOf('\n}', functionDeclaration);
+  const bodyEnd = source.indexOf('\n}\n', functionDeclaration);
   if (bodyEnd === -1) throw new Error(`Generated function '${name}' was not found.`);
 
   return source.slice(functionDeclaration, bodyEnd + 2);
