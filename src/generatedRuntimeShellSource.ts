@@ -8,6 +8,7 @@ import {
   createGeneratedZoraComponentRegistrySource,
   type ExpoRuntimeGeneratedAppComponentRegistryEntry,
 } from './generatedZoraComponentRegistrySource';
+import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 
 export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
@@ -21,7 +22,6 @@ export function createGeneratedRuntimeShellSource(
 ): string {
   const authProvider = resolveGeneratedAuthProvider(manifest, environment);
   const authEnabled = authProvider !== undefined;
-  const authImports = authEnabled ? "import { runtimeAuthPort } from './runtimeAuth';\n" : '';
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const zoraRegistry = createRuntimeZoraComponentRegistrySource(
     manifest,
@@ -38,26 +38,77 @@ export function createGeneratedRuntimeShellSource(
           capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),
         })`
     : 'composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })';
-  return GENERATED_RUNTIME_SHELL_SOURCE.replace('__AUTH_IMPORTS__', authImports)
-    .replace(
-      '__RUNTIME_ADAPTER_IMPORTS__',
-      barcodeScannerEnabled
-        ? "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';\n\n"
-        : '',
-    )
+  return GENERATED_RUNTIME_SHELL_SOURCE.replace(
+    '__IMPORTS__',
+    renderGeneratedSourceImports(
+      createRuntimeShellImportStatements(authEnabled, barcodeScannerEnabled, zoraRegistry.imports),
+    ),
+  )
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
       createRuntimeComponentRegistrySource(zoraRegistry.registry, barcodeScannerEnabled),
     )
-    .replace(
-      '__COMPONENT_REGISTRY_IMPORT__',
-      barcodeScannerEnabled ? 'createComponentRegistry,\n  ' : '',
-    )
-    .replace('__ZORA_COMPONENT_IMPORTS__', zoraRegistry.imports)
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
     .replace('__PROVIDERS__', JSON.stringify(providers));
+}
+
+const CAPABILITY_BRIDGE_IMPORT = `import {
+  createExpoRuntimeComponentMeta,
+  createExpoRuntimeEventCapabilityResolver,
+  createExpoRuntimeNavigationExecutor,
+  createExpoRuntimeRouterAdapter,
+  parseExpoRuntimeRouteParams,
+  resolveExpoRuntimeRouteContext,
+  resolveExpoRuntimeStatusBar,
+} from '@ankhorage/expo-runtime/capability-bridge';`;
+
+/*** Select exactly the import statements the emitted shell references so no optional binding is left unused. */
+function createRuntimeShellImportStatements(
+  authEnabled: boolean,
+  barcodeScannerEnabled: boolean,
+  zoraComponentImports: string,
+): readonly string[] {
+  const runtimeBindings = [
+    'composeRuntimeCapabilityExecutor',
+    ...(barcodeScannerEnabled ? ['createComponentRegistry'] : []),
+    'createRuntimeApiCapabilityExecutor',
+    'createRuntimeMemoryStateAdapter',
+    'ManifestProvider',
+    'type RuntimeApiOperationTransport',
+    ...(authEnabled ? ['type RuntimeCapabilityExecutor'] : []),
+    'RuntimeRendererConfigProvider',
+    'type RuntimeResolveNodePropsArgs',
+  ];
+  return [
+    CAPABILITY_BRIDGE_IMPORT,
+    "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
+    "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
+    `import {\n${runtimeBindings.map((binding) => `  ${binding},`).join('\n')}\n} from '@ankhorage/runtime';`,
+    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
+    "import { ZoraProvider } from '@ankhorage/zora';",
+    "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
+    "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
+    "import { StatusBar } from 'expo-status-bar';",
+    "import type { ReactNode } from 'react';",
+    "import { useMemo } from 'react';",
+    "import { useColorScheme } from 'react-native';",
+    "import runtimeManifest from '../ankh.manifest';",
+    ...(barcodeScannerEnabled
+      ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
+      : []),
+    ...(authEnabled
+      ? [
+          `import {
+  readAuthenticatedMediaResponseAsync,
+  serializeUploadAssetInputAsync,
+} from '@ankhorage/expo-runtime/upload-asset';`,
+          "import { runtimeAuthPort } from './runtimeAuth';",
+        ]
+      : []),
+    ...(zoraComponentImports.length === 0 ? [] : zoraComponentImports.split('\n')),
+  ];
 }
 
 /*** Add the one Expo adapter override only when Runtime selected its corresponding platform capability. */
@@ -94,43 +145,8 @@ function createRuntimeZoraComponentRegistrySource(
   );
 }
 
-const GENERATED_RUNTIME_SHELL_SOURCE = `import {
-  createExpoRuntimeComponentMeta,
-  createExpoRuntimeEventCapabilityResolver,
-  createExpoRuntimeNavigationExecutor,
-  createExpoRuntimeRouterAdapter,
-  parseExpoRuntimeRouteParams,
-  resolveExpoRuntimeRouteContext,
-  resolveExpoRuntimeStatusBar,
-} from '@ankhorage/expo-runtime/capability-bridge';
-__RUNTIME_ADAPTER_IMPORTS__import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';
-import {
-  readAuthenticatedMediaResponseAsync,
-  serializeUploadAssetInputAsync,
-} from '@ankhorage/expo-runtime/upload-asset';
-import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';
-import {
-  __COMPONENT_REGISTRY_IMPORT__composeRuntimeCapabilityExecutor,
-  createRuntimeApiCapabilityExecutor,
-  createRuntimeMemoryStateAdapter,
-  ManifestProvider,
-  type RuntimeApiOperationTransport,
-  type RuntimeCapabilityExecutor,
-  RuntimeRendererConfigProvider,
-  type RuntimeResolveNodePropsArgs,
-} from '@ankhorage/runtime';
-import { createZoraComponentRegistry } from '@ankhorage/zora/registry';
-import { ZoraProvider } from '@ankhorage/zora';
-import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';
-__ZORA_COMPONENT_IMPORTS__
-import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import type { ReactNode } from 'react';
-import { useMemo } from 'react';
-import { useColorScheme } from 'react-native';
+const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
-import runtimeManifest from '../ankh.manifest';
-__AUTH_IMPORTS__
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
 const runtimeComponentMeta = createExpoRuntimeComponentMeta(ZORA_COMPONENT_META);
@@ -219,7 +235,7 @@ function resolveGeneratedRuntimeNodeProps({ node, props }: RuntimeResolveNodePro
   return { ...props, web: { styleUrl, workerUrl } };
 }
 /** Apply the manifest status bar for the active route; expo-status-bar renders nothing on web. */
-function GeneratedRuntimeStatusBar({ route }: { readonly route: string | null }) {
+function GeneratedRuntimeStatusBar({ route }: { readonly route: null | string }) {
   const systemColorScheme = useColorScheme();
   const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, { route, systemColorScheme });
   return <StatusBar hidden={hidden} style={style} />;

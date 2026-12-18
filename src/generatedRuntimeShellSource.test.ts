@@ -50,7 +50,8 @@ test('emits explicit local transport configuration while keeping external reques
   expect(source).toContain(
     "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
   );
-  expect(source).toContain("} from '@ankhorage/expo-runtime/upload-asset';");
+  expect(source).not.toContain('@ankhorage/expo-runtime/upload-asset');
+  expect(source).not.toContain('type RuntimeCapabilityExecutor');
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN');
   expect(source).toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
   expect(source).toContain('process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL');
@@ -292,4 +293,38 @@ test('passes the portable projection of the published ZORA component metadata to
     'const runtimeComponentMeta = createExpoRuntimeComponentMeta(ZORA_COMPONENT_META);',
   );
   expect(source).toContain('componentMeta: runtimeComponentMeta,');
+});
+
+test('emits only referenced optional imports in canonical group and specifier order', () => {
+  const withAuth = createGeneratedRuntimeShellSource(
+    {
+      ...MANIFEST,
+      infra: {
+        ...MANIFEST.infra,
+        environments: {
+          local: {
+            auth: { provider: 'neon' },
+            deployment: { compute: { provider: 'local' }, runtime: { provider: 'minikube' } },
+          },
+        },
+      },
+    },
+    [],
+    ['ExpoBarcodeScannerAdapter'],
+    'local',
+  );
+
+  expect(withAuth).toContain("} from '@ankhorage/expo-runtime/upload-asset';");
+  expect(withAuth).toContain('  type RuntimeCapabilityExecutor,');
+  expect(withAuth).toContain("import { runtimeAuthPort } from './runtimeAuth';");
+  expect(withAuth.indexOf('  composeRuntimeCapabilityExecutor,')).toBeLessThan(
+    withAuth.indexOf('  createComponentRegistry,'),
+  );
+  expect(withAuth.indexOf("from 'react-native';")).toBeLessThan(
+    withAuth.indexOf("from '@ankhorage/expo-runtime/barcode-scanner';"),
+  );
+  expect(withAuth.indexOf("import runtimeManifest from '../ankh.manifest';")).toBeLessThan(
+    withAuth.indexOf("import { runtimeAuthPort } from './runtimeAuth';"),
+  );
+  expect(withAuth).toContain('{ readonly route: null | string }');
 });

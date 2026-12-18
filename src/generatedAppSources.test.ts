@@ -19,11 +19,11 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
 
   expect(first).toEqual(second);
   expect(first.diagnostics).toEqual([]);
-  expect(first.dependencies['@ankhorage/runtime']).toMatch(/^\^5\./u);
-  expect(first.dependencies['@ankhorage/contracts']).toMatch(/^\^28\./u);
-  expect(first.dependencies['@ankhorage/permissions']).toMatch(/^\^0\.2\./u);
+  expect(first.dependencies['@ankhorage/runtime']).toMatch(/^\^6\./u);
+  expect(first.dependencies['@ankhorage/contracts']).toMatch(/^\^29\./u);
+  expect(first.dependencies['@ankhorage/permissions']).toMatch(/^\^0\.3\./u);
   expect(first.dependencies['@ankhorage/surface']).toBeUndefined();
-  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^32\./u);
+  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^33\./u);
   expect(first.navigatorBindings).toEqual({
     brandingMediaResolver: {
       exportName: 'resolveNavigatorBrandingMedia',
@@ -62,6 +62,15 @@ function expectGeneratedSources(
   expect(result.files[0]?.source).toContain("createManifestScreen('detail')");
   expect(result.files[0]?.source).toContain("createManifestScreen('home')");
   expect(result.files[1]?.source).toContain('export const bundledMediaRegistry');
+  expect(result.files[0]?.source).toContain("createManifestScreen('home')");
+  expect(result.files[0]?.source).toContain(
+    "\n\nimport runtimeManifest from '../ankh.config.json';",
+  );
+  expect(result.files[2]?.source).toContain(
+    "\n\nimport runtimeManifest from '../ankh.config.json';\n\nimport { bundledMediaRegistry } from './runtimeBundledMedia';",
+  );
+  expect(result.files[2]?.source).not.toContain('navigationThemeRoles[themeRole]');
+  expect(result.files[2]?.source).not.toContain('assets[mediaId]');
   expect(result.files[2]?.source).toContain("from '@ankhorage/zora/theme'");
   expect(result.files[2]?.source).toContain(
     "'navigation.background': activeTheme.semantics.brand.strong",

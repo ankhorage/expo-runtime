@@ -35,8 +35,8 @@ export interface ExpoRuntimeHintMetadata {
 }
 
 const GENERATED_ANKHORAGE_DEPENDENCY_VERSIONS = {
-  '@ankhorage/expo-runtime': '^8.0.0',
-  '@ankhorage/permissions': '^0.2.64',
+  '@ankhorage/expo-runtime': '^10.2.6',
+  '@ankhorage/permissions': '^0.3.37',
   '@ankhorage/reader': '^0.1.0',
 } as const satisfies Record<string, string>;
 

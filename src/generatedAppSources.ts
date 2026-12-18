@@ -15,14 +15,15 @@ import {
   createGeneratedZoraComponentRegistrySource,
   type ExpoRuntimeGeneratedAppComponentRegistryEntry,
 } from './generatedZoraComponentRegistrySource';
+import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
 export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
-  '@ankhorage/contracts': '^28.0.0',
-  '@ankhorage/permissions': '^0.2.64',
-  '@ankhorage/runtime': '^5.7.7',
-  '@ankhorage/zora': '^32.2.0',
+  '@ankhorage/contracts': '^29.12.0',
+  '@ankhorage/permissions': '^0.3.37',
+  '@ankhorage/runtime': '^6.4.4',
+  '@ankhorage/zora': '^33.1.4',
 } as const;
 
 export interface ExpoRuntimeGeneratedAppSourceFile {
@@ -265,12 +266,14 @@ function createRuntimeManifestScreensSource(
         `export const ${getManifestScreenExportName(index)} = createManifestScreen(${toSingleQuotedSourceLiteral(screenId)});`,
     )
     .join('\n');
-  return `import type { AppManifest } from '@ankhorage/contracts';
-import { RuntimeScreen } from '@ankhorage/runtime';
-import { createZoraComponentRegistry } from '@ankhorage/zora/registry';
-${zoraRegistry.imports}
-
-import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};
+  const imports = renderGeneratedSourceImports([
+    "import type { AppManifest } from '@ankhorage/contracts';",
+    "import { RuntimeScreen } from '@ankhorage/runtime';",
+    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
+    ...(zoraRegistry.imports.length === 0 ? [] : zoraRegistry.imports.split('\n')),
+    `import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};`,
+  ]);
+  return `${imports}
 
 const manifest: AppManifest = runtimeManifest;
 const registry = ${zoraRegistry.registry};
@@ -291,13 +294,15 @@ ${exports}
 
 /*** Render Navigator's semantic appearance resolvers from the immutable active ZORA theme and media registry. */
 function createRuntimeNavigatorAppearanceSource(manifestModuleSpecifier: string): string {
-  return `import type { MediaAssetReference } from '@ankhorage/contracts';
-import type { NavigationThemeRoleReference } from '@ankhorage/contracts/navigator';
-import { createExpoBundledMediaResolver } from '@ankhorage/expo-runtime/bundled-media';
-import { compileZoraTheme } from '@ankhorage/zora/theme';
-
-import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};
-import { bundledMediaRegistry } from './runtimeBundledMedia';
+  const imports = renderGeneratedSourceImports([
+    "import type { MediaAssetReference } from '@ankhorage/contracts';",
+    "import type { NavigationThemeRoleReference } from '@ankhorage/contracts/navigator';",
+    "import { createExpoBundledMediaResolver } from '@ankhorage/expo-runtime/bundled-media';",
+    "import { compileZoraTheme } from '@ankhorage/zora/theme';",
+    `import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};`,
+    "import { bundledMediaRegistry } from './runtimeBundledMedia';",
+  ]);
+  return `${imports}
 
 const manifest = runtimeManifest;
 const activeTheme = compileZoraTheme(manifest.themes[manifest.activeThemeId])[manifest.activeThemeMode ?? 'light'].surfaceTheme;
@@ -314,13 +319,13 @@ const navigationThemeRoles: Readonly<Record<string, string>> = {
 };
 
 export function resolveNavigatorThemeRole({ themeRole }: NavigationThemeRoleReference): string {
-  const color = navigationThemeRoles[themeRole];
+  const color = Object.entries(navigationThemeRoles).find(([role]) => role === themeRole)?.[1];
   if (color === undefined) throw new Error(\`Generated Navigator theme role is unsupported: '\${themeRole}'.\`);
   return color;
 }
 
 export function resolveNavigatorBrandingMedia({ mediaId }: MediaAssetReference) {
-  const asset = manifest.media?.assets[mediaId];
+  const asset = Object.entries(manifest.media?.assets ?? {}).find(([id]) => id === mediaId)?.[1];
   if (asset === undefined) throw new Error(\`Generated Navigator branding media is missing: '\${mediaId}'.\`);
   const source = resolveBundledMedia({ asset });
   if (source === null) throw new Error(\`Generated Navigator branding media is not bundled: '\${mediaId}'.\`);
