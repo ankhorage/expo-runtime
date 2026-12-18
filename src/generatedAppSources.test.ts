@@ -58,7 +58,9 @@ function expectGeneratedSources(
   ]);
   expect(result.files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
   expect(result.files[0]?.source).toContain("import { Screen } from '@ankhorage/zora/layout';");
-  expect(result.files[0]?.source).toContain('createZoraComponentRegistry({ Screen })');
+  expect(result.files[0]?.source).toContain(`createZoraComponentRegistry({
+  Screen,
+})`);
   expect(result.files[0]?.source).toContain("createManifestScreen('detail')");
   expect(result.files[0]?.source).toContain("createManifestScreen('home')");
   expect(result.files[1]?.source).toContain('export const bundledMediaRegistry');
@@ -96,7 +98,11 @@ test('imports nested repeat fallback Map references through the published compon
   });
 
   expect(result.files[0]?.source).toContain("import { Map } from '@ankhorage/zora/map';");
-  expect(result.files[0]?.source).toContain('createZoraComponentRegistry({ Screen, Map, View })');
+  expect(result.files[0]?.source).toContain(`createZoraComponentRegistry({
+  Screen,
+  Map,
+  View,
+})`);
 });
 
 test('composes application-owned static component entries into equivalent shell and manifest screen registries', () => {
@@ -120,8 +126,10 @@ test('composes application-owned static component entries into equivalent shell 
 
   const applicationImport =
     "import { EmbeddedTargetRuntime as GeneratedApplicationComponent0 } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';";
-  const selectedRegistry =
-    "createZoraComponentRegistry({ Screen, 'EmbeddedTargetApplication': GeneratedApplicationComponent0 })";
+  const selectedRegistry = `createZoraComponentRegistry({
+  Screen,
+  'EmbeddedTargetApplication': GeneratedApplicationComponent0,
+})`;
   expect(screenSource).toContain(applicationImport);
   expect(shellSource).toContain(applicationImport);
   expect(screenSource).toContain(selectedRegistry);

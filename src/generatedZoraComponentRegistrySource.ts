@@ -56,7 +56,9 @@ export function createGeneratedZoraComponentRegistrySource(
     registry:
       registryComponents.length === 0
         ? 'createZoraComponentRegistry({})'
-        : `createZoraComponentRegistry({ ${registryComponents.join(', ')} })`,
+        : `createZoraComponentRegistry({\n${registryComponents
+            .map((component) => `  ${component},`)
+            .join('\n')}\n})`,
   };
 }
 

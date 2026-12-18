@@ -36,8 +36,10 @@ test('adds an application-owned component through an explicit static import besi
       "import { Screen } from '@ankhorage/zora/layout';",
       "import { EmbeddedTargetRuntime as GeneratedApplicationComponent0 } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';",
     ].join('\n'),
-    registry:
-      "createZoraComponentRegistry({ Screen, 'EmbeddedTargetApplication': GeneratedApplicationComponent0 })",
+    registry: `createZoraComponentRegistry({
+  Screen,
+  'EmbeddedTargetApplication': GeneratedApplicationComponent0,
+})`,
   });
 });
 
