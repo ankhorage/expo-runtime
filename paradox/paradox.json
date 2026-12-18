@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.2.10",
+      "value": "v10.2.11",
       "color": "cb3837"
     },
     {
@@ -229,7 +229,6 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "createExpoRuntimeComponentMeta",
         "createExpoRuntimeEventCapabilityResolver",
         "createExpoRuntimeNavigationExecutor",
         "CreateExpoRuntimeNavigationExecutorOptions",
@@ -371,14 +370,6 @@
       "exports": [
         "ExpoZoraIconFontProvider",
         "ExpoZoraIconFontProviderProps"
-      ]
-    },
-    {
-      "path": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "createExpoRuntimeComponentMeta"
       ]
     },
     {
@@ -552,6 +543,7 @@
         "src/generatedAppOutput.ts",
         "src/generatedSourceValidation.ts",
         "src/generatedZoraComponentRegistrySource.ts",
+        "src/renderGeneratedSourceImports.ts",
         "src/resolveExpoRuntimePlan.ts"
       ],
       "exports": [
@@ -638,7 +630,8 @@
         "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
         "src/generatedRuntimeShellBindingNames.ts",
-        "src/generatedZoraComponentRegistrySource.ts"
+        "src/generatedZoraComponentRegistrySource.ts",
+        "src/renderGeneratedSourceImports.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
@@ -966,6 +959,14 @@
       "dependencies": [],
       "exports": [
         "readAuthenticatedMediaResponseAsync"
+      ]
+    },
+    {
+      "path": "src/renderGeneratedSourceImports.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderGeneratedSourceImports"
       ]
     },
     {
@@ -2109,7 +2110,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -2160,7 +2161,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 28,
+        "line": 29,
         "column": 1
       },
       "exportPaths": [
@@ -2197,7 +2198,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 41,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -2578,7 +2579,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 21,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -2995,7 +2996,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       },
       "exportPaths": [
@@ -3047,7 +3048,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -3505,39 +3506,6 @@
       "sourceLocation": {
         "filePath": "src/ExpoZoraIconFontProvider.web.tsx",
         "line": 29,
-        "column": 1
-      }
-    },
-    {
-      "name": "createExpoRuntimeComponentMeta",
-      "description": "Project the published ZORA component metadata onto the portable Runtime component metadata contract. ZORA additionally authors serializable `object` props, which the Contracts prop-type vocabulary does not declare, so those props are omitted from the projection.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-        "line": 9,
-        "column": 1
-      }
-    },
-    {
-      "name": "projectComponentMeta",
-      "description": "Keep every portable component field and replace the props with their portable projection.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-        "line": 18,
-        "column": 1
-      }
-    },
-    {
-      "name": "projectPropSchema",
-      "description": "Return the portable prop schema, or undefined for a prop type that Contracts cannot express.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-        "line": 31,
         "column": 1
       }
     },
@@ -4098,7 +4066,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       }
     },
@@ -4109,7 +4077,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -4120,7 +4088,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 110,
+        "line": 111,
         "column": 1
       }
     },
@@ -4131,7 +4099,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 132,
+        "line": 133,
         "column": 1
       }
     },
@@ -4142,7 +4110,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 175,
+        "line": 176,
         "column": 1
       }
     },
@@ -4153,7 +4121,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 191,
+        "line": 192,
         "column": 1
       }
     },
@@ -4164,7 +4132,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 196,
+        "line": 197,
         "column": 1
       }
     },
@@ -4175,7 +4143,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 205,
+        "line": 206,
         "column": 1
       }
     },
@@ -4186,7 +4154,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 232,
+        "line": 233,
         "column": 1
       }
     },
@@ -4197,7 +4165,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 237,
+        "line": 238,
         "column": 1
       }
     },
@@ -4208,7 +4176,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 242,
+        "line": 243,
         "column": 1
       }
     },
@@ -4219,7 +4187,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 293,
+        "line": 296,
         "column": 1
       }
     },
@@ -4318,7 +4286,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 15,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeShellImportStatements",
+      "description": "Select exactly the import statements the emitted shell references so no optional binding is left unused.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 67,
         "column": 1
       }
     },
@@ -4329,7 +4308,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 64,
+        "line": 114,
         "column": 1
       }
     },
@@ -4340,7 +4319,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 74,
+        "line": 124,
         "column": 1
       }
     },
@@ -4351,7 +4330,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 85,
+        "line": 138,
         "column": 1
       }
     },
@@ -4362,7 +4341,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 261,
+        "line": 281,
         "column": 1
       }
     },
@@ -5027,6 +5006,39 @@
       }
     },
     {
+      "name": "renderGeneratedSourceImports",
+      "description": "Render complete import statements in the canonical group, spacing, and specifier order enforced for generated applications.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/renderGeneratedSourceImports.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "readImportSpecifier",
+      "description": "Read the quoted module specifier that terminates one generated import statement.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/renderGeneratedSourceImports.ts",
+        "line": 30,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveImportGroup",
+      "description": "Classify one module specifier into the import group order owned by the Devtools ESLint policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/renderGeneratedSourceImports.ts",
+        "line": 39,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveExpoRuntimePlan",
       "description": null,
       "see": [],
@@ -5514,11 +5526,6 @@
       },
       {
         "fromPath": "src/capabilityBridge.ts",
-        "toPath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-        "sourcePath": "src/capabilityBridge.ts"
-      },
-      {
-        "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
@@ -5704,6 +5711,11 @@
       },
       {
         "fromPath": "src/generatedAppSources.ts",
+        "toPath": "src/renderGeneratedSourceImports.ts",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
@@ -5755,6 +5767,11 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedZoraComponentRegistrySource.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/renderGeneratedSourceImports.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6382,8 +6399,20 @@
       },
       {
         "fromSymbol": "createRuntimeManifestScreensSource",
+        "toSymbol": "renderGeneratedSourceImports",
+        "callExpression": "renderGeneratedSourceImports",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeManifestScreensSource",
         "toSymbol": "toSingleQuotedSourceLiteral",
         "callExpression": "toSingleQuotedSourceLiteral",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "createRuntimeNavigatorAppearanceSource",
+        "toSymbol": "renderGeneratedSourceImports",
+        "callExpression": "renderGeneratedSourceImports",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -6438,6 +6467,18 @@
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createAuthenticatedTransportSource",
         "callExpression": "createAuthenticatedTransportSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "renderGeneratedSourceImports",
+        "callExpression": "renderGeneratedSourceImports",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createRuntimeShellImportStatements",
+        "callExpression": "createRuntimeShellImportStatements",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6709,6 +6750,18 @@
         "toSymbol": "createBrowserObjectUrl",
         "callExpression": "createBrowserObjectUrl",
         "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "src/renderGeneratedSourceImports.ts",
+        "toSymbol": "resolveImportGroup",
+        "callExpression": "resolveImportGroup",
+        "sourcePath": "src/renderGeneratedSourceImports.ts"
+      },
+      {
+        "fromSymbol": "src/renderGeneratedSourceImports.ts",
+        "toSymbol": "readImportSpecifier",
+        "callExpression": "readImportSpecifier",
+        "sourcePath": "src/renderGeneratedSourceImports.ts"
       },
       {
         "fromSymbol": "resolveExpoRuntimePlan",
@@ -7039,18 +7092,6 @@
         "toSymbol": "arrayBuffer",
         "callExpression": "source.file.arrayBuffer",
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
-      },
-      {
-        "fromSymbol": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-        "toSymbol": "projectComponentMeta",
-        "callExpression": "projectComponentMeta",
-        "sourcePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts"
-      },
-      {
-        "fromSymbol": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
-        "toSymbol": "projectPropSchema",
-        "callExpression": "projectPropSchema",
-        "sourcePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts"
       },
       {
         "fromSymbol": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",

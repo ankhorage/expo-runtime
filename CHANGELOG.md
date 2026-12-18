@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 10.2.11
+
+### Patch Changes
+
+- fd6f854: Emit lint-clean generated Runtime shell, manifest screen, and navigator appearance sources (canonical import grouping and order, no unused optional imports, no object-injection lookups), and declare the generated application's Ankhorage dependency ranges at the published owner versions it actually requires.
+- 792755f: Remove the lossy `createExpoRuntimeComponentMeta` projection and its `capability-bridge` export, and pass `ZORA_COMPONENT_META` directly to the generated Runtime renderer configuration, relying on the canonical `object` prop type published in `@ankhorage/contracts` 29.13.0. The generated application declares the corresponding minimum Ankhorage dependency ranges.
+
 ## 10.2.10
 
 ### Patch Changes

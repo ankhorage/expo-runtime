@@ -340,7 +340,7 @@ Select the manifest environment whose Auth provider the generated client compose
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:33:1`
+Source: `src/generatedAppSources.ts:34:1`
 
 ### Members
 
@@ -355,7 +355,7 @@ Source: `src/generatedAppSources.ts:33:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:28:1`
+Source: `src/generatedAppSources.ts:29:1`
 
 ### Members
 
@@ -368,7 +368,7 @@ Source: `src/generatedAppSources.ts:28:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:41:1`
+Source: `src/generatedAppSources.ts:42:1`
 
 ### Members
 
@@ -478,7 +478,7 @@ Source: `src/types/expoRuntimeRoute.ts:1:1`
 
 Kind: `value`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:21:14`
+Source: `src/generatedAppSources.ts:22:14`
 
 ## getExpoAuthoringRouteFiles
 
@@ -615,7 +615,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:62:1`
+Source: `src/generatedAppSources.ts:63:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -634,7 +634,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:47:1`
+Source: `src/generatedAppSources.ts:48:1`
 
 ### Members
 
