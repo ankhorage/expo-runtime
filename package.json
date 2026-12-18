@@ -323,7 +323,7 @@
     "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
     "expo-image-picker": "~58.0.10",
-    "playwright-core": "^1.66.0",
+    "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
