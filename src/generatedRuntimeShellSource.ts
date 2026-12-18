@@ -55,7 +55,6 @@ export function createGeneratedRuntimeShellSource(
 }
 
 const CAPABILITY_BRIDGE_IMPORT = `import {
-  createExpoRuntimeComponentMeta,
   createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
   createExpoRuntimeRouterAdapter,
@@ -152,7 +151,6 @@ const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
-const runtimeComponentMeta = createExpoRuntimeComponentMeta(ZORA_COMPONENT_META);
 const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
@@ -252,7 +250,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
-      componentMeta: runtimeComponentMeta,
+      componentMeta: ZORA_COMPONENT_META,
       executeCapability,
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
