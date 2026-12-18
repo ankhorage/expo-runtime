@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.2.16
+
+### Patch Changes
+
+- fda873f: Update dependencies: `@ankhorage/contracts`.
+
 ## 10.2.15
 
 ### Patch Changes
