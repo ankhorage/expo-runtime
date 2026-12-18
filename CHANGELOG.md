@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 10.2.10
+
+### Patch Changes
+
+- 35c985e: Type the generated Runtime shell's node-props resolver with the published Runtime contract and pass the Runtime a portable projection of the ZORA component metadata, exported as `createExpoRuntimeComponentMeta` from `@ankhorage/expo-runtime/capability-bridge`, so regenerated shells type-check without casts.
+- 2579f77: Update dependencies: `@ankhorage/zora`.
+
 ## 10.2.9
 
 ### Patch Changes

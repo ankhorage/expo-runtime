@@ -47,6 +47,8 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_tsx
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_web_tsx
+  module_src_features_capabilities_createExpoRuntimeComponentMeta_ts["src/features/capabilities/createExpoRuntimeComponentMeta.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_capabilities_createExpoRuntimeComponentMeta_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
@@ -107,6 +109,8 @@ graph TD
   module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedExpoProjectSources_ts
   module_src_generatedExpoProjectSources_ts --> module_src_platform_ts
+  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts["src/generatedRuntimeAuthCapabilityExecutorSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts["src/generatedRuntimeAuthenticatedHostSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --> module_src_generatedAuthProvider_ts
@@ -122,6 +126,7 @@ graph TD
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedZoraComponentRegistrySource_ts

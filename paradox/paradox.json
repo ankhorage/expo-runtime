@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.2.9",
+      "value": "v10.2.10",
       "color": "cb3837"
     },
     {
@@ -229,6 +229,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "createExpoRuntimeComponentMeta",
         "createExpoRuntimeEventCapabilityResolver",
         "createExpoRuntimeNavigationExecutor",
         "CreateExpoRuntimeNavigationExecutorOptions",
@@ -370,6 +371,14 @@
       "exports": [
         "ExpoZoraIconFontProvider",
         "ExpoZoraIconFontProviderProps"
+      ]
+    },
+    {
+      "path": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createExpoRuntimeComponentMeta"
       ]
     },
     {
@@ -575,6 +584,14 @@
       ]
     },
     {
+      "path": "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "AUTH_CAPABILITY_EXECUTOR_SOURCE"
+      ]
+    },
+    {
       "path": "src/generatedRuntimeAuthenticatedHostSource.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -618,6 +635,7 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/generatedAuthProvider.ts",
+        "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
         "src/generatedRuntimeShellBindingNames.ts",
         "src/generatedZoraComponentRegistrySource.ts"
@@ -3491,6 +3509,39 @@
       }
     },
     {
+      "name": "createExpoRuntimeComponentMeta",
+      "description": "Project the published ZORA component metadata onto the portable Runtime component metadata contract. ZORA additionally authors serializable `object` props, which the Contracts prop-type vocabulary does not declare, so those props are omitted from the projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+        "line": 9,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectComponentMeta",
+      "description": "Keep every portable component field and replace the props with their portable projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "projectPropSchema",
+      "description": "Return the portable prop schema, or undefined for a prop type that Contracts cannot express.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
       "name": "createExpoRuntimeEventCapabilityResolver",
       "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
       "see": [],
@@ -4267,7 +4318,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
@@ -4278,7 +4329,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -4289,7 +4340,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       }
     },
@@ -4300,7 +4351,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 84,
+        "line": 85,
         "column": 1
       }
     },
@@ -4311,7 +4362,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 318,
+        "line": 261,
         "column": 1
       }
     },
@@ -5463,6 +5514,11 @@
       },
       {
         "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
@@ -5679,6 +5735,11 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6978,6 +7039,18 @@
         "toSymbol": "arrayBuffer",
         "callExpression": "source.file.arrayBuffer",
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
+      },
+      {
+        "fromSymbol": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+        "toSymbol": "projectComponentMeta",
+        "callExpression": "projectComponentMeta",
+        "sourcePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts"
+      },
+      {
+        "fromSymbol": "src/features/capabilities/createExpoRuntimeComponentMeta.ts",
+        "toSymbol": "projectPropSchema",
+        "callExpression": "projectPropSchema",
+        "sourcePath": "src/features/capabilities/createExpoRuntimeComponentMeta.ts"
       },
       {
         "fromSymbol": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
