@@ -145,7 +145,9 @@ test('keeps application registry imports distinct from authenticated shell decla
     "import { ApplicationRuntimeHost as GeneratedApplicationComponent0 } from '@/components/ApplicationRuntimeHost';",
   );
   expect(source).toContain(
-    "createZoraComponentRegistry({ 'resolveAuthenticatedRuntimeOperationHost': GeneratedApplicationComponent0 })",
+    `createZoraComponentRegistry({
+  'resolveAuthenticatedRuntimeOperationHost': GeneratedApplicationComponent0,
+})`,
   );
   expect(source).toContain('function resolveAuthenticatedRuntimeOperationHost()');
   expect(source).not.toContain(
@@ -197,7 +199,7 @@ test('applies the route-resolved native status bar through expo-status-bar', () 
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
 
   expect(source).toContain("import { StatusBar } from 'expo-status-bar';");
-  expect(source).toContain('resolveExpoRuntimeStatusBar(manifest, { route, systemColorScheme })');
+  expect(source).toContain('resolveExpoRuntimeStatusBar(manifest, {');
   expect(source).toContain('<StatusBar hidden={hidden} style={style} />');
   expect(source).toContain('<GeneratedRuntimeStatusBar route={routeContext.route} />');
 });

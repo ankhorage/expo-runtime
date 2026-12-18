@@ -41,7 +41,10 @@ async function sendAuthenticatedRuntimeOperationAsync(
     ),
     {
       body: JSON.stringify({ input: serializedInput }),
-      headers: { authorization: \`Bearer \${token}\`, 'content-type': 'application/json' },
+      headers: {
+        authorization: \`Bearer \${token}\`,
+        'content-type': 'application/json',
+      },
       method: 'POST',
     },
   );
