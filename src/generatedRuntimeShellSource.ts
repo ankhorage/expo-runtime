@@ -1,6 +1,7 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
+import { AUTH_CAPABILITY_EXECUTOR_SOURCE } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
 import {
@@ -94,6 +95,7 @@ function createRuntimeZoraComponentRegistrySource(
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `import {
+  createExpoRuntimeComponentMeta,
   createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
   createExpoRuntimeRouterAdapter,
@@ -115,6 +117,7 @@ import {
   type RuntimeApiOperationTransport,
   type RuntimeCapabilityExecutor,
   RuntimeRendererConfigProvider,
+  type RuntimeResolveNodePropsArgs,
 } from '@ankhorage/runtime';
 import { createZoraComponentRegistry } from '@ankhorage/zora/registry';
 import { ZoraProvider } from '@ankhorage/zora';
@@ -130,6 +133,7 @@ import runtimeManifest from '../ankh.manifest';
 __AUTH_IMPORTS__
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
+const runtimeComponentMeta = createExpoRuntimeComponentMeta(ZORA_COMPONENT_META);
 const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
@@ -203,7 +207,7 @@ function useGeneratedRuntimeRouteContext() {
   return routeContext;
 }
 /** Inject the host-owned web provider configuration required by published Map nodes. */
-function resolveGeneratedRuntimeNodeProps({ node, props }) {
+function resolveGeneratedRuntimeNodeProps({ node, props }: RuntimeResolveNodePropsArgs): Record<string, unknown> {
   if (node.type !== 'Map') return props;
 
   const styleUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL?.trim();
@@ -226,7 +230,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
-      componentMeta: ZORA_COMPONENT_META,
+      componentMeta: runtimeComponentMeta,
       executeCapability,
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
@@ -250,67 +254,6 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       </ExpoRuntimeProviders>
     </ZoraProvider>
   );
-}
-`;
-
-/** Declarative Auth execution: only the port result's success is exposed, never the session or its tokens. */
-const AUTH_CAPABILITY_EXECUTOR_SOURCE = `/** Read the identifier kind and value plus the secret a declarative auth.signIn binding supplies. */
-function readSignInInput(input: unknown) {
-  const record =
-    typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
-  const identifier =
-    typeof record.identifier === 'object' && record.identifier !== null
-      ? (record.identifier as Record<string, unknown>)
-      : {};
-  const { kind } = identifier;
-  const value = typeof identifier.value === 'string' ? identifier.value.trim() : '';
-  const password = typeof record.password === 'string' ? record.password : '';
-  return (kind === 'email' || kind === 'phone' || kind === 'username') &&
-    value.length > 0 &&
-    password.length > 0
-    ? ({ identifier: { kind, value }, password } as const)
-    : undefined;
-}
-
-/** Report a failed Auth capability without disclosing provider details. */
-function createAuthFailure(message: string) {
-  return {
-    diagnostics: [{ code: 'adapter-error', message, severity: 'error' }],
-    ok: false,
-  } as const;
-}
-
-/** Execute auth.signIn and auth.signOut through the configured Auth port; defer api.* and fail closed otherwise. */
-function createAuthRuntimeCapabilityExecutor(
-  apiCapabilityExecutor: RuntimeCapabilityExecutor,
-): RuntimeCapabilityExecutor {
-  return async (args) => {
-    if (args.capability === 'auth.signIn') {
-      const input = readSignInInput(args.input);
-      if (input === undefined) return createAuthFailure('Enter your credentials to sign in.');
-      const result = await runtimeAuthPort.signIn(input).catch(() => undefined);
-      return result?.ok
-        ? { data: { authenticated: true }, ok: true }
-        : createAuthFailure('Sign-in failed.');
-    }
-    if (args.capability === 'auth.signOut') {
-      const result = await runtimeAuthPort.signOut().catch(() => undefined);
-      return result?.ok
-        ? { data: { authenticated: false }, ok: true }
-        : createAuthFailure('Sign-out failed.');
-    }
-    if (args.capability.startsWith('api.')) return apiCapabilityExecutor(args);
-    return {
-      diagnostics: [
-        {
-          code: 'missing-operation',
-          message: "Capability '" + args.capability + "' has no configured executor.",
-          severity: 'error',
-        },
-      ],
-      ok: false,
-    };
-  };
 }
 `;
 
