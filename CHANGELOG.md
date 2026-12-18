@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.2.8
+
+### Patch Changes
+
+- 767ae41: Map the published ZORA components `AbsoluteView`, `AudioWaveformProgress`, `CallToActionButton`, `ChatMessageBubble`, `Chessboard`, `ChessOpeningBook`, `GameTabletop`, `PaletteIconButton`, `PlayingCardBack`, `PlayingCardHand`, `ProgressBar`, `RadioButton`, `ScannerOverlay`, and `Tooltip` to their public ZORA entrypoints, so generated Runtime shells can register them.
+
 ## 10.2.7
 
 ### Patch Changes
