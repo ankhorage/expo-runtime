@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.2.17
+
+### Patch Changes
+
+- d36b99e: Update dependencies: `@ankhorage/zora`.
+
 ## 10.2.16
 
 ### Patch Changes
