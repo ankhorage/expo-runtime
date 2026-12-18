@@ -72,7 +72,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).toContain(
     "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
   );
-  expect(shell).toContain("import { ZoraProvider } from '@ankhorage/zora/theme';");
+  expect(shell).toContain("import { ZoraProvider } from '@ankhorage/zora';");
   expect(shell).toContain('  createExpoRuntimeEventCapabilityResolver,');
   expect(shell).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
   expect(shell).toContain("} from '@ankhorage/runtime';");
