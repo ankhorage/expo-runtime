@@ -1,3 +1,4 @@
+export { createExpoRuntimeComponentMeta } from './features/capabilities/createExpoRuntimeComponentMeta';
 export { createExpoRuntimeEventCapabilityResolver } from './features/capabilities/createExpoRuntimeEventCapabilityResolver';
 export { executeExpoRuntimeCapabilityAsync } from './features/capabilities/executeExpoRuntimeCapabilityAsync';
 export {

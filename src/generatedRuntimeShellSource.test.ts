@@ -260,11 +260,18 @@ function resolveGeneratedMapNodeProps(
 ): unknown {
   const functionSource = readGeneratedFunctionSource(source, 'resolveGeneratedRuntimeNodeProps');
 
-  return runInNewContext(`${functionSource}\nresolveGeneratedRuntimeNodeProps({ node, props })`, {
-    node,
-    process: { env: environment },
-    props,
-  });
+  return runInNewContext(
+    `${stripTypes(functionSource)}\nresolveGeneratedRuntimeNodeProps({ node, props })`,
+    {
+      node,
+      process: { env: environment },
+      props,
+    },
+  );
+}
+
+function stripTypes(source: string): string {
+  return new Bun.Transpiler({ loader: 'ts' }).transformSync(source);
 }
 
 function readGeneratedFunctionSource(source: string, name: string): string {
@@ -277,9 +284,12 @@ function readGeneratedFunctionSource(source: string, name: string): string {
   return source.slice(functionDeclaration, bodyEnd + 2);
 }
 
-test('passes the published ZORA component metadata to the Runtime renderer configuration', () => {
+test('passes the portable projection of the published ZORA component metadata to the Runtime renderer configuration', () => {
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
 
   expect(source).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
-  expect(source).toContain('componentMeta: ZORA_COMPONENT_META,');
+  expect(source).toContain(
+    'const runtimeComponentMeta = createExpoRuntimeComponentMeta(ZORA_COMPONENT_META);',
+  );
+  expect(source).toContain('componentMeta: runtimeComponentMeta,');
 });
