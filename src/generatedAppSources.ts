@@ -24,6 +24,7 @@ export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
   '@ankhorage/permissions': '^0.3.37',
   '@ankhorage/runtime': '^6.4.5',
   '@ankhorage/zora': '^33.2.0',
+  'expo-local-authentication': '~58.0.3',
 } as const;
 
 export interface ExpoRuntimeGeneratedAppSourceFile {
