@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.4.3
+
+### Patch Changes
+
+- 5e9f087: Emit a Prettier-compliant generated Runtime shell Map node-props resolver.
+
 ## 10.4.2
 
 ### Patch Changes
