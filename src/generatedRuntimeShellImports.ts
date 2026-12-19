@@ -33,7 +33,7 @@ export function createGeneratedRuntimeShellImports(
     "import { StatusBar } from 'expo-status-bar';",
     "import type { ReactNode } from 'react';",
     protectedSessionEnabled
-      ? "import { useEffect, useMemo, useState } from 'react';"
+      ? "import { useEffect, useMemo, useRef, useState } from 'react';"
       : "import { useMemo } from 'react';",
     protectedSessionEnabled
       ? "import { AppState, Platform, Pressable, Text, useColorScheme, View } from 'react-native';"

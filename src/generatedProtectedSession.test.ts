@@ -28,10 +28,15 @@ test('renders protected session sources that preserve platform and lifecycle bou
   const shell = createGeneratedRuntimeShellSource(MANIFEST, [], [], 'local');
 
   expect(native).toContain("protectedClientSession: { mode: 'deferred' }");
-  expect(native).toContain('let lifecycleAccountId: string | undefined;');
+  expect(native).toContain(
+    'const createProtectedSessionContext = (): ProtectedSessionContext => ({',
+  );
+  expect(native).toContain('let protectedSessionContext = createProtectedSessionContext();');
   expect(native).toContain("clearProtectedSessionAsync('account_switch')");
-  expect(native).toContain('lifecycle = undefined;');
-  expect(native).toContain('selectorRemoval?.ok === true');
+  expect(native).toContain('resetProtectedSessionContext();');
+  expect(native).toContain(
+    "const lifecycleCleared = activeLifecycle === undefined || clearResult?.status === 'cleared';",
+  );
   expect(native).toContain("await clearProtectedSessionAsync('disabled');");
   expect(native).toContain("return result?.status === 'restored';");
   expect(web).toContain('export async function restoreProtectedSessionAsync(): Promise<boolean>');
@@ -42,15 +47,12 @@ test('renders protected session sources that preserve platform and lifecycle bou
   expect(web).not.toContain('createSecureStore');
   expect(web).not.toContain('protectedClientSession');
   expect(shell).toContain('optOutProtectedSessionAsync');
-  expect(shell).toContain("if (state === 'background') void suspendProtectedSessionAsync();");
-  expect(shell).toContain("if (state === 'active') void restore();");
-  expect(shell).not.toContain("if (state !== 'active')");
+  expect(shell).toContain("if (state === 'background') {");
+  expect(shell).toContain("if (state === 'active' && wasBackgroundedRef.current)");
   expect(shell).toContain("'Enable protected session'");
   expect(shell).toContain("'Disable protected session'");
   expect(shell).toContain('result = await runtimeAuthPort.signOut().catch(() => undefined);');
-  expect(shell).toContain("await clearProtectedSessionAsync('sign_out');");
-  expect(shell.indexOf('result = await runtimeAuthPort.signOut()')).toBeLessThan(
-    shell.indexOf("await clearProtectedSessionAsync('sign_out');"),
-  );
+  expect(shell).toContain("const cleared = await clearProtectedSessionAsync('sign_out');");
+  expect(shell).toContain('return result?.ok && cleared');
   expect(shell).not.toContain('if (result?.ok) {\n        await optInProtectedSessionAsync();');
 });

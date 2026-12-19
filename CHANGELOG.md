@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.3.1
+
+### Patch Changes
+
+- a5fceb7: Emit canonical generated project and Runtime shell sources.
+
 ## 10.3.0
 
 ### Minor Changes

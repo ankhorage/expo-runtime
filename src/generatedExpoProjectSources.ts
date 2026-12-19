@@ -39,13 +39,13 @@ export function resolveExpoRuntimeExpoProjectSources(
       2,
     )}\n`,
     typeScriptConfigSource: `{
-  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true,
     "paths": {
       "@/*": ["./src/*"]
-    }
+    },
+    "strict": true
   },
+  "extends": "expo/tsconfig.base",
   "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }
 `,

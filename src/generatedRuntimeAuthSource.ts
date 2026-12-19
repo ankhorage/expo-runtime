@@ -74,7 +74,7 @@ function createProtectedSupabaseRuntimeAuthSource(
 function createProtectedSessionPreludeSource(
   configuration: GeneratedProtectedSessionConfiguration,
 ): string {
-  return `import type { AuthPort, ProtectedClientSessionLifecyclePort } from '@ankhorage/auth';
+  return `import type { AuthPort, CreateProtectedClientSessionLifecycle, ProtectedClientSessionLifecyclePort } from '@ankhorage/auth';
 import { createSupabaseAuthAdapter } from '@ankhorage/auth-supabase';
 import { createAppSecureStore, createSecureStore } from '@ankhorage/store-secure-store';
 
@@ -90,16 +90,42 @@ const unavailable = () =>
     ok: false,
   } as const);
 
-const adapter =
-  url.length > 0 && anonKey.length > 0
-    ? createSupabaseAuthAdapter({ anonKey, protectedClientSession: { mode: 'deferred' }, url })
-    : undefined;
+type ProtectedSessionContext = {
+  readonly adapter:
+    | (Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> & {
+        readonly createProtectedClientSessionLifecycle?: CreateProtectedClientSessionLifecycle;
+      })
+    | undefined;
+  lifecycle: ProtectedClientSessionLifecyclePort | undefined;
+  lifecycleAccountId: string | undefined;
+};
 
-export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> =
-  adapter ?? { getSession: unavailable, signIn: unavailable, signOut: unavailable };
+const createProtectedSessionContext = (): ProtectedSessionContext => ({
+  adapter:
+    url.length > 0 && anonKey.length > 0
+      ? createSupabaseAuthAdapter({ anonKey, protectedClientSession: { mode: 'deferred' }, url })
+      : undefined,
+  lifecycle: undefined,
+  lifecycleAccountId: undefined,
+});
 
-let lifecycle: ProtectedClientSessionLifecyclePort | undefined;
-let lifecycleAccountId: string | undefined;
+let protectedSessionContext = createProtectedSessionContext();
+
+const resetProtectedSessionContext = () => {
+  protectedSessionContext = createProtectedSessionContext();
+};
+
+export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> = {
+  getSession: () => protectedSessionContext.adapter?.getSession() ?? unavailable(),
+  signIn: async (input) => {
+    if (protectedSessionContext.lifecycle !== undefined) {
+      const cleared = await clearProtectedSessionAsync('account_switch');
+      if (!cleared) return unavailable();
+    }
+    return protectedSessionContext.adapter?.signIn(input) ?? unavailable();
+  },
+  signOut: () => protectedSessionContext.adapter?.signOut() ?? unavailable(),
+};
 `;
 }
 
@@ -110,12 +136,14 @@ function createProtectedSessionLifecycleSource(
   return `
 /** Restore only the account selected by credential-free app metadata; all failures leave normal login available. */
 export async function restoreProtectedSessionAsync(): Promise<boolean> {
+  const context = protectedSessionContext;
+  const adapter = context.adapter;
   if (adapter === undefined) return false;
-  if (lifecycle === undefined) {
+  if (context.lifecycle === undefined) {
     const selector = await selectorStore.read(selectorKey).catch(() => undefined);
     const accountId = selector?.ok && typeof selector.data === 'string' ? selector.data : undefined;
     if (accountId === undefined || accountId.length === 0) return false;
-    lifecycle = adapter.createProtectedClientSessionLifecycle?.({
+    context.lifecycle = adapter.createProtectedClientSessionLifecycle?.({
       expectedAccountId: accountId,
       store: createSecureStore({
         accountId,
@@ -124,16 +152,16 @@ export async function restoreProtectedSessionAsync(): Promise<boolean> {
         namespace: ${JSON.stringify(configuration.storeNamespace)},
       }),
     });
-    lifecycleAccountId = lifecycle === undefined ? undefined : accountId;
+    context.lifecycleAccountId = context.lifecycle === undefined ? undefined : accountId;
   }
-  const result = await lifecycle?.restore({ interaction: 'foreground' }).catch(() => undefined);
+  const result = await context.lifecycle?.restore({ interaction: 'foreground' }).catch(() => undefined);
   return result?.status === 'restored';
 }
 ${createProtectedSessionOptInSource(configuration)}
 
 /** Suspend only local protected access while preserving the provider-owned credential. */
 export async function suspendProtectedSessionAsync(): Promise<void> {
-  await lifecycle?.suspend().catch(() => undefined);
+  await protectedSessionContext.lifecycle?.suspend().catch(() => undefined);
 }
 ${createProtectedSessionCleanupSource()}`;
 }
@@ -145,6 +173,8 @@ function createProtectedSessionOptInSource(
   return `
 /** Persist the selector only after the provider verified the signed-in account and protected opt-in succeeded. */
 export async function optInProtectedSessionAsync(): Promise<boolean> {
+  const context = protectedSessionContext;
+  const adapter = context.adapter;
   if (adapter === undefined) return false;
   const session = await adapter.getSession().catch(() => undefined);
   const accountId = session?.ok ? session.data?.user.id : undefined;
@@ -156,13 +186,12 @@ export async function optInProtectedSessionAsync(): Promise<boolean> {
   }
   if (
     (typeof selected.data === 'string' && selected.data !== accountId) ||
-    (lifecycleAccountId !== undefined && lifecycleAccountId !== accountId)
+    (context.lifecycleAccountId !== undefined && context.lifecycleAccountId !== accountId)
   ) {
-    const cleared = await clearProtectedSessionAsync('account_switch');
-    if (!cleared) return false;
+    return false;
   }
-  if (lifecycle === undefined) {
-    lifecycle = adapter.createProtectedClientSessionLifecycle?.({
+  if (context.lifecycle === undefined) {
+    context.lifecycle = adapter.createProtectedClientSessionLifecycle?.({
       expectedAccountId: accountId,
       store: createSecureStore({
         accountId,
@@ -171,9 +200,9 @@ export async function optInProtectedSessionAsync(): Promise<boolean> {
         namespace: ${JSON.stringify(configuration.storeNamespace)},
       }),
     });
-    lifecycleAccountId = lifecycle === undefined ? undefined : accountId;
+    context.lifecycleAccountId = context.lifecycle === undefined ? undefined : accountId;
   }
-  const result = await lifecycle?.optIn({ accountId }).catch(() => undefined);
+  const result = await context.lifecycle?.optIn({ accountId }).catch(() => undefined);
   if (result?.status !== 'enabled') return false;
   const selectorWrite = await selectorStore.write(selectorKey, accountId).catch(() => undefined);
   if (selectorWrite?.ok) return true;
@@ -190,12 +219,14 @@ function createProtectedSessionCleanupSource(): string {
 export async function clearProtectedSessionAsync(
   reason: 'account_switch' | 'disabled' | 'sign_out',
 ): Promise<boolean> {
-  const activeLifecycle = lifecycle;
-  lifecycle = undefined;
-  lifecycleAccountId = undefined;
+  const context = protectedSessionContext;
+  const activeLifecycle = context.lifecycle;
   const clearResult = await activeLifecycle?.clear({ reason }).catch(() => undefined);
   const selectorRemoval = await selectorStore.remove(selectorKey).catch(() => undefined);
-  return (clearResult === undefined || clearResult.status === 'cleared') && selectorRemoval?.ok === true;
+  const lifecycleCleared = activeLifecycle === undefined || clearResult?.status === 'cleared';
+  const cleared = lifecycleCleared && selectorRemoval?.ok === true;
+  if (cleared && protectedSessionContext === context) resetProtectedSessionContext();
+  return cleared;
 }
 
 /** Disable protected persistence only after the host explicitly chooses to remove it. */

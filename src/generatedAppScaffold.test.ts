@@ -78,9 +78,8 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).toContain("} from '@ankhorage/runtime';");
   expect(shell).toContain("import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';");
   expect(shell).toContain(
-    'const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);',
+    '      resolveEventCapability: createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META),',
   );
-  expect(shell).toContain('      resolveEventCapability,');
   expect(shell).not.toContain("from '@ankhorage/expo-runtime';");
   expect(shell).not.toContain('ExpoBarcodeScannerAdapter');
   expect(shell).not.toContain('createComponentRegistry');

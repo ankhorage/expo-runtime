@@ -184,7 +184,6 @@ const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
-const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
   bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
@@ -272,19 +271,15 @@ function resolveGeneratedRuntimeNodeProps({ node, props }: RuntimeResolveNodePro
   }
   return { ...props, web: { styleUrl, workerUrl } };
 }
-/** Apply the manifest status bar for the active route; expo-status-bar renders nothing on web. */
-function GeneratedRuntimeStatusBar({ route }: { readonly route: null | string }) {
-  const systemColorScheme = useColorScheme();
-  const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
-    route,
-    systemColorScheme,
-  });
-  return <StatusBar hidden={hidden} style={style} />;
-}
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   __PROTECTED_SESSION_HOOK_CALL__
   const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
+  const systemColorScheme = useColorScheme();
+  const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
+    route: routeContext.route,
+    systemColorScheme,
+  });
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
@@ -292,14 +287,17 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       executeCapability,
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
-      resolveEventCapability,
+      resolveEventCapability: createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META),
       resolveNodeProps: resolveGeneratedRuntimeNodeProps,
     }),
     [executeCapability, routeContext],
   );
   return (
-    <ZoraProvider mode={manifest.activeThemeMode} themeConfig={manifest.themes[manifest.activeThemeId]}>
-      <GeneratedRuntimeStatusBar route={routeContext.route} />
+    <ZoraProvider
+      mode={manifest.activeThemeMode}
+      themeConfig={manifest.themes[manifest.activeThemeId]}
+    >
+      <StatusBar hidden={hidden} style={style} />
       __PROTECTED_SESSION_CONTROLS__
       __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
