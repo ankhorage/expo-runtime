@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 10.2.19
+
+### Patch Changes
+
+- af40de4: Update dependencies: `@ankhorage/permissions`.
+- 46b81fb: Update dependencies: `@ankhorage/runtime`.
+
 ## 10.2.18
 
 ### Patch Changes
