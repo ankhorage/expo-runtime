@@ -928,7 +928,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 34,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -960,7 +960,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 16,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -972,7 +972,7 @@
       {
         "name": "relativePath",
         "kind": "property",
-        "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
+        "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
         "required": true,
         "description": null
       },
@@ -997,7 +997,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 28,
+      "line": 31,
       "column": 1
     },
     "exportPaths": [
@@ -1870,7 +1870,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 39,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -1883,11 +1883,11 @@
     ],
     "signatures": [
       {
-        "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\" | \"screens\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
+        "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"deviceAuthentication\" | \"infra\" | \"localStores\" | \"screens\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
         "parameters": [
           {
             "name": "manifest",
-            "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\" | \"screens\">>",
+            "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"deviceAuthentication\" | \"infra\" | \"localStores\" | \"screens\">>",
             "required": true,
             "description": null
           },

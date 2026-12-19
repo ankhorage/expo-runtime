@@ -300,7 +300,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:34:1`
+Source: `src/generatedAppScaffold.ts:37:1`
 
 ### Members
 
@@ -312,20 +312,20 @@ Source: `src/generatedAppScaffold.ts:34:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:16:1`
+Source: `src/generatedAppScaffold.ts:17:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
+| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.native.ts" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeAuth.web.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimeGeneratedAppScaffoldOptions
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:28:1`
+Source: `src/generatedAppScaffold.ts:31:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -599,14 +599,14 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:39:1`
+Source: `src/generatedAppScaffold.ts:42:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
 ### Signatures
 
-- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra" | "screens">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold`
-  - manifest: `Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "infra" | "screens">>`
+- `(manifest: Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "deviceAuthentication" | "infra" | "localStores" | "screens">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold`
+  - manifest: `Pick<AppManifest, "metadata"> & Partial<Pick<AppManifest, "deviceAuthentication" | "infra" | "localStores" | "screens">>`
   - options: `ExpoRuntimeGeneratedAppScaffoldOptions` (optional)
   - runtimePlan: `ExpoRuntimePlan | undefined`
   - returns: `ExpoRuntimeGeneratedAppScaffold`

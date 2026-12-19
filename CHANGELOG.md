@@ -1,5 +1,15 @@
 # @ankhorage/expo-runtime
 
+## 10.4.0
+
+### Minor Changes
+
+- 58d14a8: Compose Supabase protected sessions in generated native Expo hosts with authenticated SecureStore credentials and a credential-free account selector.
+
+### Patch Changes
+
+- 26fd11d: Update dependencies: `@ankhorage/zora`.
+
 ## 10.3.1
 
 ### Patch Changes

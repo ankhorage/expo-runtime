@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.3.1",
+      "value": "v10.4.0",
       "color": "cb3837"
     },
     {
@@ -632,7 +632,7 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
-        "AUTH_CAPABILITY_EXECUTOR_SOURCE"
+        "createGeneratedRuntimeAuthCapabilityExecutorSource"
       ]
     },
     {
@@ -663,7 +663,9 @@
         "src/generatedAuthProvider.ts"
       ],
       "exports": [
-        "createGeneratedRuntimeAuthSource"
+        "createGeneratedRuntimeAuthSource",
+        "GeneratedProtectedSessionConfiguration",
+        "resolveGeneratedProtectedSessionConfiguration"
       ]
     },
     {
@@ -672,6 +674,15 @@
       "dependencies": [],
       "exports": [
         "createGeneratedRuntimeShellBindingNames"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createDeviceAuthenticationHostSource",
+        "createProtectedSessionHostSource"
       ]
     },
     {
@@ -689,14 +700,17 @@
         "src/generatedAuthProvider.ts",
         "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
+        "src/generatedRuntimeAuthSource.ts",
         "src/generatedRuntimeShellBindingNames.ts",
+        "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
         "src/generatedRuntimeShellImports.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/renderGeneratedSourceImports.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
-        "createGeneratedRuntimeShellSource"
+        "createGeneratedRuntimeShellSource",
+        "resolveGeneratedProtectedSessionConfiguration"
       ]
     },
     {
@@ -2065,7 +2079,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 34,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -2097,7 +2111,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       },
       "exportPaths": [
@@ -2109,7 +2123,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
+          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
           "required": true,
           "description": null
         },
@@ -2134,7 +2148,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 28,
+        "line": 31,
         "column": 1
       },
       "exportPaths": [
@@ -3007,7 +3021,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 39,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -3020,11 +3034,11 @@
       ],
       "signatures": [
         {
-          "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\" | \"screens\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
+          "label": "(manifest: Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"deviceAuthentication\" | \"infra\" | \"localStores\" | \"screens\">>, runtimePlan: ExpoRuntimePlan | undefined, options?: ExpoRuntimeGeneratedAppScaffoldOptions) => ExpoRuntimeGeneratedAppScaffold",
           "parameters": [
             {
               "name": "manifest",
-              "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"infra\" | \"screens\">>",
+              "type": "Pick<AppManifest, \"metadata\"> & Partial<Pick<AppManifest, \"deviceAuthentication\" | \"infra\" | \"localStores\" | \"screens\">>",
               "required": true,
               "description": null
             },
@@ -4184,7 +4198,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 39,
+        "line": 42,
         "column": 1
       }
     },
@@ -4195,7 +4209,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 53,
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedAuthFiles",
+      "description": "Emit platform-specific Auth sources only when the selected manifest environment configures Auth.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 106,
         "column": 1
       }
     },
@@ -4206,7 +4231,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 99,
+        "line": 132,
         "column": 1
       }
     },
@@ -4217,7 +4242,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 118,
+        "line": 151,
         "column": 1
       }
     },
@@ -4228,7 +4253,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 123,
+        "line": 156,
         "column": 1
       }
     },
@@ -4239,7 +4264,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 128,
+        "line": 161,
         "column": 1
       }
     },
@@ -4250,7 +4275,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 137,
+        "line": 170,
         "column": 1
       }
     },
@@ -4261,7 +4286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 153,
+        "line": 186,
         "column": 1
       }
     },
@@ -4272,7 +4297,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 169,
+        "line": 202,
         "column": 1
       }
     },
@@ -4431,6 +4456,17 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeAuthCapabilityExecutorSource",
+      "description": "Render Auth capability handling with protected-session lifecycle hooks only for the selected native Supabase composition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeAuthenticatedHostSource",
       "description": "Render the generated authenticated broker-host resolver for the selected Auth provider.",
       "see": [],
@@ -4459,7 +4495,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 4,
+        "line": 11,
         "column": 1
       }
     },
@@ -4470,7 +4506,73 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 11,
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSupabaseRuntimeAuthSource",
+      "description": "Render the native-only Supabase composition that keeps the account selector separate from credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionPreludeSource",
+      "description": "Render the deferred adapter and app-scoped, credential-free selector setup.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 74,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionLifecycleSource",
+      "description": "Render provider lifecycle operations after the native host selected its protected account scope.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 133,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionOptInSource",
+      "description": "Render opt-in only after a host-owned choice and verified account session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 170,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionCleanupSource",
+      "description": "Render protected credential and selector cleanup for all host-owned exit paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 216,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGeneratedProtectedSessionConfiguration",
+      "description": "Resolve the protected store selector only for a declared Supabase protected-session consumer.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 240,
         "column": 1
       }
     },
@@ -4481,7 +4583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 32,
+        "line": 254,
         "column": 1
       }
     },
@@ -4493,6 +4595,28 @@
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellBindingNames.ts",
         "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDeviceAuthenticationHostSource",
+      "description": "Render the host-owned locked presentation only for apps that selected native device authentication.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProtectedSessionHostSource",
+      "description": "Render lifecycle cleanup only in native Supabase protected-session hosts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
+        "line": 21,
         "column": 1
       }
     },
@@ -4514,7 +4638,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 56,
+        "line": 63,
         "column": 1
       }
     },
@@ -4525,7 +4649,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 17,
+        "line": 25,
         "column": 1
       }
     },
@@ -4536,18 +4660,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 68,
+        "line": 83,
         "column": 1
       }
     },
     {
-      "name": "createDeviceAuthenticationHostSource",
-      "description": "Render the host-owned locked presentation only for apps that selected native device authentication.",
+      "name": "createShellImports",
+      "description": "Render only imports referenced by the selected generated shell capabilities.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 115,
+        "line": 134,
         "column": 1
       }
     },
@@ -4558,7 +4682,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 134,
+        "line": 147,
         "column": 1
       }
     },
@@ -4569,7 +4693,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 144,
+        "line": 157,
         "column": 1
       }
     },
@@ -4580,18 +4704,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 158,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAuthenticatedTransportSource",
-      "description": "Render the authenticated host-only transport without disclosing upstream API details to clients.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 306,
+        "line": 171,
         "column": 1
       }
     },
@@ -5317,7 +5430,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 120,
+        "line": 111,
         "column": 1
       }
     },
@@ -5328,7 +5441,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 128,
+        "line": 120,
         "column": 1
       }
     },
@@ -5339,7 +5452,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 146,
+        "line": 138,
         "column": 1
       }
     },
@@ -5350,7 +5463,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 162,
+        "line": 154,
         "column": 1
       }
     },
@@ -5361,7 +5474,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 168,
+        "line": 160,
         "column": 1
       }
     },
@@ -5372,7 +5485,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 192,
+        "line": 184,
         "column": 1
       }
     },
@@ -5383,7 +5496,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 210,
+        "line": 202,
         "column": 1
       }
     },
@@ -5394,7 +5507,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 228,
+        "line": 220,
         "column": 1
       }
     },
@@ -5405,7 +5518,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 253,
+        "line": 245,
         "column": 1
       }
     },
@@ -5416,7 +5529,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 268,
+        "line": 260,
         "column": 1
       }
     },
@@ -5427,7 +5540,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 273,
+        "line": 265,
         "column": 1
       }
     },
@@ -5438,7 +5551,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 304,
+        "line": 296,
         "column": 1
       }
     },
@@ -5449,7 +5562,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 315,
+        "line": 307,
         "column": 1
       }
     },
@@ -5460,7 +5573,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 322,
+        "line": 314,
         "column": 1
       }
     },
@@ -6048,7 +6161,17 @@
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeAuthSource.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedRuntimeShellBindingNames.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6064,11 +6187,6 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/renderGeneratedSourceImports.ts",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromPath": "src/generatedRuntimeShellSource.ts",
-        "toPath": "src/generatedRuntimeAuthSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6564,6 +6682,12 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "resolveGeneratedProtectedSessionConfiguration",
+        "callExpression": "resolveGeneratedProtectedSessionConfiguration",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toSymbol": "createGeneratedAppScaffoldFiles",
         "callExpression": "createGeneratedAppScaffoldFiles",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -6588,14 +6712,20 @@
       },
       {
         "fromSymbol": "createGeneratedAppScaffoldFiles",
-        "toSymbol": "createGeneratedRuntimeAuthSource",
-        "callExpression": "createGeneratedRuntimeAuthSource",
+        "toSymbol": "createGeneratedAuthFiles",
+        "callExpression": "createGeneratedAuthFiles",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
         "fromSymbol": "createGeneratedAppScaffoldFiles",
         "toSymbol": "createGeneratedRuntimeShellSource",
         "callExpression": "createGeneratedRuntimeShellSource",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedAuthFiles",
+        "toSymbol": "createGeneratedRuntimeAuthSource",
+        "callExpression": "createGeneratedRuntimeAuthSource",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
@@ -6785,6 +6915,36 @@
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
       },
       {
+        "fromSymbol": "createSupabaseRuntimeAuthSource",
+        "toSymbol": "createProtectedSupabaseRuntimeAuthSource",
+        "callExpression": "createProtectedSupabaseRuntimeAuthSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSupabaseRuntimeAuthSource",
+        "toSymbol": "createProtectedSessionPreludeSource",
+        "callExpression": "createProtectedSessionPreludeSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSupabaseRuntimeAuthSource",
+        "toSymbol": "createProtectedSessionLifecycleSource",
+        "callExpression": "createProtectedSessionLifecycleSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSessionLifecycleSource",
+        "toSymbol": "createProtectedSessionOptInSource",
+        "callExpression": "createProtectedSessionOptInSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createProtectedSessionLifecycleSource",
+        "toSymbol": "createProtectedSessionCleanupSource",
+        "callExpression": "createProtectedSessionCleanupSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeShellImports",
         "toSymbol": "createRuntimeBindings",
         "callExpression": "createRuntimeBindings",
@@ -6794,6 +6954,12 @@
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "resolveGeneratedAuthProvider",
         "callExpression": "resolveGeneratedAuthProvider",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "resolveGeneratedProtectedSessionConfiguration",
+        "callExpression": "resolveGeneratedProtectedSessionConfiguration",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6816,8 +6982,14 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
-        "toSymbol": "createAuthenticatedTransportSource",
-        "callExpression": "createAuthenticatedTransportSource",
+        "toSymbol": "createGeneratedRuntimeAuthenticatedOperationSource",
+        "callExpression": "createGeneratedRuntimeAuthenticatedOperationSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeAuthCapabilityExecutorSource",
+        "callExpression": "createGeneratedRuntimeAuthCapabilityExecutorSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6828,14 +7000,8 @@
       },
       {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "renderGeneratedSourceImports",
-        "callExpression": "renderGeneratedSourceImports",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "createGeneratedRuntimeShellImports",
-        "callExpression": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createShellImports",
+        "callExpression": "createShellImports",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6846,20 +7012,32 @@
       },
       {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
+        "toSymbol": "createProtectedSessionHostSource",
+        "callExpression": "createProtectedSessionHostSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellSource",
         "toSymbol": "createDeviceAuthenticationHostSource",
         "callExpression": "createDeviceAuthenticationHostSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createShellImports",
+        "toSymbol": "renderGeneratedSourceImports",
+        "callExpression": "renderGeneratedSourceImports",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createShellImports",
+        "toSymbol": "createGeneratedRuntimeShellImports",
+        "callExpression": "createGeneratedRuntimeShellImports",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
         "fromSymbol": "createRuntimeZoraComponentRegistrySource",
         "toSymbol": "createGeneratedZoraComponentRegistrySource",
         "callExpression": "createGeneratedZoraComponentRegistrySource",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromSymbol": "createAuthenticatedTransportSource",
-        "toSymbol": "createGeneratedRuntimeAuthenticatedOperationSource",
-        "callExpression": "createGeneratedRuntimeAuthenticatedOperationSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
