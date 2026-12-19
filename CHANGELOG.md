@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.4.1
+
+### Patch Changes
+
+- 5fdcf39: Emit canonical whitespace for optional generated Runtime shell fragments.
+
 ## 10.4.0
 
 ### Minor Changes
