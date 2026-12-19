@@ -97,35 +97,35 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
       createRuntimeComponentRegistrySource(zoraRegistry.registry, barcodeScannerEnabled),
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
-    .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
+    .replace('__AUTHENTICATED_SOURCES__', authenticatedSources.trimEnd())
     .replace(
       '__PROTECTED_SESSION_HOOK__',
       createProtectedSessionHostSource(protectedSessionEnabled),
     )
     .replace(
-      '__PROTECTED_SESSION_HOOK_CALL__',
+      '  __PROTECTED_SESSION_HOOK_CALL__\n',
       protectedSessionEnabled
-        ? 'const protectedSessionControls = useProtectedSessionLifecycle();'
+        ? '  const protectedSessionControls = useProtectedSessionLifecycle();\n'
         : '',
     )
     .replace(
-      '__PROTECTED_SESSION_CONTROLS__',
-      protectedSessionEnabled ? '{protectedSessionControls}' : '',
+      '__PROTECTED_SESSION_CONTROLS__\n',
+      protectedSessionEnabled ? '      {protectedSessionControls}\n' : '',
     )
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
     .replace(
       '__DEVICE_AUTHENTICATION_IMPORTS__',
-      createDeviceAuthenticationHostSource(deviceAuthenticationEnabled),
+      createDeviceAuthenticationHostSource(deviceAuthenticationEnabled).trimEnd(),
     )
     .replace(
-      '__DEVICE_AUTHENTICATION_PROVIDER_START__',
+      '__DEVICE_AUTHENTICATION_PROVIDER_START__\n',
       deviceAuthenticationEnabled
-        ? '<ExpoDeviceAuthenticationProvider\n        lockedContent={renderGeneratedRuntimeLockedContent}\n        policy={manifest.deviceAuthentication}\n      >'
+        ? '      <ExpoDeviceAuthenticationProvider\n        lockedContent={renderGeneratedRuntimeLockedContent}\n        policy={manifest.deviceAuthentication}\n      >\n'
         : '',
     )
     .replace(
-      '__DEVICE_AUTHENTICATION_PROVIDER_END__',
-      deviceAuthenticationEnabled ? '</ExpoDeviceAuthenticationProvider>' : '',
+      '__DEVICE_AUTHENTICATION_PROVIDER_END__\n',
+      deviceAuthenticationEnabled ? '      </ExpoDeviceAuthenticationProvider>\n' : '',
     )
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
@@ -298,8 +298,8 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
       <StatusBar hidden={hidden} style={style} />
-      __PROTECTED_SESSION_CONTROLS__
-      __DEVICE_AUTHENTICATION_PROVIDER_START__
+__PROTECTED_SESSION_CONTROLS__
+__DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider value={runtimeConfig}>
@@ -307,7 +307,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
           </RuntimeRendererConfigProvider>
         </ManifestProvider>
       </ExpoRuntimeProviders>
-      __DEVICE_AUTHENTICATION_PROVIDER_END__
+__DEVICE_AUTHENTICATION_PROVIDER_END__
     </ZoraProvider>
   );
 }
