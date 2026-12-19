@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.2.20
+
+### Patch Changes
+
+- faa1062: Update dependencies: `@ankhorage/runtime`.
+
 ## 10.2.19
 
 ### Patch Changes
