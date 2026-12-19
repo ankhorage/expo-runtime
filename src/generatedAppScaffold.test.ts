@@ -95,7 +95,6 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
         </ManifestProvider>
       </ExpoRuntimeProviders>`);
 });
-
 test('resolves component events from the published metadata instead of local callback names', () => {
   const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 

@@ -65,10 +65,7 @@ export function createGeneratedRuntimeAuthCapabilityExecutorSource(
 ): string {
   if (!protectedSessionEnabled) return AUTH_CAPABILITY_EXECUTOR_SOURCE;
   return AUTH_CAPABILITY_EXECUTOR_SOURCE.replace(
-    "return result?.ok\n        ? { data: { authenticated: true }, ok: true }\n        : createAuthFailure('Sign-in failed.');",
-    "if (result?.ok) {\n        await optInProtectedSessionAsync();\n        return { data: { authenticated: true }, ok: true };\n      }\n      return createAuthFailure('Sign-in failed.');",
-  ).replace(
-    'const result = await runtimeAuthPort.signOut().catch(() => undefined);\n      return result?.ok',
-    "await clearProtectedSessionAsync('sign_out');\n      const result = await runtimeAuthPort.signOut().catch(() => undefined);\n      return result?.ok",
+    "const result = await runtimeAuthPort.signOut().catch(() => undefined);\n      return result?.ok\n        ? { data: { authenticated: false }, ok: true }\n        : createAuthFailure('Sign-out failed.');",
+    "let result;\n      try {\n        result = await runtimeAuthPort.signOut().catch(() => undefined);\n      } finally {\n        await clearProtectedSessionAsync('sign_out');\n      }\n      return result?.ok\n        ? { data: { authenticated: false }, ok: true }\n        : createAuthFailure('Sign-out failed.');",
   );
 }

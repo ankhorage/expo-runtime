@@ -104,7 +104,13 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     )
     .replace(
       '__PROTECTED_SESSION_HOOK_CALL__',
-      protectedSessionEnabled ? 'useProtectedSessionLifecycle();' : '',
+      protectedSessionEnabled
+        ? 'const protectedSessionControls = useProtectedSessionLifecycle();'
+        : '',
+    )
+    .replace(
+      '__PROTECTED_SESSION_CONTROLS__',
+      protectedSessionEnabled ? '{protectedSessionControls}' : '',
     )
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
     .replace(
@@ -257,18 +263,13 @@ function useGeneratedRuntimeRouteContext() {
   return routeContext;
 }
 /** Inject the host-owned web provider configuration required by published Map nodes. */
-function resolveGeneratedRuntimeNodeProps({
-  node,
-  props,
-}: RuntimeResolveNodePropsArgs): Record<string, unknown> {
+function resolveGeneratedRuntimeNodeProps({ node, props }: RuntimeResolveNodePropsArgs): Record<string, unknown> {
   if (node.type !== 'Map') return props;
-
   const styleUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL?.trim();
   const workerUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL?.trim();
   if (styleUrl === undefined || styleUrl === '' || workerUrl === undefined || workerUrl === '') {
     return props;
   }
-
   return { ...props, web: { styleUrl, workerUrl } };
 }
 /** Apply the manifest status bar for the active route; expo-status-bar renders nothing on web. */
@@ -297,11 +298,9 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
     [executeCapability, routeContext],
   );
   return (
-    <ZoraProvider
-      mode={manifest.activeThemeMode}
-      themeConfig={manifest.themes[manifest.activeThemeId]}
-    >
+    <ZoraProvider mode={manifest.activeThemeMode} themeConfig={manifest.themes[manifest.activeThemeId]}>
       <GeneratedRuntimeStatusBar route={routeContext.route} />
+      __PROTECTED_SESSION_CONTROLS__
       __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>

@@ -33,10 +33,10 @@ export function createGeneratedRuntimeShellImports(
     "import { StatusBar } from 'expo-status-bar';",
     "import type { ReactNode } from 'react';",
     protectedSessionEnabled
-      ? "import { useEffect, useMemo } from 'react';"
+      ? "import { useEffect, useMemo, useState } from 'react';"
       : "import { useMemo } from 'react';",
     protectedSessionEnabled
-      ? "import { AppState, Pressable, Text, useColorScheme, View } from 'react-native';"
+      ? "import { AppState, Platform, Pressable, Text, useColorScheme, View } from 'react-native';"
       : deviceAuthenticationEnabled
         ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
         : "import { useColorScheme } from 'react-native';",
@@ -51,7 +51,7 @@ export function createGeneratedRuntimeShellImports(
   serializeUploadAssetInputAsync,
 } from '@ankhorage/expo-runtime/upload-asset';`,
           protectedSessionEnabled
-            ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
+            ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, optOutProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
             : "import { runtimeAuthPort } from './runtimeAuth';",
         ]
       : []),

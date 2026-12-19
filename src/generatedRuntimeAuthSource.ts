@@ -39,6 +39,27 @@ export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'
   url.length > 0 && anonKey.length > 0
     ? createSupabaseAuthAdapter({ anonKey, url })
     : { getSession: unavailable, signIn: unavailable, signOut: unavailable };
+
+/** Native protected sessions are unavailable on web, so every lifecycle action fails closed. */
+export async function restoreProtectedSessionAsync(): Promise<boolean> {
+  return false;
+}
+
+export async function optInProtectedSessionAsync(): Promise<boolean> {
+  return false;
+}
+
+export async function optOutProtectedSessionAsync(): Promise<boolean> {
+  return false;
+}
+
+export async function suspendProtectedSessionAsync(): Promise<void> {}
+
+export async function clearProtectedSessionAsync(
+  _reason: 'account_switch' | 'disabled' | 'sign_out',
+): Promise<boolean> {
+  return false;
+}
 `;
 }
 
@@ -78,6 +99,7 @@ export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'
   adapter ?? { getSession: unavailable, signIn: unavailable, signOut: unavailable };
 
 let lifecycle: ProtectedClientSessionLifecyclePort | undefined;
+let lifecycleAccountId: string | undefined;
 `;
 }
 
@@ -87,45 +109,27 @@ function createProtectedSessionLifecycleSource(
 ): string {
   return `
 /** Restore only the account selected by credential-free app metadata; all failures leave normal login available. */
-export async function restoreProtectedSessionAsync(): Promise<void> {
-  if (adapter === undefined || lifecycle !== undefined) return;
-  const selector = await selectorStore.read(selectorKey).catch(() => ({ data: undefined, ok: false }));
-  const accountId = selector.ok && typeof selector.data === 'string' ? selector.data : undefined;
-  if (accountId === undefined || accountId.length === 0) return;
-  lifecycle = adapter.createProtectedClientSessionLifecycle?.({
-    expectedAccountId: accountId,
-    store: createSecureStore({
-      accountId,
-      appId,
-      authentication: 'required',
-      namespace: ${JSON.stringify(configuration.storeNamespace)},
-    }),
-  });
-  await lifecycle?.restore({ interaction: 'foreground' }).catch(() => undefined);
-}
-
-/** Persist the selector only after the provider verified the signed-in account and protected opt-in succeeded. */
-export async function optInProtectedSessionAsync(): Promise<void> {
-  if (adapter === undefined) return;
-  const session = await adapter.getSession().catch(() => undefined);
-  const accountId = session?.ok ? session.data?.user.id : undefined;
-  if (accountId === undefined || accountId.length === 0) return;
-  const selected = await selectorStore.read(selectorKey).catch(() => ({ data: undefined, ok: false }));
-  if (selected.ok && selected.data !== undefined && selected.data !== accountId) {
-    await clearProtectedSessionAsync('account_switch');
+export async function restoreProtectedSessionAsync(): Promise<boolean> {
+  if (adapter === undefined) return false;
+  if (lifecycle === undefined) {
+    const selector = await selectorStore.read(selectorKey).catch(() => undefined);
+    const accountId = selector?.ok && typeof selector.data === 'string' ? selector.data : undefined;
+    if (accountId === undefined || accountId.length === 0) return false;
+    lifecycle = adapter.createProtectedClientSessionLifecycle?.({
+      expectedAccountId: accountId,
+      store: createSecureStore({
+        accountId,
+        appId,
+        authentication: 'required',
+        namespace: ${JSON.stringify(configuration.storeNamespace)},
+      }),
+    });
+    lifecycleAccountId = lifecycle === undefined ? undefined : accountId;
   }
-  lifecycle ??= adapter.createProtectedClientSessionLifecycle?.({
-    expectedAccountId: accountId,
-    store: createSecureStore({
-      accountId,
-      appId,
-      authentication: 'required',
-      namespace: ${JSON.stringify(configuration.storeNamespace)},
-    }),
-  });
-  const result = await lifecycle?.optIn({ accountId }).catch(() => undefined);
-  if (result?.status === 'enabled') await selectorStore.write(selectorKey, accountId).catch(() => undefined);
+  const result = await lifecycle?.restore({ interaction: 'foreground' }).catch(() => undefined);
+  return result?.status === 'restored';
 }
+${createProtectedSessionOptInSource(configuration)}
 
 /** Suspend only local protected access while preserving the provider-owned credential. */
 export async function suspendProtectedSessionAsync(): Promise<void> {
@@ -134,15 +138,69 @@ export async function suspendProtectedSessionAsync(): Promise<void> {
 ${createProtectedSessionCleanupSource()}`;
 }
 
+/*** Render opt-in only after a host-owned choice and verified account session. */
+function createProtectedSessionOptInSource(
+  configuration: GeneratedProtectedSessionConfiguration,
+): string {
+  return `
+/** Persist the selector only after the provider verified the signed-in account and protected opt-in succeeded. */
+export async function optInProtectedSessionAsync(): Promise<boolean> {
+  if (adapter === undefined) return false;
+  const session = await adapter.getSession().catch(() => undefined);
+  const accountId = session?.ok ? session.data?.user.id : undefined;
+  if (accountId === undefined || accountId.length === 0) return false;
+  const selected = await selectorStore.read(selectorKey).catch(() => undefined);
+  if (selected === undefined || !selected.ok) {
+    await clearProtectedSessionAsync('account_switch');
+    return false;
+  }
+  if (
+    (typeof selected.data === 'string' && selected.data !== accountId) ||
+    (lifecycleAccountId !== undefined && lifecycleAccountId !== accountId)
+  ) {
+    const cleared = await clearProtectedSessionAsync('account_switch');
+    if (!cleared) return false;
+  }
+  if (lifecycle === undefined) {
+    lifecycle = adapter.createProtectedClientSessionLifecycle?.({
+      expectedAccountId: accountId,
+      store: createSecureStore({
+        accountId,
+        appId,
+        authentication: 'required',
+        namespace: ${JSON.stringify(configuration.storeNamespace)},
+      }),
+    });
+    lifecycleAccountId = lifecycle === undefined ? undefined : accountId;
+  }
+  const result = await lifecycle?.optIn({ accountId }).catch(() => undefined);
+  if (result?.status !== 'enabled') return false;
+  const selectorWrite = await selectorStore.write(selectorKey, accountId).catch(() => undefined);
+  if (selectorWrite?.ok) return true;
+  await clearProtectedSessionAsync('disabled');
+  return false;
+}
+`;
+}
+
 /*** Render protected credential and selector cleanup for all host-owned exit paths. */
 function createProtectedSessionCleanupSource(): string {
   return `
 /** Clear protected state and its selector for logout, opt-out, or an account switch. */
 export async function clearProtectedSessionAsync(
   reason: 'account_switch' | 'disabled' | 'sign_out',
-): Promise<void> {
-  await lifecycle?.clear({ reason }).catch(() => undefined);
-  await selectorStore.remove(selectorKey).catch(() => undefined);
+): Promise<boolean> {
+  const activeLifecycle = lifecycle;
+  lifecycle = undefined;
+  lifecycleAccountId = undefined;
+  const clearResult = await activeLifecycle?.clear({ reason }).catch(() => undefined);
+  const selectorRemoval = await selectorStore.remove(selectorKey).catch(() => undefined);
+  return (clearResult === undefined || clearResult.status === 'cleared') && selectorRemoval?.ok === true;
+}
+
+/** Disable protected persistence only after the host explicitly chooses to remove it. */
+export async function optOutProtectedSessionAsync(): Promise<boolean> {
+  return clearProtectedSessionAsync('disabled');
 }
 `;
 }

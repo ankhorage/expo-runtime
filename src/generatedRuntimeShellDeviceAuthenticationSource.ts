@@ -20,15 +20,44 @@ function renderGeneratedRuntimeLockedContent({
 /*** Render lifecycle cleanup only in native Supabase protected-session hosts. */
 export function createProtectedSessionHostSource(enabled: boolean): string {
   return enabled
-    ? `/** Restore only through the selected account scope and drop local access when the app backgrounds. */
+    ? `/** Restore only through the selected account scope and expose native opt-in as a host-owned choice. */
 function useProtectedSessionLifecycle() {
+  const [protectedSessionEnabled, setProtectedSessionEnabled] = useState(false);
+  const [protectedSessionError, setProtectedSessionError] = useState(false);
   useEffect(() => {
-    void restoreProtectedSessionAsync();
+    const restore = async () => {
+      const restored = await restoreProtectedSessionAsync();
+      setProtectedSessionEnabled(restored);
+    };
+    void restore();
     const subscription = AppState.addEventListener('change', (state) => {
-      if (state !== 'active') void suspendProtectedSessionAsync();
+      if (state === 'background') void suspendProtectedSessionAsync();
+      if (state === 'active') void restore();
     });
     return () => subscription.remove();
   }, []);
+  if (Platform.OS === 'web') return null;
+  const enableProtectedSessionAsync = async () => {
+    const enabled = await optInProtectedSessionAsync();
+    setProtectedSessionEnabled(enabled);
+    setProtectedSessionError(!enabled);
+  };
+  const disableProtectedSessionAsync = async () => {
+    const disabled = await optOutProtectedSessionAsync();
+    setProtectedSessionEnabled(!disabled);
+    setProtectedSessionError(!disabled);
+  };
+  return (
+    <View>
+      {protectedSessionError ? <Text>Protected session is unavailable.</Text> : null}
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => void (protectedSessionEnabled ? disableProtectedSessionAsync() : enableProtectedSessionAsync())}
+      >
+        <Text>{protectedSessionEnabled ? 'Disable protected session' : 'Enable protected session'}</Text>
+      </Pressable>
+    </View>
+  );
 }`
     : '';
 }
