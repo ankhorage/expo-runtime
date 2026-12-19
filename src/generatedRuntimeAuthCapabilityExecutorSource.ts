@@ -1,5 +1,5 @@
 /** Declarative Auth execution: only the port result's success is exposed, never the session or its tokens. */
-export const AUTH_CAPABILITY_EXECUTOR_SOURCE = `/** Read the identifier kind and value plus the secret a declarative auth.signIn binding supplies. */
+const AUTH_CAPABILITY_EXECUTOR_SOURCE = `/** Read the identifier kind and value plus the secret a declarative auth.signIn binding supplies. */
 function readSignInInput(input: unknown) {
   const record =
     typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
@@ -58,3 +58,14 @@ function createAuthRuntimeCapabilityExecutor(
   };
 }
 `;
+
+/*** Render Auth capability handling with protected-session lifecycle hooks only for the selected native Supabase composition. */
+export function createGeneratedRuntimeAuthCapabilityExecutorSource(
+  protectedSessionEnabled: boolean,
+): string {
+  if (!protectedSessionEnabled) return AUTH_CAPABILITY_EXECUTOR_SOURCE;
+  return AUTH_CAPABILITY_EXECUTOR_SOURCE.replace(
+    "const result = await runtimeAuthPort.signOut().catch(() => undefined);\n      return result?.ok\n        ? { data: { authenticated: false }, ok: true }\n        : createAuthFailure('Sign-out failed.');",
+    "const result = await runtimeAuthPort.signOut().catch(() => undefined);\n      const cleared = await clearProtectedSessionAsync('sign_out');\n      return result?.ok && cleared\n        ? { data: { authenticated: false }, ok: true }\n        : createAuthFailure('Sign-out failed.');",
+  );
+}

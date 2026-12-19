@@ -1,9 +1,14 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
-import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './generatedAuthProvider';
-import { AUTH_CAPABILITY_EXECUTOR_SOURCE } from './generatedRuntimeAuthCapabilityExecutorSource';
+import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
+import { createGeneratedRuntimeAuthCapabilityExecutorSource } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
+import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntimeAuthSource';
 import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
+import {
+  createDeviceAuthenticationHostSource,
+  createProtectedSessionHostSource,
+} from './generatedRuntimeShellDeviceAuthenticationSource';
 import { createGeneratedRuntimeShellImports } from './generatedRuntimeShellImports';
 import {
   createGeneratedZoraComponentRegistrySource,
@@ -11,12 +16,15 @@ import {
 } from './generatedZoraComponentRegistrySource';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 
-export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
+export {
+  createGeneratedRuntimeAuthSource,
+  resolveGeneratedProtectedSessionConfiguration,
+} from './generatedRuntimeAuthSource';
 
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
   manifest: Pick<AppManifest, 'metadata'> &
-    Partial<Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'screens'>>,
+    Partial<Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'localStores' | 'screens'>>,
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
@@ -24,6 +32,8 @@ export function createGeneratedRuntimeShellSource(
 ): string {
   const authProvider = resolveGeneratedAuthProvider(manifest, environment);
   const authEnabled = authProvider !== undefined;
+  const protectedSessionEnabled =
+    resolveGeneratedProtectedSessionConfiguration(manifest, authProvider) !== undefined;
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const deviceAuthenticationEnabled = providers.includes('deviceAuthentication');
   const zoraRegistry = createRuntimeZoraComponentRegistrySource(
@@ -33,7 +43,10 @@ export function createGeneratedRuntimeShellSource(
   );
   const operationTransport = createRuntimeOperationTransportSource(authEnabled, environment);
   const authenticatedSources = authEnabled
-    ? [createAuthenticatedTransportSource(authProvider), AUTH_CAPABILITY_EXECUTOR_SOURCE].join('\n')
+    ? [
+        createGeneratedRuntimeAuthenticatedOperationSource(authProvider),
+        createGeneratedRuntimeAuthCapabilityExecutorSource(protectedSessionEnabled),
+      ].join('\n')
     : '';
   const capabilityExecutor = authEnabled
     ? `composeRuntimeCapabilityExecutor({
@@ -47,6 +60,7 @@ export function createGeneratedRuntimeShellSource(
     barcodeScannerEnabled,
     capabilityExecutor,
     deviceAuthenticationEnabled,
+    protectedSessionEnabled,
     operationTransport,
     providers,
     zoraRegistry,
@@ -60,6 +74,7 @@ interface GeneratedRuntimeShellSourceOptions {
   readonly capabilityExecutor: string;
   readonly deviceAuthenticationEnabled: boolean;
   readonly operationTransport: string;
+  readonly protectedSessionEnabled: boolean;
   readonly providers: readonly string[];
   readonly zoraRegistry: ReturnType<typeof createRuntimeZoraComponentRegistrySource>;
 }
@@ -68,31 +83,35 @@ interface GeneratedRuntimeShellSourceOptions {
 function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceOptions): string {
   const {
     authenticatedSources,
-    authEnabled,
     barcodeScannerEnabled,
     capabilityExecutor,
     deviceAuthenticationEnabled,
     operationTransport,
+    protectedSessionEnabled,
     providers,
     zoraRegistry,
   } = options;
-  return GENERATED_RUNTIME_SHELL_SOURCE.replace(
-    '__IMPORTS__',
-    renderGeneratedSourceImports(
-      createGeneratedRuntimeShellImports(
-        authEnabled,
-        barcodeScannerEnabled,
-        deviceAuthenticationEnabled,
-        zoraRegistry.imports,
-      ),
-    ),
-  )
+  return GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
       createRuntimeComponentRegistrySource(zoraRegistry.registry, barcodeScannerEnabled),
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
+    .replace(
+      '__PROTECTED_SESSION_HOOK__',
+      createProtectedSessionHostSource(protectedSessionEnabled),
+    )
+    .replace(
+      '__PROTECTED_SESSION_HOOK_CALL__',
+      protectedSessionEnabled
+        ? 'const protectedSessionControls = useProtectedSessionLifecycle();'
+        : '',
+    )
+    .replace(
+      '__PROTECTED_SESSION_CONTROLS__',
+      protectedSessionEnabled ? '{protectedSessionControls}' : '',
+    )
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
     .replace(
       '__DEVICE_AUTHENTICATION_IMPORTS__',
@@ -111,23 +130,17 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
-/*** Render the host-owned locked presentation only for apps that selected native device authentication. */
-function createDeviceAuthenticationHostSource(enabled: boolean): string {
-  return enabled
-    ? `/** Keep sensitive application content unmounted until the explicit retry completes. */
-function renderGeneratedRuntimeLockedContent({
-  unlockAsync,
-}: ExpoDeviceAuthenticationLockedContentProps) {
-  return (
-    <View accessibilityRole="alert">
-      <Text>This app is locked.</Text>
-      <Pressable accessibilityRole="button" onPress={() => void unlockAsync()}>
-        <Text>Unlock</Text>
-      </Pressable>
-    </View>
+/*** Render only imports referenced by the selected generated shell capabilities. */
+function createShellImports(options: GeneratedRuntimeShellSourceOptions): string {
+  return renderGeneratedSourceImports(
+    createGeneratedRuntimeShellImports(
+      options.authEnabled,
+      options.barcodeScannerEnabled,
+      options.deviceAuthenticationEnabled,
+      options.protectedSessionEnabled,
+      options.zoraRegistry.imports,
+    ),
   );
-}`
-    : '';
 }
 
 /*** Add the one Expo adapter override only when Runtime selected its corresponding platform capability. */
@@ -176,6 +189,7 @@ const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
   host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
 });
+__PROTECTED_SESSION_HOOK__
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
   return () =>
@@ -248,22 +262,18 @@ function useGeneratedRuntimeRouteContext() {
   return routeContext;
 }
 /** Inject the host-owned web provider configuration required by published Map nodes. */
-function resolveGeneratedRuntimeNodeProps({
-  node,
-  props,
-}: RuntimeResolveNodePropsArgs): Record<string, unknown> {
+function resolveGeneratedRuntimeNodeProps({ node, props }: RuntimeResolveNodePropsArgs): Record<string, unknown> {
   if (node.type !== 'Map') return props;
-
   const styleUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL?.trim();
   const workerUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL?.trim();
   if (styleUrl === undefined || styleUrl === '' || workerUrl === undefined || workerUrl === '') {
     return props;
   }
-
   return { ...props, web: { styleUrl, workerUrl } };
 }
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
+  __PROTECTED_SESSION_HOOK_CALL__
   const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
   const systemColorScheme = useColorScheme();
   const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
@@ -288,6 +298,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
       <StatusBar hidden={hidden} style={style} />
+      __PROTECTED_SESSION_CONTROLS__
       __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
@@ -301,8 +312,3 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   );
 }
 `;
-
-/*** Render the authenticated host-only transport without disclosing upstream API details to clients. */
-function createAuthenticatedTransportSource(authProvider: GeneratedAuthProvider): string {
-  return createGeneratedRuntimeAuthenticatedOperationSource(authProvider);
-}

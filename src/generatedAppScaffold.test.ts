@@ -94,7 +94,6 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
         </ManifestProvider>
       </ExpoRuntimeProviders>`);
 });
-
 test('resolves component events from the published metadata instead of local callback names', () => {
   const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 
@@ -228,7 +227,8 @@ test('emits the Auth adapter only for a manifest that explicitly configures Supa
   expect(result.files.at(-1)?.source).toContain('EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL');
   expect(result.files.at(-1)?.source).toContain('/api/runtime/external/');
   expect(result.files.at(-1)?.source).not.toContain('zefix-credentials');
-  expect(result.files[0]?.source).toContain('"@ankhorage/auth": "^0.3.0"');
+  expect(result.files[0]?.source).toContain('"@ankhorage/auth": "^0.4.0"');
+  expect(result.files[0]?.source).toContain('"@ankhorage/auth-supabase": "^2.3.0"');
   expect(
     result.files.find(({ relativePath }) => relativePath === 'src/generated/runtimeAuth.ts')
       ?.source,

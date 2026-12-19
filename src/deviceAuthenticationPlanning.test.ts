@@ -18,7 +18,7 @@ test('plans biometric metadata without a fabricated PermissionsProvider grant', 
   ]);
 });
 
-test('plans native app lock and reports unavailable protected-session restoration', () => {
+test('plans native protected-session composition through the existing device-authentication provider', () => {
   const plan = resolveExpoRuntimePlan({
     deviceAuthentication: {
       appLock: { backgroundTimeoutMs: 30_000, launchLock: true },
@@ -32,10 +32,5 @@ test('plans native app lock and reports unavailable protected-session restoratio
     version: GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
     reasons: ['deviceAuthentication', 'runtime:expo'],
   });
-  expect(plan.diagnostics).toContainEqual({
-    severity: 'warning',
-    requirementType: 'configHint',
-    requirement: 'deviceAuthentication.protectedSession',
-    message: 'Protected-session restoration is not available in the Expo runtime.',
-  });
+  expect(plan.diagnostics).toEqual([]);
 });

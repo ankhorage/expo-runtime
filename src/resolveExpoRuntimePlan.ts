@@ -102,15 +102,6 @@ function planDeviceAuthentication(
 ): void {
   if (policy === undefined) return;
 
-  if (policy.protectedSession === true) {
-    context.state.diagnostics.push({
-      severity: 'warning',
-      requirementType: 'configHint',
-      requirement: 'deviceAuthentication.protectedSession',
-      message: 'Protected-session restoration is not available in the Expo runtime.',
-    });
-  }
-
   if (!usesNativeDeviceAuthentication(policy)) return;
   context.state.permissions.set('biometrics', { permission: 'biometrics' });
   addProvider(context, 'deviceAuthentication', 'deviceAuthentication');
@@ -121,7 +112,8 @@ function usesNativeDeviceAuthentication(policy: DeviceAuthenticationPolicy): boo
   return (
     policy.appLock !== undefined ||
     policy.biometricSecurityLevel !== undefined ||
-    policy.deviceCredentialFallback === true
+    policy.deviceCredentialFallback === true ||
+    policy.protectedSession === true
   );
 }
 

@@ -34,3 +34,28 @@ test('selects the native device-authentication host only when the generated plan
     '<ExpoRuntimeProviders providers={["deviceAuthentication"]}>',
   );
 });
+
+test('uses explicit native protected-session controls and restores after a true background transition', () => {
+  const source = createGeneratedRuntimeShellSource(
+    {
+      ...MANIFEST,
+      deviceAuthentication: { protectedSession: true },
+      infra: { environments: { local: { auth: { provider: 'supabase' } } }, modules: {} },
+      localStores: { consumers: { protected: { authSession: { store: 'auth-session' } } } },
+    },
+    ['deviceAuthentication'],
+    [],
+    'local',
+  );
+
+  expect(source).toContain("import { useEffect, useMemo, useRef, useState } from 'react';");
+  expect(source).toContain('AppState, Platform, Pressable, Text, useColorScheme, View');
+  expect(source).toContain('const protectedSessionControls = useProtectedSessionLifecycle();');
+  expect(source).toContain('{protectedSessionControls}');
+  expect(source).toContain("if (state === 'background') {");
+  expect(source).toContain('void enqueueLifecycleAsync(suspendProtectedSessionAsync);');
+  expect(source).toContain("if (state === 'active' && wasBackgroundedRef.current)");
+  expect(source).toContain("if (Platform.OS === 'web') return null;");
+  expect(source).toContain('optInProtectedSessionAsync()');
+  expect(source).toContain('optOutProtectedSessionAsync()');
+});

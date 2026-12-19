@@ -8,6 +8,7 @@ import { resolveExpoRuntimeExpoProjectSources } from './generatedExpoProjectSour
 import {
   createGeneratedRuntimeAuthSource,
   createGeneratedRuntimeShellSource,
+  resolveGeneratedProtectedSessionConfiguration,
 } from './generatedRuntimeShellSource';
 import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { EXPO_PLATFORM } from './platform';
@@ -18,7 +19,9 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
     | 'app.config.ts'
     | 'expo-env.d.ts'
     | 'package.json'
+    | 'src/generated/runtimeAuth.native.ts'
     | 'src/generated/runtimeAuth.ts'
+    | 'src/generated/runtimeAuth.web.ts'
     | 'src/generated/runtimeShell.tsx'
     | 'tsconfig.json';
   readonly source: string;
@@ -37,30 +40,41 @@ export interface ExpoRuntimeGeneratedAppScaffold {
 
 /*** Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk. */
 export function resolveExpoRuntimeGeneratedAppScaffold(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
+  manifest: Pick<AppManifest, 'metadata'> &
+    Partial<Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'localStores' | 'screens'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
   options: ExpoRuntimeGeneratedAppScaffoldOptions = {},
 ): ExpoRuntimeGeneratedAppScaffold {
   const output = resolveExpoRuntimeGeneratedAppOutput(runtimePlan);
   const authProvider = resolveGeneratedAuthProvider(manifest, options.environment);
+  const protectedSession = resolveGeneratedProtectedSessionConfiguration(manifest, authProvider);
 
   return {
-    files: createGeneratedAppScaffoldFiles(manifest, runtimePlan, options, output, authProvider),
+    files: createGeneratedAppScaffoldFiles(
+      manifest,
+      runtimePlan,
+      options,
+      output,
+      authProvider,
+      protectedSession,
+    ),
   };
 }
 
 /*** Assemble the deterministic manifest-owned file inventory after planning and Auth selection. */
 function createGeneratedAppScaffoldFiles(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
+  manifest: Pick<AppManifest, 'metadata'> &
+    Partial<Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'localStores' | 'screens'>>,
   runtimePlan: ExpoRuntimePlan | undefined,
   options: ExpoRuntimeGeneratedAppScaffoldOptions,
   output: ReturnType<typeof resolveExpoRuntimeGeneratedAppOutput>,
   authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
+  protectedSession: ReturnType<typeof resolveGeneratedProtectedSessionConfiguration>,
 ): readonly ExpoRuntimeGeneratedAppScaffoldFile[] {
   const project = resolveExpoRuntimeExpoProjectSources(manifest.metadata, {
     ...output.dependencies,
     ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
-    ...resolveAuthDependencies(authProvider),
+    ...resolveAuthDependencies(authProvider, protectedSession !== undefined),
     '@ankhorage/expo-runtime': GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
     'expo-status-bar': EXPO_PLATFORM.packages.statusBar.version,
     'expo-updates': EXPO_PLATFORM.packages.updates.version,
@@ -74,14 +88,7 @@ function createGeneratedAppScaffoldFiles(
     },
     { relativePath: 'tsconfig.json', source: project.typeScriptConfigSource },
     { relativePath: 'expo-env.d.ts', source: project.expoEnvironmentDeclarationSource },
-    ...(authProvider === undefined
-      ? []
-      : [
-          {
-            relativePath: 'src/generated/runtimeAuth.ts' as const,
-            source: createGeneratedRuntimeAuthSource(authProvider),
-          },
-        ]),
+    ...createGeneratedAuthFiles(authProvider, protectedSession),
     {
       relativePath: 'src/generated/runtimeShell.tsx',
       source: createGeneratedRuntimeShellSource(
@@ -91,6 +98,32 @@ function createGeneratedAppScaffoldFiles(
         options.environment,
         options.componentRegistryEntries,
       ),
+    },
+  ];
+}
+
+/*** Emit platform-specific Auth sources only when the selected manifest environment configures Auth. */
+function createGeneratedAuthFiles(
+  authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
+  protectedSession: ReturnType<typeof resolveGeneratedProtectedSessionConfiguration>,
+): readonly ExpoRuntimeGeneratedAppScaffoldFile[] {
+  if (authProvider === undefined) return [];
+  if (protectedSession === undefined) {
+    return [
+      {
+        relativePath: 'src/generated/runtimeAuth.ts',
+        source: createGeneratedRuntimeAuthSource(authProvider),
+      },
+    ];
+  }
+  return [
+    {
+      relativePath: 'src/generated/runtimeAuth.native.ts',
+      source: createGeneratedRuntimeAuthSource(authProvider, protectedSession),
+    },
+    {
+      relativePath: 'src/generated/runtimeAuth.web.ts',
+      source: createGeneratedRuntimeAuthSource(authProvider),
     },
   ];
 }
@@ -168,11 +201,21 @@ function createExpandedConfigPluginSource(
 /*** Select the released standalone Auth adapter packages composed into the generated client. */
 function resolveAuthDependencies(
   authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
+  protectedSession: boolean,
 ): Readonly<Record<string, string>> {
   if (authProvider === 'neon') {
     return { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-neon': '^0.2.0' };
   }
   return authProvider === 'supabase'
-    ? { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-supabase': '^2.1.1' }
+    ? {
+        '@ankhorage/auth': '^0.4.0',
+        '@ankhorage/auth-supabase': '^2.3.0',
+        ...(protectedSession
+          ? {
+              '@ankhorage/store-secure-store': '^0.2.0',
+              'expo-secure-store': EXPO_PLATFORM.packages.secureStore.version,
+            }
+          : {}),
+      }
     : {};
 }
