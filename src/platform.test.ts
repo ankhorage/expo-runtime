@@ -40,6 +40,7 @@ describe('EXPO_PLATFORM', () => {
     expect(EXPO_PLATFORM.packages.metroRuntime.version).toMatch(/^~58\./u);
     expect(EXPO_PLATFORM.packages.constants.version).toMatch(/^~58\./u);
     expect(EXPO_PLATFORM.packages.imagePicker.version).toMatch(/^~58\./u);
+    expect(EXPO_PLATFORM.packages.localAuthentication.version).toMatch(/^~58\./u);
   });
 });
 

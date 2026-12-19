@@ -10,12 +10,14 @@ export interface ExpoRuntimeProvidersProps {
   readonly providers?: readonly ExpoRuntimeProviderId[];
 }
 
+/*** Composes the declared optional Expo runtime providers around generated application content. */
 export function ExpoRuntimeProviders(props: ExpoRuntimeProvidersProps) {
   const { children, providers = [] } = props;
+  const permissionContent = providers.includes('permissions') ? (
+    <PermissionsProvider client={permissionClient}>{children}</PermissionsProvider>
+  ) : (
+    children
+  );
 
-  if (providers.includes('permissions')) {
-    return <PermissionsProvider client={permissionClient}>{children}</PermissionsProvider>;
-  }
-
-  return <>{children}</>;
+  return providers.includes('permissions') ? permissionContent : <>{children}</>;
 }

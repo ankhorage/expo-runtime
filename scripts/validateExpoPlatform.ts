@@ -145,6 +145,7 @@ async function validateRepositoryManifest(): Promise<void> {
     EXPO_PLATFORM.packages.fileSystem,
     EXPO_PLATFORM.packages.font,
     EXPO_PLATFORM.packages.imagePicker,
+    EXPO_PLATFORM.packages.localAuthentication,
     ...iconProviderPackages,
   ];
 
