@@ -553,7 +553,7 @@
     "modulePath": "src/platform.ts",
     "sourceLocation": {
       "filePath": "src/platform.ts",
-      "line": 105,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -1034,7 +1034,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 34,
+      "line": 35,
       "column": 1
     },
     "exportPaths": [
@@ -1085,7 +1085,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 29,
+      "line": 30,
       "column": 1
     },
     "exportPaths": [
@@ -1122,7 +1122,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 42,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -1351,13 +1351,15 @@
     "modulePath": "src/resolveExpoRuntimePlan.ts",
     "sourceLocation": {
       "filePath": "src/resolveExpoRuntimePlan.ts",
-      "line": 48,
+      "line": 50,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "ExpoRuntimeProviderId"
+    ],
     "signatures": [],
     "members": [
       {
@@ -1412,7 +1414,7 @@
       {
         "name": "providers",
         "kind": "property",
-        "type": "readonly \"permissions\"[]",
+        "type": "readonly ExpoRuntimeProviderId[]",
         "required": true,
         "description": null
       },
@@ -1920,7 +1922,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 63,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -1972,7 +1974,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 48,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [

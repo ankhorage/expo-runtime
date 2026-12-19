@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.2.21",
+      "value": "v10.3.0",
       "color": "cb3837"
     },
     {
@@ -290,6 +290,36 @@
       ]
     },
     {
+      "path": "src/deviceAuthentication.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+        "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      ],
+      "exports": [
+        "ExpoDeviceAuthenticationContextValue",
+        "ExpoDeviceAuthenticationLockedContentProps",
+        "ExpoDeviceAuthenticationProvider",
+        "ExpoDeviceAuthenticationProviderProps",
+        "ExpoDeviceAuthenticationResult",
+        "useExpoDeviceAuthentication"
+      ]
+    },
+    {
+      "path": "src/deviceAuthentication.web.tsx",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      ],
+      "exports": [
+        "ExpoDeviceAuthenticationContextValue",
+        "ExpoDeviceAuthenticationProvider",
+        "ExpoDeviceAuthenticationProviderProps",
+        "ExpoDeviceAuthenticationResult",
+        "useExpoDeviceAuthentication"
+      ]
+    },
+    {
       "path": "src/ExpoBarcodeScannerAdapter.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -388,6 +418,28 @@
       ],
       "exports": [
         "executeExpoRuntimeCapabilityAsync"
+      ]
+    },
+    {
+      "path": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      ],
+      "exports": [
+        "createDeviceAuthenticationCoordinator",
+        "DeviceAuthenticationCoordinator"
+      ]
+    },
+    {
+      "path": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "authenticateExpoDeviceAsync",
+        "ExpoDeviceAuthenticationResult",
+        "ExpoLocalAuthenticationAdapter",
+        "shouldLockAfterBackground"
       ]
     },
     {
@@ -623,6 +675,14 @@
       ]
     },
     {
+      "path": "src/generatedRuntimeShellImports.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeShellImports"
+      ]
+    },
+    {
       "path": "src/generatedRuntimeShellSource.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -630,6 +690,7 @@
         "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
         "src/generatedRuntimeShellBindingNames.ts",
+        "src/generatedRuntimeShellImports.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/renderGeneratedSourceImports.ts"
       ],
@@ -1629,7 +1690,7 @@
       "modulePath": "src/platform.ts",
       "sourceLocation": {
         "filePath": "src/platform.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       },
       "exportPaths": [
@@ -2110,7 +2171,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -2161,7 +2222,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -2198,7 +2259,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 42,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -2427,13 +2488,15 @@
       "modulePath": "src/resolveExpoRuntimePlan.ts",
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 48,
+        "line": 50,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "ExpoRuntimeProviderId"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2488,7 +2551,7 @@
         {
           "name": "providers",
           "kind": "property",
-          "type": "readonly \"permissions\"[]",
+          "type": "readonly ExpoRuntimeProviderId[]",
           "required": true,
           "description": null
         },
@@ -2996,7 +3059,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -3048,7 +3111,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 48,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -3389,6 +3452,83 @@
       }
     },
     {
+      "name": "ExpoDeviceAuthenticationProvider",
+      "description": "Provides launch, background, manual, and sensitive-action device authentication for native Expo apps.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.tsx",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
+      "name": "useDeviceAuthenticationActions",
+      "description": "Coordinate one native prompt at a time for explicit unlock and sensitive-action confirmation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.tsx",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "useDeviceAuthenticationLifecycle",
+      "description": "Lock before resumed content renders after launch or a policy-defined background interval.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.tsx",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "useExpoDeviceAuthentication",
+      "description": "Read the native app-lock controls from the nearest Expo device-authentication provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.tsx",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "ExpoDeviceAuthenticationProvider",
+      "description": "Preserve web content while reporting that Expo native device authentication is unavailable on web.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.web.tsx",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "useExpoDeviceAuthentication",
+      "description": "Report the explicit unsupported web state without attempting a browser authentication fallback.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.web.tsx",
+        "line": 27,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailableDeviceAuthenticationAsync",
+      "description": "Resolve a fixed unavailable result because the Expo native device-authentication adapter has no web implementation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/deviceAuthentication.web.tsx",
+        "line": 37,
+        "column": 1
+      }
+    },
+    {
       "name": "ExpoBarcodeScannerAdapter",
       "description": "Renders the ZORA scanner surface with Expo Camera and its native scan callback.",
       "see": [],
@@ -3428,7 +3568,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 156,
+        "line": 168,
         "column": 1
       }
     },
@@ -3439,7 +3579,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 163,
+        "line": 175,
         "column": 1
       }
     },
@@ -3450,7 +3590,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 167,
+        "line": 179,
         "column": 1
       }
     },
@@ -3461,7 +3601,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 176,
+        "line": 188,
         "column": 1
       }
     },
@@ -3472,18 +3612,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/expoRuntimePlanningMetadata.ts",
-        "line": 189,
+        "line": 201,
         "column": 1
       }
     },
     {
       "name": "ExpoRuntimeProviders",
-      "description": null,
+      "description": "Composes the declared optional Expo runtime providers around generated application content.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/ExpoRuntimeProviders.tsx",
-        "line": 13,
+        "line": 14,
         "column": 1
       }
     },
@@ -3594,6 +3734,83 @@
       "sourceLocation": {
         "filePath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts",
         "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDeviceAuthenticationCoordinator",
+      "description": "Coordinate mutually exclusive native prompts without allowing an obsolete unlock to change lock state.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "authenticateForIntentAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+        "line": 25,
+        "column": 9
+      }
+    },
+    {
+      "name": "authenticateExpoDeviceAsync",
+      "description": "Authenticate through Expo Local Authentication without treating manifest metadata as a grant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "shouldLockAfterBackground",
+      "description": "Decide whether one completed background interval requires the app to lock before content resumes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "line": 59,
+        "column": 1
+      }
+    },
+    {
+      "name": "securityLevel",
+      "description": "Resolve the Expo enrollment threshold from the portable strong-or-weak policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "line": 72,
+        "column": 1
+      }
+    },
+    {
+      "name": "adapterLevel",
+      "description": "Keep the portable security names independent of Expo's numeric enum representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "unavailableResult",
+      "description": "Produce a stable unavailable result without exposing device implementation details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "line": 82,
         "column": 1
       }
     },
@@ -4066,7 +4283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -4077,7 +4294,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 106,
+        "line": 107,
         "column": 1
       }
     },
@@ -4088,7 +4305,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 111,
+        "line": 112,
         "column": 1
       }
     },
@@ -4099,7 +4316,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 133,
+        "line": 134,
         "column": 1
       }
     },
@@ -4110,7 +4327,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 176,
+        "line": 177,
         "column": 1
       }
     },
@@ -4121,7 +4338,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 192,
+        "line": 193,
         "column": 1
       }
     },
@@ -4132,7 +4349,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 197,
+        "line": 198,
         "column": 1
       }
     },
@@ -4143,7 +4360,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 206,
+        "line": 207,
         "column": 1
       }
     },
@@ -4154,7 +4371,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 233,
+        "line": 234,
         "column": 1
       }
     },
@@ -4165,7 +4382,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 238,
+        "line": 239,
         "column": 1
       }
     },
@@ -4176,7 +4393,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 243,
+        "line": 244,
         "column": 1
       }
     },
@@ -4187,7 +4404,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 296,
+        "line": 297,
         "column": 1
       }
     },
@@ -4280,24 +4497,57 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeShellImports",
+      "description": "Select exactly the import statements the emitted shell references so no optional binding is left unused.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeBindings",
+      "description": "Select the Runtime bindings referenced by the generated shell's chosen optional capabilities.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 56,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeShellSource",
       "description": "Render the one standalone Runtime composition root used by generated Expo applications.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 16,
+        "line": 17,
         "column": 1
       }
     },
     {
-      "name": "createRuntimeShellImportStatements",
-      "description": "Select exactly the import statements the emitted shell references so no optional binding is left unused.",
+      "name": "renderGeneratedRuntimeShellSource",
+      "description": "Substitute the selected Runtime capability fragments into the stable generated shell template.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 67,
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "createDeviceAuthenticationHostSource",
+      "description": "Render the host-owned locked presentation only for apps that selected native device authentication.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellSource.ts",
+        "line": 115,
         "column": 1
       }
     },
@@ -4308,7 +4558,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 114,
+        "line": 134,
         "column": 1
       }
     },
@@ -4319,7 +4569,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 124,
+        "line": 144,
         "column": 1
       }
     },
@@ -4330,7 +4580,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 138,
+        "line": 158,
         "column": 1
       }
     },
@@ -4341,7 +4591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 288,
+        "line": 311,
         "column": 1
       }
     },
@@ -5045,7 +5295,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 75,
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "planDeviceAuthentication",
+      "description": "Plans the native-only device-authentication adapter from the published manifest policy.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/resolveExpoRuntimePlan.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "usesNativeDeviceAuthentication",
+      "description": "Selects only policy fields that require this PR's native authentication adapter.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/resolveExpoRuntimePlan.ts",
+        "line": 120,
         "column": 1
       }
     },
@@ -5056,7 +5328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 95,
+        "line": 128,
         "column": 1
       }
     },
@@ -5067,7 +5339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 113,
+        "line": 146,
         "column": 1
       }
     },
@@ -5078,7 +5350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 129,
+        "line": 162,
         "column": 1
       }
     },
@@ -5089,7 +5361,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 135,
+        "line": 168,
         "column": 1
       }
     },
@@ -5100,7 +5372,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 159,
+        "line": 192,
         "column": 1
       }
     },
@@ -5111,7 +5383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 177,
+        "line": 210,
         "column": 1
       }
     },
@@ -5122,7 +5394,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 195,
+        "line": 228,
         "column": 1
       }
     },
@@ -5133,7 +5405,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 220,
+        "line": 253,
         "column": 1
       }
     },
@@ -5144,7 +5416,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 235,
+        "line": 268,
         "column": 1
       }
     },
@@ -5155,7 +5427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 240,
+        "line": 273,
         "column": 1
       }
     },
@@ -5166,7 +5438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 271,
+        "line": 304,
         "column": 1
       }
     },
@@ -5177,7 +5449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 282,
+        "line": 315,
         "column": 1
       }
     },
@@ -5188,7 +5460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/resolveExpoRuntimePlan.ts",
-        "line": 289,
+        "line": 322,
         "column": 1
       }
     },
@@ -5585,6 +5857,21 @@
         "sourcePath": "src/createExpoRuntimeRegistry.tsx"
       },
       {
+        "fromPath": "src/deviceAuthentication.tsx",
+        "toPath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromPath": "src/deviceAuthentication.tsx",
+        "toPath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromPath": "src/deviceAuthentication.web.tsx",
+        "toPath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "sourcePath": "src/deviceAuthentication.web.tsx"
+      },
+      {
         "fromPath": "src/ExpoBarcodeScannerAdapter.tsx",
         "toPath": "src/barcodeScanRuntime.ts",
         "sourcePath": "src/ExpoBarcodeScannerAdapter.tsx"
@@ -5762,6 +6049,11 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedRuntimeShellBindingNames.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeShellImports.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6040,6 +6332,11 @@
         "sourcePath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"
       },
       {
+        "fromPath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+        "toPath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
+      },
+      {
         "fromPath": "src/features/navigation/collectExpoRuntimeRoutes.ts",
         "toPath": "src/types/expoRuntimeRoute.ts",
         "sourcePath": "src/features/navigation/collectExpoRuntimeRoutes.ts"
@@ -6138,6 +6435,54 @@
         "toSymbol": "createComponentRegistry",
         "callExpression": "createComponentRegistry",
         "sourcePath": "src/createExpoRuntimeRegistry.tsx"
+      },
+      {
+        "fromSymbol": "ExpoDeviceAuthenticationProvider",
+        "toSymbol": "useDeviceAuthenticationActions",
+        "callExpression": "useDeviceAuthenticationActions",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "ExpoDeviceAuthenticationProvider",
+        "toSymbol": "useDeviceAuthenticationLifecycle",
+        "callExpression": "useDeviceAuthenticationLifecycle",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "ExpoDeviceAuthenticationProvider",
+        "toSymbol": "lockedContent",
+        "callExpression": "lockedContent",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "src/deviceAuthentication.tsx",
+        "toSymbol": "createDeviceAuthenticationCoordinator",
+        "callExpression": "createDeviceAuthenticationCoordinator",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "src/deviceAuthentication.tsx",
+        "toSymbol": "authenticateExpoDeviceAsync",
+        "callExpression": "authenticateExpoDeviceAsync",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "src/deviceAuthentication.tsx",
+        "toSymbol": "setIsLocked",
+        "callExpression": "setIsLocked",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "src/deviceAuthentication.tsx",
+        "toSymbol": "shouldLockAfterBackground",
+        "callExpression": "shouldLockAfterBackground",
+        "sourcePath": "src/deviceAuthentication.tsx"
+      },
+      {
+        "fromSymbol": "src/deviceAuthentication.tsx",
+        "toSymbol": "lock",
+        "callExpression": "lock",
+        "sourcePath": "src/deviceAuthentication.tsx"
       },
       {
         "fromSymbol": "ExpoBarcodeScannerAdapter",
@@ -6440,6 +6785,12 @@
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createRuntimeBindings",
+        "callExpression": "createRuntimeBindings",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "resolveGeneratedAuthProvider",
         "callExpression": "resolveGeneratedAuthProvider",
@@ -6471,20 +6822,32 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "renderGeneratedRuntimeShellSource",
+        "callExpression": "renderGeneratedRuntimeShellSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellSource",
         "toSymbol": "renderGeneratedSourceImports",
         "callExpression": "renderGeneratedSourceImports",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
-        "fromSymbol": "createGeneratedRuntimeShellSource",
-        "toSymbol": "createRuntimeShellImportStatements",
-        "callExpression": "createRuntimeShellImportStatements",
+        "fromSymbol": "renderGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeShellImports",
+        "callExpression": "createGeneratedRuntimeShellImports",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
-        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "fromSymbol": "renderGeneratedRuntimeShellSource",
         "toSymbol": "createRuntimeComponentRegistrySource",
         "callExpression": "createRuntimeComponentRegistrySource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellSource",
+        "toSymbol": "createDeviceAuthenticationHostSource",
+        "callExpression": "createDeviceAuthenticationHostSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6777,6 +7140,12 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimePlan",
+        "toSymbol": "planDeviceAuthentication",
+        "callExpression": "planDeviceAuthentication",
+        "sourcePath": "src/resolveExpoRuntimePlan.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimePlan",
         "toSymbol": "planPermissions",
         "callExpression": "planPermissions",
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
@@ -6797,6 +7166,18 @@
         "fromSymbol": "resolveExpoRuntimePlan",
         "toSymbol": "buildPlan",
         "callExpression": "buildPlan",
+        "sourcePath": "src/resolveExpoRuntimePlan.ts"
+      },
+      {
+        "fromSymbol": "planDeviceAuthentication",
+        "toSymbol": "usesNativeDeviceAuthentication",
+        "callExpression": "usesNativeDeviceAuthentication",
+        "sourcePath": "src/resolveExpoRuntimePlan.ts"
+      },
+      {
+        "fromSymbol": "planDeviceAuthentication",
+        "toSymbol": "addProvider",
+        "callExpression": "addProvider",
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
       },
       {
@@ -7164,6 +7545,78 @@
         "toSymbol": "alertImpl",
         "callExpression": "alertImpl",
         "sourcePath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"
+      },
+      {
+        "fromSymbol": "authenticateForIntentAsync",
+        "toSymbol": "authenticateAsync",
+        "callExpression": "authenticateAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
+      },
+      {
+        "fromSymbol": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
+        "toSymbol": "onUnlock",
+        "callExpression": "onUnlock",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
+      },
+      {
+        "fromSymbol": "confirmSensitiveActionAsync",
+        "toSymbol": "authenticateForIntentAsync",
+        "callExpression": "authenticateForIntentAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
+      },
+      {
+        "fromSymbol": "lock",
+        "toSymbol": "onLock",
+        "callExpression": "onLock",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
+      },
+      {
+        "fromSymbol": "unlockAsync",
+        "toSymbol": "authenticateForIntentAsync",
+        "callExpression": "authenticateForIntentAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
+      },
+      {
+        "fromSymbol": "authenticateExpoDeviceAsync",
+        "toSymbol": "hasHardwareAsync",
+        "callExpression": "adapter.hasHardwareAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      },
+      {
+        "fromSymbol": "authenticateExpoDeviceAsync",
+        "toSymbol": "unavailableResult",
+        "callExpression": "unavailableResult",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      },
+      {
+        "fromSymbol": "authenticateExpoDeviceAsync",
+        "toSymbol": "isEnrolledAsync",
+        "callExpression": "adapter.isEnrolledAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      },
+      {
+        "fromSymbol": "authenticateExpoDeviceAsync",
+        "toSymbol": "securityLevel",
+        "callExpression": "securityLevel",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      },
+      {
+        "fromSymbol": "authenticateExpoDeviceAsync",
+        "toSymbol": "getEnrolledLevelAsync",
+        "callExpression": "adapter.getEnrolledLevelAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      },
+      {
+        "fromSymbol": "authenticateExpoDeviceAsync",
+        "toSymbol": "authenticateAsync",
+        "callExpression": "adapter.authenticateAsync",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
+      },
+      {
+        "fromSymbol": "securityLevel",
+        "toSymbol": "adapterLevel",
+        "callExpression": "adapterLevel",
+        "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
       },
       {
         "fromSymbol": "src/features/navigation/collectExpoRuntimeRoutes.ts",
@@ -7646,6 +8099,11 @@
       {
         "fromSymbol": "ExpoRuntimePlan",
         "toType": "ExpoRuntimePermissionRequirement",
+        "sourcePath": "src/resolveExpoRuntimePlan.ts"
+      },
+      {
+        "fromSymbol": "ExpoRuntimePlan",
+        "toType": "ExpoRuntimeProviderId",
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
       },
       {

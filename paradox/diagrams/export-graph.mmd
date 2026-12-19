@@ -10,6 +10,8 @@ graph LR
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_createBrowserClipboardWriter_ts["src/createBrowserClipboardWriter.ts"]
   module_src_createExpoRuntimeRegistry_tsx["src/createExpoRuntimeRegistry.tsx"]
+  module_src_deviceAuthentication_tsx["src/deviceAuthentication.tsx"]
+  module_src_deviceAuthentication_web_tsx["src/deviceAuthentication.web.tsx"]
   module_src_ExpoBarcodeScannerAdapter_tsx["src/ExpoBarcodeScannerAdapter.tsx"]
   module_src_ExpoClipboardWriterProvider_tsx["src/ExpoClipboardWriterProvider.tsx"]
   module_src_ExpoClipboardWriterProvider_web_tsx["src/ExpoClipboardWriterProvider.web.tsx"]
@@ -19,6 +21,8 @@ graph LR
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
+  module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts["src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"]
+  module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts["src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"]
   module_src_features_navigation_collectExpoRuntimeRoutes_ts["src/features/navigation/collectExpoRuntimeRoutes.ts"]
   module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts["src/features/navigation/createExpoRuntimeNavigationExecutor.ts"]
   module_src_features_navigation_createExpoRuntimeRouterAdapter_ts["src/features/navigation/createExpoRuntimeRouterAdapter.ts"]
@@ -38,6 +42,7 @@ graph LR
   module_src_generatedRuntimeAuthenticatedOperationSource_ts["src/generatedRuntimeAuthenticatedOperationSource.ts"]
   module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
   module_src_generatedRuntimeShellBindingNames_ts["src/generatedRuntimeShellBindingNames.ts"]
+  module_src_generatedRuntimeShellImports_ts["src/generatedRuntimeShellImports.ts"]
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   module_src_generatedSources_ts["src/generatedSources.ts"]
   module_src_generatedSourceValidation_ts["src/generatedSourceValidation.ts"]
@@ -168,6 +173,7 @@ graph LR
   module_src_plainExpoAppScaffold_ts --> export_ExpoRuntimePlainExpoAppScaffoldFile
   export_ExpoRuntimePlan["ExpoRuntimePlan"]
   module_src_resolveExpoRuntimePlan_ts --> export_ExpoRuntimePlan
+  export_ExpoRuntimePlan -.-> export_ExpoRuntimeProviderId
   export_ExpoRuntimeProviderId["ExpoRuntimeProviderId"]
   module_src_expoRuntimePlanningMetadata_ts --> export_ExpoRuntimeProviderId
   export_ExpoRuntimeRouteResolution["ExpoRuntimeRouteResolution"]

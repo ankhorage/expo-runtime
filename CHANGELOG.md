@@ -1,5 +1,15 @@
 # @ankhorage/expo-runtime
 
+## 10.3.0
+
+### Minor Changes
+
+- 000d342: Add Expo native device authentication with declarative app locks and sensitive-action confirmation.
+
+### Patch Changes
+
+- 725bd05: Update dependencies: `@ankhorage/zora`.
+
 ## 10.2.21
 
 ### Patch Changes

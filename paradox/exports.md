@@ -184,7 +184,7 @@ Source: `src/bundledMediaResolver.ts:5:1`
 
 Kind: `unknown`
 Module: `src/platform.ts`
-Source: `src/platform.ts:105:1`
+Source: `src/platform.ts:106:1`
 
 ## ExpoPlatformPackage
 
@@ -340,7 +340,7 @@ Select the manifest environment whose Auth provider the generated client compose
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:34:1`
+Source: `src/generatedAppSources.ts:35:1`
 
 ### Members
 
@@ -355,7 +355,7 @@ Source: `src/generatedAppSources.ts:34:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:29:1`
+Source: `src/generatedAppSources.ts:30:1`
 
 ### Members
 
@@ -368,7 +368,7 @@ Source: `src/generatedAppSources.ts:29:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:42:1`
+Source: `src/generatedAppSources.ts:43:1`
 
 ### Members
 
@@ -438,7 +438,7 @@ Source: `src/plainExpoAppScaffold.ts:6:1`
 
 Kind: `type`
 Module: `src/resolveExpoRuntimePlan.ts`
-Source: `src/resolveExpoRuntimePlan.ts:48:1`
+Source: `src/resolveExpoRuntimePlan.ts:50:1`
 
 ### Members
 
@@ -451,7 +451,7 @@ Source: `src/resolveExpoRuntimePlan.ts:48:1`
 | nativeConfig | property | `{ readonly androidPermissions: readonly string[]; readonly configHints: readonly string[]; readonly plugins: readonly ExpoRuntimeConfigPlugin[]; }` | yes |  |
 | needsPermissionsProvider | property | `boolean` | yes |  |
 | permissions | property | `readonly ExpoRuntimePermissionRequirement[]` | yes |  |
-| providers | property | `readonly "permissions"[]` | yes |  |
+| providers | property | `readonly ExpoRuntimeProviderId[]` | yes |  |
 | runtimeAdapters | property | `readonly "ExpoBarcodeScannerAdapter"[]` | yes |  |
 | usesExpoRuntimeRegistry | property | `boolean` | yes |  |
 
@@ -615,7 +615,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:63:1`
+Source: `src/generatedAppSources.ts:64:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -634,7 +634,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:48:1`
+Source: `src/generatedAppSources.ts:49:1`
 
 ### Members
 
