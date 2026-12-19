@@ -5,6 +5,10 @@ import { AppState } from 'react-native';
 import type { DeviceAuthenticationPolicy } from '@ankhorage/contracts/device-authentication';
 
 import {
+  createDeviceAuthenticationCoordinator,
+  type DeviceAuthenticationCoordinator,
+} from './features/deviceAuthentication/deviceAuthenticationCoordinator';
+import {
   authenticateExpoDeviceAsync,
   type ExpoDeviceAuthenticationResult,
   shouldLockAfterBackground,
@@ -22,17 +26,22 @@ export interface ExpoDeviceAuthenticationContextValue {
 export interface ExpoDeviceAuthenticationProviderProps {
   readonly children: React.ReactNode;
   readonly policy?: DeviceAuthenticationPolicy;
+  readonly lockedContent?: (props: ExpoDeviceAuthenticationLockedContentProps) => React.ReactNode;
+}
+
+export interface ExpoDeviceAuthenticationLockedContentProps {
+  readonly unlockAsync: () => Promise<ExpoDeviceAuthenticationResult>;
 }
 
 /*** Provides launch, background, manual, and sensitive-action device authentication for native Expo apps. */
 export function ExpoDeviceAuthenticationProvider(props: ExpoDeviceAuthenticationProviderProps) {
-  const { children, policy } = props;
+  const { children, lockedContent, policy } = props;
   const [isLocked, setIsLocked] = React.useState(policy?.appLock?.launchLock === true);
   const { confirmSensitiveActionAsync, lock, unlockAsync } = useDeviceAuthenticationActions(
     policy,
     setIsLocked,
   );
-  useDeviceAuthenticationLifecycle(policy, isLocked, setIsLocked, unlockAsync);
+  useDeviceAuthenticationLifecycle(policy, isLocked, lock, unlockAsync);
   const value = React.useMemo<ExpoDeviceAuthenticationContextValue>(
     () => ({ confirmSensitiveActionAsync, isLocked, lock, unlockAsync }),
     [confirmSensitiveActionAsync, isLocked, lock, unlockAsync],
@@ -40,7 +49,7 @@ export function ExpoDeviceAuthenticationProvider(props: ExpoDeviceAuthentication
 
   return (
     <ExpoDeviceAuthenticationContext.Provider value={value}>
-      {isLocked ? null : children}
+      {isLocked ? lockedContent?.({ unlockAsync }) : children}
     </ExpoDeviceAuthenticationContext.Provider>
   );
 }
@@ -50,58 +59,30 @@ function useDeviceAuthenticationActions(
   policy: DeviceAuthenticationPolicy | undefined,
   setIsLocked: React.Dispatch<React.SetStateAction<boolean>>,
 ) {
-  const pendingAuthentication = React.useRef<Promise<ExpoDeviceAuthenticationResult> | undefined>(
-    undefined,
+  const [coordinator] = React.useState<DeviceAuthenticationCoordinator>(() =>
+    createDeviceAuthenticationCoordinator(
+      (promptMessage) => authenticateExpoDeviceAsync(LocalAuthentication, policy, promptMessage),
+      () => setIsLocked(true),
+      () => setIsLocked(false),
+    ),
   );
-
-  const authenticateAsync = React.useCallback(
-    (promptMessage: string) => {
-      const pending = pendingAuthentication.current;
-      if (pending !== undefined) return pending;
-
-      const authentication = authenticateExpoDeviceAsync(
-        LocalAuthentication,
-        policy,
-        promptMessage,
-      );
-      pendingAuthentication.current = authentication;
-      void authentication.finally(() => {
-        pendingAuthentication.current = undefined;
-      });
-      return authentication;
-    },
-    [policy],
-  );
-
-  const unlockAsync = React.useCallback(async () => {
-    const result = await authenticateAsync('Unlock this app.');
-    if (result.status === 'authenticated') setIsLocked(false);
-    return result;
-  }, [authenticateAsync, setIsLocked]);
-
-  const confirmSensitiveActionAsync = React.useCallback(
-    () => authenticateAsync('Confirm this sensitive action.'),
-    [authenticateAsync],
-  );
-
-  const lock = React.useCallback(() => {
-    setIsLocked(true);
-  }, [setIsLocked]);
-
-  return { confirmSensitiveActionAsync, lock, unlockAsync };
+  return coordinator;
 }
 
 /*** Lock before resumed content renders after launch or a policy-defined background interval. */
 function useDeviceAuthenticationLifecycle(
   policy: DeviceAuthenticationPolicy | undefined,
   isLocked: boolean,
-  setIsLocked: React.Dispatch<React.SetStateAction<boolean>>,
+  lock: () => void,
   unlockAsync: () => Promise<ExpoDeviceAuthenticationResult>,
 ): void {
   const backgroundAt = React.useRef<number | undefined>(undefined);
+  const hasAttemptedLaunchUnlock = React.useRef(false);
 
   React.useEffect(() => {
-    if (!isLocked || policy?.appLock?.launchLock !== true) return;
+    if (!isLocked || policy?.appLock?.launchLock !== true || hasAttemptedLaunchUnlock.current)
+      return;
+    hasAttemptedLaunchUnlock.current = true;
     void Promise.resolve().then(unlockAsync);
   }, [isLocked, policy?.appLock?.launchLock, unlockAsync]);
 
@@ -112,14 +93,13 @@ function useDeviceAuthenticationLifecycle(
         backgroundAt.current = undefined;
         if (startedAt === undefined || !shouldLockAfterBackground(policy, Date.now() - startedAt))
           return;
-        setIsLocked(true);
-        void unlockAsync();
+        lock();
         return;
       }
       backgroundAt.current = Date.now();
     });
     return () => subscription.remove();
-  }, [policy, setIsLocked, unlockAsync]);
+  }, [lock, policy]);
 }
 
 /*** Read the native app-lock controls from the nearest Expo device-authentication provider. */

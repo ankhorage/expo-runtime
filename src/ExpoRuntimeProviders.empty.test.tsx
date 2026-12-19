@@ -11,9 +11,6 @@ test('returns children unchanged when no runtime providers are enabled', async (
     PermissionsProvider: ({ children }: { children: React.ReactNode }) => children,
     createPermissionClient: () => ({ name: 'permission-client' }),
   }));
-  void mock.module('./deviceAuthentication', () => ({
-    ExpoDeviceAuthenticationProvider: ({ children }: { children: React.ReactNode }) => children,
-  }));
   const { ExpoRuntimeProviders } = await import('./ExpoRuntimeProviders');
   const child = React.createElement('child');
   const element = ExpoRuntimeProviders({ children: child, providers: [] });

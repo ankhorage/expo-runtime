@@ -4,6 +4,7 @@ import { type GeneratedAuthProvider, resolveGeneratedAuthProvider } from './gene
 import { AUTH_CAPABILITY_EXECUTOR_SOURCE } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
+import { createGeneratedRuntimeShellImports } from './generatedRuntimeShellImports';
 import {
   createGeneratedZoraComponentRegistrySource,
   type ExpoRuntimeGeneratedAppComponentRegistryEntry,
@@ -14,7 +15,8 @@ export { createGeneratedRuntimeAuthSource } from './generatedRuntimeAuthSource';
 
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
+  manifest: Pick<AppManifest, 'metadata'> &
+    Partial<Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'screens'>>,
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
@@ -23,6 +25,7 @@ export function createGeneratedRuntimeShellSource(
   const authProvider = resolveGeneratedAuthProvider(manifest, environment);
   const authEnabled = authProvider !== undefined;
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
+  const deviceAuthenticationEnabled = providers.includes('deviceAuthentication');
   const zoraRegistry = createRuntimeZoraComponentRegistrySource(
     manifest,
     componentRegistryEntries,
@@ -38,10 +41,50 @@ export function createGeneratedRuntimeShellSource(
           capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),
         })`
     : 'composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })';
+  return renderGeneratedRuntimeShellSource({
+    authenticatedSources,
+    authEnabled,
+    barcodeScannerEnabled,
+    capabilityExecutor,
+    deviceAuthenticationEnabled,
+    operationTransport,
+    providers,
+    zoraRegistry,
+  });
+}
+
+interface GeneratedRuntimeShellSourceOptions {
+  readonly authEnabled: boolean;
+  readonly authenticatedSources: string;
+  readonly barcodeScannerEnabled: boolean;
+  readonly capabilityExecutor: string;
+  readonly deviceAuthenticationEnabled: boolean;
+  readonly operationTransport: string;
+  readonly providers: readonly string[];
+  readonly zoraRegistry: ReturnType<typeof createRuntimeZoraComponentRegistrySource>;
+}
+
+/*** Substitute the selected Runtime capability fragments into the stable generated shell template. */
+function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceOptions): string {
+  const {
+    authenticatedSources,
+    authEnabled,
+    barcodeScannerEnabled,
+    capabilityExecutor,
+    deviceAuthenticationEnabled,
+    operationTransport,
+    providers,
+    zoraRegistry,
+  } = options;
   return GENERATED_RUNTIME_SHELL_SOURCE.replace(
     '__IMPORTS__',
     renderGeneratedSourceImports(
-      createRuntimeShellImportStatements(authEnabled, barcodeScannerEnabled, zoraRegistry.imports),
+      createGeneratedRuntimeShellImports(
+        authEnabled,
+        barcodeScannerEnabled,
+        deviceAuthenticationEnabled,
+        zoraRegistry.imports,
+      ),
     ),
   )
     .replace(
@@ -52,68 +95,39 @@ export function createGeneratedRuntimeShellSource(
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
     .replace(
-      '__DEVICE_AUTHENTICATION_PROP__',
-      providers.includes('deviceAuthentication')
-        ? ' deviceAuthentication={manifest.deviceAuthentication}'
+      '__DEVICE_AUTHENTICATION_IMPORTS__',
+      createDeviceAuthenticationHostSource(deviceAuthenticationEnabled),
+    )
+    .replace(
+      '__DEVICE_AUTHENTICATION_PROVIDER_START__',
+      deviceAuthenticationEnabled
+        ? '<ExpoDeviceAuthenticationProvider\n        lockedContent={renderGeneratedRuntimeLockedContent}\n        policy={manifest.deviceAuthentication}\n      >'
         : '',
+    )
+    .replace(
+      '__DEVICE_AUTHENTICATION_PROVIDER_END__',
+      deviceAuthenticationEnabled ? '</ExpoDeviceAuthenticationProvider>' : '',
     )
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
-const CAPABILITY_BRIDGE_IMPORT = `import {
-  createExpoRuntimeEventCapabilityResolver,
-  createExpoRuntimeNavigationExecutor,
-  createExpoRuntimeRouterAdapter,
-  parseExpoRuntimeRouteParams,
-  resolveExpoRuntimeRouteContext,
-  resolveExpoRuntimeStatusBar,
-} from '@ankhorage/expo-runtime/capability-bridge';`;
-
-/*** Select exactly the import statements the emitted shell references so no optional binding is left unused. */
-function createRuntimeShellImportStatements(
-  authEnabled: boolean,
-  barcodeScannerEnabled: boolean,
-  zoraComponentImports: string,
-): readonly string[] {
-  const runtimeBindings = [
-    'composeRuntimeCapabilityExecutor',
-    ...(barcodeScannerEnabled ? ['createComponentRegistry'] : []),
-    'createRuntimeApiCapabilityExecutor',
-    'createRuntimeMemoryStateAdapter',
-    'ManifestProvider',
-    'type RuntimeApiOperationTransport',
-    ...(authEnabled ? ['type RuntimeCapabilityExecutor'] : []),
-    'RuntimeRendererConfigProvider',
-    'type RuntimeResolveNodePropsArgs',
-  ];
-  return [
-    CAPABILITY_BRIDGE_IMPORT,
-    "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
-    "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
-    `import {\n${runtimeBindings.map((binding) => `  ${binding},`).join('\n')}\n} from '@ankhorage/runtime';`,
-    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
-    "import { ZoraProvider } from '@ankhorage/zora';",
-    "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
-    "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
-    "import { StatusBar } from 'expo-status-bar';",
-    "import type { ReactNode } from 'react';",
-    "import { useMemo } from 'react';",
-    "import { useColorScheme } from 'react-native';",
-    "import runtimeManifest from '../ankh.manifest';",
-    ...(barcodeScannerEnabled
-      ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
-      : []),
-    ...(authEnabled
-      ? [
-          `import {
-  readAuthenticatedMediaResponseAsync,
-  serializeUploadAssetInputAsync,
-} from '@ankhorage/expo-runtime/upload-asset';`,
-          "import { runtimeAuthPort } from './runtimeAuth';",
-        ]
-      : []),
-    ...(zoraComponentImports.length === 0 ? [] : zoraComponentImports.split('\n')),
-  ];
+/*** Render the host-owned locked presentation only for apps that selected native device authentication. */
+function createDeviceAuthenticationHostSource(enabled: boolean): string {
+  return enabled
+    ? `/** Keep sensitive application content unmounted until the explicit retry completes. */
+function renderGeneratedRuntimeLockedContent({
+  unlockAsync,
+}: ExpoDeviceAuthenticationLockedContentProps) {
+  return (
+    <View accessibilityRole="alert">
+      <Text>This app is locked.</Text>
+      <Pressable accessibilityRole="button" onPress={() => void unlockAsync()}>
+        <Text>Unlock</Text>
+      </Pressable>
+    </View>
+  );
+}`
+    : '';
 }
 
 /*** Add the one Expo adapter override only when Runtime selected its corresponding platform capability. */
@@ -178,6 +192,7 @@ function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransp
     });
 }
 __AUTHENTICATED_SOURCES__
+__DEVICE_AUTHENTICATION_IMPORTS__
 /** Route declared internal operations to the explicit local host only for the local target; all other declared APIs require the authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
   authenticatedTransport: RuntimeApiOperationTransport | undefined,
@@ -278,13 +293,15 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
       <GeneratedRuntimeStatusBar route={routeContext.route} />
-      <ExpoRuntimeProviders__DEVICE_AUTHENTICATION_PROP__ providers={__PROVIDERS__}>
+      __DEVICE_AUTHENTICATION_PROVIDER_START__
+      <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider value={runtimeConfig}>
             {children}
           </RuntimeRendererConfigProvider>
         </ManifestProvider>
       </ExpoRuntimeProviders>
+      __DEVICE_AUTHENTICATION_PROVIDER_END__
     </ZoraProvider>
   );
 }

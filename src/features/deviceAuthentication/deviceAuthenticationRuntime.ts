@@ -25,27 +25,34 @@ export async function authenticateExpoDeviceAsync(
   policy: DeviceAuthenticationPolicy | undefined,
   promptMessage: string,
 ): Promise<ExpoDeviceAuthenticationResult> {
-  if (!(await adapter.hasHardwareAsync()))
-    return unavailableResult('Device authentication is unavailable.');
-  if (!(await adapter.isEnrolledAsync()))
-    return unavailableResult('Device authentication is not enrolled.');
+  try {
+    if (!(await adapter.hasHardwareAsync()))
+      return unavailableResult('Device authentication is unavailable.');
+    if (!(await adapter.isEnrolledAsync()))
+      return unavailableResult('Device authentication is not enrolled.');
 
-  const requiredLevel = securityLevel(policy);
-  if ((await adapter.getEnrolledLevelAsync()) < requiredLevel) {
-    return unavailableResult(
-      'The enrolled device authentication does not meet the required security level.',
-    );
+    const requiredLevel = securityLevel(policy);
+    if ((await adapter.getEnrolledLevelAsync()) < requiredLevel) {
+      return unavailableResult(
+        'The enrolled device authentication does not meet the required security level.',
+      );
+    }
+
+    const result = await adapter.authenticateAsync({
+      biometricsSecurityLevel: policy?.biometricSecurityLevel ?? 'strong',
+      disableDeviceFallback: policy?.deviceCredentialFallback !== true,
+      promptMessage,
+    });
+    if (result.success) return { status: 'authenticated' };
+    return result.error === 'user_cancel' || result.error === 'system_cancel'
+      ? { error: result.error, status: 'cancelled' }
+      : { error: result.error ?? 'authentication_failed', status: 'failed' };
+  } catch (error) {
+    return {
+      error: error instanceof Error ? error.message : 'authentication_failed',
+      status: 'failed',
+    };
   }
-
-  const result = await adapter.authenticateAsync({
-    biometricsSecurityLevel: policy?.biometricSecurityLevel ?? 'strong',
-    disableDeviceFallback: policy?.deviceCredentialFallback !== true,
-    promptMessage,
-  });
-  if (result.success) return { status: 'authenticated' };
-  return result.error === 'user_cancel' || result.error === 'system_cancel'
-    ? { error: result.error, status: 'cancelled' }
-    : { error: result.error ?? 'authentication_failed', status: 'failed' };
 }
 
 /*** Decide whether one completed background interval requires the app to lock before content resumes. */

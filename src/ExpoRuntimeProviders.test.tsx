@@ -21,10 +21,6 @@ describe('ExpoRuntimeProviders', () => {
       PermissionsProvider,
       createPermissionClient: () => permissionClient,
     }));
-    void mock.module('./deviceAuthentication', () => ({
-      ExpoDeviceAuthenticationProvider: ({ children }: { children: React.ReactNode }) => children,
-    }));
-
     const { ExpoRuntimeProviders } = await import('./ExpoRuntimeProviders');
     const child = React.createElement('child');
     const element = ExpoRuntimeProviders({
