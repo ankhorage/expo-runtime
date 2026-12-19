@@ -201,7 +201,8 @@ test('applies the route-resolved native status bar through expo-status-bar', () 
   expect(source).toContain("import { StatusBar } from 'expo-status-bar';");
   expect(source).toContain('resolveExpoRuntimeStatusBar(manifest, {');
   expect(source).toContain('<StatusBar hidden={hidden} style={style} />');
-  expect(source).toContain('<GeneratedRuntimeStatusBar route={routeContext.route} />');
+  expect(source).toContain('route: routeContext.route,');
+  expect(source).toContain('const systemColorScheme = useColorScheme();');
 });
 
 test('injects complete host-owned web Map configuration through Runtime node props', () => {
@@ -329,5 +330,5 @@ test('emits only referenced optional imports in canonical group and specifier or
   expect(withAuth.indexOf("import runtimeManifest from '../ankh.manifest';")).toBeLessThan(
     withAuth.indexOf("import { runtimeAuthPort } from './runtimeAuth';"),
   );
-  expect(withAuth).toContain('{ readonly route: null | string }');
+  expect(withAuth).toContain('route: routeContext.route,');
 });
