@@ -148,6 +148,13 @@
       "types": "./dist/ExpoClipboardWriterProvider.d.ts",
       "import": "./dist/ExpoClipboardWriterProvider.js",
       "default": "./dist/ExpoClipboardWriterProvider.js"
+    },
+    "./device-authentication": {
+      "react-native": "./src/deviceAuthentication.tsx",
+      "browser": "./src/deviceAuthentication.web.tsx",
+      "types": "./dist/deviceAuthentication.d.ts",
+      "import": "./dist/deviceAuthentication.js",
+      "default": "./dist/deviceAuthentication.js"
     }
   },
   "files": [
@@ -239,6 +246,7 @@
     "expo-file-system": "~58.0.17",
     "expo-font": "~58.0.12",
     "expo-image-picker": "~58.0.10",
+    "expo-local-authentication": "~58.0.3",
     "react": "19.3.0",
     "react-native": "0.88.2"
   },
@@ -291,6 +299,9 @@
     "expo-image-picker": {
       "optional": true
     },
+    "expo-local-authentication": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },
@@ -323,6 +334,7 @@
     "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
     "expo-image-picker": "~58.0.10",
+    "expo-local-authentication": "~58.0.3",
     "playwright-core": "^1.66.1",
     "pngjs": "^7.0.0",
     "react": "19.3.1",

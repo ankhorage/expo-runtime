@@ -9,7 +9,7 @@ export interface ExpoRuntimeConfigPlugin {
   readonly options?: Readonly<Record<string, boolean | string>>;
 }
 
-export type ExpoRuntimeProviderId = 'permissions';
+export type ExpoRuntimeProviderId = 'deviceAuthentication' | 'permissions';
 export type ExpoRuntimeAdapterId = 'ExpoBarcodeScannerAdapter';
 
 export interface ExpoRuntimeDiagnostic {
@@ -53,6 +53,7 @@ export const GENERATED_RUNTIME_DEPENDENCY_VERSIONS = {
 } as const satisfies Readonly<Record<string, string>>;
 
 export const EXPO_RUNTIME_PROVIDER_PACKAGES = {
+  deviceAuthentication: '@ankhorage/expo-runtime',
   permissions: '@ankhorage/permissions',
 } as const satisfies Record<ExpoRuntimeProviderId, string>;
 
@@ -120,6 +121,17 @@ const EXPO_RUNTIME_CONFIG_HINTS = {
         locationAlwaysAndWhenInUsePermission: 'Allow location access.',
       },
     },
+  },
+  faceIDPermission: {
+    plugin: {
+      name: EXPO_PLATFORM.packages.localAuthentication.name,
+      options: {
+        faceIDPermission: 'Allow device authentication.',
+      },
+    },
+  },
+  biometricAndroidPermissions: {
+    androidPermissions: ['android.permission.USE_BIOMETRIC', 'android.permission.USE_FINGERPRINT'],
   },
   notificationsPermission: {
     plugin: {

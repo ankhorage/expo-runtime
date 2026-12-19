@@ -51,6 +51,12 @@ export function createGeneratedRuntimeShellSource(
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources)
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
+    .replace(
+      '__DEVICE_AUTHENTICATION_PROP__',
+      providers.includes('deviceAuthentication')
+        ? ' deviceAuthentication={manifest.deviceAuthentication}'
+        : '',
+    )
     .replace('__PROVIDERS__', JSON.stringify(providers));
 }
 
@@ -272,7 +278,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
       <GeneratedRuntimeStatusBar route={routeContext.route} />
-      <ExpoRuntimeProviders providers={__PROVIDERS__}>
+      <ExpoRuntimeProviders__DEVICE_AUTHENTICATION_PROP__ providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider value={runtimeConfig}>
             {children}

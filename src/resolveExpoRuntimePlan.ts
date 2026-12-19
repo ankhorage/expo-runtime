@@ -1,6 +1,7 @@
 import {
   ANKHORAGE_PERMISSION_NAMES,
   type AnkhorageCapabilityName,
+  type DeviceAuthenticationPolicy,
   type ScreenRequirements,
 } from '@ankhorage/contracts';
 import {
@@ -43,6 +44,7 @@ export interface ExpoRuntimePlanningScreen {
 
 export interface ExpoRuntimePlanningManifest {
   readonly screens: Readonly<Record<string, ExpoRuntimePlanningScreen>>;
+  readonly deviceAuthentication?: DeviceAuthenticationPolicy;
 }
 
 export interface ExpoRuntimePlan {
@@ -84,12 +86,43 @@ export function resolveExpoRuntimePlan(
     permissionSupport: options.permissionSupport ?? EXPO_PERMISSION_SUPPORT,
   };
   addImpliedPermissions(context);
+  planDeviceAuthentication(context, manifest.deviceAuthentication);
   planPermissions(context);
   planCapabilities(context);
   if (state.providers.size > 0 || state.runtimeAdapters.size > 0) {
     addDependency(context, EXPO_RUNTIME_PACKAGE_NAME, 'runtime:expo');
   }
   return buildPlan(state);
+}
+
+/*** Plans the native-only device-authentication adapter from the published manifest policy. */
+function planDeviceAuthentication(
+  context: ExpoRuntimePlanningContext,
+  policy: DeviceAuthenticationPolicy | undefined,
+): void {
+  if (policy === undefined) return;
+
+  if (policy.protectedSession === true) {
+    context.state.diagnostics.push({
+      severity: 'warning',
+      requirementType: 'configHint',
+      requirement: 'deviceAuthentication.protectedSession',
+      message: 'Protected-session restoration is not available in the Expo runtime.',
+    });
+  }
+
+  if (!usesNativeDeviceAuthentication(policy)) return;
+  context.state.permissions.set('biometrics', { permission: 'biometrics' });
+  addProvider(context, 'deviceAuthentication', 'deviceAuthentication');
+}
+
+/*** Selects only policy fields that require this PR's native authentication adapter. */
+function usesNativeDeviceAuthentication(policy: DeviceAuthenticationPolicy): boolean {
+  return (
+    policy.appLock !== undefined ||
+    policy.biometricSecurityLevel !== undefined ||
+    policy.deviceCredentialFallback === true
+  );
 }
 
 function createExpoRuntimePlanningState(
@@ -151,7 +184,7 @@ function planPermission(
     return;
   }
   const reason = `permission:${requirement.permission}`;
-  addProvider(context, 'permissions', reason);
+  if (metadata.support !== 'manifestOnly') addProvider(context, 'permissions', reason);
   metadata.requiredPackages.forEach((name) => addDependency(context, name, reason));
   metadata.configHints.forEach((hint) => applyConfigHint(context.state, hint));
 }
