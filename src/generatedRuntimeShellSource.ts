@@ -171,7 +171,6 @@ const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
 const manifest = runtimeManifest;
 const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
-const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
   bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
@@ -263,18 +262,14 @@ function resolveGeneratedRuntimeNodeProps({
 
   return { ...props, web: { styleUrl, workerUrl } };
 }
-/** Apply the manifest status bar for the active route; expo-status-bar renders nothing on web. */
-function GeneratedRuntimeStatusBar({ route }: { readonly route: null | string }) {
-  const systemColorScheme = useColorScheme();
-  const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
-    route,
-    systemColorScheme,
-  });
-  return <StatusBar hidden={hidden} style={style} />;
-}
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
+  const systemColorScheme = useColorScheme();
+  const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
+    route: routeContext.route,
+    systemColorScheme,
+  });
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
@@ -282,7 +277,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       executeCapability,
       mediaAssets: manifest.media?.assets,
       registry: runtimeComponentRegistry,
-      resolveEventCapability,
+      resolveEventCapability: createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META),
       resolveNodeProps: resolveGeneratedRuntimeNodeProps,
     }),
     [executeCapability, routeContext],
@@ -292,7 +287,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       mode={manifest.activeThemeMode}
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
-      <GeneratedRuntimeStatusBar route={routeContext.route} />
+      <StatusBar hidden={hidden} style={style} />
       __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
