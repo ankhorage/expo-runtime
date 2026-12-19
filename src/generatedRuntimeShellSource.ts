@@ -262,7 +262,10 @@ function useGeneratedRuntimeRouteContext() {
   return routeContext;
 }
 /** Inject the host-owned web provider configuration required by published Map nodes. */
-function resolveGeneratedRuntimeNodeProps({ node, props }: RuntimeResolveNodePropsArgs): Record<string, unknown> {
+function resolveGeneratedRuntimeNodeProps({
+  node,
+  props,
+}: RuntimeResolveNodePropsArgs): Record<string, unknown> {
   if (node.type !== 'Map') return props;
   const styleUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL?.trim();
   const workerUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL?.trim();
