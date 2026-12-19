@@ -12,6 +12,7 @@ export function createGeneratedRuntimeShellImports(
   authEnabled: boolean,
   barcodeScannerEnabled: boolean,
   deviceAuthenticationEnabled: boolean,
+  protectedSessionEnabled: boolean,
   zoraComponentImports: string,
 ): readonly string[] {
   const runtimeBindings = createRuntimeBindings(authEnabled, barcodeScannerEnabled);
@@ -31,10 +32,14 @@ export function createGeneratedRuntimeShellImports(
     "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
     "import { StatusBar } from 'expo-status-bar';",
     "import type { ReactNode } from 'react';",
-    "import { useMemo } from 'react';",
-    deviceAuthenticationEnabled
-      ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
-      : "import { useColorScheme } from 'react-native';",
+    protectedSessionEnabled
+      ? "import { useEffect, useMemo } from 'react';"
+      : "import { useMemo } from 'react';",
+    protectedSessionEnabled
+      ? "import { AppState, Pressable, Text, useColorScheme, View } from 'react-native';"
+      : deviceAuthenticationEnabled
+        ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
+        : "import { useColorScheme } from 'react-native';",
     "import runtimeManifest from '../ankh.manifest';",
     ...(barcodeScannerEnabled
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
@@ -45,7 +50,9 @@ export function createGeneratedRuntimeShellImports(
   readAuthenticatedMediaResponseAsync,
   serializeUploadAssetInputAsync,
 } from '@ankhorage/expo-runtime/upload-asset';`,
-          "import { runtimeAuthPort } from './runtimeAuth';",
+          protectedSessionEnabled
+            ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
+            : "import { runtimeAuthPort } from './runtimeAuth';",
         ]
       : []),
     ...(zoraComponentImports.length === 0 ? [] : zoraComponentImports.split('\n')),
