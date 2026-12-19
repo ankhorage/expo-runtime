@@ -311,7 +311,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.28",
-    "@ankhorage/devtools": "^3.4.5",
+    "@ankhorage/devtools": "^3.4.6",
     "@ankhorage/paradox": "^0.7.7",
     "@ankhorage/permissions": "^0.4.2",
     "@ankhorage/runtime": "^6.4.10",
