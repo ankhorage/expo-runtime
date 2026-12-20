@@ -4,11 +4,11 @@ import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeAuthCapabilityExecutorSource } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntimeAuthSource';
-import {
-  createDeviceAuthenticationHostSource,
-  createProtectedSessionHostSource,
-} from './generatedRuntimeShellDeviceAuthenticationSource';
+import { createProtectedSessionHostSource } from './generatedRuntimeShellDeviceAuthenticationSource';
 import { createGeneratedRuntimeShellImports } from './generatedRuntimeShellImports';
+import { createGeneratedRuntimeStatePersistenceSource } from './generatedRuntimeStatePersistenceSource';
+import { renderGeneratedRuntimeShellDeviceAuthentication } from './renderGeneratedRuntimeShellDeviceAuthentication';
+import { renderGeneratedRuntimeStatePersistence } from './renderGeneratedRuntimeStatePersistence';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 
 export {
@@ -19,7 +19,9 @@ export {
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
   manifest: Pick<AppManifest, 'metadata'> &
-    Partial<Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'localStores' | 'screens'>>,
+    Partial<
+      Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'localStores' | 'screens' | 'state'>
+    >,
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
@@ -30,6 +32,8 @@ export function createGeneratedRuntimeShellSource(
     resolveGeneratedProtectedSessionConfiguration(manifest, authProvider) !== undefined;
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const deviceAuthenticationEnabled = providers.includes('deviceAuthentication');
+  const statePersistenceEnabled =
+    manifest.state?.persistence !== undefined && manifest.state.persistence !== false;
   const operationTransport = createRuntimeOperationTransportSource(authEnabled, environment);
   const authenticatedSources = authEnabled
     ? [
@@ -50,6 +54,8 @@ export function createGeneratedRuntimeShellSource(
     capabilityExecutor,
     deviceAuthenticationEnabled,
     protectedSessionEnabled,
+    statePersistenceEnabled,
+    statePersistenceSource: createGeneratedRuntimeStatePersistenceSource(manifest),
     operationTransport,
     providers,
   });
@@ -64,6 +70,8 @@ interface GeneratedRuntimeShellSourceOptions {
   readonly operationTransport: string;
   readonly protectedSessionEnabled: boolean;
   readonly providers: readonly string[];
+  readonly statePersistenceEnabled: boolean;
+  readonly statePersistenceSource: string;
 }
 
 /*** Substitute the selected Runtime capability fragments into the stable generated shell template. */
@@ -76,8 +84,10 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     operationTransport,
     protectedSessionEnabled,
     providers,
+    statePersistenceEnabled,
+    statePersistenceSource,
   } = options;
-  return GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
+  const source = GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
       createRuntimeComponentRegistrySource(barcodeScannerEnabled),
@@ -99,21 +109,12 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
       protectedSessionEnabled ? '      {protectedSessionControls}\n' : '',
     )
     .replace('__CAPABILITY_EXECUTOR__', capabilityExecutor)
-    .replace(
-      '__DEVICE_AUTHENTICATION_IMPORTS__',
-      createDeviceAuthenticationHostSource(deviceAuthenticationEnabled).trimEnd(),
-    )
-    .replace(
-      '__DEVICE_AUTHENTICATION_PROVIDER_START__\n',
-      deviceAuthenticationEnabled
-        ? '      <ExpoDeviceAuthenticationProvider\n        lockedContent={renderGeneratedRuntimeLockedContent}\n        policy={manifest.deviceAuthentication}\n      >\n'
-        : '',
-    )
-    .replace(
-      '__DEVICE_AUTHENTICATION_PROVIDER_END__\n',
-      deviceAuthenticationEnabled ? '      </ExpoDeviceAuthenticationProvider>\n' : '',
-    )
     .replace('__PROVIDERS__', JSON.stringify(providers));
+  return renderGeneratedRuntimeStatePersistence(
+    renderGeneratedRuntimeShellDeviceAuthentication(source, deviceAuthenticationEnabled),
+    statePersistenceEnabled,
+    statePersistenceSource,
+  );
 }
 
 /*** Render only imports referenced by the selected generated shell capabilities. */
@@ -124,6 +125,7 @@ function createShellImports(options: GeneratedRuntimeShellSourceOptions): string
       options.barcodeScannerEnabled,
       options.deviceAuthenticationEnabled,
       options.protectedSessionEnabled,
+      options.statePersistenceEnabled,
     ),
   );
 }
@@ -173,6 +175,7 @@ function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransp
     });
 }
 __AUTHENTICATED_SOURCES__
+__STATE_PERSISTENCE_SOURCE__
 __DEVICE_AUTHENTICATION_IMPORTS__
 /** Route declared internal operations to the explicit local host only for the local target; all other declared APIs require the authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
@@ -186,10 +189,10 @@ function createGeneratedRuntimeOperationTransport(
 }
 /** Compose generated transport, navigation, and route context once for each shell instance. */
 function useGeneratedRuntimeConfig() {
-  const stateAdapter = useMemo(createRuntimeMemoryStateAdapter, []);
+__STATE_CONFIG_DECLARATION__
   const executeCapability = useGeneratedRuntimeCapabilityExecutor();
   const routeContext = useGeneratedRuntimeRouteContext();
-  return { executeCapability, routeContext, stateAdapter };
+  return { __STATE_CONFIG_RETURN__ };
 }
 /** Compose the declared API/Auth executor with the host navigation adapter. */
 function useGeneratedRuntimeCapabilityExecutor() {
@@ -245,7 +248,7 @@ function resolveGeneratedRuntimeNodeProps({
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   __PROTECTED_SESSION_HOOK_CALL__
-  const { executeCapability, routeContext, stateAdapter } = useGeneratedRuntimeConfig();
+  const { executeCapability, routeContext, stateAdapter__STATE_STATUS_DESTRUCTURE__ } = useGeneratedRuntimeConfig();
   const systemColorScheme = useColorScheme();
   const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
     route: routeContext.route,
@@ -272,11 +275,13 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
 __PROTECTED_SESSION_CONTROLS__
 __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
+__STATE_DEPENDENT_CONTENT_START__
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider value={runtimeConfig}>
             {children}
           </RuntimeRendererConfigProvider>
         </ManifestProvider>
+__STATE_DEPENDENT_CONTENT_END__
       </ExpoRuntimeProviders>
 __DEVICE_AUTHENTICATION_PROVIDER_END__
     </ZoraProvider>

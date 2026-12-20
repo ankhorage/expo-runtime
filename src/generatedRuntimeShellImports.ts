@@ -13,12 +13,23 @@ export function createGeneratedRuntimeShellImports(
   barcodeScannerEnabled: boolean,
   deviceAuthenticationEnabled: boolean,
   protectedSessionEnabled: boolean,
+  statePersistenceEnabled: boolean,
 ): readonly string[] {
-  const runtimeBindings = createRuntimeBindings(authEnabled, barcodeScannerEnabled);
+  const runtimeBindings = createRuntimeBindings(
+    authEnabled,
+    barcodeScannerEnabled,
+    statePersistenceEnabled,
+  );
   return [
     CAPABILITY_BRIDGE_IMPORT,
     "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
     "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
+    ...(statePersistenceEnabled
+      ? [
+          "import { createLegendStateAdapter } from '@ankhorage/state-legend';",
+          "import { createIndexedDbStore } from '@ankhorage/store';",
+        ]
+      : []),
     ...(deviceAuthenticationEnabled
       ? [
           "import { ExpoDeviceAuthenticationProvider, type ExpoDeviceAuthenticationLockedContentProps } from '@ankhorage/expo-runtime/device-authentication';",
@@ -30,40 +41,76 @@ export function createGeneratedRuntimeShellImports(
     "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
     "import { StatusBar } from 'expo-status-bar';",
     "import type { ReactNode } from 'react';",
-    protectedSessionEnabled
-      ? "import { useEffect, useMemo, useRef, useState } from 'react';"
-      : "import { useMemo } from 'react';",
-    protectedSessionEnabled
-      ? "import { AppState, Platform, Pressable, Text, useColorScheme, View } from 'react-native';"
-      : deviceAuthenticationEnabled
-        ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
-        : "import { useColorScheme } from 'react-native';",
+    createReactHooksImport(protectedSessionEnabled, statePersistenceEnabled),
+    createReactNativeImport(
+      deviceAuthenticationEnabled,
+      protectedSessionEnabled,
+      statePersistenceEnabled,
+    ),
     "import runtimeManifest from '../ankh.manifest';",
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
     ...(barcodeScannerEnabled
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
       : []),
-    ...(authEnabled
-      ? [
-          `import {
-  readAuthenticatedMediaResponseAsync,
-  serializeUploadAssetInputAsync,
-} from '@ankhorage/expo-runtime/upload-asset';`,
-          protectedSessionEnabled
-            ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, optOutProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
-            : "import { runtimeAuthPort } from './runtimeAuth';",
-        ]
-      : []),
+    ...createAuthenticatedImports(authEnabled, protectedSessionEnabled),
   ];
 }
 
+/*** Render imports for the optional generated Auth capability. */
+function createAuthenticatedImports(
+  authEnabled: boolean,
+  protectedSessionEnabled: boolean,
+): readonly string[] {
+  if (!authEnabled) return [];
+  return [
+    `import {
+  readAuthenticatedMediaResponseAsync,
+  serializeUploadAssetInputAsync,
+} from '@ankhorage/expo-runtime/upload-asset';`,
+    protectedSessionEnabled
+      ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, optOutProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
+      : "import { runtimeAuthPort } from './runtimeAuth';",
+  ];
+}
+
+/*** Render only the React hooks selected by generated optional capabilities. */
+function createReactHooksImport(
+  protectedSessionEnabled: boolean,
+  statePersistenceEnabled: boolean,
+): string {
+  return protectedSessionEnabled
+    ? "import { useEffect, useMemo, useRef, useState } from 'react';"
+    : statePersistenceEnabled
+      ? "import { useEffect, useMemo, useState } from 'react';"
+      : "import { useMemo } from 'react';";
+}
+
+/*** Render only the React Native bindings selected by generated optional capabilities. */
+function createReactNativeImport(
+  deviceAuthenticationEnabled: boolean,
+  protectedSessionEnabled: boolean,
+  statePersistenceEnabled: boolean,
+): string {
+  return protectedSessionEnabled
+    ? "import { AppState, Platform, Pressable, Text, useColorScheme, View } from 'react-native';"
+    : statePersistenceEnabled
+      ? "import { Platform, Text, useColorScheme, View } from 'react-native';"
+      : deviceAuthenticationEnabled
+        ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
+        : "import { useColorScheme } from 'react-native';";
+}
+
 /*** Select the Runtime bindings referenced by the generated shell's chosen optional capabilities. */
-function createRuntimeBindings(authEnabled: boolean, barcodeScannerEnabled: boolean): string[] {
+function createRuntimeBindings(
+  authEnabled: boolean,
+  barcodeScannerEnabled: boolean,
+  statePersistenceEnabled: boolean,
+): string[] {
   return [
     'composeRuntimeCapabilityExecutor',
     ...(barcodeScannerEnabled ? ['createComponentRegistry'] : []),
     'createRuntimeApiCapabilityExecutor',
-    'createRuntimeMemoryStateAdapter',
+    ...(statePersistenceEnabled ? [] : ['createRuntimeMemoryStateAdapter']),
     'ManifestProvider',
     'type RuntimeApiOperationTransport',
     ...(authEnabled ? ['type RuntimeCapabilityExecutor'] : []),

@@ -48,6 +48,37 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
   expectGeneratedSources(first);
 });
 
+test('adds published Legend and Store dependencies only for selected persisted state', () => {
+  const manifest = createManifest();
+  manifest.state = {
+    persistence: { paths: ['workspace.currentProject'] },
+    provider: 'legend',
+  };
+  manifest.localStores = {
+    consumers: { state: { protection: 'ordinary', store: 'app-state' } },
+    stores: {
+      'app-state': {
+        protection: 'ordinary',
+        providers: { web: { provider: 'indexed-db' } },
+      },
+    },
+  };
+
+  const persisted = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  });
+  const inMemory = resolveExpoRuntimeGeneratedAppSources(createManifest(), undefined, {
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  });
+
+  expect(persisted.dependencies['@ankhorage/state-legend']).toBe('^0.2.2');
+  expect(persisted.dependencies['@ankhorage/store']).toBe('^0.2.0');
+  expect(inMemory.dependencies['@ankhorage/state-legend']).toBeUndefined();
+  expect(inMemory.dependencies['@ankhorage/store']).toBeUndefined();
+});
+
 function expectGeneratedSources(
   result: ReturnType<typeof resolveExpoRuntimeGeneratedAppSources>,
 ): void {

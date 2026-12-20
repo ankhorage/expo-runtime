@@ -6,7 +6,7 @@
       "name": "@ankhorage/expo-runtime",
       "dependencies": {
         "@ankhorage/capability": "^0.2.3",
-        "@ankhorage/contracts": "^29.18.1",
+        "@ankhorage/contracts": "^29.19.0",
         "@ankhorage/structure": "^0.3.0",
         "@ankhorage/studio-authoring": "^0.16.0",
       },
