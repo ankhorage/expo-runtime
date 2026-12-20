@@ -69,9 +69,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
     result.files[1]?.source ?? '',
   );
   expect(shell).not.toContain('@ankhorage/surface');
-  expect(shell).toContain(
-    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
-  );
+  expect(shell).toContain("import { runtimeComponentRegistry } from './runtimeComponentRegistry';");
   expect(shell).toContain("import { ZoraProvider } from '@ankhorage/zora';");
   expect(shell).toContain('  createExpoRuntimeEventCapabilityResolver,');
   expect(shell).toContain("} from '@ankhorage/expo-runtime/capability-bridge';");
@@ -129,7 +127,7 @@ test('imports adapter-backed components only through their declared public subpa
     "import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';",
   );
   expect(shell).toContain(
-    'createComponentRegistry(createZoraComponentRegistry({}), { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
+    'createComponentRegistry(runtimeComponentRegistry, { BarcodeScannerView: ExpoBarcodeScannerAdapter })',
   );
   expect(shell).toContain('  createComponentRegistry,');
   expect(shell).toContain("} from '@ankhorage/runtime';");

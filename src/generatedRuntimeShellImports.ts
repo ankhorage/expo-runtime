@@ -13,7 +13,6 @@ export function createGeneratedRuntimeShellImports(
   barcodeScannerEnabled: boolean,
   deviceAuthenticationEnabled: boolean,
   protectedSessionEnabled: boolean,
-  zoraComponentImports: string,
 ): readonly string[] {
   const runtimeBindings = createRuntimeBindings(authEnabled, barcodeScannerEnabled);
   return [
@@ -26,7 +25,6 @@ export function createGeneratedRuntimeShellImports(
         ]
       : []),
     `import {\n${runtimeBindings.map((binding) => `  ${binding},`).join('\n')}\n} from '@ankhorage/runtime';`,
-    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
     "import { ZoraProvider } from '@ankhorage/zora';",
     "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
     "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
@@ -41,6 +39,7 @@ export function createGeneratedRuntimeShellImports(
         ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
         : "import { useColorScheme } from 'react-native';",
     "import runtimeManifest from '../ankh.manifest';",
+    "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
     ...(barcodeScannerEnabled
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
       : []),
@@ -55,7 +54,6 @@ export function createGeneratedRuntimeShellImports(
             : "import { runtimeAuthPort } from './runtimeAuth';",
         ]
       : []),
-    ...(zoraComponentImports.length === 0 ? [] : zoraComponentImports.split('\n')),
   ];
 }
 

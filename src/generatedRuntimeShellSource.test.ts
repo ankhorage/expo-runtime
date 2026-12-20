@@ -120,7 +120,7 @@ test('keeps the authenticated broker transport for external operations when Supa
   expect(source).toContain('const data = await readAuthenticatedMediaResponseAsync(response);');
 });
 
-test('keeps application registry imports distinct from authenticated shell declarations', () => {
+test('keeps authenticated shell declarations independent from the canonical component registry', () => {
   const source = createGeneratedRuntimeShellSource(
     {
       ...MANIFEST,
@@ -132,23 +132,12 @@ test('keeps application registry imports distinct from authenticated shell decla
     [],
     [],
     'local',
-    [
-      {
-        exportName: 'ApplicationRuntimeHost',
-        moduleSpecifier: '@/components/ApplicationRuntimeHost',
-        type: 'resolveAuthenticatedRuntimeOperationHost',
-      },
-    ],
   );
 
   expect(source).toContain(
-    "import { ApplicationRuntimeHost as GeneratedApplicationComponent0 } from '@/components/ApplicationRuntimeHost';",
+    "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
   );
-  expect(source).toContain(
-    `createZoraComponentRegistry({
-  'resolveAuthenticatedRuntimeOperationHost': GeneratedApplicationComponent0,
-})`,
-  );
+  expect(source).not.toContain('createZoraComponentRegistry');
   expect(source).toContain('function resolveAuthenticatedRuntimeOperationHost()');
   expect(source).not.toContain(
     'ApplicationRuntimeHost as resolveAuthenticatedRuntimeOperationHost',

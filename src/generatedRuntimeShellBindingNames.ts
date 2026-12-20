@@ -16,7 +16,6 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'RuntimeApiOperationTransport',
   'RuntimeCapabilityExecutor',
   'RuntimeRendererConfigProvider',
-  'createZoraComponentRegistry',
   'ZoraProvider',
   'ZORA_COMPONENT_META',
   'useGlobalSearchParams',

@@ -52,29 +52,33 @@ function expectGeneratedSources(
   result: ReturnType<typeof resolveExpoRuntimeGeneratedAppSources>,
 ): void {
   expect(result.files).toEqual([
+    expect.objectContaining({ relativePath: 'src/generated/runtimeComponentRegistry.tsx' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeManifestScreens.tsx' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeBundledMedia.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeNavigatorAppearance.ts' }),
   ]);
-  expect(result.files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
   expect(result.files[0]?.source).toContain("import { Screen } from '@ankhorage/zora/layout';");
   expect(result.files[0]?.source).toContain(`createZoraComponentRegistry({
   Screen,
 })`);
-  expect(result.files[0]?.source).toContain("createManifestScreen('detail')");
-  expect(result.files[0]?.source).toContain("createManifestScreen('home')");
-  expect(result.files[1]?.source).toContain('export const bundledMediaRegistry');
-  expect(result.files[0]?.source).toContain("createManifestScreen('home')");
-  expect(result.files[0]?.source).toContain(
+  expect(result.files[1]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
+  expect(result.files[1]?.source).toContain(
+    "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
+  );
+  expect(result.files[1]?.source).not.toContain('createZoraComponentRegistry');
+  expect(result.files[1]?.source).toContain("createManifestScreen('detail')");
+  expect(result.files[1]?.source).toContain("createManifestScreen('home')");
+  expect(result.files[2]?.source).toContain('export const bundledMediaRegistry');
+  expect(result.files[1]?.source).toContain(
     "\n\nimport runtimeManifest from '../ankh.config.json';",
   );
-  expect(result.files[2]?.source).toContain(
+  expect(result.files[3]?.source).toContain(
     "\n\nimport runtimeManifest from '../ankh.config.json';\n\nimport { bundledMediaRegistry } from './runtimeBundledMedia';",
   );
-  expect(result.files[2]?.source).not.toContain('navigationThemeRoles[themeRole]');
-  expect(result.files[2]?.source).not.toContain('assets[mediaId]');
-  expect(result.files[2]?.source).toContain("from '@ankhorage/zora/theme'");
-  expect(result.files[2]?.source).toContain(
+  expect(result.files[3]?.source).not.toContain('navigationThemeRoles[themeRole]');
+  expect(result.files[3]?.source).not.toContain('assets[mediaId]');
+  expect(result.files[3]?.source).toContain("from '@ankhorage/zora/theme'");
+  expect(result.files[3]?.source).toContain(
     "'navigation.background': activeTheme.semantics.brand.strong",
   );
 }
@@ -105,7 +109,7 @@ test('imports nested repeat fallback Map references through the published compon
 })`);
 });
 
-test('composes application-owned static component entries into equivalent shell and manifest screen registries', () => {
+test('emits one canonical component registry for the shell and manifest screens', () => {
   const manifest = createManifest();
   const componentRegistryEntries = [
     {
@@ -115,14 +119,16 @@ test('composes application-owned static component entries into equivalent shell 
       type: 'EmbeddedTargetApplication',
     },
   ] as const;
-  const screenSource = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
+  const generatedSources = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
     componentRegistryEntries,
     manifestModuleSpecifier: '../ankh.config.json',
     screenModuleSpecifier: '@/generated/runtimeManifestScreens',
-  }).files[0]?.source;
-  const shellSource = resolveExpoRuntimeGeneratedAppScaffold(manifest, undefined, {
-    componentRegistryEntries,
-  }).files.at(-1)?.source;
+  });
+  const registrySource = generatedSources.files[0]?.source;
+  const screenSource = generatedSources.files[1]?.source;
+  const shellSource = resolveExpoRuntimeGeneratedAppScaffold(manifest, undefined).files.at(
+    -1,
+  )?.source;
 
   const applicationImport =
     "import { EmbeddedTargetRuntime as GeneratedApplicationComponent0 } from '@/features/embedded-target-application/adapters/inbound/EmbeddedTargetRuntime';";
@@ -130,10 +136,19 @@ test('composes application-owned static component entries into equivalent shell 
   Screen,
   'EmbeddedTargetApplication': GeneratedApplicationComponent0,
 })`;
-  expect(screenSource).toContain(applicationImport);
-  expect(shellSource).toContain(applicationImport);
-  expect(screenSource).toContain(selectedRegistry);
-  expect(shellSource).toContain(selectedRegistry);
+  expect(registrySource).toContain(applicationImport);
+  expect(registrySource).toContain(selectedRegistry);
+  expect(screenSource).toContain(
+    "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
+  );
+  expect(shellSource).toContain(
+    "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
+  );
+  expect(screenSource).not.toContain(applicationImport);
+  expect(shellSource).not.toContain(applicationImport);
+  expect(screenSource).not.toContain('createZoraComponentRegistry');
+  expect(shellSource).not.toContain('createZoraComponentRegistry');
+  expect(registrySource?.match(/createZoraComponentRegistry/gu)).toHaveLength(2);
   expect(screenSource).not.toContain('import(');
   expect(shellSource).not.toContain('import(');
 });
