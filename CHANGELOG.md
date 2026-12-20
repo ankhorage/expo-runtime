@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.4.11
+
+### Patch Changes
+
+- a196a38: Register FontGlyph from the published ZORA font-glyph entrypoint in generated applications.
+
 ## 10.4.10
 
 ### Patch Changes
