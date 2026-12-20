@@ -219,7 +219,9 @@ function resolveAuthDependencies(
           '@aws-sdk/client-cognito-identity-provider': '^3.1194.0',
           'expo-secure-store': EXPO_PLATFORM.packages.secureStore.version,
           jose: '^6.1.3',
-          'react-native-quick-crypto': '^0.7.17',
+          'react-native-nitro-modules': '^0.36.5',
+          'react-native-quick-base64': '^3.0.0',
+          'react-native-quick-crypto': '^1.1.11',
         }
       : { '@ankhorage/auth': '^0.4.0', '@ankhorage/auth-cognito': '^0.4.0' };
   }

@@ -22,6 +22,22 @@ const MANIFEST: Pick<AppManifest, 'metadata'> &
   },
 };
 
+function expectCognitoNativeSource(native: string): void {
+  expect(native).toContain("from '@ankhorage/auth-cognito/native'");
+  expect(native).toContain("import type { AuthSession } from '@ankhorage/contracts/auth'");
+  expect(native).toContain("from '@aws-sdk/client-cognito-identity-provider'");
+  expect(native).toContain("from 'jose'");
+  expect(native).toContain("from 'react-native-quick-crypto'");
+  expect(native).toContain('payload.token_use !== tokenUse');
+  expect(native).toContain('payload.client_id !== publicConfiguration.clientId');
+  expect(native).toContain("algorithms: ['RS256']");
+  expect(native).toContain("requiredClaims: ['exp']");
+  expect(native).toContain('payload.sub.length === 0');
+  expect(native).toContain("globalThis.crypto.subtle.digest('SHA-256'");
+  expect(native).toContain('createAttemptId: () => globalThis.crypto.randomUUID()');
+  expect(native).toContain("protectedClientSession: { mode: 'deferred' }");
+}
+
 test('renders protected session sources that preserve platform and lifecycle boundaries', () => {
   const native = createGeneratedRuntimeAuthSource('supabase', {
     appId: MANIFEST.metadata.slug,
@@ -99,15 +115,12 @@ test('renders native Cognito protected sessions with verified JWT and native-onl
     scopes: ['email'],
     userPoolId: 'eu-central-1_pool',
   });
-  expect(native).toContain("from '@ankhorage/auth-cognito/native'");
-  expect(native).toContain("from '@aws-sdk/client-cognito-identity-provider'");
-  expect(native).toContain("from 'jose'");
-  expect(native).toContain("from 'react-native-quick-crypto'");
-  expect(native).toContain('payload.token_use !== tokenUse');
-  expect(native).toContain('payload.client_id !== publicConfiguration.clientId');
-  expect(native).toContain("globalThis.crypto.subtle.digest('SHA-256'");
-  expect(native).toContain('createAttemptId: () => globalThis.crypto.randomUUID()');
-  expect(native).toContain("protectedClientSession: { mode: 'deferred' }");
+  expectCognitoNativeSource(native);
   expect(web).not.toContain('react-native-quick-crypto');
   expect(web).not.toContain('createCognitoAuthAdapter');
+  expect(web).toContain('export async function restoreProtectedSessionAsync(): Promise<boolean>');
+  expect(web).toContain('export async function optInProtectedSessionAsync(): Promise<boolean>');
+  expect(web).toContain('export async function optOutProtectedSessionAsync(): Promise<boolean>');
+  expect(web).toContain('export async function suspendProtectedSessionAsync(): Promise<void> {}');
+  expect(web).toContain('export async function clearProtectedSessionAsync(');
 });

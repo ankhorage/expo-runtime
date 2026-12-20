@@ -45,5 +45,7 @@ test('emits Cognito native protected-session dependencies only for an explicitly
   expect(packageSource).toContain('"@ankhorage/auth-cognito": "^0.4.0"');
   expect(packageSource).toContain('"@aws-sdk/client-cognito-identity-provider": "^3.1194.0"');
   expect(packageSource).toContain('"jose": "^6.1.3"');
-  expect(packageSource).toContain('"react-native-quick-crypto": "^0.7.17"');
+  expect(packageSource).toContain('"react-native-nitro-modules": "^0.36.5"');
+  expect(packageSource).toContain('"react-native-quick-base64": "^3.0.0"');
+  expect(packageSource).toContain('"react-native-quick-crypto": "^1.1.11"');
 });

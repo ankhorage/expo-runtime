@@ -31,7 +31,8 @@ function createCognitoPreludeSource(
     ...(cognito.scopes === undefined ? {} : { scopes: cognito.scopes }),
     userPoolId: cognito.userPoolId,
   };
-  return `import type { AuthPort, AuthSession, CreateProtectedClientSessionLifecycle, ProtectedClientSessionLifecyclePort } from '@ankhorage/auth';
+  return `import type { AuthSession } from '@ankhorage/contracts/auth';
+import type { AuthPort, CreateProtectedClientSessionLifecycle, ProtectedClientSessionLifecyclePort } from '@ankhorage/auth';
 import { createCognitoAuthAdapter } from '@ankhorage/auth-cognito/native';
 import { CognitoIdentityProviderClient } from '@aws-sdk/client-cognito-identity-provider';
 import { base64url, createRemoteJWKSet, jwtVerify } from 'jose';
@@ -60,14 +61,17 @@ const unavailable = () =>
 
 const verifyJwt = async (token: string, tokenUse: 'access' | 'id') => {
   const verified = await jwtVerify(token, jwks, {
+    algorithms: ['RS256'],
     issuer,
+    requiredClaims: ['exp'],
     ...(tokenUse === 'id' ? { audience: publicConfiguration.clientId } : {}),
   });
   const { payload } = verified;
   if (
     payload.token_use !== tokenUse ||
     (tokenUse === 'access' && payload.client_id !== publicConfiguration.clientId) ||
-    typeof payload.sub !== 'string'
+    typeof payload.sub !== 'string' ||
+    payload.sub.length === 0
   ) {
     throw new Error('Cognito JWT claims are invalid.');
   }

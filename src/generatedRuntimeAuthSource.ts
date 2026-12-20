@@ -53,6 +53,15 @@ export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'
   signIn: unavailable,
   signOut: unavailable,
 };
+
+/** Native protected sessions are unavailable on web, so every lifecycle action fails closed. */
+export async function restoreProtectedSessionAsync(): Promise<boolean> { return false; }
+export async function optInProtectedSessionAsync(): Promise<boolean> { return false; }
+export async function optOutProtectedSessionAsync(): Promise<boolean> { return false; }
+
+export async function suspendProtectedSessionAsync(): Promise<void> {}
+
+export async function clearProtectedSessionAsync(_reason: 'account_switch' | 'disabled' | 'sign_out'): Promise<boolean> { return false; }
 `;
 }
 
