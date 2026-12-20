@@ -152,7 +152,6 @@ function createRuntimeOperationTransportSource(
 const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
 const manifest = runtimeManifest;
-const runtimeComponentRegistry = __RUNTIME_COMPONENT_REGISTRY__;
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
   bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
@@ -258,7 +257,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       componentMeta: ZORA_COMPONENT_META,
       executeCapability,
       mediaAssets: manifest.media?.assets,
-      registry: runtimeComponentRegistry,
+      registry: __RUNTIME_COMPONENT_REGISTRY__,
       resolveEventCapability: createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META),
       resolveNodeProps: resolveGeneratedRuntimeNodeProps,
     }),

@@ -137,6 +137,7 @@ test('keeps authenticated shell declarations independent from the canonical comp
   expect(source).toContain(
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
   );
+  expect(source).not.toContain('const runtimeComponentRegistry = runtimeComponentRegistry;');
   expect(source).not.toContain('createZoraComponentRegistry');
   expect(source).toContain('function resolveAuthenticatedRuntimeOperationHost()');
   expect(source).not.toContain(
