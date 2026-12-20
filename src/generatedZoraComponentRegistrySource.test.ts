@@ -125,6 +125,7 @@ test('selects every published ZORA component metadata type through its public en
   }
   expect(source.imports).toContain("ScrollView } from '@ankhorage/zora/layout';");
   expect(source.imports).toContain("import { Gantt } from '@ankhorage/zora/gantt';");
+  expect(source.imports).toContain("import { FontGlyph } from '@ankhorage/zora/font-glyph';");
   expect(source.imports).toContain("import { Pressable } from '@ankhorage/zora/pressable';");
   expect(source.imports).toContain("import { Toast, ToastProvider } from '@ankhorage/zora/toast';");
   expect(source.imports).toContain("SelectionProvider } from '@ankhorage/zora/selection';");
