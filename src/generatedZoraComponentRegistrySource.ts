@@ -201,6 +201,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   Field: 'field',
   FileExplorer: 'explorer',
   FlatList: 'list',
+  FontGlyph: 'font-glyph',
   ForgotPasswordForm: 'auth',
   Form: 'form',
   FormActions: 'form',
