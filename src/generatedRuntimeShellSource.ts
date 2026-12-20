@@ -4,16 +4,11 @@ import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeAuthCapabilityExecutorSource } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntimeAuthSource';
-import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
 import {
   createDeviceAuthenticationHostSource,
   createProtectedSessionHostSource,
 } from './generatedRuntimeShellDeviceAuthenticationSource';
 import { createGeneratedRuntimeShellImports } from './generatedRuntimeShellImports';
-import {
-  createGeneratedZoraComponentRegistrySource,
-  type ExpoRuntimeGeneratedAppComponentRegistryEntry,
-} from './generatedZoraComponentRegistrySource';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 
 export {
@@ -28,7 +23,6 @@ export function createGeneratedRuntimeShellSource(
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
-  componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[],
 ): string {
   const authProvider = resolveGeneratedAuthProvider(manifest, environment);
   const authEnabled = authProvider !== undefined;
@@ -36,11 +30,6 @@ export function createGeneratedRuntimeShellSource(
     resolveGeneratedProtectedSessionConfiguration(manifest, authProvider) !== undefined;
   const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const deviceAuthenticationEnabled = providers.includes('deviceAuthentication');
-  const zoraRegistry = createRuntimeZoraComponentRegistrySource(
-    manifest,
-    componentRegistryEntries,
-    createGeneratedRuntimeShellBindingNames(authEnabled, barcodeScannerEnabled),
-  );
   const operationTransport = createRuntimeOperationTransportSource(authEnabled, environment);
   const authenticatedSources = authEnabled
     ? [
@@ -63,7 +52,6 @@ export function createGeneratedRuntimeShellSource(
     protectedSessionEnabled,
     operationTransport,
     providers,
-    zoraRegistry,
   });
 }
 
@@ -76,7 +64,6 @@ interface GeneratedRuntimeShellSourceOptions {
   readonly operationTransport: string;
   readonly protectedSessionEnabled: boolean;
   readonly providers: readonly string[];
-  readonly zoraRegistry: ReturnType<typeof createRuntimeZoraComponentRegistrySource>;
 }
 
 /*** Substitute the selected Runtime capability fragments into the stable generated shell template. */
@@ -89,12 +76,11 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     operationTransport,
     protectedSessionEnabled,
     providers,
-    zoraRegistry,
   } = options;
   return GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
-      createRuntimeComponentRegistrySource(zoraRegistry.registry, barcodeScannerEnabled),
+      createRuntimeComponentRegistrySource(barcodeScannerEnabled),
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources.trimEnd())
@@ -138,19 +124,15 @@ function createShellImports(options: GeneratedRuntimeShellSourceOptions): string
       options.barcodeScannerEnabled,
       options.deviceAuthenticationEnabled,
       options.protectedSessionEnabled,
-      options.zoraRegistry.imports,
     ),
   );
 }
 
 /*** Add the one Expo adapter override only when Runtime selected its corresponding platform capability. */
-function createRuntimeComponentRegistrySource(
-  registry: string,
-  barcodeScannerEnabled: boolean,
-): string {
+function createRuntimeComponentRegistrySource(barcodeScannerEnabled: boolean): string {
   return barcodeScannerEnabled
-    ? `createComponentRegistry(${registry}, { BarcodeScannerView: ExpoBarcodeScannerAdapter })`
-    : registry;
+    ? 'createComponentRegistry(runtimeComponentRegistry, { BarcodeScannerView: ExpoBarcodeScannerAdapter })'
+    : 'runtimeComponentRegistry';
 }
 
 /*** Render the generated operation transport property without referencing the optional Auth binding when absent. */
@@ -165,19 +147,6 @@ function createRuntimeOperationTransportSource(
           ${localInternalTransportEnabled},
         ),`
     : `operationTransport: createGeneratedRuntimeOperationTransport(undefined, ${localInternalTransportEnabled}),`;
-}
-
-/*** Select the static registry shared by the Runtime shell and generated manifest screens. */
-function createRuntimeZoraComponentRegistrySource(
-  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra' | 'screens'>>,
-  componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined,
-  reservedBindingNames: ReadonlySet<string>,
-) {
-  return createGeneratedZoraComponentRegistrySource(
-    manifest,
-    componentRegistryEntries,
-    reservedBindingNames,
-  );
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__

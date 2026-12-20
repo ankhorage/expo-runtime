@@ -96,7 +96,6 @@ function createGeneratedAppScaffoldFiles(
         runtimePlan?.providers ?? [],
         runtimePlan?.runtimeAdapters ?? [],
         options.environment,
-        options.componentRegistryEntries,
       ),
     },
   ];

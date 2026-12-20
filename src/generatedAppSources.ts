@@ -6,15 +6,14 @@ import type {
 } from '@ankhorage/contracts';
 
 import { getExpoBundledMediaRegistrySource } from './bundledMediaRegistrySource';
+import { createGeneratedRuntimeComponentRegistrySource } from './createGeneratedRuntimeComponentRegistrySource';
 import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
 } from './generatedAppOutput';
+import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
 import { isStaticModuleSpecifier } from './generatedSourceValidation';
-import {
-  createGeneratedZoraComponentRegistrySource,
-  type ExpoRuntimeGeneratedAppComponentRegistryEntry,
-} from './generatedZoraComponentRegistrySource';
+import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
@@ -82,12 +81,16 @@ export function resolveExpoRuntimeGeneratedAppSources(
       diagnostics.length === 0
         ? [
             {
-              relativePath: 'src/generated/runtimeManifestScreens.tsx',
-              source: createRuntimeManifestScreensSource(
+              relativePath: 'src/generated/runtimeComponentRegistry.tsx',
+              source: createGeneratedRuntimeComponentRegistrySource(
                 manifest,
-                options.manifestModuleSpecifier,
                 options.componentRegistryEntries,
+                createGeneratedRuntimeComponentRegistryBindingNames(manifest),
               ),
+            },
+            {
+              relativePath: 'src/generated/runtimeManifestScreens.tsx',
+              source: createRuntimeManifestScreensSource(manifest, options.manifestModuleSpecifier),
             },
             {
               relativePath: 'src/generated/runtimeBundledMedia.ts',
@@ -244,23 +247,8 @@ function toSingleQuotedSourceLiteral(value: string): string {
 function createRuntimeManifestScreensSource(
   manifest: AppManifest,
   manifestModuleSpecifier: string,
-  componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] | undefined,
 ): string {
   const screenIds = collectNavigatorScreenIds(manifest.navigator);
-  const zoraRegistry = createGeneratedZoraComponentRegistrySource(
-    manifest,
-    componentRegistryEntries,
-    new Set([
-      'AppManifest',
-      'RuntimeScreen',
-      'createZoraComponentRegistry',
-      'runtimeManifest',
-      'manifest',
-      'registry',
-      'createManifestScreen',
-      ...screenIds.map((_, index) => getManifestScreenExportName(index)),
-    ]),
-  );
   const exports = screenIds
     .map(
       (screenId, index) =>
@@ -270,14 +258,12 @@ function createRuntimeManifestScreensSource(
   const imports = renderGeneratedSourceImports([
     "import type { AppManifest } from '@ankhorage/contracts';",
     "import { RuntimeScreen } from '@ankhorage/runtime';",
-    "import { createZoraComponentRegistry } from '@ankhorage/zora/registry';",
-    ...(zoraRegistry.imports.length === 0 ? [] : zoraRegistry.imports.split('\n')),
     `import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};`,
+    "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
   ]);
   return `${imports}
 
 const manifest: AppManifest = runtimeManifest;
-const registry = ${zoraRegistry.registry};
 
 function createManifestScreen(screenId: string) {
   const screen = Object.entries(manifest.screens).find(([id]) => id === screenId)?.[1];
@@ -285,12 +271,30 @@ function createManifestScreen(screenId: string) {
     throw new Error(\`Generated Runtime screen binding is missing manifest screen '\${screenId}'.\`);
   }
   return function ManifestScreen() {
-    return <RuntimeScreen manifest={manifest} registry={registry} screen={screen} />;
+    return <RuntimeScreen manifest={manifest} registry={runtimeComponentRegistry} screen={screen} />;
   };
 }
 
 ${exports}
 `;
+}
+
+/*** Reserve every generated screen and shell binding from application component registry entries. */
+function createGeneratedRuntimeComponentRegistryBindingNames(
+  manifest: AppManifest,
+): ReadonlySet<string> {
+  const screenIds = collectNavigatorScreenIds(manifest.navigator);
+  return new Set([
+    ...createGeneratedRuntimeShellBindingNames(true, true),
+    'AppManifest',
+    'RuntimeScreen',
+    'createZoraComponentRegistry',
+    'runtimeManifest',
+    'manifest',
+    'runtimeComponentRegistry',
+    'createManifestScreen',
+    ...screenIds.map((_, index) => getManifestScreenExportName(index)),
+  ]);
 }
 
 /*** Render Navigator's semantic appearance resolvers from the immutable active ZORA theme and media registry. */
