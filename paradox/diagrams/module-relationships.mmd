@@ -10,6 +10,7 @@ graph LR
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_createBrowserClipboardWriter_ts["src/createBrowserClipboardWriter.ts"]
   module_src_createExpoRuntimeRegistry_tsx["src/createExpoRuntimeRegistry.tsx"]
+  module_src_createGeneratedRuntimeComponentRegistrySource_ts["src/createGeneratedRuntimeComponentRegistrySource.ts"]
   module_src_deviceAuthentication_tsx["src/deviceAuthentication.tsx"]
   module_src_deviceAuthentication_web_tsx["src/deviceAuthentication.web.tsx"]
   module_src_ExpoBarcodeScannerAdapter_tsx["src/ExpoBarcodeScannerAdapter.tsx"]
@@ -80,6 +81,8 @@ graph LR
   module_src_uploadAsset_ts["src/uploadAsset.ts"]
   module_src_createExpoRuntimeRegistry_tsx --> module_src_componentRegistry_ts
   module_src_createExpoRuntimeRegistry_tsx --> module_src_ExpoBarcodeScannerAdapter_tsx
+  module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_generatedZoraComponentRegistrySource_ts
+  module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_deviceAuthentication_tsx --> module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts
   module_src_deviceAuthentication_tsx --> module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
   module_src_deviceAuthentication_web_tsx --> module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
@@ -112,7 +115,9 @@ graph LR
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAppSources_ts --> module_src_bundledMediaRegistrySource_ts
+  module_src_generatedAppSources_ts --> module_src_createGeneratedRuntimeComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
+  module_src_generatedAppSources_ts --> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedAppSources_ts --> module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_renderGeneratedSourceImports_ts
@@ -126,10 +131,8 @@ graph LR
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellImports_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedZoraComponentRegistrySource_ts --> module_src_generatedSourceValidation_ts
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts

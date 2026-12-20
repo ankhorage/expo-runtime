@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.4.7
+
+### Patch Changes
+
+- 5fe80f9: Emit one canonical generated ZORA component registry shared by Runtime screens and the provider shell.
+
 ## 10.4.6
 
 ### Patch Changes

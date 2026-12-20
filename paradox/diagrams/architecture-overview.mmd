@@ -28,6 +28,10 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_createExpoRuntimeRegistry_tsx
   module_src_createExpoRuntimeRegistry_tsx --> module_src_componentRegistry_ts
   module_src_createExpoRuntimeRegistry_tsx --> module_src_ExpoBarcodeScannerAdapter_tsx
+  module_src_createGeneratedRuntimeComponentRegistrySource_ts["src/createGeneratedRuntimeComponentRegistrySource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_createGeneratedRuntimeComponentRegistrySource_ts
+  module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_generatedZoraComponentRegistrySource_ts
+  module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_deviceAuthentication_tsx["src/deviceAuthentication.tsx"]
   package__ankhorage_expo_runtime -.-> module_src_deviceAuthentication_tsx
   module_src_deviceAuthentication_tsx --> module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts
@@ -110,7 +114,9 @@ graph TD
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAppSources_ts
   module_src_generatedAppSources_ts --> module_src_bundledMediaRegistrySource_ts
+  module_src_generatedAppSources_ts --> module_src_createGeneratedRuntimeComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
+  module_src_generatedAppSources_ts --> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedAppSources_ts --> module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_renderGeneratedSourceImports_ts
@@ -144,10 +150,8 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellImports_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedSources_ts["src/generatedSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedSources_ts
