@@ -109,6 +109,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
@@ -118,6 +119,7 @@ graph TD
   module_src_generatedAppSources_ts --> module_src_createGeneratedRuntimeComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_generatedRuntimeShellBindingNames_ts
+  module_src_generatedAppSources_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --> module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_renderGeneratedSourceImports_ts
@@ -157,7 +159,14 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellImports_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeStatePersistenceSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
+  module_src_generatedRuntimeStatePersistenceDependencies_ts["src/generatedRuntimeStatePersistenceDependencies.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeStatePersistenceDependencies_ts
+  module_src_generatedRuntimeStatePersistenceSource_ts["src/generatedRuntimeStatePersistenceSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeStatePersistenceSource_ts
   module_src_generatedSources_ts["src/generatedSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedSources_ts
   module_src_generatedSourceValidation_ts["src/generatedSourceValidation.ts"]
@@ -220,6 +229,11 @@ graph TD
   module_src_platform_ts["src/platform.ts"]
   module_src_readAuthenticatedMediaResponseAsync_ts["src/readAuthenticatedMediaResponseAsync.ts"]
   package__ankhorage_expo_runtime -.-> module_src_readAuthenticatedMediaResponseAsync_ts
+  module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts["src/renderGeneratedRuntimeShellDeviceAuthentication.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
+  module_src_renderGeneratedRuntimeStatePersistence_ts["src/renderGeneratedRuntimeStatePersistence.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_renderGeneratedSourceImports_ts["src/renderGeneratedSourceImports.ts"]
   package__ankhorage_expo_runtime -.-> module_src_renderGeneratedSourceImports_ts
   module_src_resolveExpoRuntimePlan_ts["src/resolveExpoRuntimePlan.ts"]

@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.5.1",
+      "value": "v10.6.0",
       "color": "cb3837"
     },
     {
@@ -588,6 +588,7 @@
         "src/generatedExpoProjectSources.ts",
         "src/generatedRuntimeAuthSource.ts",
         "src/generatedRuntimeShellSource.ts",
+        "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/platform.ts",
         "src/resolveExpoRuntimePlan.ts"
@@ -607,6 +608,7 @@
         "src/createGeneratedRuntimeComponentRegistrySource.ts",
         "src/generatedAppOutput.ts",
         "src/generatedRuntimeShellBindingNames.ts",
+        "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedSourceValidation.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/renderGeneratedSourceImports.ts",
@@ -730,12 +732,31 @@
         "src/generatedRuntimeAuthSource.ts",
         "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
         "src/generatedRuntimeShellImports.ts",
+        "src/generatedRuntimeStatePersistenceSource.ts",
+        "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+        "src/renderGeneratedRuntimeStatePersistence.ts",
         "src/renderGeneratedSourceImports.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
         "createGeneratedRuntimeShellSource",
         "resolveGeneratedProtectedSessionConfiguration"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeStatePersistenceDependencies.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveGeneratedRuntimeStatePersistenceDependencies"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeStatePersistenceSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeStatePersistenceSource"
       ]
     },
     {
@@ -1059,6 +1080,24 @@
       "dependencies": [],
       "exports": [
         "readAuthenticatedMediaResponseAsync"
+      ]
+    },
+    {
+      "path": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedRuntimeShellDeviceAuthenticationSource.ts"
+      ],
+      "exports": [
+        "renderGeneratedRuntimeShellDeviceAuthentication"
+      ]
+    },
+    {
+      "path": "src/renderGeneratedRuntimeStatePersistence.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderGeneratedRuntimeStatePersistence"
       ]
     },
     {
@@ -2104,7 +2143,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 38,
+        "line": 39,
         "column": 1
       },
       "exportPaths": [
@@ -2136,7 +2175,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       },
       "exportPaths": [
@@ -2173,7 +2212,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 32,
+        "line": 33,
         "column": 1
       },
       "exportPaths": [
@@ -2210,7 +2249,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 34,
+        "line": 35,
         "column": 1
       },
       "exportPaths": [
@@ -2261,7 +2300,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 29,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -2298,7 +2337,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 42,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -2681,7 +2720,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 21,
+        "line": 22,
         "column": 14
       },
       "exportPaths": [
@@ -3046,7 +3085,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -3098,7 +3137,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       },
       "exportPaths": [
@@ -3150,7 +3189,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 48,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -4234,7 +4273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 43,
+        "line": 44,
         "column": 1
       }
     },
@@ -4245,7 +4284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 68,
+        "line": 69,
         "column": 1
       }
     },
@@ -4256,7 +4295,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 109,
+        "line": 111,
         "column": 1
       }
     },
@@ -4267,7 +4306,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 136,
+        "line": 138,
         "column": 1
       }
     },
@@ -4278,7 +4317,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 155,
+        "line": 157,
         "column": 1
       }
     },
@@ -4289,7 +4328,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 160,
+        "line": 162,
         "column": 1
       }
     },
@@ -4300,7 +4339,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 165,
+        "line": 167,
         "column": 1
       }
     },
@@ -4311,7 +4350,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 174,
+        "line": 176,
         "column": 1
       }
     },
@@ -4322,7 +4361,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 190,
+        "line": 192,
         "column": 1
       }
     },
@@ -4333,7 +4372,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 206,
+        "line": 208,
         "column": 1
       }
     },
@@ -4344,7 +4383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 63,
+        "line": 64,
         "column": 1
       }
     },
@@ -4355,7 +4394,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 110,
+        "line": 112,
         "column": 1
       }
     },
@@ -4366,7 +4405,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 115,
+        "line": 117,
         "column": 1
       }
     },
@@ -4377,7 +4416,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 137,
+        "line": 139,
         "column": 1
       }
     },
@@ -4388,7 +4427,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 180,
+        "line": 182,
         "column": 1
       }
     },
@@ -4399,7 +4438,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 196,
+        "line": 198,
         "column": 1
       }
     },
@@ -4410,7 +4449,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 201,
+        "line": 203,
         "column": 1
       }
     },
@@ -4421,7 +4460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 210,
+        "line": 212,
         "column": 1
       }
     },
@@ -4432,7 +4471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 237,
+        "line": 239,
         "column": 1
       }
     },
@@ -4443,7 +4482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 242,
+        "line": 244,
         "column": 1
       }
     },
@@ -4454,7 +4493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 247,
+        "line": 249,
         "column": 1
       }
     },
@@ -4465,7 +4504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 283,
+        "line": 285,
         "column": 1
       }
     },
@@ -4476,7 +4515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 301,
+        "line": 303,
         "column": 1
       }
     },
@@ -4756,13 +4795,46 @@
       }
     },
     {
+      "name": "createAuthenticatedImports",
+      "description": "Render imports for the optional generated Auth capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "createReactHooksImport",
+      "description": "Render only the React hooks selected by generated optional capabilities.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "createReactNativeImport",
+      "description": "Render only the React Native bindings selected by generated optional capabilities.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
       "name": "createRuntimeBindings",
       "description": "Select the Runtime bindings referenced by the generated shell's chosen optional capabilities.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 61,
+        "line": 104,
         "column": 1
       }
     },
@@ -4784,7 +4856,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 70,
+        "line": 78,
         "column": 1
       }
     },
@@ -4795,7 +4867,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 120,
+        "line": 121,
         "column": 1
       }
     },
@@ -4806,7 +4878,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 132,
+        "line": 134,
         "column": 1
       }
     },
@@ -4817,7 +4889,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 139,
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGeneratedRuntimeStatePersistenceDependencies",
+      "description": "Select generated-app dependencies only when selected state persistence is declared.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeStatePersistenceDependencies.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRuntimeStatePersistenceSource",
+      "description": "Render selected ordinary Legend state persistence for the generated Runtime shell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeStatePersistenceSource.ts",
+        "line": 4,
         "column": 1
       }
     },
@@ -5478,6 +5572,28 @@
       "sourceLocation": {
         "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
         "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderGeneratedRuntimeShellDeviceAuthentication",
+      "description": "Substitute generated device authentication host fragments into the Runtime shell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderGeneratedRuntimeStatePersistence",
+      "description": "Substitute selected state persistence wiring while leaving ordinary in-memory generated shells unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/renderGeneratedRuntimeStatePersistence.ts",
+        "line": 2,
         "column": 1
       }
     },
@@ -6204,6 +6320,11 @@
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/generatedRuntimeStatePersistenceDependencies.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/generatedZoraComponentRegistrySource.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
@@ -6235,6 +6356,11 @@
       {
         "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/generatedRuntimeShellBindingNames.ts",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromPath": "src/generatedAppSources.ts",
+        "toPath": "src/generatedRuntimeStatePersistenceDependencies.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -6320,6 +6446,21 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedRuntimeShellImports.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/generatedRuntimeStatePersistenceSource.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/renderGeneratedRuntimeStatePersistence.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -6456,6 +6597,11 @@
         "fromPath": "src/planning.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
         "sourcePath": "src/planning.ts"
+      },
+      {
+        "fromPath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+        "toPath": "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
+        "sourcePath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts"
       },
       {
         "fromPath": "src/resolveExpoRuntimePlan.ts",
@@ -6856,6 +7002,12 @@
       },
       {
         "fromSymbol": "createGeneratedAppScaffoldFiles",
+        "toSymbol": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "callExpression": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedAppScaffoldFiles",
         "toSymbol": "resolveAuthDependencies",
         "callExpression": "resolveAuthDependencies",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -6942,6 +7094,12 @@
         "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
         "toSymbol": "createNavigatorBindings",
         "callExpression": "createNavigatorBindings",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
+        "toSymbol": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "callExpression": "resolveGeneratedRuntimeStatePersistenceDependencies",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -7167,6 +7325,24 @@
         "sourcePath": "src/generatedRuntimeShellImports.ts"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createReactHooksImport",
+        "callExpression": "createReactHooksImport",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createReactNativeImport",
+        "callExpression": "createReactNativeImport",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createAuthenticatedImports",
+        "callExpression": "createAuthenticatedImports",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "resolveGeneratedAuthProvider",
         "callExpression": "resolveGeneratedAuthProvider",
@@ -7203,6 +7379,12 @@
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeStatePersistenceSource",
+        "callExpression": "createGeneratedRuntimeStatePersistenceSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
         "toSymbol": "createShellImports",
         "callExpression": "createShellImports",
@@ -7222,8 +7404,14 @@
       },
       {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "createDeviceAuthenticationHostSource",
-        "callExpression": "createDeviceAuthenticationHostSource",
+        "toSymbol": "renderGeneratedRuntimeStatePersistence",
+        "callExpression": "renderGeneratedRuntimeStatePersistence",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellSource",
+        "toSymbol": "renderGeneratedRuntimeShellDeviceAuthentication",
+        "callExpression": "renderGeneratedRuntimeShellDeviceAuthentication",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -7489,6 +7677,12 @@
         "toSymbol": "createBrowserObjectUrl",
         "callExpression": "createBrowserObjectUrl",
         "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellDeviceAuthentication",
+        "toSymbol": "createDeviceAuthenticationHostSource",
+        "callExpression": "createDeviceAuthenticationHostSource",
+        "sourcePath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts"
       },
       {
         "fromSymbol": "src/renderGeneratedSourceImports.ts",

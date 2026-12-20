@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.6.0
+
+### Minor Changes
+
+- b966ed6: Compose manifest-selected Legend state persistence through declared ordinary Store providers in generated Expo Runtime applications.
+
 ## 10.5.1
 
 ### Patch Changes

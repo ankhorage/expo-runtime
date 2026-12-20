@@ -47,6 +47,8 @@ graph LR
   module_src_generatedRuntimeShellDeviceAuthenticationSource_ts["src/generatedRuntimeShellDeviceAuthenticationSource.ts"]
   module_src_generatedRuntimeShellImports_ts["src/generatedRuntimeShellImports.ts"]
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
+  module_src_generatedRuntimeStatePersistenceDependencies_ts["src/generatedRuntimeStatePersistenceDependencies.ts"]
+  module_src_generatedRuntimeStatePersistenceSource_ts["src/generatedRuntimeStatePersistenceSource.ts"]
   module_src_generatedSources_ts["src/generatedSources.ts"]
   module_src_generatedSourceValidation_ts["src/generatedSourceValidation.ts"]
   module_src_generatedZoraComponentRegistrySource_ts["src/generatedZoraComponentRegistrySource.ts"]
@@ -70,6 +72,8 @@ graph LR
   module_src_planning_ts["src/planning.ts"]
   module_src_platform_ts["src/platform.ts"]
   module_src_readAuthenticatedMediaResponseAsync_ts["src/readAuthenticatedMediaResponseAsync.ts"]
+  module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts["src/renderGeneratedRuntimeShellDeviceAuthentication.ts"]
+  module_src_renderGeneratedRuntimeStatePersistence_ts["src/renderGeneratedRuntimeStatePersistence.ts"]
   module_src_renderGeneratedSourceImports_ts["src/renderGeneratedSourceImports.ts"]
   module_src_resolveExpoRuntimePlan_ts["src/resolveExpoRuntimePlan.ts"]
   module_src_routeDelivery_ts["src/routeDelivery.ts"]
@@ -113,6 +117,7 @@ graph LR
   module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
@@ -120,6 +125,7 @@ graph LR
   module_src_generatedAppSources_ts --> module_src_createGeneratedRuntimeComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_generatedRuntimeShellBindingNames_ts
+  module_src_generatedAppSources_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --> module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_renderGeneratedSourceImports_ts
@@ -137,6 +143,9 @@ graph LR
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellImports_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeStatePersistenceSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedZoraComponentRegistrySource_ts --> module_src_generatedSourceValidation_ts
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts
@@ -156,6 +165,7 @@ graph LR
   module_src_mediaPicker_photoLibraryPicker_ts --> module_src_mediaPicker_types_ts
   module_src_oauthBrowserRuntime_ts --> module_src_oauthBrowserRuntimeCore_ts
   module_src_plainExpoAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
+  module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_types_expoRuntimePlanning_ts
