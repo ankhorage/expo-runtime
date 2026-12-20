@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.4.12",
+      "value": "v10.5.0",
       "color": "cb3837"
     },
     {
@@ -586,6 +586,7 @@
         "src/generatedAppSources.ts",
         "src/generatedAuthProvider.ts",
         "src/generatedExpoProjectSources.ts",
+        "src/generatedRuntimeAuthSource.ts",
         "src/generatedRuntimeShellSource.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/platform.ts",
@@ -673,12 +674,25 @@
       "path": "src/generatedRuntimeAuthSource.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/generatedAuthProvider.ts"
+        "src/generatedAuthProvider.ts",
+        "src/generatedRuntimeCognitoAuthSource.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
+        "GeneratedCognitoConfiguration",
         "GeneratedProtectedSessionConfiguration",
+        "resolveGeneratedCognitoConfiguration",
         "resolveGeneratedProtectedSessionConfiguration"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeCognitoAuthSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedRuntimeAuthSource.ts"
+      ],
+      "exports": [
+        "createGeneratedRuntimeCognitoAuthSource"
       ]
     },
     {
@@ -2090,7 +2104,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -2122,7 +2136,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 17,
+        "line": 18,
         "column": 1
       },
       "exportPaths": [
@@ -2159,7 +2173,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 31,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -3032,7 +3046,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 42,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -4220,7 +4234,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 42,
+        "line": 43,
         "column": 1
       }
     },
@@ -4231,7 +4245,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 65,
+        "line": 68,
         "column": 1
       }
     },
@@ -4242,7 +4256,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 105,
+        "line": 109,
         "column": 1
       }
     },
@@ -4253,7 +4267,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 131,
+        "line": 136,
         "column": 1
       }
     },
@@ -4264,7 +4278,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 150,
+        "line": 155,
         "column": 1
       }
     },
@@ -4275,7 +4289,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 155,
+        "line": 160,
         "column": 1
       }
     },
@@ -4286,7 +4300,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 160,
+        "line": 165,
         "column": 1
       }
     },
@@ -4297,7 +4311,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 169,
+        "line": 174,
         "column": 1
       }
     },
@@ -4308,7 +4322,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 185,
+        "line": 190,
         "column": 1
       }
     },
@@ -4319,7 +4333,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 201,
+        "line": 206,
         "column": 1
       }
     },
@@ -4528,7 +4542,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 11,
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUnavailableCognitoRuntimeAuthSource",
+      "description": "Render a fail-closed Cognito host when no native selected-pool configuration is available.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 42,
         "column": 1
       }
     },
@@ -4539,7 +4564,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 21,
+        "line": 69,
         "column": 1
       }
     },
@@ -4550,7 +4575,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 67,
+        "line": 115,
         "column": 1
       }
     },
@@ -4561,7 +4586,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 74,
+        "line": 122,
         "column": 1
       }
     },
@@ -4572,7 +4597,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 133,
+        "line": 181,
         "column": 1
       }
     },
@@ -4583,7 +4608,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 170,
+        "line": 218,
         "column": 1
       }
     },
@@ -4594,18 +4619,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 216,
+        "line": 264,
         "column": 1
       }
     },
     {
       "name": "resolveGeneratedProtectedSessionConfiguration",
-      "description": "Resolve the protected store selector only for a declared Supabase protected-session consumer.",
+      "description": "Resolve the protected store selector only for a declared native protected-session consumer.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 240,
+        "line": 288,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGeneratedCognitoConfiguration",
+      "description": "Resolve the selected existing Cognito User Pool's public native-host configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeAuthSource.ts",
+        "line": 303,
         "column": 1
       }
     },
@@ -4616,7 +4652,62 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeAuthSource.ts",
-        "line": 254,
+        "line": 324,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRuntimeCognitoAuthSource",
+      "description": "Render the native Cognito host composition around the shared protected-session lifecycle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoPreludeSource",
+      "description": "Render imports and public User Pool configuration without any credential material.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoVerificationSource",
+      "description": "Render JWT verification that requires Cognito signature, issuer, audience, use, and subject claims.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoAdapterSource",
+      "description": "Render the injected adapter ports for secure one-time OAuth attempts and in-memory ordinary sessions.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCognitoContextSource",
+      "description": "Render the deferred account-bound lifecycle attachment without persisting ordinary credentials.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "line": 130,
         "column": 1
       }
     },
@@ -6103,6 +6194,11 @@
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/generatedRuntimeAuthSource.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/generatedRuntimeShellSource.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
@@ -6185,6 +6281,16 @@
         "fromPath": "src/generatedRuntimeAuthSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeAuthSource.ts",
+        "toPath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeCognitoAuthSource.ts",
+        "toPath": "src/generatedRuntimeAuthSource.ts",
+        "sourcePath": "src/generatedRuntimeCognitoAuthSource.ts"
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
@@ -6732,6 +6838,12 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
+        "toSymbol": "resolveGeneratedCognitoConfiguration",
+        "callExpression": "resolveGeneratedCognitoConfiguration",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoRuntimeGeneratedAppScaffold",
         "toSymbol": "createGeneratedAppScaffoldFiles",
         "callExpression": "createGeneratedAppScaffoldFiles",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -6972,6 +7084,24 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeAuthSource",
+        "toSymbol": "createUnavailableCognitoRuntimeAuthSource",
+        "callExpression": "createUnavailableCognitoRuntimeAuthSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeAuthSource",
+        "toSymbol": "createGeneratedRuntimeCognitoAuthSource",
+        "callExpression": "createGeneratedRuntimeCognitoAuthSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeAuthSource",
+        "toSymbol": "createProtectedSessionLifecycleSource",
+        "callExpression": "createProtectedSessionLifecycleSource",
+        "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeAuthSource",
         "toSymbol": "createSupabaseRuntimeAuthSource",
         "callExpression": "createSupabaseRuntimeAuthSource",
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
@@ -7005,6 +7135,30 @@
         "toSymbol": "createProtectedSessionCleanupSource",
         "callExpression": "createProtectedSessionCleanupSource",
         "sourcePath": "src/generatedRuntimeAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeCognitoAuthSource",
+        "toSymbol": "createCognitoPreludeSource",
+        "callExpression": "createCognitoPreludeSource",
+        "sourcePath": "src/generatedRuntimeCognitoAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeCognitoAuthSource",
+        "toSymbol": "createCognitoVerificationSource",
+        "callExpression": "createCognitoVerificationSource",
+        "sourcePath": "src/generatedRuntimeCognitoAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeCognitoAuthSource",
+        "toSymbol": "createCognitoAdapterSource",
+        "callExpression": "createCognitoAdapterSource",
+        "sourcePath": "src/generatedRuntimeCognitoAuthSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeCognitoAuthSource",
+        "toSymbol": "createCognitoContextSource",
+        "callExpression": "createCognitoContextSource",
+        "sourcePath": "src/generatedRuntimeCognitoAuthSource.ts"
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellImports",

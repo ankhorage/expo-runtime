@@ -1,5 +1,15 @@
 # @ankhorage/expo-runtime
 
+## 10.5.0
+
+### Minor Changes
+
+- 38675ff: Compose native Cognito protected sessions in generated Expo hosts.
+
+### Patch Changes
+
+- 929c93b: Update dependencies: `@ankhorage/contracts`.
+
 ## 10.4.12
 
 ### Patch Changes

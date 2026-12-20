@@ -107,6 +107,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedAppSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
@@ -138,6 +139,10 @@ graph TD
   module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeAuthSource_ts --> module_src_generatedAuthProvider_ts
+  module_src_generatedRuntimeAuthSource_ts --> module_src_generatedRuntimeCognitoAuthSource_ts
+  module_src_generatedRuntimeCognitoAuthSource_ts["src/generatedRuntimeCognitoAuthSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeCognitoAuthSource_ts
+  module_src_generatedRuntimeCognitoAuthSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellBindingNames_ts["src/generatedRuntimeShellBindingNames.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedRuntimeShellDeviceAuthenticationSource_ts["src/generatedRuntimeShellDeviceAuthenticationSource.ts"]

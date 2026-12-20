@@ -300,7 +300,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:37:1`
+Source: `src/generatedAppScaffold.ts:38:1`
 
 ### Members
 
@@ -312,7 +312,7 @@ Source: `src/generatedAppScaffold.ts:37:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:17:1`
+Source: `src/generatedAppScaffold.ts:18:1`
 
 ### Members
 
@@ -325,7 +325,7 @@ Source: `src/generatedAppScaffold.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:31:1`
+Source: `src/generatedAppScaffold.ts:32:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -599,7 +599,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:42:1`
+Source: `src/generatedAppScaffold.ts:43:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
