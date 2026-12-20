@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.7.7
+
+### Patch Changes
+
+- 30f6ac0: Update dependencies: `@ankhorage/structure`.
+
 ## 10.7.6
 
 ### Patch Changes
