@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.4.12
+
+### Patch Changes
+
+- 45f78c4: Remove the invalid generated Runtime shell registry self-declaration.
+
 ## 10.4.11
 
 ### Patch Changes
