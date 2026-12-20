@@ -5,6 +5,7 @@ import { resolveExpoRuntimeGeneratedAppOutput } from './generatedAppOutput';
 import { GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES } from './generatedAppSources';
 import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { resolveExpoRuntimeExpoProjectSources } from './generatedExpoProjectSources';
+import { resolveGeneratedCognitoConfiguration } from './generatedRuntimeAuthSource';
 import {
   createGeneratedRuntimeAuthSource,
   createGeneratedRuntimeShellSource,
@@ -48,6 +49,7 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
   const output = resolveExpoRuntimeGeneratedAppOutput(runtimePlan);
   const authProvider = resolveGeneratedAuthProvider(manifest, options.environment);
   const protectedSession = resolveGeneratedProtectedSessionConfiguration(manifest, authProvider);
+  const cognito = resolveGeneratedCognitoConfiguration(manifest, options.environment);
 
   return {
     files: createGeneratedAppScaffoldFiles(
@@ -56,6 +58,7 @@ export function resolveExpoRuntimeGeneratedAppScaffold(
       options,
       output,
       authProvider,
+      cognito,
       protectedSession,
     ),
   };
@@ -69,6 +72,7 @@ function createGeneratedAppScaffoldFiles(
   options: ExpoRuntimeGeneratedAppScaffoldOptions,
   output: ReturnType<typeof resolveExpoRuntimeGeneratedAppOutput>,
   authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
+  cognito: ReturnType<typeof resolveGeneratedCognitoConfiguration>,
   protectedSession: ReturnType<typeof resolveGeneratedProtectedSessionConfiguration>,
 ): readonly ExpoRuntimeGeneratedAppScaffoldFile[] {
   const project = resolveExpoRuntimeExpoProjectSources(manifest.metadata, {
@@ -88,7 +92,7 @@ function createGeneratedAppScaffoldFiles(
     },
     { relativePath: 'tsconfig.json', source: project.typeScriptConfigSource },
     { relativePath: 'expo-env.d.ts', source: project.expoEnvironmentDeclarationSource },
-    ...createGeneratedAuthFiles(authProvider, protectedSession),
+    ...createGeneratedAuthFiles(authProvider, protectedSession, cognito),
     {
       relativePath: 'src/generated/runtimeShell.tsx',
       source: createGeneratedRuntimeShellSource(
@@ -105,6 +109,7 @@ function createGeneratedAppScaffoldFiles(
 function createGeneratedAuthFiles(
   authProvider: ReturnType<typeof resolveGeneratedAuthProvider>,
   protectedSession: ReturnType<typeof resolveGeneratedProtectedSessionConfiguration>,
+  cognito: ReturnType<typeof resolveGeneratedCognitoConfiguration>,
 ): readonly ExpoRuntimeGeneratedAppScaffoldFile[] {
   if (authProvider === undefined) return [];
   if (protectedSession === undefined) {
@@ -118,7 +123,7 @@ function createGeneratedAuthFiles(
   return [
     {
       relativePath: 'src/generated/runtimeAuth.native.ts',
-      source: createGeneratedRuntimeAuthSource(authProvider, protectedSession),
+      source: createGeneratedRuntimeAuthSource(authProvider, protectedSession, cognito),
     },
     {
       relativePath: 'src/generated/runtimeAuth.web.ts',
@@ -204,6 +209,21 @@ function resolveAuthDependencies(
 ): Readonly<Record<string, string>> {
   if (authProvider === 'neon') {
     return { '@ankhorage/auth': '^0.3.0', '@ankhorage/auth-neon': '^0.2.0' };
+  }
+  if (authProvider === 'cognito') {
+    return protectedSession
+      ? {
+          '@ankhorage/auth': '^0.4.0',
+          '@ankhorage/auth-cognito': '^0.4.0',
+          '@ankhorage/store-secure-store': '^0.2.0',
+          '@aws-sdk/client-cognito-identity-provider': '^3.1194.0',
+          'expo-secure-store': EXPO_PLATFORM.packages.secureStore.version,
+          jose: '^6.1.3',
+          'react-native-nitro-modules': '^0.36.5',
+          'react-native-quick-base64': '^3.0.0',
+          'react-native-quick-crypto': '^1.1.11',
+        }
+      : { '@ankhorage/auth': '^0.4.0', '@ankhorage/auth-cognito': '^0.4.0' };
   }
   return authProvider === 'supabase'
     ? {
