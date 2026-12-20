@@ -231,7 +231,7 @@
   },
   "peerDependencies": {
     "@ankhorage/permissions": "^0.4.6",
-    "@ankhorage/runtime": "^6.5.6",
+    "@ankhorage/runtime": "^6.5.8",
     "@ankhorage/zora": "^33.6.1",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
@@ -314,7 +314,7 @@
     "@ankhorage/devtools": "^3.4.7",
     "@ankhorage/paradox": "^0.7.7",
     "@ankhorage/permissions": "^0.4.6",
-    "@ankhorage/runtime": "^6.5.6",
+    "@ankhorage/runtime": "^6.5.8",
     "@ankhorage/zora": "^33.6.1",
     "@react-native-vector-icons/fontawesome": "^13.1.5",
     "@react-native-vector-icons/fontawesome5": "^13.1.5",
