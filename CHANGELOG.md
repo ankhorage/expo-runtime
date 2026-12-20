@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.7.0
+
+### Minor Changes
+
+- 937b8b1: Register generated manifest LineChart components through the published ZORA chart entrypoint.
+
 ## 10.6.0
 
 ### Minor Changes
