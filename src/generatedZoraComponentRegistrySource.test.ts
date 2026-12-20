@@ -13,6 +13,25 @@ test('keeps metadata-only scaffolds free of selected component imports', () => {
   });
 });
 
+test('imports and registers a manifest-selected LineChart from its published ZORA entrypoint', () => {
+  expect(
+    createGeneratedZoraComponentRegistrySource({
+      screens: {
+        analytics: {
+          id: 'analytics',
+          name: 'Analytics',
+          root: { id: 'analytics-root', type: 'LineChart' },
+        },
+      },
+    }),
+  ).toEqual({
+    imports: "import { LineChart } from '@ankhorage/zora/chart';",
+    registry: `createZoraComponentRegistry({
+  LineChart,
+})`,
+  });
+});
+
 test('adds an application-owned component through an explicit static import beside selected ZORA components', () => {
   const source = createGeneratedZoraComponentRegistrySource(
     {

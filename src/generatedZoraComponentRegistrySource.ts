@@ -227,6 +227,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   Image: 'image',
   KeyboardAvoidingView: 'keyboard-avoiding-view',
   LevelMeter: 'level-meter',
+  LineChart: 'chart',
   Link: 'link',
   List: 'list',
   ListItem: 'list',
