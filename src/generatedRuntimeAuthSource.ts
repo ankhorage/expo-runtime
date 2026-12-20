@@ -1,20 +1,59 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import type { GeneratedAuthProvider } from './generatedAuthProvider';
+import { createGeneratedRuntimeCognitoAuthSource } from './generatedRuntimeCognitoAuthSource';
 
 export interface GeneratedProtectedSessionConfiguration {
   readonly appId: string;
   readonly storeNamespace: string;
 }
 
+export interface GeneratedCognitoConfiguration {
+  readonly clientId: string;
+  readonly region: string;
+  readonly userPoolId: string;
+  readonly hostedDomain?: string;
+  readonly oauthProviders?: Readonly<Record<string, string>>;
+  readonly redirectUris?: readonly string[];
+  readonly scopes?: readonly string[];
+}
+
 /*** Render the public Auth adapter only for the provider a manifest explicitly configures. */
 export function createGeneratedRuntimeAuthSource(
   authProvider: GeneratedAuthProvider,
   protectedSession?: GeneratedProtectedSessionConfiguration,
+  cognito?: GeneratedCognitoConfiguration,
 ): string {
-  return authProvider === 'neon'
-    ? createNeonRuntimeAuthSource()
-    : createSupabaseRuntimeAuthSource(protectedSession);
+  if (authProvider === 'neon') return createNeonRuntimeAuthSource();
+  if (authProvider === 'cognito')
+    return cognito === undefined
+      ? createUnavailableCognitoRuntimeAuthSource()
+      : createGeneratedRuntimeCognitoAuthSource(
+          cognito,
+          protectedSession,
+          createProtectedSessionLifecycleSource(
+            protectedSession ?? { appId: '', storeNamespace: 'protected-session' },
+          ),
+        );
+  return createSupabaseRuntimeAuthSource(protectedSession);
+}
+
+/*** Render a fail-closed Cognito host when no native selected-pool configuration is available. */
+function createUnavailableCognitoRuntimeAuthSource(): string {
+  return `import type { AuthPort } from '@ankhorage/auth';
+
+const unavailable = () =>
+  Promise.resolve({
+    error: { code: 'missing-auth-config', message: 'Authentication is unavailable.' },
+    ok: false,
+  } as const);
+
+export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> = {
+  getSession: unavailable,
+  signIn: unavailable,
+  signOut: unavailable,
+};
+`;
 }
 
 /*** Render the Supabase Auth adapter that supplies the broker bearer session. */
@@ -236,18 +275,40 @@ export async function optOutProtectedSessionAsync(): Promise<boolean> {
 `;
 }
 
-/*** Resolve the protected store selector only for a declared Supabase protected-session consumer. */
+/*** Resolve the protected store selector only for a declared native protected-session consumer. */
 export function resolveGeneratedProtectedSessionConfiguration(
   manifest: Pick<AppManifest, 'metadata'> &
     Partial<Pick<AppManifest, 'deviceAuthentication' | 'localStores'>>,
   authProvider: GeneratedAuthProvider | undefined,
 ): GeneratedProtectedSessionConfiguration | undefined {
   const reference = manifest.localStores?.consumers?.protected?.authSession;
-  return authProvider === 'supabase' && manifest.deviceAuthentication?.protectedSession === true
+  return (authProvider === 'cognito' || authProvider === 'supabase') &&
+    manifest.deviceAuthentication?.protectedSession === true
     ? reference === undefined
       ? undefined
       : { appId: manifest.metadata.slug, storeNamespace: reference.store }
     : undefined;
+}
+
+/*** Resolve the selected existing Cognito User Pool's public native-host configuration. */
+export function resolveGeneratedCognitoConfiguration(
+  manifest: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra'>>,
+  environment: string | undefined,
+): GeneratedCognitoConfiguration | undefined {
+  if (environment === undefined) return undefined;
+  const auth = Object.entries(manifest.infra?.environments ?? {}).find(
+    ([name]) => name === environment,
+  )?.[1]?.auth;
+  if (auth?.provider !== 'cognito') return undefined;
+  return {
+    clientId: auth.clientId,
+    ...(auth.hostedDomain === undefined ? {} : { hostedDomain: auth.hostedDomain }),
+    ...(auth.providers === undefined ? {} : { oauthProviders: auth.providers }),
+    ...(auth.redirectUris === undefined ? {} : { redirectUris: auth.redirectUris }),
+    region: auth.region,
+    ...(auth.scopes === undefined ? {} : { scopes: auth.scopes }),
+    userPoolId: auth.userPoolId,
+  };
 }
 
 /*** Render the Neon Auth adapter that supplies the signed bearer session for the trusted broker. */
