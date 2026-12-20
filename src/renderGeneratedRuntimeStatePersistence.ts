@@ -5,7 +5,10 @@ export function renderGeneratedRuntimeStatePersistence(
   statePersistenceSource: string,
 ): string {
   return source
-    .replace('__STATE_PERSISTENCE_SOURCE__', statePersistenceSource.trimEnd())
+    .replace(
+      '__STATE_PERSISTENCE_SOURCE__\n',
+      statePersistenceEnabled ? `${statePersistenceSource.trimEnd()}\n` : '',
+    )
     .replace(
       '__STATE_CONFIG_DECLARATION__',
       statePersistenceEnabled
