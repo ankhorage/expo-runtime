@@ -138,7 +138,7 @@ function createPackedRuntimeDependencies(
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
     '@ankhorage/navigator': '3.10.7',
-    '@ankhorage/templates': '13.5.1',
+    '@ankhorage/templates': '^13.12.2',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
     ...resolvePackedPeerDependencies(),
     [EXPO_PLATFORM.packages.camera.name]: EXPO_PLATFORM.packages.camera.version,
@@ -245,27 +245,41 @@ async function writeTypedProjectRouteAsync(consumerRoot: string): Promise<void> 
   );
 }
 
-/*** Assert packed Runtime route delivery composes only the published Authoring screen through an explicit host port. */
+/*** Assert packed Runtime route delivery composes canonical manifest screens through explicit Runtime modules. */
 async function writeAuthoringRouteDeliveryAsync(consumerRoot: string): Promise<void> {
   await Bun.write(
     path.join(consumerRoot, 'src/authoringRouteDelivery.ts'),
     `import { getExpoAuthoringRouteFiles } from '@ankhorage/expo-runtime/route-delivery';
-import { AUTHORING_ANKH_ROUTE_DELIVERIES } from '@ankhorage/studio-authoring';
+import { createAnkhAuthoringConfiguration } from '@ankhorage/templates/authoring';
 
-const files = getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, {
-  screens: {
-    moduleSpecifier: '../../authoring/screensHost',
-    getPropsExportName: 'getScreensAuthoringScreenProps',
+const configuration = createAnkhAuthoringConfiguration({
+  screenMetadata: { id: 'screen', name: 'Screen' },
+  screenRequirements: {},
+  statePaths: {
+    screenMetadata: ['authoring', 'screenMetadata'],
+    screenRequirements: ['authoring', 'screenRequirements'],
+    theme: ['authoring', 'theme'],
   },
+  theme: {
+    dark: { harmony: 'analogous', primaryColor: '#000000' },
+    id: 'default',
+    light: { harmony: 'analogous', primaryColor: '#ffffff' },
+    name: 'Default',
+  },
+});
+const files = getExpoAuthoringRouteFiles(configuration, {
+  componentRegistryExportName: 'runtimeComponentRegistry',
+  componentRegistryModuleSpecifier: '@/generated/runtimeComponentRegistry',
+  manifestModuleSpecifier: '@/ankh.manifest',
 });
 
 if (
-  files.length !== 1 ||
-  files[0]?.relativePath !== 'ankh/screens.tsx' ||
-  !files[0]?.source.includes("@ankhorage/studio-authoring/screens") ||
-  !files[0]?.source.includes('getScreensAuthoringScreenProps')
+  files.length !== 2 ||
+  files[0]?.relativePath !== 'ankh/screens/[screenId].tsx' ||
+  !files[0]?.source.includes("@ankhorage/runtime") ||
+  files.some((file) => file.source.includes('studio-authoring'))
 ) {
-  throw new Error('Packed Expo Runtime did not deliver the published Authoring screen route.');
+  throw new Error('Packed Expo Runtime did not deliver canonical manifest Authoring routes.');
 }
 `,
   );
