@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.0.2
+
+### Patch Changes
+
+- bf64a75: Update dependencies: `@ankhorage/permissions`.
+
 ## 11.0.1
 
 ### Patch Changes
