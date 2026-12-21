@@ -27,8 +27,10 @@ graph LR
   module_src_features_navigation_collectExpoRuntimeRoutes_ts["src/features/navigation/collectExpoRuntimeRoutes.ts"]
   module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts["src/features/navigation/createExpoRuntimeNavigationExecutor.ts"]
   module_src_features_navigation_createExpoRuntimeRouterAdapter_ts["src/features/navigation/createExpoRuntimeRouterAdapter.ts"]
+  module_src_features_navigation_ExpoAuthoringRouteScreen_tsx["src/features/navigation/ExpoAuthoringRouteScreen.tsx"]
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts["src/features/navigation/getExpoAuthoringRouteFiles.ts"]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts["src/features/navigation/getExpoAuthoringRoutePlanning.ts"]
+  module_src_features_navigation_resolveExpoAuthoringRouteDelivery_ts["src/features/navigation/resolveExpoAuthoringRouteDelivery.ts"]
   module_src_features_navigation_resolveExpoRuntimeRouteContext_ts["src/features/navigation/resolveExpoRuntimeRouteContext.ts"]
   module_src_features_navigation_resolveExpoRuntimeRoutePath_ts["src/features/navigation/resolveExpoRuntimeRoutePath.ts"]
   module_src_features_statusBar_resolveExpoRuntimeStatusBar_ts["src/features/statusBar/resolveExpoRuntimeStatusBar.ts"]
@@ -105,14 +107,40 @@ graph LR
   export_executeExpoRuntimeCapabilityAsync -.-> export_ExpoRuntimeCapabilityExecutionResult
   export_EXPO_PLATFORM["EXPO_PLATFORM"]
   module_src_platform_ts --> export_EXPO_PLATFORM
+  export_ExpoAuthoringLiveConfiguration["ExpoAuthoringLiveConfiguration"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringLiveConfiguration
+  export_ExpoAuthoringProjectRevision["ExpoAuthoringProjectRevision"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringProjectRevision
+  export_ExpoAuthoringResolvedRoute["ExpoAuthoringResolvedRoute"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringResolvedRoute
+  export_ExpoAuthoringResolvedRoute -.-> export_ExpoAuthoringRouteParameter
   export_ExpoAuthoringRouteConfiguration["ExpoAuthoringRouteConfiguration"]
   module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteConfiguration
+  export_ExpoAuthoringRouteDelivery["ExpoAuthoringRouteDelivery"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteDelivery
+  export_ExpoAuthoringRouteDeliveryAvailable["ExpoAuthoringRouteDeliveryAvailable"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteDeliveryAvailable
+  export_ExpoAuthoringRouteDeliveryAvailable -.-> export_ExpoAuthoringResolvedRoute
+  export_ExpoAuthoringRouteDeliveryUnavailable["ExpoAuthoringRouteDeliveryUnavailable"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteDeliveryUnavailable
+  export_ExpoAuthoringRouteDeliveryUnavailable -.-> export_ExpoAuthoringResolvedRoute
   export_ExpoAuthoringRouteFile["ExpoAuthoringRouteFile"]
   module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteFile
+  export_ExpoAuthoringRouteHost["ExpoAuthoringRouteHost"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteHost
+  export_ExpoAuthoringRouteHost -.-> export_ExpoAuthoringProjectRevision
+  export_ExpoAuthoringRouteHost -.-> export_ExpoAuthoringResolvedRoute
+  export_ExpoAuthoringRouteParameter["ExpoAuthoringRouteParameter"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteParameter
+  export_ExpoAuthoringRouteParameters["ExpoAuthoringRouteParameters"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteParameters
   export_ExpoAuthoringRoutePlanning["ExpoAuthoringRoutePlanning"]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts --> export_ExpoAuthoringRoutePlanning
   export_ExpoAuthoringRouteRuntime["ExpoAuthoringRouteRuntime"]
   module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteRuntime
+  export_ExpoAuthoringRouteScreen["ExpoAuthoringRouteScreen"]
+  module_src_features_navigation_ExpoAuthoringRouteScreen_tsx --> export_ExpoAuthoringRouteScreen
+  export_ExpoAuthoringRouteScreen -.-> export_ExpoAuthoringRouteDeliveryAvailable
   export_ExpoBundledMediaRegistry["ExpoBundledMediaRegistry"]
   module_src_bundledMediaResolver_ts --> export_ExpoBundledMediaRegistry
   export_ExpoBundledMediaRegistrySourceEntry["ExpoBundledMediaRegistrySourceEntry"]
@@ -203,6 +231,11 @@ graph LR
   export_getExpoBundledMediaRegistrySource -.-> export_ExpoBundledMediaRegistrySourceEntry
   export_mapPermissionStatusToCameraPermissionStatus["mapPermissionStatusToCameraPermissionStatus"]
   module_src_barcodeScanRuntime_ts --> export_mapPermissionStatusToCameraPermissionStatus
+  export_resolveExpoAuthoringRouteDelivery["resolveExpoAuthoringRouteDelivery"]
+  module_src_features_navigation_resolveExpoAuthoringRouteDelivery_ts --> export_resolveExpoAuthoringRouteDelivery
+  export_resolveExpoAuthoringRouteDelivery -.-> export_ExpoAuthoringLiveConfiguration
+  export_resolveExpoAuthoringRouteDelivery -.-> export_ExpoAuthoringRouteDelivery
+  export_resolveExpoAuthoringRouteDelivery -.-> export_ExpoAuthoringRouteHost
   export_resolveExpoBundledMediaAsset["resolveExpoBundledMediaAsset"]
   module_src_bundledMediaResolver_ts --> export_resolveExpoBundledMediaAsset
   export_resolveExpoRuntimeConfigPluginOutput["resolveExpoRuntimeConfigPluginOutput"]

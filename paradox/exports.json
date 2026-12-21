@@ -270,6 +270,147 @@
     "structuredRows": []
   },
   {
+    "name": "ExpoAuthoringLiveConfiguration",
+    "title": null,
+    "description": "Accept the live Templates configuration that supplies canonical screens and binding definitions.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 106,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "dataBindings",
+        "kind": "property",
+        "type": "ComponentDataBindingRegistry",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifestMutationCapabilities",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "routes",
+        "kind": "property",
+        "type": "readonly ExpoAuthoringRoute[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screens",
+        "kind": "property",
+        "type": "Readonly<Record<string, UiNode | undefined>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringProjectRevision",
+    "title": null,
+    "description": "Identify the host-owned project revision whose live authoring state is rendered.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 60,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "projectId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revisionId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringResolvedRoute",
+    "title": null,
+    "description": "Preserve Navigator's published route result without adding Navigator as an Expo Runtime dependency.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 43,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoAuthoringRouteParameter"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "expoRouterPath",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "parameters",
+        "kind": "property",
+        "type": "{ readonly path: readonly ExpoAuthoringRouteParameter[]; readonly query: readonly ExpoAuthoringRouteParameter[]; }",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pathname",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ExpoAuthoringRouteConfiguration",
     "title": null,
     "description": "Accept the serializable route and screen values returned by Templates' canonical authoring configuration.",
@@ -280,7 +421,7 @@
     "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
     "sourceLocation": {
       "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "line": 12,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -307,6 +448,148 @@
     "structuredRows": []
   },
   {
+    "name": "ExpoAuthoringRouteDelivery",
+    "title": null,
+    "description": "Distinguish live host routes that Runtime can render from routes that their owners have withheld.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 102,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteDeliveryAvailable",
+    "title": null,
+    "description": "Record the live RuntimeScreen inputs for a host route that remains available.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 84,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoAuthoringResolvedRoute"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "manifest",
+        "kind": "property",
+        "type": "AppManifest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rendererConfig",
+        "kind": "property",
+        "type": "RuntimeRendererConfig",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "route",
+        "kind": "property",
+        "type": "ExpoAuthoringResolvedRoute",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "routeParameters",
+        "kind": "property",
+        "type": "Readonly<Record<string, string | readonly string[] | undefined>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screen",
+        "kind": "property",
+        "type": "ScreenSpec",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stateAdapter",
+        "kind": "property",
+        "type": "StateAdapter | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"available\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteDeliveryUnavailable",
+    "title": null,
+    "description": "Preserve an unavailable owner route or missing host authority as an explicit non-renderable result.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 95,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoAuthoringResolvedRoute"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "reason",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "route",
+        "kind": "property",
+        "type": "ExpoAuthoringResolvedRoute",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "status",
+        "kind": "property",
+        "type": "\"unavailable\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "ExpoAuthoringRouteFile",
     "title": null,
     "description": "Record one deterministic Expo Router file generated from a canonical manifest-ready Authoring route.",
@@ -317,7 +600,7 @@
     "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
     "sourceLocation": {
       "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "line": 25,
+      "line": 36,
       "column": 1
     },
     "exportPaths": [
@@ -348,6 +631,154 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteHost",
+    "title": null,
+    "description": "Supply host-scoped live state to one authoring route without making it build-time data.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 71,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoAuthoringProjectRevision",
+      "ExpoAuthoringResolvedRoute"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "capabilityExecutor",
+        "kind": "property",
+        "type": "RuntimeCapabilityExecutor | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "componentRegistry",
+        "kind": "property",
+        "type": "Readonly<Record<string, import(\"react\").ElementType<any, keyof import(\"react\").JSX.IntrinsicElements>>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifest",
+        "kind": "property",
+        "type": "AppManifest",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "projectRevision",
+        "kind": "property",
+        "type": "ExpoAuthoringProjectRevision",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "rendererConfig",
+        "kind": "property",
+        "type": "RuntimeRendererConfig | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "route",
+        "kind": "property",
+        "type": "ExpoAuthoringResolvedRoute",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "routeParameters",
+        "kind": "property",
+        "type": "Readonly<Record<string, string | readonly string[] | undefined>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "selectedNodes",
+        "kind": "property",
+        "type": "Readonly<Record<string, UiNode | undefined>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "stateAdapter",
+        "kind": "property",
+        "type": "StateAdapter | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteParameter",
+    "title": null,
+    "description": "Describe one Navigator-declared path or query parameter after the host has resolved the route.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 54,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "location",
+        "kind": "property",
+        "type": "\"path\" | \"query\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "name",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteParameters",
+    "title": null,
+    "description": "Supply the observed router values separately from Navigator's declared route metadata.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 66,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -398,7 +829,7 @@
     "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
     "sourceLocation": {
       "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "line": 18,
+      "line": 29,
       "column": 1
     },
     "exportPaths": [
@@ -429,6 +860,44 @@
         "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteScreen",
+    "title": null,
+    "description": "Render an available live authoring route through Runtime's ordinary screen and renderer configuration path.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/navigation/ExpoAuthoringRouteScreen.tsx",
+    "sourceLocation": {
+      "filePath": "src/features/navigation/ExpoAuthoringRouteScreen.tsx",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoAuthoringRouteDeliveryAvailable"
+    ],
+    "signatures": [
+      {
+        "label": "({\n  delivery,\n}: { readonly delivery: ExpoAuthoringRouteDeliveryAvailable; }) => import(\"react\").JSX.Element",
+        "parameters": [
+          {
+            "name": "{\n  delivery,\n}",
+            "type": "{ readonly delivery: ExpoAuthoringRouteDeliveryAvailable; }",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "import(\"react\").JSX.Element",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -1726,6 +2195,52 @@
           }
         ],
         "returnType": "CameraPermissionStatus",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "resolveExpoAuthoringRouteDelivery",
+    "title": null,
+    "description": "Resolve injected Navigator metadata and host-owned live state into one ordinary RuntimeScreen delivery.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "ExpoAuthoringLiveConfiguration",
+      "ExpoAuthoringRouteDelivery",
+      "ExpoAuthoringRouteHost"
+    ],
+    "signatures": [
+      {
+        "label": "(configuration: ExpoAuthoringLiveConfiguration, host: ExpoAuthoringRouteHost) => ExpoAuthoringRouteDelivery",
+        "parameters": [
+          {
+            "name": "configuration",
+            "type": "ExpoAuthoringLiveConfiguration",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "host",
+            "type": "ExpoAuthoringRouteHost",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "ExpoAuthoringRouteDelivery",
         "returnDescription": null
       }
     ],

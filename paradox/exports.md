@@ -85,11 +85,60 @@ Kind: `value`
 Module: `src/platform.ts`
 Source: `src/platform.ts:17:14`
 
+## ExpoAuthoringLiveConfiguration
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:106:1`
+
+Accept the live Templates configuration that supplies canonical screens and binding definitions.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| dataBindings | property | `ComponentDataBindingRegistry` | yes |  |
+| manifestMutationCapabilities | property | `readonly string[] \| undefined` | no |  |
+| routes | property | `readonly ExpoAuthoringRoute[]` | yes |  |
+| screens | property | `Readonly<Record<string, UiNode \| undefined>>` | yes |  |
+
+## ExpoAuthoringProjectRevision
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:60:1`
+
+Identify the host-owned project revision whose live authoring state is rendered.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| projectId | property | `string` | yes |  |
+| revisionId | property | `string` | yes |  |
+
+## ExpoAuthoringResolvedRoute
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:43:1`
+
+Preserve Navigator's published route result without adding Navigator as an Expo Runtime dependency.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| expoRouterPath | property | `string` | yes |  |
+| id | property | `string` | yes |  |
+| parameters | property | `{ readonly path: readonly ExpoAuthoringRouteParameter[]; readonly query: readonly ExpoAuthoringRouteParameter[]; }` | yes |  |
+| pathname | property | `string` | yes |  |
+
 ## ExpoAuthoringRouteConfiguration
 
 Kind: `type`
 Module: `src/types/expoAuthoringRouteDelivery.ts`
-Source: `src/types/expoAuthoringRouteDelivery.ts:12:1`
+Source: `src/types/expoAuthoringRouteDelivery.ts:23:1`
 
 Accept the serializable route and screen values returned by Templates' canonical authoring configuration.
 
@@ -100,11 +149,55 @@ Accept the serializable route and screen values returned by Templates' canonical
 | routes | property | `readonly ExpoAuthoringRoute[]` | yes |  |
 | screens | property | `Readonly<Record<string, UiNode \| undefined>>` | yes |  |
 
+## ExpoAuthoringRouteDelivery
+
+Kind: `unknown`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:102:1`
+
+Distinguish live host routes that Runtime can render from routes that their owners have withheld.
+
+## ExpoAuthoringRouteDeliveryAvailable
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:84:1`
+
+Record the live RuntimeScreen inputs for a host route that remains available.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| manifest | property | `AppManifest` | yes |  |
+| rendererConfig | property | `RuntimeRendererConfig` | yes |  |
+| route | property | `ExpoAuthoringResolvedRoute` | yes |  |
+| routeParameters | property | `Readonly<Record<string, string \| readonly string[] \| undefined>>` | yes |  |
+| screen | property | `ScreenSpec` | yes |  |
+| stateAdapter | property | `StateAdapter \| undefined` | no |  |
+| status | property | `"available"` | yes |  |
+
+## ExpoAuthoringRouteDeliveryUnavailable
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:95:1`
+
+Preserve an unavailable owner route or missing host authority as an explicit non-renderable result.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| reason | property | `string` | yes |  |
+| route | property | `ExpoAuthoringResolvedRoute` | yes |  |
+| status | property | `"unavailable"` | yes |  |
+
 ## ExpoAuthoringRouteFile
 
 Kind: `type`
 Module: `src/types/expoAuthoringRouteDelivery.ts`
-Source: `src/types/expoAuthoringRouteDelivery.ts:25:1`
+Source: `src/types/expoAuthoringRouteDelivery.ts:36:1`
 
 Record one deterministic Expo Router file generated from a canonical manifest-ready Authoring route.
 
@@ -115,6 +208,51 @@ Record one deterministic Expo Router file generated from a canonical manifest-re
 | relativePath | property | `string` | yes |  |
 | route | property | `ExpoAuthoringRoute` | yes |  |
 | source | property | `string` | yes |  |
+
+## ExpoAuthoringRouteHost
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:71:1`
+
+Supply host-scoped live state to one authoring route without making it build-time data.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| capabilityExecutor | property | `RuntimeCapabilityExecutor \| undefined` | no |  |
+| componentRegistry | property | `Readonly<Record<string, import("react").ElementType<any, keyof import("react").JSX.IntrinsicElements>>>` | yes |  |
+| manifest | property | `AppManifest` | yes |  |
+| projectRevision | property | `ExpoAuthoringProjectRevision` | yes |  |
+| rendererConfig | property | `RuntimeRendererConfig \| undefined` | no |  |
+| route | property | `ExpoAuthoringResolvedRoute` | yes |  |
+| routeParameters | property | `Readonly<Record<string, string \| readonly string[] \| undefined>>` | yes |  |
+| selectedNodes | property | `Readonly<Record<string, UiNode \| undefined>>` | yes |  |
+| stateAdapter | property | `StateAdapter \| undefined` | no |  |
+
+## ExpoAuthoringRouteParameter
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:54:1`
+
+Describe one Navigator-declared path or query parameter after the host has resolved the route.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| location | property | `"path" \| "query"` | yes |  |
+| name | property | `string` | yes |  |
+
+## ExpoAuthoringRouteParameters
+
+Kind: `unknown`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:66:1`
+
+Supply the observed router values separately from Navigator's declared route metadata.
 
 ## ExpoAuthoringRoutePlanning
 
@@ -133,7 +271,7 @@ Source: `src/features/navigation/getExpoAuthoringRoutePlanning.ts:6:1`
 
 Kind: `type`
 Module: `src/types/expoAuthoringRouteDelivery.ts`
-Source: `src/types/expoAuthoringRouteDelivery.ts:18:1`
+Source: `src/types/expoAuthoringRouteDelivery.ts:29:1`
 
 Identify the host-owned modules that compose generated Authoring routes with the normal Runtime renderer.
 
@@ -144,6 +282,24 @@ Identify the host-owned modules that compose generated Authoring routes with the
 | componentRegistryExportName | property | `string` | yes |  |
 | componentRegistryModuleSpecifier | property | `string` | yes |  |
 | manifestModuleSpecifier | property | `string` | yes |  |
+
+## ExpoAuthoringRouteScreen
+
+Kind: `function`
+Module: `src/features/navigation/ExpoAuthoringRouteScreen.tsx`
+Source: `src/features/navigation/ExpoAuthoringRouteScreen.tsx:6:1`
+
+Render an available live authoring route through Runtime's ordinary screen and renderer configuration path.
+
+### Signatures
+
+- `({
+  delivery,
+}: { readonly delivery: ExpoAuthoringRouteDeliveryAvailable; }) => import("react").JSX.Element`
+  - {
+  delivery,
+}: `{ readonly delivery: ExpoAuthoringRouteDeliveryAvailable; }`
+  - returns: `import("react").JSX.Element`
 
 ## ExpoBundledMediaRegistry
 
@@ -554,6 +710,21 @@ Maps the Permissions owner status to ZORA's documented camera UI status.
   - isRequestingPermission: `boolean`
   - status: `PermissionStatus`
   - returns: `CameraPermissionStatus`
+
+## resolveExpoAuthoringRouteDelivery
+
+Kind: `function`
+Module: `src/features/navigation/resolveExpoAuthoringRouteDelivery.ts`
+Source: `src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:11:1`
+
+Resolve injected Navigator metadata and host-owned live state into one ordinary RuntimeScreen delivery.
+
+### Signatures
+
+- `(configuration: ExpoAuthoringLiveConfiguration, host: ExpoAuthoringRouteHost) => ExpoAuthoringRouteDelivery`
+  - configuration: `ExpoAuthoringLiveConfiguration`
+  - host: `ExpoAuthoringRouteHost`
+  - returns: `ExpoAuthoringRouteDelivery`
 
 ## resolveExpoBundledMediaAsset
 

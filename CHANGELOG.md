@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.0
+
+### Minor Changes
+
+- adf383d: Expose a live host route-delivery boundary for manifest authoring screens without serializing project state into generated applications.
+
 ## 11.0.4
 
 ### Patch Changes
