@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/expo-runtime",
-  "version": "10.7.15",
+  "version": "10.7.16",
   "description": "Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters",
   "keywords": [
     "ankhorage",
