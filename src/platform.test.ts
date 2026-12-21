@@ -5,6 +5,10 @@ import { isSupportedPeerRange } from '../scripts/isSupportedPeerRange';
 
 import { EXPO_PLATFORM } from './platform';
 
+interface PackageManifest {
+  readonly devDependencies: Readonly<Record<string, string>>;
+}
+
 describe('EXPO_PLATFORM', () => {
   test('represents the supported Expo 58 native platform without a tvOS claim', () => {
     expect(EXPO_PLATFORM.sdk).toBe(58);
@@ -41,6 +45,19 @@ describe('EXPO_PLATFORM', () => {
     expect(EXPO_PLATFORM.packages.constants.version).toMatch(/^~58\./u);
     expect(EXPO_PLATFORM.packages.imagePicker.version).toMatch(/^~58\./u);
     expect(EXPO_PLATFORM.packages.localAuthentication.version).toMatch(/^~58\./u);
+  });
+
+  test('keeps the development static web graph on the generated SDK 58 router matrix', async () => {
+    const manifest = (await Bun.file(
+      new URL('../package.json', import.meta.url),
+    ).json()) as PackageManifest;
+
+    expect(manifest.devDependencies['@expo/metro-runtime']).toBe(
+      EXPO_PLATFORM.packages.metroRuntime.version,
+    );
+    expect(manifest.devDependencies['expo-router']).toBe(
+      EXPO_PLATFORM.navigation.expoRouter.version,
+    );
   });
 });
 

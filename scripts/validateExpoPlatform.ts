@@ -3,6 +3,9 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import metroRuntimePackage from '@expo/metro-runtime/package.json' with { type: 'json' };
+import expoRouterPackage from 'expo-router/package.json' with { type: 'json' };
+
 import { EXPO_PLATFORM, type ExpoPlatformPackage } from '../src/platform';
 
 import { assertInstalledSvgVersionAsync } from './assertInstalledSvgVersionAsync';
@@ -11,13 +14,29 @@ import { isSupportedPeerRange } from './isSupportedPeerRange';
 
 const repositoryRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const fixtureRoot = await mkdtemp(join(tmpdir(), 'ankhorage-expo-platform-'));
-
 const runtimePackages = Object.values(EXPO_PLATFORM.runtime);
 const navigationPackages = Object.values(EXPO_PLATFORM.navigation);
 const animationPackages = Object.values(EXPO_PLATFORM.animation);
 const uiPackages = [EXPO_PLATFORM.ui.svg];
 const iconProviderPackages = Object.values(EXPO_PLATFORM.ui.iconProviders);
 const expoPackages = Object.values(EXPO_PLATFORM.packages);
+const ownedPeerPackages = [
+  EXPO_PLATFORM.runtime.expo,
+  EXPO_PLATFORM.runtime.react,
+  EXPO_PLATFORM.runtime.reactNative,
+  EXPO_PLATFORM.packages.camera,
+  EXPO_PLATFORM.packages.constants,
+  EXPO_PLATFORM.packages.documentPicker,
+  EXPO_PLATFORM.packages.fileSystem,
+  EXPO_PLATFORM.packages.font,
+  EXPO_PLATFORM.packages.imagePicker,
+  EXPO_PLATFORM.packages.localAuthentication,
+  ...iconProviderPackages,
+];
+const staticWebRuntimePackages = new Map([
+  [EXPO_PLATFORM.packages.metroRuntime, `~${metroRuntimePackage.version}`],
+  [EXPO_PLATFORM.navigation.expoRouter, `~${expoRouterPackage.version}`],
+]);
 const bundledNativeModulePackages = [
   ...runtimePackages.filter((dependency) => dependency.name !== 'expo'),
   ...navigationPackages,
@@ -33,7 +52,6 @@ const fixtureDependencies = toDependencyMap([
   ...iconProviderPackages,
   ...expoPackages,
 ]);
-
 try {
   await validateRepositoryManifest();
   await Bun.write(
@@ -97,11 +115,9 @@ try {
 } finally {
   await rm(fixtureRoot, { recursive: true, force: true });
 }
-
 function toDependencyMap(packages: readonly ExpoPlatformPackage[]): Record<string, string> {
   return Object.fromEntries(packages.map((dependency) => [dependency.name, dependency.version]));
 }
-
 async function validateBundledNativeModules(fixtureRoot: string): Promise<void> {
   const bundledNativeModules = asStringRecord(
     JSON.parse(
@@ -117,7 +133,6 @@ async function validateBundledNativeModules(fixtureRoot: string): Promise<void> 
     }
   }
 }
-
 /*** Accepts an explicit forward tilde patch policy within Expo's bundled minor version. */
 function isCompatibleBundledNativeModuleRange(policy: string, bundled: string): boolean {
   if (policy === bundled) return true;
@@ -125,7 +140,6 @@ function isCompatibleBundledNativeModuleRange(policy: string, bundled: string): 
   const bundledRange = /^\d+\.\d+\.\d+$/u.test(bundled) ? `~${bundled}` : bundled;
   return isForwardPlatformPatchRange(policy, bundledRange);
 }
-
 async function validateRepositoryManifest(): Promise<void> {
   const manifest = asRecord(
     JSON.parse(await Bun.file(join(repositoryRoot, 'package.json')).text()),
@@ -135,21 +149,7 @@ async function validateRepositoryManifest(): Promise<void> {
   const devDependencies = asStringRecord(manifest.devDependencies);
   const engines = asStringRecord(manifest.engines);
 
-  const ownedPeers = [
-    EXPO_PLATFORM.runtime.expo,
-    EXPO_PLATFORM.runtime.react,
-    EXPO_PLATFORM.runtime.reactNative,
-    EXPO_PLATFORM.packages.camera,
-    EXPO_PLATFORM.packages.constants,
-    EXPO_PLATFORM.packages.documentPicker,
-    EXPO_PLATFORM.packages.fileSystem,
-    EXPO_PLATFORM.packages.font,
-    EXPO_PLATFORM.packages.imagePicker,
-    EXPO_PLATFORM.packages.localAuthentication,
-    ...iconProviderPackages,
-  ];
-
-  for (const dependency of ownedPeers) {
+  for (const dependency of ownedPeerPackages) {
     assertPeerRange(peerDependencies, dependency);
     assertVersion(
       devDependencies,
@@ -158,6 +158,10 @@ async function validateRepositoryManifest(): Promise<void> {
       dependency.name === EXPO_PLATFORM.runtime.react.name,
     );
     assertOptionalPeer(peerDependenciesMeta, dependency.name);
+  }
+  for (const [dependency, installedRange] of staticWebRuntimePackages) {
+    assertVersion(devDependencies, dependency, 'devDependencies');
+    assertVersion({ [dependency.name]: installedRange }, dependency, 'installed dependencies');
   }
   assertMatchingVersion(peerDependencies, devDependencies, '@ankhorage/permissions');
   assertOptionalPeer(peerDependenciesMeta, '@ankhorage/permissions');
@@ -299,7 +303,7 @@ function asStringRecord(value: unknown): Record<string, string> {
 async function run(command: string, args: readonly string[], cwd: string): Promise<void> {
   const process = Bun.spawn([command, ...args], {
     cwd,
-    env: processEnv(),
+    env: { ...Bun.env, CI: '1' },
     stdin: 'inherit',
     stdout: 'inherit',
     stderr: 'inherit',
@@ -308,11 +312,4 @@ async function run(command: string, args: readonly string[], cwd: string): Promi
   if (exitCode !== 0) {
     throw new Error(`${command} ${args.join(' ')} exited with code ${exitCode}.`);
   }
-}
-
-function processEnv(): Record<string, string | undefined> {
-  return {
-    ...Bun.env,
-    CI: '1',
-  };
 }
