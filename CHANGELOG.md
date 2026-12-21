@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.0.4
+
+### Patch Changes
+
+- a35b7ef: Keep the SDK 58 static-web development graph aligned with Expo Router and Metro Runtime.
+
 ## 11.0.3
 
 ### Patch Changes
