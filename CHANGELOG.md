@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.7.12
+
+### Patch Changes
+
+- d3fd73d: Update dependencies: `@ankhorage/contracts`.
+
 ## 10.7.11
 
 ### Patch Changes
