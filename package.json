@@ -230,7 +230,7 @@
     "@ankhorage/studio-authoring": "^0.16.0"
   },
   "peerDependencies": {
-    "@ankhorage/permissions": "^0.4.6",
+    "@ankhorage/permissions": "^0.4.8",
     "@ankhorage/runtime": "^6.5.10",
     "@ankhorage/zora": "^33.6.2",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
@@ -313,7 +313,7 @@
     "@ankhorage/ankh": "^0.13.36",
     "@ankhorage/devtools": "^3.4.7",
     "@ankhorage/paradox": "^0.7.7",
-    "@ankhorage/permissions": "^0.4.6",
+    "@ankhorage/permissions": "^0.4.8",
     "@ankhorage/runtime": "^6.5.10",
     "@ankhorage/zora": "^33.6.2",
     "@react-native-vector-icons/fontawesome": "^13.1.5",
