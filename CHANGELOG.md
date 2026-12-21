@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 10.7.22
+
+### Patch Changes
+
+- b23ce24: Preserve explicitly selected state-persistence paths and generate lint-compliant unavailable-adapter handling.
+
 ## 10.7.21
 
 ### Patch Changes
