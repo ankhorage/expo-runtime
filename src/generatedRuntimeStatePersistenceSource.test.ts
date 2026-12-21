@@ -38,7 +38,10 @@ test('composes declared selected state paths through the published web Store pro
   expect(source).toContain("import { createLegendStateAdapter } from '@ankhorage/state-legend';");
   expect(source).toContain("import { createIndexedDbStore } from '@ankhorage/store';");
   expect(source).toContain("key: 'state'");
-  expect(source).toContain('paths: manifest.state?.persistence?.paths ?? [],');
+  expect(source).toContain('const persistence = manifest.state?.persistence;');
+  expect(source).toContain('persistence === undefined');
+  expect(source).toContain('persistence === false');
+  expect(source).toContain('paths: persistence.paths,');
   expect(source).toContain('storeName: reference.store,');
   expect(source).toContain("provider !== 'indexed-db'");
   expect(source).toContain('Configured state persistence is unavailable on this platform.');
@@ -52,6 +55,7 @@ test('composes declared selected state paths through the published web Store pro
   );
   expect(source).not.toContain('createSecureStore');
   expect(source).not.toContain('createRuntimeMemoryStateAdapter');
+  expect(source).not.toContain('stateAdapter!');
 });
 
 test('declares published persistence dependencies in the generated Expo project', () => {
