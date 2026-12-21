@@ -34,8 +34,8 @@ const ownedPeerPackages = [
   ...iconProviderPackages,
 ];
 const staticWebRuntimePackages = new Map([
-  [EXPO_PLATFORM.packages.metroRuntime, metroRuntimePackage.version],
-  [EXPO_PLATFORM.navigation.expoRouter, expoRouterPackage.version],
+  [EXPO_PLATFORM.packages.metroRuntime, `~${metroRuntimePackage.version}`],
+  [EXPO_PLATFORM.navigation.expoRouter, `~${expoRouterPackage.version}`],
 ]);
 const bundledNativeModulePackages = [
   ...runtimePackages.filter((dependency) => dependency.name !== 'expo'),
@@ -159,9 +159,9 @@ async function validateRepositoryManifest(): Promise<void> {
     );
     assertOptionalPeer(peerDependenciesMeta, dependency.name);
   }
-  for (const [dependency, installedVersion] of staticWebRuntimePackages) {
+  for (const [dependency, installedRange] of staticWebRuntimePackages) {
     assertVersion(devDependencies, dependency, 'devDependencies');
-    assertVersion({ [dependency.name]: installedVersion }, dependency, 'installed dependencies');
+    assertVersion({ [dependency.name]: installedRange }, dependency, 'installed dependencies');
   }
   assertMatchingVersion(peerDependencies, devDependencies, '@ankhorage/permissions');
   assertOptionalPeer(peerDependenciesMeta, '@ankhorage/permissions');
