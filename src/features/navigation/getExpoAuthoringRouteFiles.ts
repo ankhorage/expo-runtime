@@ -1,95 +1,96 @@
-import type {
-  AuthoringRouteDeliveryDefinition,
-  AvailableAuthoringRouteScreen,
-} from '@ankhorage/studio-authoring';
+import type { UiNode } from '@ankhorage/contracts';
 
+import {
+  isGeneratedSourceIdentifier,
+  isStaticModuleSpecifier,
+} from '../../generatedSourceValidation';
 import type {
+  ExpoAuthoringRoute,
+  ExpoAuthoringRouteConfiguration,
   ExpoAuthoringRouteFile,
-  ExpoAuthoringRouteHostPort,
-  ExpoAuthoringRouteHostPorts,
+  ExpoAuthoringRouteRuntime,
 } from '../../types/expoAuthoringRouteDelivery';
 
-/*** Translate available portable Authoring screens into deterministic, host-composed Expo Router files. */
+/*** Generate Expo Router files only for canonical manifest-ready screens supplied by the host. */
 export function getExpoAuthoringRouteFiles(
-  routes: readonly AuthoringRouteDeliveryDefinition[],
-  hostPorts: ExpoAuthoringRouteHostPorts,
+  configuration: ExpoAuthoringRouteConfiguration,
+  runtime: ExpoAuthoringRouteRuntime,
 ): readonly ExpoAuthoringRouteFile[] {
-  return routes
-    .filter(isAvailableAuthoringRoute)
-    .map((route) => createExpoAuthoringRouteFile(route, requireHostPort(route, hostPorts)));
+  assertSafeRuntimeModules(runtime);
+  return configuration.routes
+    .filter((route) => route.availability === 'manifest-ready')
+    .map((route) =>
+      createExpoAuthoringRouteFile(route, requireCanonicalScreen(route, configuration), runtime),
+    );
 }
 
-/*** Limit delivery to routes whose owner has published a concrete screen module. */
-function isAvailableAuthoringRoute(
-  route: AuthoringRouteDeliveryDefinition,
-): route is AuthoringRouteDeliveryDefinition & { readonly screen: AvailableAuthoringRouteScreen } {
-  return route.screen.status === 'available';
-}
-
-/*** Refuse to synthesize a route when its host has not explicitly accepted its composition boundary. */
-function requireHostPort(
-  route: AuthoringRouteDeliveryDefinition,
-  hostPorts: ExpoAuthoringRouteHostPorts,
-): ExpoAuthoringRouteHostPort {
-  const hostPort = hostPorts[route.id];
-  if (!hostPort) {
-    throw new Error(`Authoring route '${route.id}' requires an explicit host composition port.`);
+/*** Keep generated imports within explicitly supplied host composition modules. */
+function assertSafeRuntimeModules(runtime: ExpoAuthoringRouteRuntime): void {
+  if (
+    !isStaticModuleSpecifier(runtime.manifestModuleSpecifier) ||
+    !isStaticModuleSpecifier(runtime.componentRegistryModuleSpecifier) ||
+    !isGeneratedSourceIdentifier(runtime.componentRegistryExportName)
+  ) {
+    throw new Error('Authoring route delivery requires safe explicit Runtime composition modules.');
   }
-  return hostPort;
 }
 
-/*** Render one Expo Router file from one published portable screen and one declared host props factory. */
+/*** Refuse host configuration that labels a route ready without supplying its canonical UiNode. */
+function requireCanonicalScreen(
+  route: ExpoAuthoringRoute,
+  configuration: ExpoAuthoringRouteConfiguration,
+): UiNode {
+  const screen = configuration.screens[route.id];
+  if (screen === undefined) {
+    throw new Error(`Authoring route '${route.id}' is manifest-ready without a canonical screen.`);
+  }
+  return screen;
+}
+
+/*** Render one canonical UiNode through the ordinary Runtime screen renderer. */
 function createExpoAuthoringRouteFile(
-  route: AuthoringRouteDeliveryDefinition & { readonly screen: AvailableAuthoringRouteScreen },
-  hostPort: ExpoAuthoringRouteHostPort,
+  route: ExpoAuthoringRoute,
+  root: UiNode,
+  runtime: ExpoAuthoringRouteRuntime,
 ): ExpoAuthoringRouteFile {
   const relativePath = getExpoRouterRelativePath(route);
-  assertSafeSourceIdentifiers(route, hostPort);
   const componentName = getRouteComponentName(relativePath);
+  const screenSource = JSON.stringify({ id: route.id, name: route.id, root }, null, 2);
   return {
     relativePath,
     route,
     source: [
-      `import { ${route.screen.exportName} } from ${JSON.stringify(route.screen.moduleSpecifier)};`,
-      `import { ${hostPort.getPropsExportName} } from ${JSON.stringify(hostPort.moduleSpecifier)};`,
+      "import type { AppManifest, ScreenSpec } from '@ankhorage/contracts';",
+      "import { RuntimeScreen } from '@ankhorage/runtime';",
+      `import runtimeManifest from ${JSON.stringify(runtime.manifestModuleSpecifier)};`,
+      `import { ${runtime.componentRegistryExportName} } from ${JSON.stringify(runtime.componentRegistryModuleSpecifier)};`,
+      '',
+      'const manifest: AppManifest = runtimeManifest;',
+      `const screen: ScreenSpec = ${screenSource};`,
       '',
       `export default function ${componentName}() {`,
-      `  return <${route.screen.exportName} {...${hostPort.getPropsExportName}()} />;`,
+      `  return <RuntimeScreen manifest={manifest} registry={${runtime.componentRegistryExportName}} screen={screen} />;`,
       '}',
       '',
     ].join('\n'),
   };
 }
 
-/*** Refuse values that would turn a published route or host port into arbitrary generated source. */
-function assertSafeSourceIdentifiers(
-  route: AuthoringRouteDeliveryDefinition & { readonly screen: AvailableAuthoringRouteScreen },
-  hostPort: ExpoAuthoringRouteHostPort,
-): void {
-  if (
-    !isSafeJavaScriptIdentifier(route.screen.exportName) ||
-    !isSafeJavaScriptIdentifier(hostPort.getPropsExportName)
-  ) {
-    throw new Error(`Authoring route '${route.id}' has an unsafe screen or host export name.`);
-  }
-}
-
-/*** Convert a published pathname template to a confined Expo Router-relative TSX path. */
-function getExpoRouterRelativePath(route: AuthoringRouteDeliveryDefinition): string {
-  const segments = route.pathPattern.split('/').slice(1);
-  const parameters = new Set(route.parameters.map(({ name }) => name));
-  const relativeSegments = segments.map((segment) => getExpoRouterSegment(segment, parameters));
-  if (relativeSegments.length === 0 || parameters.size !== 0) {
-    throw new Error(`Authoring route '${route.id}' has an invalid path parameter declaration.`);
+/*** Convert the owner-published pathname to a confined Expo Router-relative TSX path. */
+function getExpoRouterRelativePath(route: ExpoAuthoringRoute): string {
+  const segments = route.pathname.split('/').slice(1);
+  const relativeSegments = segments.map(getExpoRouterSegment);
+  if (relativeSegments.length === 0) {
+    throw new Error(`Authoring route '${route.id}' has an invalid pathname.`);
   }
   return `${relativeSegments.join('/')}.tsx`;
 }
 
-/*** Validate one path segment before translating a declared parameter to Expo Router syntax. */
-function getExpoRouterSegment(segment: string, parameters: Set<string>): string {
+/*** Validate one owner-published pathname segment before translating its parameter syntax. */
+function getExpoRouterSegment(segment: string): string {
   const parameterName = segment.startsWith(':') ? segment.slice(1) : undefined;
-  if (parameterName) {
-    if (!parameters.delete(parameterName) || !isSafeRouteParameterName(parameterName)) {
+  if (parameterName !== undefined) {
+    if (!isSafeRouteParameterName(parameterName)) {
       throw new Error(`Authoring route contains an invalid path parameter '${segment}'.`);
     }
     return `[${parameterName}]`;
@@ -105,14 +106,9 @@ function isSafeRouteIdentifier(value: string): boolean {
   return /^[a-z][a-z0-9-]*$/u.test(value);
 }
 
-/*** Accept the published camel-case parameter names while retaining single-segment route safety. */
+/*** Accept the owner-published camel-case parameter names while retaining single-segment route safety. */
 function isSafeRouteParameterName(value: string): boolean {
   return /^[a-z][A-Za-z0-9]*$/u.test(value);
-}
-
-/*** Accept a JavaScript identifier only when it can be inserted into generated import and JSX syntax. */
-function isSafeJavaScriptIdentifier(value: string): boolean {
-  return /^[A-Za-z_$][A-Za-z0-9_$]*$/u.test(value);
 }
 
 /*** Derive a stable default-export component name from the generated route filename. */

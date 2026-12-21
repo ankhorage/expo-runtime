@@ -30,7 +30,7 @@ async function writeConsumerAsync(
   await Promise.all([
     writePackageAsync(consumerRoot, candidateName, candidatePath),
     writeRouteDeliveryScriptAsync(consumerRoot),
-    writeScreensHostAsync(consumerRoot),
+    writeRuntimeHostAsync(consumerRoot),
     writeTypeScriptConfigAsync(consumerRoot),
   ]);
 }
@@ -51,10 +51,10 @@ function writePackageAsync(
         type: 'module',
         dependencies: {
           [candidateName]: `file:${candidatePath}`,
-          '@ankhorage/studio-authoring': '0.4.0',
-          '@ankhorage/zora': '^28.5.0',
-          react: '19.2.3',
-          'react-native': '0.86.3',
+          '@ankhorage/templates': '^13.12.2',
+          '@ankhorage/zora': '^33.7.0',
+          react: '19.3.1',
+          'react-native': '0.88.2',
         },
         devDependencies: {
           typescript: '~6.0.3',
@@ -71,44 +71,68 @@ function writeRouteDeliveryScriptAsync(consumerRoot: string): Promise<number> {
   return Bun.write(
     path.join(consumerRoot, 'authoringRouteDelivery.ts'),
     `import { mkdir } from 'node:fs/promises';
-import path from 'node:path';
+import path, { dirname } from 'node:path';
 
 import { getExpoAuthoringRouteFiles } from '@ankhorage/expo-runtime/route-delivery';
-import { AUTHORING_ANKH_ROUTE_DELIVERIES } from '@ankhorage/studio-authoring';
+import { createAnkhAuthoringConfiguration } from '@ankhorage/templates/authoring';
 
-const files = getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, {
-  screens: {
-    moduleSpecifier: '../../authoring/screensHost',
-    getPropsExportName: 'getScreensAuthoringScreenProps',
+const configuration = createAnkhAuthoringConfiguration({
+  screenMetadata: { id: 'screen', name: 'Screen' },
+  screenRequirements: {},
+  statePaths: {
+    screenMetadata: ['authoring', 'screenMetadata'],
+    screenRequirements: ['authoring', 'screenRequirements'],
+    theme: ['authoring', 'theme'],
   },
+  theme: {
+    dark: { harmony: 'analogous', primaryColor: '#000000' },
+    id: 'default',
+    light: { harmony: 'analogous', primaryColor: '#ffffff' },
+    name: 'Default',
+  },
+});
+const files = getExpoAuthoringRouteFiles(configuration, {
+  componentRegistryExportName: 'runtimeComponentRegistry',
+  componentRegistryModuleSpecifier: '../../authoring/runtime',
+  manifestModuleSpecifier: '../../authoring/runtime',
 });
 
 if (
-  files.length !== 1 ||
-  files[0]?.relativePath !== 'ankh/screens.tsx' ||
-  !files[0]?.source.includes('@ankhorage/studio-authoring/screens') ||
-  !files[0]?.source.includes('getScreensAuthoringScreenProps')
+  files.length !== 2 ||
+  files[0]?.relativePath !== 'ankh/screens/[screenId].tsx' ||
+  !files[0]?.source.includes('@ankhorage/runtime') ||
+  files.some((file) => file.source.includes('studio-authoring'))
 ) {
-  throw new Error('Packed Runtime did not deliver only the published Authoring screen route.');
+  throw new Error('Packed Runtime did not deliver the canonical manifest Authoring routes.');
 }
 
-const [file] = files;
-if (!file) throw new Error('Packed Runtime did not produce the Authoring route file.');
 await mkdir(path.join(import.meta.dir, 'app', 'ankh'), { recursive: true });
-await Bun.write(path.join(import.meta.dir, 'app', file.relativePath), file.source);
+await Promise.all(files.map(async (file) => {
+  const outputPath = path.join(import.meta.dir, 'app', file.relativePath);
+  await mkdir(dirname(outputPath), { recursive: true });
+  await Bun.write(outputPath, file.source);
+}));
 `,
   );
 }
 
-/*** Supply the explicit host-owned props port required by the published screen owner. */
-function writeScreensHostAsync(consumerRoot: string): Promise<number> {
+/*** Supply the explicit host-owned Runtime composition required by the generated manifest routes. */
+function writeRuntimeHostAsync(consumerRoot: string): Promise<number> {
   return Bun.write(
-    path.join(consumerRoot, 'authoring', 'screensHost.ts'),
-    `import type { ScreensAuthoringScreenProps } from '@ankhorage/studio-authoring/screens';
+    path.join(consumerRoot, 'authoring', 'runtime.ts'),
+    `import type { AppManifest } from '@ankhorage/contracts';
+import { createComponentRegistry } from '@ankhorage/expo-runtime';
 
-export function getScreensAuthoringScreenProps(): ScreensAuthoringScreenProps {
-  return { screens: [] };
-}
+export const runtimeComponentRegistry = createComponentRegistry({});
+export const runtimeManifest: AppManifest = {
+  activeThemeId: 'default',
+  infra: { environments: {}, modules: {} },
+  metadata: { category: 'utilities_tools', name: 'Authoring', slug: 'authoring', themeId: 'default', version: '1.0.0' },
+  navigator: { routes: [], type: 'stack' },
+  screens: {},
+  settings: { localization: { defaultLocale: 'en', locales: ['en'] } },
+  themes: { default: { dark: { harmony: 'analogous', primaryColor: '#000000' }, id: 'default', light: { harmony: 'analogous', primaryColor: '#ffffff' }, name: 'Default' } },
+};
 `,
   );
 }

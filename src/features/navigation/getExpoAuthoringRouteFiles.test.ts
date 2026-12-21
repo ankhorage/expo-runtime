@@ -1,77 +1,82 @@
 import { describe, expect, test } from 'bun:test';
 
-import { AUTHORING_ANKH_ROUTE_DELIVERIES } from '@ankhorage/studio-authoring';
+import type { ExpoAuthoringRouteConfiguration } from '../../types/expoAuthoringRouteDelivery';
 
 import { getExpoAuthoringRouteFiles } from './getExpoAuthoringRouteFiles';
 
-const screensHost = {
+const configuration = {
+  dataBindings: {},
+  manifestMutationCapabilities: [],
+  ownerGaps: [{ routeIds: ['media'], summary: 'Media remains unavailable.' }],
+  routes: [
+    { availability: 'manifest-ready', id: 'screen-detail', pathname: '/ankh/screens/:screenId' },
+    { availability: 'manifest-ready', id: 'theme', pathname: '/ankh/theme' },
+    {
+      availability: 'unavailable',
+      id: 'media',
+      pathname: '/ankh/media',
+      reason: 'No authorized media capability.',
+    },
+  ],
   screens: {
-    getPropsExportName: 'getScreensAuthoringScreenProps',
-    moduleSpecifier: '../../authoring/screensHost',
+    'screen-detail': { id: 'ankh-screen-detail', type: 'Screen' },
+    theme: { id: 'ankh-theme', type: 'Screen' },
   },
+} satisfies ExpoAuthoringRouteConfiguration;
+
+const runtime = {
+  componentRegistryExportName: 'runtimeComponentRegistry',
+  componentRegistryModuleSpecifier: '@/generated/runtimeComponentRegistry',
+  manifestModuleSpecifier: '@/ankh.manifest',
 } as const;
 
 describe('getExpoAuthoringRouteFiles', () => {
-  test('maps only the published screen to its deterministic Expo Router file', () => {
-    const [file] = getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, screensHost);
+  test('maps only manifest-ready canonical screens to normal Runtime Renderer Expo Router files', () => {
+    const files = getExpoAuthoringRouteFiles(configuration, runtime);
 
-    expect(file?.relativePath).toBe('ankh/screens.tsx');
-    expect(file?.route.id).toBe('screens');
-    expect(file?.source).toContain(
-      'import { ScreensAuthoringScreen } from "@ankhorage/studio-authoring/screens";',
+    expect(files.map(({ relativePath }) => relativePath)).toEqual([
+      'ankh/screens/[screenId].tsx',
+      'ankh/theme.tsx',
+    ]);
+    expect(files[0]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
+    expect(files[0]?.source).toContain(
+      'import { runtimeComponentRegistry } from "@/generated/runtimeComponentRegistry";',
     );
+    expect(files[0]?.source).toContain('"id": "ankh-screen-detail"');
+    expect(files[0]?.source).not.toContain('studio-authoring');
   });
 
-  test('preserves the host props factory without inventing optional props', () => {
-    const [file] = getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, screensHost);
-
-    expect(file?.source).toContain(
-      '<ScreensAuthoringScreen {...getScreensAuthoringScreenProps()} />',
-    );
-  });
-
-  test('encodes declared path parameters as Expo Router segments', () => {
-    const route = AUTHORING_ANKH_ROUTE_DELIVERIES.find(({ id }) => id === 'screen-detail');
-    if (!route) throw new Error('Missing screen-detail route fixture.');
-
-    expect(
-      getExpoAuthoringRouteFiles([{ ...route, screen: getAvailableScreenRoute().screen }], {
-        'screen-detail': screensHost.screens,
-      })[0]?.relativePath,
-    ).toBe('ankh/screens/[screenId].tsx');
-  });
-
-  test('fails closed when the available screen has no declared host port', () => {
-    expect(() => getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, {})).toThrow(
-      "Authoring route 'screens' requires an explicit host composition port.",
-    );
-  });
-});
-
-describe('getExpoAuthoringRouteFiles safety', () => {
-  test('rejects unsafe route segments and remains deterministic for identical inputs', () => {
-    const availableRoute = getAvailableScreenRoute();
+  test('keeps host Runtime composition explicit and rejects unsafe module bindings', () => {
     expect(() =>
-      getExpoAuthoringRouteFiles(
-        [{ ...availableRoute, pathPattern: '/ankh/../screens' }],
-        screensHost,
-      ),
-    ).toThrow('unsafe path segment');
-    expect(() =>
-      getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, {
-        screens: { ...screensHost.screens, getPropsExportName: 'props; throw new Error()' },
+      getExpoAuthoringRouteFiles(configuration, {
+        ...runtime,
+        componentRegistryExportName: 'registry; throw new Error()',
       }),
-    ).toThrow('unsafe screen or host export name');
-    expect(getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, screensHost)).toEqual(
-      getExpoAuthoringRouteFiles(AUTHORING_ANKH_ROUTE_DELIVERIES, screensHost),
+    ).toThrow('safe explicit Runtime composition modules');
+  });
+
+  test('fails closed when a host labels a route manifest-ready without its canonical UiNode', () => {
+    const incompleteConfiguration = {
+      ...configuration,
+      routes: [{ availability: 'manifest-ready', id: 'screens', pathname: '/ankh/screens' }],
+    } satisfies ExpoAuthoringRouteConfiguration;
+
+    expect(() => getExpoAuthoringRouteFiles(incompleteConfiguration, runtime)).toThrow(
+      "Authoring route 'screens' is manifest-ready without a canonical screen.",
+    );
+  });
+
+  test('rejects unsafe route segments and remains deterministic for identical inputs', () => {
+    const invalidConfiguration = {
+      ...configuration,
+      routes: [{ availability: 'manifest-ready', id: 'theme', pathname: '/ankh/../theme' }],
+    } satisfies ExpoAuthoringRouteConfiguration;
+
+    expect(() => getExpoAuthoringRouteFiles(invalidConfiguration, runtime)).toThrow(
+      'unsafe path segment',
+    );
+    expect(getExpoAuthoringRouteFiles(configuration, runtime)).toEqual(
+      getExpoAuthoringRouteFiles(configuration, runtime),
     );
   });
 });
-
-function getAvailableScreenRoute() {
-  const route = AUTHORING_ANKH_ROUTE_DELIVERIES.find(({ screen }) => screen.status === 'available');
-  if (route?.screen.status !== 'available') {
-    throw new Error('Missing available Authoring screen route fixture.');
-  }
-  return route;
-}

@@ -1,24 +1,21 @@
-import {
-  AUTHORING_ANKH_ROUTE_DELIVERIES,
-  type AuthoringRouteDeliveryDefinition,
-} from '@ankhorage/studio-authoring';
+import type {
+  ExpoAuthoringRoute,
+  ExpoAuthoringRouteConfiguration,
+} from '../../types/expoAuthoringRouteDelivery';
 
 export interface ExpoAuthoringRoutePlanning {
-  readonly route: AuthoringRouteDeliveryDefinition;
-  readonly status: 'requires-host-composition' | 'unresolved';
+  readonly route: ExpoAuthoringRoute;
+  readonly status: ExpoAuthoringRoute['availability'];
 }
 
-/*** Describe Authoring routes without generating an Expo Router module before host composition exists. */
-export function getExpoAuthoringRoutePlanning(): readonly ExpoAuthoringRoutePlanning[] {
-  return AUTHORING_ANKH_ROUTE_DELIVERIES.map(createExpoAuthoringRoutePlanning);
+/*** Describe the host-supplied canonical Authoring route catalogue without inventing unavailable screens. */
+export function getExpoAuthoringRoutePlanning(
+  configuration: ExpoAuthoringRouteConfiguration,
+): readonly ExpoAuthoringRoutePlanning[] {
+  return configuration.routes.map(createExpoAuthoringRoutePlanning);
 }
 
-/*** Preserve Authoring owner boundaries in Expo planning rather than treating portable screens as routes. */
-function createExpoAuthoringRoutePlanning(
-  route: AuthoringRouteDeliveryDefinition,
-): ExpoAuthoringRoutePlanning {
-  return {
-    route,
-    status: route.screen.status === 'available' ? 'requires-host-composition' : 'unresolved',
-  };
+/*** Preserve Templates availability as the Runtime delivery decision. */
+function createExpoAuthoringRoutePlanning(route: ExpoAuthoringRoute): ExpoAuthoringRoutePlanning {
+  return { route, status: route.availability };
 }

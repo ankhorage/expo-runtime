@@ -1,6 +1,6 @@
 export { getExpoAuthoringRouteFiles } from './features/navigation/getExpoAuthoringRouteFiles';
 export type {
+  ExpoAuthoringRouteConfiguration,
   ExpoAuthoringRouteFile,
-  ExpoAuthoringRouteHostPort,
-  ExpoAuthoringRouteHostPorts,
+  ExpoAuthoringRouteRuntime,
 } from './types/expoAuthoringRouteDelivery';
