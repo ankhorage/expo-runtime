@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v10.7.22",
+      "value": "v11.0.0",
       "color": "cb3837"
     },
     {
@@ -490,6 +490,7 @@
       "path": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/generatedSourceValidation.ts",
         "src/types/expoAuthoringRouteDelivery.ts"
       ],
       "exports": [
@@ -499,7 +500,9 @@
     {
       "path": "src/features/navigation/getExpoAuthoringRoutePlanning.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/types/expoAuthoringRouteDelivery.ts"
+      ],
       "exports": [
         "ExpoAuthoringRoutePlanning",
         "getExpoAuthoringRoutePlanning"
@@ -800,10 +803,10 @@
         "createExpoRuntimeEventCapabilityResolver",
         "ExecuteExpoRuntimeCapabilityArgs",
         "executeExpoRuntimeCapabilityAsync",
+        "ExpoAuthoringRouteConfiguration",
         "ExpoAuthoringRouteFile",
-        "ExpoAuthoringRouteHostPort",
-        "ExpoAuthoringRouteHostPorts",
         "ExpoAuthoringRoutePlanning",
+        "ExpoAuthoringRouteRuntime",
         "ExpoBundledMediaRegistry",
         "ExpoBundledMediaRegistrySourceEntry",
         "ExpoBundledMediaResolver",
@@ -1130,9 +1133,9 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ExpoAuthoringRouteConfiguration",
         "ExpoAuthoringRouteFile",
-        "ExpoAuthoringRouteHostPort",
-        "ExpoAuthoringRouteHostPorts",
+        "ExpoAuthoringRouteRuntime",
         "getExpoAuthoringRouteFiles"
       ]
     },
@@ -1149,9 +1152,10 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ExpoAuthoringRoute",
+        "ExpoAuthoringRouteConfiguration",
         "ExpoAuthoringRouteFile",
-        "ExpoAuthoringRouteHostPort",
-        "ExpoAuthoringRouteHostPorts"
+        "ExpoAuthoringRouteRuntime"
       ]
     },
     {
@@ -1485,9 +1489,9 @@
       "structuredRows": []
     },
     {
-      "name": "ExpoAuthoringRouteFile",
+      "name": "ExpoAuthoringRouteConfiguration",
       "title": null,
-      "description": "Record one deterministic Expo Router file without performing filesystem I/O.",
+      "description": "Accept the serializable route and screen values returned by Templates' canonical authoring configuration.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -1495,7 +1499,44 @@
       "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
       "sourceLocation": {
         "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-        "line": 15,
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "routes",
+          "kind": "property",
+          "type": "readonly ExpoAuthoringRoute[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "screens",
+          "kind": "property",
+          "type": "Readonly<Record<string, UiNode | undefined>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ExpoAuthoringRouteFile",
+      "title": null,
+      "description": "Record one deterministic Expo Router file generated from a canonical manifest-ready Authoring route.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "sourceLocation": {
+        "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -1514,7 +1555,7 @@
         {
           "name": "route",
           "kind": "property",
-          "type": "AuthoringRouteDeliveryDefinition",
+          "type": "ExpoAuthoringRoute",
           "required": true,
           "description": null
         },
@@ -1526,65 +1567,6 @@
           "description": null
         }
       ],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoAuthoringRouteHostPort",
-      "title": null,
-      "description": "Describe the host-owned props factory that composes one portable Authoring screen.",
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "type",
-      "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "sourceLocation": {
-        "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-        "line": 4,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [
-        {
-          "name": "getPropsExportName",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        },
-        {
-          "name": "moduleSpecifier",
-          "kind": "property",
-          "type": "string",
-          "required": true,
-          "description": null
-        }
-      ],
-      "structuredRows": []
-    },
-    {
-      "name": "ExpoAuthoringRouteHostPorts",
-      "title": null,
-      "description": "Supply every host composition port needed by the available Authoring screen routes.",
-      "isReadme": false,
-      "see": [],
-      "security": [],
-      "kind": "unknown",
-      "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "sourceLocation": {
-        "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-        "line": 10,
-        "column": 1
-      },
-      "exportPaths": [
-        "src/index.ts"
-      ],
-      "relatedSymbols": [],
-      "signatures": [],
-      "members": [],
       "structuredRows": []
     },
     {
@@ -1610,14 +1592,58 @@
         {
           "name": "route",
           "kind": "property",
-          "type": "AuthoringRouteDeliveryDefinition",
+          "type": "ExpoAuthoringRoute",
           "required": true,
           "description": null
         },
         {
           "name": "status",
           "kind": "property",
-          "type": "\"requires-host-composition\" | \"unresolved\"",
+          "type": "\"unavailable\" | \"manifest-ready\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ExpoAuthoringRouteRuntime",
+      "title": null,
+      "description": "Identify the host-owned modules that compose generated Authoring routes with the normal Runtime renderer.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "sourceLocation": {
+        "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+        "line": 18,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "componentRegistryExportName",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "componentRegistryModuleSpecifier",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "manifestModuleSpecifier",
+          "kind": "property",
+          "type": "string",
           "required": true,
           "description": null
         }
@@ -2734,7 +2760,7 @@
     {
       "name": "getExpoAuthoringRouteFiles",
       "title": null,
-      "description": "Translate available portable Authoring screens into deterministic, host-composed Expo Router files.",
+      "description": "Generate Expo Router files only for canonical manifest-ready screens supplied by the host.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -2742,29 +2768,30 @@
       "modulePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 13,
+        "line": 15,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ExpoAuthoringRouteConfiguration",
         "ExpoAuthoringRouteFile",
-        "ExpoAuthoringRouteHostPort"
+        "ExpoAuthoringRouteRuntime"
       ],
       "signatures": [
         {
-          "label": "(routes: readonly AuthoringRouteDeliveryDefinition[], hostPorts: Readonly<Partial<Record<import(\"@ankhorage/studio-authoring\").AnkhRouteId, ExpoAuthoringRouteHostPort>>>) => readonly ExpoAuthoringRouteFile[]",
+          "label": "(configuration: ExpoAuthoringRouteConfiguration, runtime: ExpoAuthoringRouteRuntime) => readonly ExpoAuthoringRouteFile[]",
           "parameters": [
             {
-              "name": "hostPorts",
-              "type": "Readonly<Partial<Record<import(\"@ankhorage/studio-authoring\").AnkhRouteId, ExpoAuthoringRouteHostPort>>>",
+              "name": "configuration",
+              "type": "ExpoAuthoringRouteConfiguration",
               "required": true,
               "description": null
             },
             {
-              "name": "routes",
-              "type": "readonly AuthoringRouteDeliveryDefinition[]",
+              "name": "runtime",
+              "type": "ExpoAuthoringRouteRuntime",
               "required": true,
               "description": null
             }
@@ -2779,7 +2806,7 @@
     {
       "name": "getExpoAuthoringRoutePlanning",
       "title": null,
-      "description": "Describe Authoring routes without generating an Expo Router module before host composition exists.",
+      "description": "Describe the host-supplied canonical Authoring route catalogue without inventing unavailable screens.",
       "isReadme": false,
       "see": [],
       "security": [],
@@ -2794,12 +2821,20 @@
         "src/index.ts"
       ],
       "relatedSymbols": [
+        "ExpoAuthoringRouteConfiguration",
         "ExpoAuthoringRoutePlanning"
       ],
       "signatures": [
         {
-          "label": "() => readonly ExpoAuthoringRoutePlanning[]",
-          "parameters": [],
+          "label": "(configuration: ExpoAuthoringRouteConfiguration) => readonly ExpoAuthoringRoutePlanning[]",
+          "parameters": [
+            {
+              "name": "configuration",
+              "type": "ExpoAuthoringRouteConfiguration",
+              "required": true,
+              "description": null
+            }
+          ],
           "returnType": "readonly ExpoAuthoringRoutePlanning[]",
           "returnDescription": null
         }
@@ -3971,78 +4006,67 @@
     },
     {
       "name": "getExpoAuthoringRouteFiles",
-      "description": "Translate available portable Authoring screens into deterministic, host-composed Expo Router files.",
+      "description": "Generate Expo Router files only for canonical manifest-ready screens supplied by the host.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 13,
+        "line": 15,
         "column": 1
       }
     },
     {
-      "name": "isAvailableAuthoringRoute",
-      "description": "Limit delivery to routes whose owner has published a concrete screen module.",
+      "name": "assertSafeRuntimeModules",
+      "description": "Keep generated imports within explicitly supplied host composition modules.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 23,
+        "line": 28,
         "column": 1
       }
     },
     {
-      "name": "requireHostPort",
-      "description": "Refuse to synthesize a route when its host has not explicitly accepted its composition boundary.",
+      "name": "requireCanonicalScreen",
+      "description": "Refuse host configuration that labels a route ready without supplying its canonical UiNode.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 30,
+        "line": 39,
         "column": 1
       }
     },
     {
       "name": "createExpoAuthoringRouteFile",
-      "description": "Render one Expo Router file from one published portable screen and one declared host props factory.",
+      "description": "Render one canonical UiNode through the ordinary Runtime screen renderer.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 42,
-        "column": 1
-      }
-    },
-    {
-      "name": "assertSafeSourceIdentifiers",
-      "description": "Refuse values that would turn a published route or host port into arbitrary generated source.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 65,
+        "line": 51,
         "column": 1
       }
     },
     {
       "name": "getExpoRouterRelativePath",
-      "description": "Convert a published pathname template to a confined Expo Router-relative TSX path.",
+      "description": "Convert the owner-published pathname to a confined Expo Router-relative TSX path.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 78,
+        "line": 80,
         "column": 1
       }
     },
     {
       "name": "getExpoRouterSegment",
-      "description": "Validate one path segment before translating a declared parameter to Expo Router syntax.",
+      "description": "Validate one owner-published pathname segment before translating its parameter syntax.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -4053,29 +4077,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 104,
+        "line": 105,
         "column": 1
       }
     },
     {
       "name": "isSafeRouteParameterName",
-      "description": "Accept the published camel-case parameter names while retaining single-segment route safety.",
+      "description": "Accept the owner-published camel-case parameter names while retaining single-segment route safety.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 109,
-        "column": 1
-      }
-    },
-    {
-      "name": "isSafeJavaScriptIdentifier",
-      "description": "Accept a JavaScript identifier only when it can be inserted into generated import and JSX syntax.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 114,
+        "line": 110,
         "column": 1
       }
     },
@@ -4086,13 +4099,13 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "line": 119,
+        "line": 115,
         "column": 1
       }
     },
     {
       "name": "getExpoAuthoringRoutePlanning",
-      "description": "Describe Authoring routes without generating an Expo Router module before host composition exists.",
+      "description": "Describe the host-supplied canonical Authoring route catalogue without inventing unavailable screens.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -4103,12 +4116,12 @@
     },
     {
       "name": "createExpoAuthoringRoutePlanning",
-      "description": "Preserve Authoring owner boundaries in Expo planning rather than treating portable screens as routes.",
+      "description": "Preserve Templates availability as the Runtime delivery decision.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts",
-        "line": 17,
+        "line": 19,
         "column": 1
       }
     },
@@ -6010,7 +6023,7 @@
       "name": "getExpoAuthoringRouteFiles",
       "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
       "symbolName": "getExpoAuthoringRouteFiles",
-      "description": "Translate available portable Authoring screens into deterministic, host-composed Expo Router files.",
+      "description": "Generate Expo Router files only for canonical manifest-ready screens supplied by the host.",
       "isReadme": false
     },
     {
@@ -6018,7 +6031,7 @@
       "name": "getExpoAuthoringRoutePlanning",
       "sourcePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts",
       "symbolName": "getExpoAuthoringRoutePlanning",
-      "description": "Describe Authoring routes without generating an Expo Router module before host composition exists.",
+      "description": "Describe the host-supplied canonical Authoring route catalogue without inventing unavailable screens.",
       "isReadme": false
     },
     {
@@ -6765,8 +6778,18 @@
       },
       {
         "fromPath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
+        "toPath": "src/generatedSourceValidation.ts",
+        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
         "toPath": "src/types/expoAuthoringRouteDelivery.ts",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
+        "fromPath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts",
+        "toPath": "src/types/expoAuthoringRouteDelivery.ts",
+        "sourcePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts"
       },
       {
         "fromPath": "src/features/navigation/resolveExpoRuntimeRouteContext.ts",
@@ -8237,6 +8260,12 @@
         "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
       },
       {
+        "fromSymbol": "getExpoAuthoringRouteFiles",
+        "toSymbol": "assertSafeRuntimeModules",
+        "callExpression": "assertSafeRuntimeModules",
+        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
         "fromSymbol": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
         "toSymbol": "createExpoAuthoringRouteFile",
         "callExpression": "createExpoAuthoringRouteFile",
@@ -8244,8 +8273,20 @@
       },
       {
         "fromSymbol": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "toSymbol": "requireHostPort",
-        "callExpression": "requireHostPort",
+        "toSymbol": "requireCanonicalScreen",
+        "callExpression": "requireCanonicalScreen",
+        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
+        "fromSymbol": "assertSafeRuntimeModules",
+        "toSymbol": "isStaticModuleSpecifier",
+        "callExpression": "isStaticModuleSpecifier",
+        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
+      },
+      {
+        "fromSymbol": "assertSafeRuntimeModules",
+        "toSymbol": "isGeneratedSourceIdentifier",
+        "callExpression": "isGeneratedSourceIdentifier",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
       },
       {
@@ -8256,26 +8297,8 @@
       },
       {
         "fromSymbol": "createExpoAuthoringRouteFile",
-        "toSymbol": "assertSafeSourceIdentifiers",
-        "callExpression": "assertSafeSourceIdentifiers",
-        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
-      },
-      {
-        "fromSymbol": "createExpoAuthoringRouteFile",
         "toSymbol": "getRouteComponentName",
         "callExpression": "getRouteComponentName",
-        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
-      },
-      {
-        "fromSymbol": "assertSafeSourceIdentifiers",
-        "toSymbol": "isSafeJavaScriptIdentifier",
-        "callExpression": "isSafeJavaScriptIdentifier",
-        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
-      },
-      {
-        "fromSymbol": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-        "toSymbol": "getExpoRouterSegment",
-        "callExpression": "getExpoRouterSegment",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
       },
       {
@@ -8453,7 +8476,12 @@
       },
       {
         "fromSymbol": "ExpoAuthoringRoutePlanning",
-        "toType": "AuthoringRouteDeliveryDefinition",
+        "toType": "ExpoAuthoringRoute",
+        "sourcePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts"
+      },
+      {
+        "fromSymbol": "getExpoAuthoringRoutePlanning",
+        "toType": "ExpoAuthoringRouteConfiguration",
         "sourcePath": "src/features/navigation/getExpoAuthoringRoutePlanning.ts"
       },
       {
@@ -8677,18 +8705,28 @@
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
       },
       {
+        "fromSymbol": "ExpoAuthoringRouteConfiguration",
+        "toType": "ExpoAuthoringRoute",
+        "sourcePath": "src/types/expoAuthoringRouteDelivery.ts"
+      },
+      {
+        "fromSymbol": "ExpoAuthoringRouteConfiguration",
+        "toType": "Readonly",
+        "sourcePath": "src/types/expoAuthoringRouteDelivery.ts"
+      },
+      {
+        "fromSymbol": "ExpoAuthoringRouteConfiguration",
+        "toType": "UiNode",
+        "sourcePath": "src/types/expoAuthoringRouteDelivery.ts"
+      },
+      {
         "fromSymbol": "ExpoAuthoringRouteFile",
-        "toType": "AuthoringRouteDeliveryDefinition",
+        "toType": "ExpoAuthoringRoute",
         "sourcePath": "src/types/expoAuthoringRouteDelivery.ts"
       },
       {
         "fromSymbol": "getExpoAuthoringRouteFiles",
-        "toType": "AnkhRouteId",
-        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
-      },
-      {
-        "fromSymbol": "getExpoAuthoringRouteFiles",
-        "toType": "AuthoringRouteDeliveryDefinition",
+        "toType": "ExpoAuthoringRouteConfiguration",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
       },
       {
@@ -8698,17 +8736,7 @@
       },
       {
         "fromSymbol": "getExpoAuthoringRouteFiles",
-        "toType": "ExpoAuthoringRouteHostPort",
-        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
-      },
-      {
-        "fromSymbol": "getExpoAuthoringRouteFiles",
-        "toType": "Partial",
-        "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
-      },
-      {
-        "fromSymbol": "getExpoAuthoringRouteFiles",
-        "toType": "Readonly",
+        "toType": "ExpoAuthoringRouteRuntime",
         "sourcePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts"
       }
     ],

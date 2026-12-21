@@ -105,14 +105,14 @@ graph LR
   export_executeExpoRuntimeCapabilityAsync -.-> export_ExpoRuntimeCapabilityExecutionResult
   export_EXPO_PLATFORM["EXPO_PLATFORM"]
   module_src_platform_ts --> export_EXPO_PLATFORM
+  export_ExpoAuthoringRouteConfiguration["ExpoAuthoringRouteConfiguration"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteConfiguration
   export_ExpoAuthoringRouteFile["ExpoAuthoringRouteFile"]
   module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteFile
-  export_ExpoAuthoringRouteHostPort["ExpoAuthoringRouteHostPort"]
-  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteHostPort
-  export_ExpoAuthoringRouteHostPorts["ExpoAuthoringRouteHostPorts"]
-  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteHostPorts
   export_ExpoAuthoringRoutePlanning["ExpoAuthoringRoutePlanning"]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts --> export_ExpoAuthoringRoutePlanning
+  export_ExpoAuthoringRouteRuntime["ExpoAuthoringRouteRuntime"]
+  module_src_types_expoAuthoringRouteDelivery_ts --> export_ExpoAuthoringRouteRuntime
   export_ExpoBundledMediaRegistry["ExpoBundledMediaRegistry"]
   module_src_bundledMediaResolver_ts --> export_ExpoBundledMediaRegistry
   export_ExpoBundledMediaRegistrySourceEntry["ExpoBundledMediaRegistrySourceEntry"]
@@ -189,10 +189,12 @@ graph LR
   module_src_generatedAppSources_ts --> export_GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES
   export_getExpoAuthoringRouteFiles["getExpoAuthoringRouteFiles"]
   module_src_features_navigation_getExpoAuthoringRouteFiles_ts --> export_getExpoAuthoringRouteFiles
+  export_getExpoAuthoringRouteFiles -.-> export_ExpoAuthoringRouteConfiguration
   export_getExpoAuthoringRouteFiles -.-> export_ExpoAuthoringRouteFile
-  export_getExpoAuthoringRouteFiles -.-> export_ExpoAuthoringRouteHostPort
+  export_getExpoAuthoringRouteFiles -.-> export_ExpoAuthoringRouteRuntime
   export_getExpoAuthoringRoutePlanning["getExpoAuthoringRoutePlanning"]
   module_src_features_navigation_getExpoAuthoringRoutePlanning_ts --> export_getExpoAuthoringRoutePlanning
+  export_getExpoAuthoringRoutePlanning -.-> export_ExpoAuthoringRouteConfiguration
   export_getExpoAuthoringRoutePlanning -.-> export_ExpoAuthoringRoutePlanning
   export_getExpoBarcodeScannerViewSource["getExpoBarcodeScannerViewSource"]
   module_src_generatedSources_ts --> export_getExpoBarcodeScannerViewSource

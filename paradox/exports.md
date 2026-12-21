@@ -85,44 +85,36 @@ Kind: `value`
 Module: `src/platform.ts`
 Source: `src/platform.ts:17:14`
 
+## ExpoAuthoringRouteConfiguration
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:12:1`
+
+Accept the serializable route and screen values returned by Templates' canonical authoring configuration.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| routes | property | `readonly ExpoAuthoringRoute[]` | yes |  |
+| screens | property | `Readonly<Record<string, UiNode \| undefined>>` | yes |  |
+
 ## ExpoAuthoringRouteFile
 
 Kind: `type`
 Module: `src/types/expoAuthoringRouteDelivery.ts`
-Source: `src/types/expoAuthoringRouteDelivery.ts:15:1`
+Source: `src/types/expoAuthoringRouteDelivery.ts:25:1`
 
-Record one deterministic Expo Router file without performing filesystem I/O.
+Record one deterministic Expo Router file generated from a canonical manifest-ready Authoring route.
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | relativePath | property | `string` | yes |  |
-| route | property | `AuthoringRouteDeliveryDefinition` | yes |  |
+| route | property | `ExpoAuthoringRoute` | yes |  |
 | source | property | `string` | yes |  |
-
-## ExpoAuthoringRouteHostPort
-
-Kind: `type`
-Module: `src/types/expoAuthoringRouteDelivery.ts`
-Source: `src/types/expoAuthoringRouteDelivery.ts:4:1`
-
-Describe the host-owned props factory that composes one portable Authoring screen.
-
-### Members
-
-| Name | Kind | Type | Required | Description |
-| --- | --- | --- | --- | --- |
-| getPropsExportName | property | `string` | yes |  |
-| moduleSpecifier | property | `string` | yes |  |
-
-## ExpoAuthoringRouteHostPorts
-
-Kind: `unknown`
-Module: `src/types/expoAuthoringRouteDelivery.ts`
-Source: `src/types/expoAuthoringRouteDelivery.ts:10:1`
-
-Supply every host composition port needed by the available Authoring screen routes.
 
 ## ExpoAuthoringRoutePlanning
 
@@ -134,8 +126,24 @@ Source: `src/features/navigation/getExpoAuthoringRoutePlanning.ts:6:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| route | property | `AuthoringRouteDeliveryDefinition` | yes |  |
-| status | property | `"requires-host-composition" \| "unresolved"` | yes |  |
+| route | property | `ExpoAuthoringRoute` | yes |  |
+| status | property | `"unavailable" \| "manifest-ready"` | yes |  |
+
+## ExpoAuthoringRouteRuntime
+
+Kind: `type`
+Module: `src/types/expoAuthoringRouteDelivery.ts`
+Source: `src/types/expoAuthoringRouteDelivery.ts:18:1`
+
+Identify the host-owned modules that compose generated Authoring routes with the normal Runtime renderer.
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| componentRegistryExportName | property | `string` | yes |  |
+| componentRegistryModuleSpecifier | property | `string` | yes |  |
+| manifestModuleSpecifier | property | `string` | yes |  |
 
 ## ExpoBundledMediaRegistry
 
@@ -484,15 +492,15 @@ Source: `src/generatedAppSources.ts:22:14`
 
 Kind: `function`
 Module: `src/features/navigation/getExpoAuthoringRouteFiles.ts`
-Source: `src/features/navigation/getExpoAuthoringRouteFiles.ts:13:1`
+Source: `src/features/navigation/getExpoAuthoringRouteFiles.ts:15:1`
 
-Translate available portable Authoring screens into deterministic, host-composed Expo Router files.
+Generate Expo Router files only for canonical manifest-ready screens supplied by the host.
 
 ### Signatures
 
-- `(routes: readonly AuthoringRouteDeliveryDefinition[], hostPorts: Readonly<Partial<Record<import("@ankhorage/studio-authoring").AnkhRouteId, ExpoAuthoringRouteHostPort>>>) => readonly ExpoAuthoringRouteFile[]`
-  - hostPorts: `Readonly<Partial<Record<import("@ankhorage/studio-authoring").AnkhRouteId, ExpoAuthoringRouteHostPort>>>`
-  - routes: `readonly AuthoringRouteDeliveryDefinition[]`
+- `(configuration: ExpoAuthoringRouteConfiguration, runtime: ExpoAuthoringRouteRuntime) => readonly ExpoAuthoringRouteFile[]`
+  - configuration: `ExpoAuthoringRouteConfiguration`
+  - runtime: `ExpoAuthoringRouteRuntime`
   - returns: `readonly ExpoAuthoringRouteFile[]`
 
 ## getExpoAuthoringRoutePlanning
@@ -501,11 +509,12 @@ Kind: `function`
 Module: `src/features/navigation/getExpoAuthoringRoutePlanning.ts`
 Source: `src/features/navigation/getExpoAuthoringRoutePlanning.ts:12:1`
 
-Describe Authoring routes without generating an Expo Router module before host composition exists.
+Describe the host-supplied canonical Authoring route catalogue without inventing unavailable screens.
 
 ### Signatures
 
-- `() => readonly ExpoAuthoringRoutePlanning[]`
+- `(configuration: ExpoAuthoringRouteConfiguration) => readonly ExpoAuthoringRoutePlanning[]`
+  - configuration: `ExpoAuthoringRouteConfiguration`
   - returns: `readonly ExpoAuthoringRoutePlanning[]`
 
 ## getExpoBarcodeScannerViewSource

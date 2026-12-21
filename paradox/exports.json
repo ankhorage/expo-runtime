@@ -270,9 +270,9 @@
     "structuredRows": []
   },
   {
-    "name": "ExpoAuthoringRouteFile",
+    "name": "ExpoAuthoringRouteConfiguration",
     "title": null,
-    "description": "Record one deterministic Expo Router file without performing filesystem I/O.",
+    "description": "Accept the serializable route and screen values returned by Templates' canonical authoring configuration.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -280,7 +280,44 @@
     "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
     "sourceLocation": {
       "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "line": 15,
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "routes",
+        "kind": "property",
+        "type": "readonly ExpoAuthoringRoute[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "screens",
+        "kind": "property",
+        "type": "Readonly<Record<string, UiNode | undefined>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteFile",
+    "title": null,
+    "description": "Record one deterministic Expo Router file generated from a canonical manifest-ready Authoring route.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -299,7 +336,7 @@
       {
         "name": "route",
         "kind": "property",
-        "type": "AuthoringRouteDeliveryDefinition",
+        "type": "ExpoAuthoringRoute",
         "required": true,
         "description": null
       },
@@ -311,65 +348,6 @@
         "description": null
       }
     ],
-    "structuredRows": []
-  },
-  {
-    "name": "ExpoAuthoringRouteHostPort",
-    "title": null,
-    "description": "Describe the host-owned props factory that composes one portable Authoring screen.",
-    "isReadme": false,
-    "see": [],
-    "security": [],
-    "kind": "type",
-    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
-    "sourceLocation": {
-      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "line": 4,
-      "column": 1
-    },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [],
-    "signatures": [],
-    "members": [
-      {
-        "name": "getPropsExportName",
-        "kind": "property",
-        "type": "string",
-        "required": true,
-        "description": null
-      },
-      {
-        "name": "moduleSpecifier",
-        "kind": "property",
-        "type": "string",
-        "required": true,
-        "description": null
-      }
-    ],
-    "structuredRows": []
-  },
-  {
-    "name": "ExpoAuthoringRouteHostPorts",
-    "title": null,
-    "description": "Supply every host composition port needed by the available Authoring screen routes.",
-    "isReadme": false,
-    "see": [],
-    "security": [],
-    "kind": "unknown",
-    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
-    "sourceLocation": {
-      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
-      "line": 10,
-      "column": 1
-    },
-    "exportPaths": [
-      "src/index.ts"
-    ],
-    "relatedSymbols": [],
-    "signatures": [],
-    "members": [],
     "structuredRows": []
   },
   {
@@ -395,14 +373,58 @@
       {
         "name": "route",
         "kind": "property",
-        "type": "AuthoringRouteDeliveryDefinition",
+        "type": "ExpoAuthoringRoute",
         "required": true,
         "description": null
       },
       {
         "name": "status",
         "kind": "property",
-        "type": "\"requires-host-composition\" | \"unresolved\"",
+        "type": "\"unavailable\" | \"manifest-ready\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoAuthoringRouteRuntime",
+    "title": null,
+    "description": "Identify the host-owned modules that compose generated Authoring routes with the normal Runtime renderer.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/expoAuthoringRouteDelivery.ts",
+    "sourceLocation": {
+      "filePath": "src/types/expoAuthoringRouteDelivery.ts",
+      "line": 18,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "componentRegistryExportName",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "componentRegistryModuleSpecifier",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "manifestModuleSpecifier",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }
@@ -1519,7 +1541,7 @@
   {
     "name": "getExpoAuthoringRouteFiles",
     "title": null,
-    "description": "Translate available portable Authoring screens into deterministic, host-composed Expo Router files.",
+    "description": "Generate Expo Router files only for canonical manifest-ready screens supplied by the host.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1527,29 +1549,30 @@
     "modulePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
     "sourceLocation": {
       "filePath": "src/features/navigation/getExpoAuthoringRouteFiles.ts",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "ExpoAuthoringRouteConfiguration",
       "ExpoAuthoringRouteFile",
-      "ExpoAuthoringRouteHostPort"
+      "ExpoAuthoringRouteRuntime"
     ],
     "signatures": [
       {
-        "label": "(routes: readonly AuthoringRouteDeliveryDefinition[], hostPorts: Readonly<Partial<Record<import(\"@ankhorage/studio-authoring\").AnkhRouteId, ExpoAuthoringRouteHostPort>>>) => readonly ExpoAuthoringRouteFile[]",
+        "label": "(configuration: ExpoAuthoringRouteConfiguration, runtime: ExpoAuthoringRouteRuntime) => readonly ExpoAuthoringRouteFile[]",
         "parameters": [
           {
-            "name": "hostPorts",
-            "type": "Readonly<Partial<Record<import(\"@ankhorage/studio-authoring\").AnkhRouteId, ExpoAuthoringRouteHostPort>>>",
+            "name": "configuration",
+            "type": "ExpoAuthoringRouteConfiguration",
             "required": true,
             "description": null
           },
           {
-            "name": "routes",
-            "type": "readonly AuthoringRouteDeliveryDefinition[]",
+            "name": "runtime",
+            "type": "ExpoAuthoringRouteRuntime",
             "required": true,
             "description": null
           }
@@ -1564,7 +1587,7 @@
   {
     "name": "getExpoAuthoringRoutePlanning",
     "title": null,
-    "description": "Describe Authoring routes without generating an Expo Router module before host composition exists.",
+    "description": "Describe the host-supplied canonical Authoring route catalogue without inventing unavailable screens.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -1579,12 +1602,20 @@
       "src/index.ts"
     ],
     "relatedSymbols": [
+      "ExpoAuthoringRouteConfiguration",
       "ExpoAuthoringRoutePlanning"
     ],
     "signatures": [
       {
-        "label": "() => readonly ExpoAuthoringRoutePlanning[]",
-        "parameters": [],
+        "label": "(configuration: ExpoAuthoringRouteConfiguration) => readonly ExpoAuthoringRoutePlanning[]",
+        "parameters": [
+          {
+            "name": "configuration",
+            "type": "ExpoAuthoringRouteConfiguration",
+            "required": true,
+            "description": null
+          }
+        ],
         "returnType": "readonly ExpoAuthoringRoutePlanning[]",
         "returnDescription": null
       }

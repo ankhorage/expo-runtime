@@ -1,0 +1,11 @@
+sequenceDiagram
+  participant participant_assertSafeRuntimeModules as assertSafeRuntimeModules
+  participant participant_getExpoAuthoringRouteFiles as getExpoAuthoringRouteFiles
+  participant participant_isGeneratedSourceIdentifier as isGeneratedSourceIdentifier
+  participant participant_isStaticModuleSpecifier as isStaticModuleSpecifier
+  participant_getExpoAuthoringRouteFiles->>participant_assertSafeRuntimeModules: assertSafeRuntimeModules()
+  participant_assertSafeRuntimeModules->>participant_isStaticModuleSpecifier: isStaticModuleSpecifier()
+  participant_isStaticModuleSpecifier-->>participant_assertSafeRuntimeModules: return
+  participant_assertSafeRuntimeModules->>participant_isGeneratedSourceIdentifier: isGeneratedSourceIdentifier()
+  participant_isGeneratedSourceIdentifier-->>participant_assertSafeRuntimeModules: return
+  participant_assertSafeRuntimeModules-->>participant_getExpoAuthoringRouteFiles: return

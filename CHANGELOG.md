@@ -1,5 +1,15 @@
 # @ankhorage/expo-runtime
 
+## 11.0.0
+
+### Major Changes
+
+- a00ea00: Replace Studio Authoring route delivery with canonical Templates manifest authoring configuration.
+
+### Patch Changes
+
+- 9de6262: Update dependencies: `@ankhorage/zora`.
+
 ## 10.7.22
 
 ### Patch Changes
