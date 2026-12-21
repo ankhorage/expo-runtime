@@ -73,8 +73,19 @@ export type {
   ExpoRuntimeProviderId,
 } from './resolveExpoRuntimePlan';
 export {
+  type ExpoAuthoringLiveConfiguration,
+  type ExpoAuthoringProjectRevision,
+  type ExpoAuthoringResolvedRoute,
   type ExpoAuthoringRouteConfiguration,
+  type ExpoAuthoringRouteDelivery,
+  type ExpoAuthoringRouteDeliveryAvailable,
+  type ExpoAuthoringRouteDeliveryUnavailable,
   type ExpoAuthoringRouteFile,
+  type ExpoAuthoringRouteHost,
+  type ExpoAuthoringRouteParameter,
+  type ExpoAuthoringRouteParameters,
   type ExpoAuthoringRouteRuntime,
+  ExpoAuthoringRouteScreen,
   getExpoAuthoringRouteFiles,
+  resolveExpoAuthoringRouteDelivery,
 } from './routeDelivery';
