@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.4
+
+### Patch Changes
+
+- 5f14daa: Update dependencies: `@ankhorage/permissions`.
+
 ## 11.1.3
 
 ### Patch Changes
