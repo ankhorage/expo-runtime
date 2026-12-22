@@ -19,7 +19,7 @@ export function resolveExpoAuthoringRouteDelivery(
   if (route.availability === 'unavailable') {
     return unavailable(host, route.reason ?? `Authoring route '${route.id}' is unavailable.`);
   }
-  if (route.pathname !== host.route.pathname) {
+  if (!matchesResolvedRoutePathname(route.pathname, host.route.pathname)) {
     return unavailable(host, `Authoring route '${route.id}' does not match its declared pathname.`);
   }
   if (
@@ -48,6 +48,15 @@ export function resolveExpoAuthoringRouteDelivery(
     ...(host.stateAdapter === undefined ? {} : { stateAdapter: host.stateAdapter }),
     status: 'available',
   };
+}
+
+/*** Match Templates' canonical colon declaration against Navigator's published Expo Router pathname. */
+function matchesResolvedRoutePathname(declaredPathname: string, resolvedPathname: string): boolean {
+  const expectedResolvedPathname = declaredPathname
+    .split('/')
+    .map((segment) => (segment.startsWith(':') ? `[${segment.slice(1)}]` : segment))
+    .join('/');
+  return expectedResolvedPathname === resolvedPathname;
 }
 
 /*** Preserve the canonical binding registry in a transient runtime manifest without persisting host state. */

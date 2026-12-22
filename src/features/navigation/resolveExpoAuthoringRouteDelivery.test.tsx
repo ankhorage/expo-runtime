@@ -42,6 +42,7 @@ const configuration = {
   },
   routes: [
     { availability: 'manifest-ready', id: 'screen-detail', pathname: '/ankh/screens/:screenId' },
+    { availability: 'manifest-ready', id: 'screen-list', pathname: '/ankh/screens' },
     {
       availability: 'unavailable',
       id: 'media',
@@ -49,7 +50,10 @@ const configuration = {
       reason: 'No authorized media capability.',
     },
   ],
-  screens: { 'screen-detail': { id: 'authoring-screen', type: 'Screen' } },
+  screens: {
+    'screen-detail': { id: 'authoring-screen', type: 'Screen' },
+    'screen-list': { id: 'authoring-screen-list', type: 'Screen' },
+  },
 } satisfies Parameters<typeof resolveExpoAuthoringRouteDelivery>[0];
 
 const host = {
@@ -61,7 +65,7 @@ const host = {
     expoRouterPath: 'ankh/screens/[screenId]',
     id: 'screen-detail',
     parameters: { path: [{ location: 'path', name: 'screenId' }], query: [] },
-    pathname: '/ankh/screens/:screenId',
+    pathname: '/ankh/screens/[screenId]',
   },
   routeParameters: { screenId: 'screen-3' },
   selectedNodes: { selected: { id: 'selected-node', type: 'Text' } },
@@ -103,6 +107,23 @@ test('delivers host-injected live authoring configuration through the ordinary R
       },
     },
   });
+});
+
+test('delivers static routes when Navigator preserves the declared pathname', () => {
+  const route = {
+    expoRouterPath: 'ankh/screens',
+    id: 'screen-list',
+    parameters: { path: [], query: [] },
+    pathname: '/ankh/screens',
+  } as const;
+
+  expect(
+    resolveExpoAuthoringRouteDelivery(configuration, {
+      ...host,
+      route,
+      routeParameters: {},
+    }),
+  ).toMatchObject({ route, status: 'available' });
 });
 
 test('keeps mutation routes unavailable when their host omits the scoped executor', () => {
@@ -152,6 +173,15 @@ test('keeps withheld routes and mismatched live parameters explicitly unavailabl
     resolveExpoAuthoringRouteDelivery(configuration, { ...host, routeParameters: {} }),
   ).toMatchObject({
     reason: "Authoring route 'screen-detail' is missing path parameter 'screenId'.",
+    status: 'unavailable',
+  });
+  expect(
+    resolveExpoAuthoringRouteDelivery(configuration, {
+      ...host,
+      route: { ...host.route, pathname: '/ankh/screens/[differentScreenId]' },
+    }),
+  ).toMatchObject({
+    reason: "Authoring route 'screen-detail' does not match its declared pathname.",
     status: 'unavailable',
   });
 });
