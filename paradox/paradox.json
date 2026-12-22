@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.1.0",
+      "value": "v11.1.1",
       "color": "cb3837"
     },
     {
@@ -4739,13 +4739,24 @@
       }
     },
     {
+      "name": "matchesResolvedRoutePathname",
+      "description": "Match Templates' canonical colon declaration against Navigator's published Expo Router pathname.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
+        "line": 54,
+        "column": 1
+      }
+    },
+    {
       "name": "createAuthoringManifest",
       "description": "Preserve the canonical binding registry in a transient runtime manifest without persisting host state.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
-        "line": 54,
+        "line": 63,
         "column": 1
       }
     },
@@ -4756,7 +4767,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
-        "line": 62,
+        "line": 71,
         "column": 1
       }
     },
@@ -4767,7 +4778,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
-        "line": 81,
+        "line": 90,
         "column": 1
       }
     },
@@ -4778,7 +4789,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
-        "line": 94,
+        "line": 103,
         "column": 1
       }
     },
@@ -4789,7 +4800,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts",
-        "line": 105,
+        "line": 114,
         "column": 1
       }
     },
@@ -9021,6 +9032,12 @@
         "fromSymbol": "resolveExpoAuthoringRouteDelivery",
         "toSymbol": "unavailable",
         "callExpression": "unavailable",
+        "sourcePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts"
+      },
+      {
+        "fromSymbol": "resolveExpoAuthoringRouteDelivery",
+        "toSymbol": "matchesResolvedRoutePathname",
+        "callExpression": "matchesResolvedRoutePathname",
         "sourcePath": "src/features/navigation/resolveExpoAuthoringRouteDelivery.ts"
       },
       {

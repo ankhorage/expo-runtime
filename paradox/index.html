@@ -265,7 +265,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/navigation/resolveExpoAuthoringRouteDelivery.ts">
       src/features/navigation/resolveExpoAuthoringRouteDelivery.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/navigation/resolveExpoRuntimeRouteContext.ts">
@@ -4499,10 +4499,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   participant participant_createAuthoringManifest as createAuthoringManifest
   participant participant_createAuthoringRendererConfig as createAuthoringRendererConfig
   participant participant_getRouteParameterError as getRouteParameterError
+  participant participant_matchesResolvedRoutePathname as matchesResolvedRoutePathname
   participant participant_resolveExpoAuthoringRouteDelivery as resolveExpoAuthoringRouteDelivery
   participant participant_unavailable as unavailable
   participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_unavailable: unavailable()
   participant_unavailable--&gt;&gt;participant_resolveExpoAuthoringRouteDelivery: return
+  participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_matchesResolvedRoutePathname: matchesResolvedRoutePathname()
+  participant_matchesResolvedRoutePathname--&gt;&gt;participant_resolveExpoAuthoringRouteDelivery: return
   participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_getRouteParameterError: getRouteParameterError()
   participant_getRouteParameterError--&gt;&gt;participant_resolveExpoAuthoringRouteDelivery: return
   participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_createAuthoringManifest: createAuthoringManifest()
@@ -4516,10 +4519,13 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   participant participant_createAuthoringManifest as createAuthoringManifest
   participant participant_createAuthoringRendererConfig as createAuthoringRendererConfig
   participant participant_getRouteParameterError as getRouteParameterError
+  participant participant_matchesResolvedRoutePathname as matchesResolvedRoutePathname
   participant participant_resolveExpoAuthoringRouteDelivery as resolveExpoAuthoringRouteDelivery
   participant participant_unavailable as unavailable
   participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_unavailable: unavailable()
   participant_unavailable--&gt;&gt;participant_resolveExpoAuthoringRouteDelivery: return
+  participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_matchesResolvedRoutePathname: matchesResolvedRoutePathname()
+  participant_matchesResolvedRoutePathname--&gt;&gt;participant_resolveExpoAuthoringRouteDelivery: return
   participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_getRouteParameterError: getRouteParameterError()
   participant_getRouteParameterError--&gt;&gt;participant_resolveExpoAuthoringRouteDelivery: return
   participant_resolveExpoAuthoringRouteDelivery-&gt;&gt;participant_createAuthoringManifest: createAuthoringManifest()
@@ -5044,25 +5050,29 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>resolveExpoAuthoringRouteDelivery</h3>
     <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:11:1</code></p>
     <p>Resolve injected Navigator metadata and host-owned live state into one ordinary RuntimeScreen delivery.</p>
+</article><article class="item" data-search="matchesResolvedRoutePathname src/features/navigation/resolveExpoAuthoringRouteDelivery.ts Match Templates&#39; canonical colon declaration against Navigator&#39;s published Expo Router pathname.">
+    <h3>matchesResolvedRoutePathname</h3>
+    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:54:1</code></p>
+    <p>Match Templates&#39; canonical colon declaration against Navigator&#39;s published Expo Router pathname.</p>
 </article><article class="item" data-search="createAuthoringManifest src/features/navigation/resolveExpoAuthoringRouteDelivery.ts Preserve the canonical binding registry in a transient runtime manifest without persisting host state.">
     <h3>createAuthoringManifest</h3>
-    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:54:1</code></p>
+    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:63:1</code></p>
     <p>Preserve the canonical binding registry in a transient runtime manifest without persisting host state.</p>
 </article><article class="item" data-search="createAuthoringRendererConfig src/features/navigation/resolveExpoAuthoringRouteDelivery.ts Scope live project, route, selection, registry, and capability execution to the rendered authoring route.">
     <h3>createAuthoringRendererConfig</h3>
-    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:62:1</code></p>
+    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:71:1</code></p>
     <p>Scope live project, route, selection, registry, and capability execution to the rendered authoring route.</p>
 </article><article class="item" data-search="getRouteParameterError src/features/navigation/resolveExpoAuthoringRouteDelivery.ts Reject observed values that do not respect Navigator&#39;s published path/query declaration.">
     <h3>getRouteParameterError</h3>
-    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:81:1</code></p>
+    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:90:1</code></p>
     <p>Reject observed values that do not respect Navigator&#39;s published path/query declaration.</p>
 </article><article class="item" data-search="getPathParameterError src/features/navigation/resolveExpoAuthoringRouteDelivery.ts Require every declared path parameter to have exactly one observed router value.">
     <h3>getPathParameterError</h3>
-    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:94:1</code></p>
+    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:103:1</code></p>
     <p>Require every declared path parameter to have exactly one observed router value.</p>
 </article><article class="item" data-search="unavailable src/features/navigation/resolveExpoAuthoringRouteDelivery.ts Return an explicit unavailable result without trying to resolve or synthesize a host route.">
     <h3>unavailable</h3>
-    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:105:1</code></p>
+    <p class="muted"><code>src/features/navigation/resolveExpoAuthoringRouteDelivery.ts:114:1</code></p>
     <p>Return an explicit unavailable result without trying to resolve or synthesize a host route.</p>
 </article>
     </section>

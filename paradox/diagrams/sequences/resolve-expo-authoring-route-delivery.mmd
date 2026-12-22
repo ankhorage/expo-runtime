@@ -2,10 +2,13 @@ sequenceDiagram
   participant participant_createAuthoringManifest as createAuthoringManifest
   participant participant_createAuthoringRendererConfig as createAuthoringRendererConfig
   participant participant_getRouteParameterError as getRouteParameterError
+  participant participant_matchesResolvedRoutePathname as matchesResolvedRoutePathname
   participant participant_resolveExpoAuthoringRouteDelivery as resolveExpoAuthoringRouteDelivery
   participant participant_unavailable as unavailable
   participant_resolveExpoAuthoringRouteDelivery->>participant_unavailable: unavailable()
   participant_unavailable-->>participant_resolveExpoAuthoringRouteDelivery: return
+  participant_resolveExpoAuthoringRouteDelivery->>participant_matchesResolvedRoutePathname: matchesResolvedRoutePathname()
+  participant_matchesResolvedRoutePathname-->>participant_resolveExpoAuthoringRouteDelivery: return
   participant_resolveExpoAuthoringRouteDelivery->>participant_getRouteParameterError: getRouteParameterError()
   participant_getRouteParameterError-->>participant_resolveExpoAuthoringRouteDelivery: return
   participant_resolveExpoAuthoringRouteDelivery->>participant_createAuthoringManifest: createAuthoringManifest()

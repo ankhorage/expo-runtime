@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.1
+
+### Patch Changes
+
+- 70936c8: Match live authoring route declarations with Navigator-resolved Expo Router pathnames.
+
 ## 11.1.0
 
 ### Minor Changes
