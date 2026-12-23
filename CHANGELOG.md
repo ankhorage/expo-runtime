@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.18
+
+### Patch Changes
+
+- f37d9eb: Update dependencies: `@ankhorage/zora`.
+
 ## 11.1.17
 
 ### Patch Changes
