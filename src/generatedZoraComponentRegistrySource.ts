@@ -27,12 +27,11 @@ export function createGeneratedZoraComponentRegistrySource(
     reservedBindingNames,
   );
   const components = Array.from(manifestComponentTypes)
-    .flatMap((component) => {
-      const entrypoint = Object.entries(ZORA_COMPONENT_ENTRYPOINTS).find(
-        ([name]) => name === component,
-      )?.[1];
-      return entrypoint === undefined ? [] : [{ component, entrypoint }];
-    })
+    .flatMap((component) =>
+      Object.entries(ZORA_COMPONENT_ENTRYPOINTS)
+        .filter(([name]) => name === component)
+        .map(([, entrypoint]) => ({ component, entrypoint })),
+    )
     .sort((left, right) =>
       left.entrypoint === right.entrypoint
         ? left.component.localeCompare(right.component)
