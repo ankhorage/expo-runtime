@@ -6,7 +6,10 @@ import { readAuthenticatedMediaResponseAsync } from '../../uploadAsset';
 /***
  * Resolve a local host response to serializable data or a host code declared by the operation.
  *
- * @security A failed response exposes only a code listed by the operation's `validationError`, and only for HTTP 400.
+ * A failed response exposes only a code listed by the operation's `validationError`, and only for HTTP 400.
+ * The body, host message and credentials of a failed response are never forwarded.
+ *
+ * @security resolveLocalOperationResultAsync.test.ts#exposes only a declared host code of an HTTP 400 response
  */
 export async function resolveLocalOperationResultAsync(
   operation: DataOperationConfig,

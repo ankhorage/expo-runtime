@@ -7,6 +7,8 @@ import { createGeneratedRuntimeAuthenticatedOperationSource } from '../../genera
 import { createLocalRuntimeOperationTransport } from '../../localOperationTransport';
 import { readAuthenticatedMediaResponseAsync } from '../../uploadAsset';
 
+import { resolveLocalOperationResultAsync } from './resolveLocalOperationResultAsync';
+
 const OPERATION: DataOperationConfig = {
   id: 'schedule',
   intent: 'create',
@@ -85,6 +87,19 @@ createAuthenticatedRuntimeOperationTransport(auth)(request)`,
     },
   ) as Promise<unknown>;
 }
+
+test('exposes only a declared host code of an HTTP 400 response', async () => {
+  const resolveAsync = (code: string, status: number) =>
+    resolveLocalOperationResultAsync(
+      OPERATION,
+      Response.json({ error: { code, message: 'secret' }, token: 'secret' }, { status }),
+      { diagnostics: [], ok: false },
+    );
+
+  expect(await resolveAsync('past_local_time', 400)).toEqual(REJECTED);
+  expect(await resolveAsync('unknown_code', 400)).toEqual({ diagnostics: [], ok: false });
+  expect(await resolveAsync('past_local_time', 401)).toEqual({ diagnostics: [], ok: false });
+});
 
 const TRANSPORTS = [
   ['local', executeLocalAsync],
