@@ -180,6 +180,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   Card: 'card',
   CardBack: 'tabletop',
   CardHand: 'tabletop',
+  Carousel: 'carousel',
   ChatListItem: 'chat',
   ChatMessageBubble: 'chat',
   Checkbox: 'checkbox',
