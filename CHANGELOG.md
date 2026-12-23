@@ -1,5 +1,14 @@
 # @ankhorage/expo-runtime
 
+## 11.1.12
+
+### Patch Changes
+
+- 8d50553: Update dependencies: `@ankhorage/contracts`.
+- 627c972: Forward host validation codes from the local and generated authenticated operation transports for
+  HTTP 400 responses when the code is listed in the operation's `validationError`. All other failures
+  keep the generic diagnostic. Requires `@ankhorage/contracts` 29.27.0, also in generated apps.
+
 ## 11.1.11
 
 ### Patch Changes

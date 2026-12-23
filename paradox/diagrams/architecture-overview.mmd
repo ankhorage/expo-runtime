@@ -58,6 +58,9 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_tsx
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_web_tsx
+  module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
+  module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
@@ -188,6 +191,7 @@ graph TD
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_localOperationTransport_ts["src/localOperationTransport.ts"]
   package__ankhorage_expo_runtime -.-> module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --> module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts["src/mediaPicker/createExpoMediaPickerAdapter.ts"]
   package__ankhorage_expo_runtime -.-> module_src_mediaPicker_createExpoMediaPickerAdapter_ts

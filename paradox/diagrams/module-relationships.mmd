@@ -20,6 +20,7 @@ graph LR
   module_src_ExpoRuntimeProviders_tsx["src/ExpoRuntimeProviders.tsx"]
   module_src_ExpoZoraIconFontProvider_tsx["src/ExpoZoraIconFontProvider.tsx"]
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
+  module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts["src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"]
@@ -98,6 +99,7 @@ graph LR
   module_src_expoRuntimePlanningMetadata_ts --> module_src_platform_ts
   module_src_ExpoRuntimeProviders_tsx --> module_src_permissionRuntime_ts
   module_src_ExpoRuntimeProviders_tsx --> module_src_resolveExpoRuntimePlan_ts
+  module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --> module_src_types_expoRuntimeCapability_ts
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts --> module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
   module_src_features_navigation_collectExpoRuntimeRoutes_ts --> module_src_types_expoRuntimeRoute_ts
@@ -155,6 +157,7 @@ graph LR
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedZoraComponentRegistrySource_ts --> module_src_generatedSourceValidation_ts
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --> module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --> module_src_mediaPicker_documentPicker_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --> module_src_mediaPicker_photoLibraryPicker_ts

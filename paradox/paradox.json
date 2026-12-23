@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.1.11",
+      "value": "v11.1.12",
       "color": "cb3837"
     },
     {
@@ -411,6 +411,16 @@
       "exports": [
         "ExpoZoraIconFontProvider",
         "ExpoZoraIconFontProviderProps"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/uploadAsset.ts"
+      ],
+      "exports": [
+        "resolveLocalOperationResultAsync"
       ]
     },
     {
@@ -900,6 +910,7 @@
       "path": "src/localOperationTransport.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "src/uploadAsset.ts"
       ],
       "exports": [
@@ -4365,6 +4376,41 @@
       }
     },
     {
+      "name": "resolveLocalOperationResultAsync",
+      "description": "Resolve a local host response to serializable data or a host code declared by the operation.\n\nA failed response exposes only a code listed by the operation's `validationError`, and only for HTTP 400.\nThe body, host message and credentials of a failed response are never forwarded.",
+      "see": [],
+      "security": [
+        "resolveLocalOperationResultAsync.test.ts#exposes only a declared host code of an HTTP 400 response"
+      ],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDeclaredFailureAsync",
+      "description": "Accept a host validation code only for HTTP 400 and an exact entry of the operation's allow-list.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "readOwnPath",
+      "description": "Follow a dot-separated chain of own properties through an untrusted parsed response body.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
       "name": "createExpoRuntimeEventCapabilityResolver",
       "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
       "see": [],
@@ -5724,7 +5770,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 49,
+        "line": 50,
         "column": 1
       }
     },
@@ -5735,7 +5781,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 73,
+        "line": 76,
         "column": 1
       }
     },
@@ -5746,7 +5792,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 100,
+        "line": 104,
         "column": 1
       }
     },
@@ -5757,7 +5803,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 108,
+        "line": 112,
         "column": 1
       }
     },
@@ -5768,7 +5814,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 142,
+        "line": 146,
         "column": 1
       }
     },
@@ -5779,7 +5825,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 160,
+        "line": 164,
         "column": 1
       }
     },
@@ -5790,7 +5836,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 176,
+        "line": 180,
         "column": 1
       }
     },
@@ -5801,7 +5847,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 194,
+        "line": 198,
         "column": 1
       }
     },
@@ -5812,7 +5858,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 222,
+        "line": 226,
         "column": 1
       }
     },
@@ -5823,7 +5869,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 229,
+        "line": 233,
         "column": 1
       }
     },
@@ -5834,7 +5880,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 234,
+        "line": 238,
         "column": 1
       }
     },
@@ -5845,7 +5891,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 242,
+        "line": 246,
         "column": 1
       }
     },
@@ -5856,7 +5902,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 250,
+        "line": 254,
         "column": 1
       }
     },
@@ -5867,7 +5913,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 267,
+        "line": 271,
         "column": 1
       }
     },
@@ -5878,7 +5924,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 283,
+        "line": 287,
         "column": 1
       }
     },
@@ -5889,18 +5935,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 299,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveLocalOperationResultAsync",
-      "description": "Accept only serializable JSON operation results before exposing them to Runtime bindings.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 310,
+        "line": 303,
         "column": 1
       }
     },
@@ -5911,7 +5946,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 321,
+        "line": 314,
         "column": 1
       }
     },
@@ -5922,7 +5957,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 331,
+        "line": 324,
         "column": 1
       }
     },
@@ -5933,7 +5968,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 336,
+        "line": 329,
         "column": 1
       }
     },
@@ -5944,7 +5979,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 344,
+        "line": 337,
         "column": 1
       }
     },
@@ -5955,7 +5990,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 355,
+        "line": 348,
         "column": 1
       }
     },
@@ -7263,6 +7298,11 @@
       },
       {
         "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
         "toPath": "src/uploadAsset.ts",
         "sourcePath": "src/localOperationTransport.ts"
       },
@@ -7445,6 +7485,11 @@
         "fromPath": "src/types/expoRuntimePlanning.ts",
         "toPath": "src/expoRuntimePlanningMetadata.ts",
         "sourcePath": "src/types/expoRuntimePlanning.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+        "toPath": "src/uploadAsset.ts",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
       },
       {
         "fromPath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts",
@@ -8339,24 +8384,6 @@
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
-        "fromSymbol": "resolveLocalOperationResultAsync",
-        "toSymbol": "readAuthenticatedMediaResponseAsync",
-        "callExpression": "readAuthenticatedMediaResponseAsync",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveLocalOperationResultAsync",
-        "toSymbol": "isSerializableValue",
-        "callExpression": "isSerializableValue",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveLocalOperationResultAsync",
-        "toSymbol": "unavailableLocalOperation",
-        "callExpression": "unavailableLocalOperation",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
         "fromSymbol": "resolveExpoOAuthBrowserRuntimeReadiness",
         "toSymbol": "resolveExpoOAuthBrowserRuntimeReadinessFromEnvironment",
         "callExpression": "resolveExpoOAuthBrowserRuntimeReadinessFromEnvironment",
@@ -8781,6 +8808,30 @@
         "toSymbol": "arrayBuffer",
         "callExpression": "source.file.arrayBuffer",
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalOperationResultAsync",
+        "toSymbol": "readDeclaredFailureAsync",
+        "callExpression": "readDeclaredFailureAsync",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalOperationResultAsync",
+        "toSymbol": "readAuthenticatedMediaResponseAsync",
+        "callExpression": "readAuthenticatedMediaResponseAsync",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveLocalOperationResultAsync",
+        "toSymbol": "isSerializableValue",
+        "callExpression": "isSerializableValue",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromSymbol": "readDeclaredFailureAsync",
+        "toSymbol": "readOwnPath",
+        "callExpression": "readOwnPath",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
       },
       {
         "fromSymbol": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
