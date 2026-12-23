@@ -1,6 +1,5 @@
-import { runInNewContext } from 'node:vm';
-
 import { expect, test } from 'bun:test';
+import { runInNewContext } from 'node:vm';
 
 import type { ApiDefinitionRegistry, DataOperationConfig } from '@ankhorage/contracts';
 
