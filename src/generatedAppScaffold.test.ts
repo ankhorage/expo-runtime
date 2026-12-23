@@ -165,7 +165,7 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toMatch(/"@ankhorage\/runtime": "\^6\.\d+\.\d+"/u);
   expect(source).not.toContain('@ankhorage/surface');
   expect(source).toMatch(/"@ankhorage\/zora": "\^33\.\d+\.\d+"/u);
-  expect(source).toMatch(/"@ankhorage\/expo-runtime": "\^10\.\d+\.\d+"/u);
+  expect(source).toMatch(/"@ankhorage\/expo-runtime": "\^11\.\d+\.\d+"/u);
 }
 
 function expectGeneratedExpoConfigSource(source: string) {

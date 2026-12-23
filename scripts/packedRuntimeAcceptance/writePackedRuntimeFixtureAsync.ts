@@ -5,6 +5,7 @@ import { EXPO_PLATFORM } from '../../src/platform';
 import { getExpoFixtureRuntimeDependencies } from '../packedAcceptance/getExpoFixtureRuntimeDependencies';
 import { readJsonFileAsync } from '../packedAcceptance/readJsonFileAsync';
 
+import { writeAuthoringRouteDeliveryAsync } from './writeAuthoringRouteDeliveryAsync';
 import { writeGeneratedAppSourcesConsumptionAsync } from './writeGeneratedAppSourcesConsumptionAsync';
 
 interface PackageManifest {
@@ -138,7 +139,7 @@ function createPackedRuntimeDependencies(
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
     '@ankhorage/navigator': '3.10.7',
-    '@ankhorage/templates': '^13.12.2',
+    '@ankhorage/templates': '^13.15.0',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
     ...resolvePackedPeerDependencies(),
     [EXPO_PLATFORM.packages.camera.name]: EXPO_PLATFORM.packages.camera.version,
@@ -240,46 +241,6 @@ async function writeTypedProjectRouteAsync(consumerRoot: string): Promise<void> 
     path.join(routeDirectory, '[projectId].tsx'),
     `export default function ProjectRoute() {
   return null;
-}
-`,
-  );
-}
-
-/*** Assert packed Runtime route delivery composes canonical manifest screens through explicit Runtime modules. */
-async function writeAuthoringRouteDeliveryAsync(consumerRoot: string): Promise<void> {
-  await Bun.write(
-    path.join(consumerRoot, 'src/authoringRouteDelivery.ts'),
-    `import { getExpoAuthoringRouteFiles } from '@ankhorage/expo-runtime/route-delivery';
-import { createAnkhAuthoringConfiguration } from '@ankhorage/templates/authoring';
-
-const configuration = createAnkhAuthoringConfiguration({
-  screenMetadata: { id: 'screen', name: 'Screen' },
-  screenRequirements: {},
-  statePaths: {
-    screenMetadata: ['authoring', 'screenMetadata'],
-    screenRequirements: ['authoring', 'screenRequirements'],
-    theme: ['authoring', 'theme'],
-  },
-  theme: {
-    dark: { harmony: 'analogous', primaryColor: '#000000' },
-    id: 'default',
-    light: { harmony: 'analogous', primaryColor: '#ffffff' },
-    name: 'Default',
-  },
-});
-const files = getExpoAuthoringRouteFiles(configuration, {
-  componentRegistryExportName: 'runtimeComponentRegistry',
-  componentRegistryModuleSpecifier: '@/generated/runtimeComponentRegistry',
-  manifestModuleSpecifier: '@/ankh.manifest',
-});
-
-if (
-  files.length !== 2 ||
-  files[0]?.relativePath !== 'ankh/screens/[screenId].tsx' ||
-  !files[0]?.source.includes("@ankhorage/runtime") ||
-  files.some((file) => file.source.includes('studio-authoring'))
-) {
-  throw new Error('Packed Expo Runtime did not deliver canonical manifest Authoring routes.');
 }
 `,
   );
