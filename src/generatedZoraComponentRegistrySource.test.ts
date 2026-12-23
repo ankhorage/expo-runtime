@@ -219,3 +219,21 @@ test('registers components reachable only through declared nested UiNode slots',
   expect(source.registry).toContain('IconButton');
   expect(source.registry).toContain('Badge');
 });
+
+test('imports and registers ColorPicker only when the manifest selects it', () => {
+  const createSource = (type: string) =>
+    createGeneratedZoraComponentRegistrySource({
+      screens: {
+        home: { id: 'home', name: 'Home', root: { id: 'home-root', type } },
+      },
+    });
+
+  expect(createSource('ColorPicker')).toEqual({
+    imports: "import { ColorPicker } from '@ankhorage/zora/color';",
+    registry: `createZoraComponentRegistry({
+  ColorPicker,
+})`,
+  });
+  expect(createSource('Screen').imports).not.toContain('@ankhorage/zora/color');
+  expect(createSource('Screen').registry).not.toContain('ColorPicker');
+});
