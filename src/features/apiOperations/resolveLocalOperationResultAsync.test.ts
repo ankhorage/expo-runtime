@@ -1,0 +1,140 @@
+import { runInNewContext } from 'node:vm';
+
+import { expect, test } from 'bun:test';
+
+import type { ApiDefinitionRegistry, DataOperationConfig } from '@ankhorage/contracts';
+
+import { createGeneratedRuntimeAuthenticatedOperationSource } from '../../generatedRuntimeAuthenticatedOperationSource';
+import { createLocalRuntimeOperationTransport } from '../../localOperationTransport';
+
+const OPERATION: DataOperationConfig = {
+  id: 'schedule',
+  intent: 'create',
+  method: 'POST',
+  protocol: 'http',
+  response: {
+    status: 400,
+    schema: {
+      type: 'object',
+      properties: {
+        error: {
+          type: 'object',
+          properties: {
+            code: { type: 'string', enum: ['past_local_time', 'Not A Safe Code'] },
+          },
+        },
+      },
+    },
+  },
+};
+
+const REQUEST = { apiId: 'app', endpointId: 'schedule', input: {}, operationId: 'schedule' };
+
+const UNAVAILABLE = {
+  diagnostics: [
+    { code: 'adapter-error', message: 'The API operation is unavailable.', severity: 'error' },
+  ],
+  ok: false,
+};
+
+const REJECTED = {
+  diagnostics: [
+    { code: 'past_local_time', message: 'The API operation was rejected.', severity: 'error' },
+  ],
+  ok: false,
+};
+
+/** Declare the one internal API that both transports resolve the operation from. */
+function createApis(operation: DataOperationConfig): ApiDefinitionRegistry {
+  return {
+    app: {
+      basePath: '/',
+      endpoints: {
+        schedule: {
+          id: 'schedule',
+          kind: 'http',
+          operations: { schedule: operation },
+          path: '/schedule',
+        },
+      },
+      id: 'app',
+      origin: 'internal',
+      protocol: 'rest',
+    },
+  };
+}
+
+/** Run the local development transport against one fixed host response. */
+function executeLocalAsync(operation: DataOperationConfig, respond: () => Response) {
+  return createLocalRuntimeOperationTransport({
+    apis: createApis(operation),
+    fetch: (() => Promise.resolve(respond())) as unknown as typeof fetch,
+    host: 'http://127.0.0.1:3333',
+  })(REQUEST);
+}
+
+/** Evaluate the emitted authenticated transport against one fixed host response. */
+function executeGeneratedAsync(operation: DataOperationConfig, respond: () => Response) {
+  const source = new Bun.Transpiler({ loader: 'ts' }).transformSync(
+    createGeneratedRuntimeAuthenticatedOperationSource('supabase'),
+  );
+  const session = { ok: true, data: { accessToken: 'token' } };
+
+  return runInNewContext(
+    `${source}
+createAuthenticatedRuntimeOperationTransport(auth)(request)`,
+    {
+      URL,
+      auth: { getSession: () => Promise.resolve(session) },
+      createUnavailableRuntimeOperationTransport: () => () => Promise.resolve(UNAVAILABLE),
+      fetch: () => Promise.resolve(respond()),
+      manifest: { infra: { apis: createApis(operation) } },
+      process: { env: { EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL: 'https://host.example' } },
+      request: REQUEST,
+      serializeUploadAssetInputAsync: (input: unknown) => Promise.resolve(input),
+      window: { location: { origin: 'https://host.example' } },
+    },
+  ) as Promise<unknown>;
+}
+
+const TRANSPORTS = [
+  ['local', executeLocalAsync],
+  ['generated authenticated', executeGeneratedAsync],
+] as const;
+
+for (const [name, executeAsync] of TRANSPORTS) {
+  test(`${name} transport forwards only a declared code without host details`, async () => {
+    const result = await executeAsync(OPERATION, () =>
+      Response.json(
+        { error: { code: 'past_local_time', message: 'secret', stack: 'secret' }, token: 'secret' },
+        { status: 400 },
+      ),
+    );
+
+    expect(result).toEqual(REJECTED);
+  });
+
+  test(`${name} transport keeps the generic failure for unapproved responses`, async () => {
+    const declared = () => Response.json({ error: { code: 'past_local_time' } }, { status: 400 });
+    const cases: readonly [DataOperationConfig, () => Response][] = [
+      [{ ...OPERATION, response: undefined }, declared],
+      [{ ...OPERATION, response: { ...OPERATION.response, status: 200 } }, declared],
+      [OPERATION, () => Response.json({ error: { code: 'unknown_code' } }, { status: 400 })],
+      [OPERATION, () => Response.json({ error: { code: 'Not A Safe Code' } }, { status: 400 })],
+      [OPERATION, () => Response.json({ error: 'past_local_time' }, { status: 400 })],
+      [OPERATION, () => new Response('not json', { status: 400 })],
+      [OPERATION, () => Response.json({ error: { code: 'past_local_time' } }, { status: 401 })],
+      [OPERATION, () => Response.json({ error: { code: 'past_local_time' } }, { status: 500 })],
+      [
+        OPERATION,
+        () => {
+          throw new Error('secret network failure');
+        },
+      ],
+    ];
+
+    for (const [operation, respond] of cases) {
+      expect(await executeAsync(operation, respond)).toEqual(UNAVAILABLE);
+    }
+  });
+}

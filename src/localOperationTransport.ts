@@ -4,14 +4,14 @@ import type {
   DataOperationConfig,
   DataOperationParameter,
 } from '@ankhorage/contracts';
-import { isSerializableValue } from '@ankhorage/contracts';
 import type {
   RuntimeApiOperationTransport,
   RuntimeApiOperationTransportInput,
   RuntimeCapabilityExecutionResult,
 } from '@ankhorage/runtime';
 
-import { readAuthenticatedMediaResponseAsync, serializeUploadAssetInputAsync } from './uploadAsset';
+import { resolveLocalOperationResultAsync } from './features/apiOperations/resolveLocalOperationResultAsync';
+import { serializeUploadAssetInputAsync } from './uploadAsset';
 
 export interface CreateLocalRuntimeOperationTransportOptions {
   readonly apis: ApiDefinitionRegistry;
@@ -25,6 +25,7 @@ interface LocalRuntimeOperationRequest {
   readonly bearerToken: string | undefined;
   readonly body: string | undefined;
   readonly method: string;
+  readonly operation: DataOperationConfig;
   readonly url: URL;
 }
 
@@ -60,9 +61,11 @@ export function createLocalRuntimeOperationTransport(
         method: request.method,
         redirect: 'error',
       });
-      return response.ok
-        ? await resolveLocalOperationResultAsync(response)
-        : unavailableLocalOperation();
+      return await resolveLocalOperationResultAsync(
+        request.operation,
+        response,
+        unavailableLocalOperation(),
+      );
     } catch {
       return unavailableLocalOperation();
     }
@@ -92,6 +95,7 @@ async function resolveLocalRuntimeOperationRequestAsync(
     body: createOperationBody(target.operation.operation, serializedInput),
     bearerToken: target.bearerToken,
     method: target.operation.operation.method ?? 'GET',
+    operation: target.operation.operation,
     url,
   };
 }
@@ -304,17 +308,6 @@ function serializeQueryValue(value: BindingValue): string | undefined {
       : value === null
         ? ''
         : undefined;
-}
-
-/*** Accept only serializable JSON operation results before exposing them to Runtime bindings. */
-async function resolveLocalOperationResultAsync(
-  response: Response,
-): Promise<RuntimeCapabilityExecutionResult> {
-  if (response.status === 204) return { data: null, diagnostics: [], ok: true };
-  const data = await readAuthenticatedMediaResponseAsync(response);
-  return isSerializableValue(data)
-    ? { data, diagnostics: [], ok: true }
-    : unavailableLocalOperation();
 }
 
 /*** Add a development bearer credential only to a request that already passed the loopback origin gate. */
