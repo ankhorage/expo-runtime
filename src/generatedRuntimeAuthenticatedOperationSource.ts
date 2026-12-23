@@ -57,25 +57,28 @@ async function sendAuthenticatedRuntimeOperationAsync(
   return { data, diagnostics: [], ok: true };
 }
 
-/** Forward a host validation code only when the operation's declared HTTP 400 response enumerates it. */
+/** Forward a host validation code only for HTTP 400 and an exact entry of the operation's allow-list. */
 async function readDeclaredHostValidationFailureAsync(
   request: Parameters<RuntimeApiOperationTransport>[0],
   response: Response,
 ): Promise<Awaited<ReturnType<RuntimeApiOperationTransport>> | undefined> {
   const endpoints = manifest.infra.apis?.[request.apiId]?.endpoints ?? {};
   const endpoint = Object.values(endpoints).find(({ id }) => id === request.endpointId);
-  const declared = endpoint?.operations[request.operationId]?.response;
-  if (response.status !== 400 || Number(declared?.status) !== 400) return undefined;
-  const declaredCodes = declared?.schema?.properties?.error?.properties?.code?.enum;
-  if (declaredCodes === undefined) return undefined;
+  const declared = endpoint?.operations[request.operationId]?.validationError;
+  if (response.status !== 400 || declared === undefined) return undefined;
 
   const body: unknown = await response.json().catch(() => undefined);
-  if (typeof body !== 'object' || body === null || !('error' in body)) return undefined;
-  const { error } = body;
-  if (typeof error !== 'object' || error === null || !('code' in error)) return undefined;
-  const { code } = error;
-  if (typeof code !== 'string' || !/^[a-z][a-z0-9_]{0,63}$/.test(code)) return undefined;
-  if (!declaredCodes.includes(code)) return undefined;
+  const value = declared.codePath
+    .split('.')
+    .reduce<unknown>(
+      (current, key) =>
+        typeof current === 'object' && current !== null
+          ? Object.getOwnPropertyDescriptor(current, key)?.value
+          : undefined,
+      body,
+    );
+  const code = declared.codes.find((candidate) => candidate === value);
+  if (code === undefined || !/^[a-z][a-z0-9_]{0,63}$/.test(code)) return undefined;
 
   return {
     diagnostics: [{ code, message: 'The API operation was rejected.', severity: 'error' }],

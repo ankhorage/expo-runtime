@@ -1,30 +1,20 @@
-import { expect, test } from 'bun:test';
 import { runInNewContext } from 'node:vm';
+
+import { expect, test } from 'bun:test';
 
 import type { ApiDefinitionRegistry, DataOperationConfig } from '@ankhorage/contracts';
 
 import { createGeneratedRuntimeAuthenticatedOperationSource } from '../../generatedRuntimeAuthenticatedOperationSource';
 import { createLocalRuntimeOperationTransport } from '../../localOperationTransport';
+import { readAuthenticatedMediaResponseAsync } from '../../uploadAsset';
 
 const OPERATION: DataOperationConfig = {
   id: 'schedule',
   intent: 'create',
   method: 'POST',
   protocol: 'http',
-  response: {
-    status: 400,
-    schema: {
-      type: 'object',
-      properties: {
-        error: {
-          type: 'object',
-          properties: {
-            code: { type: 'string', enum: ['past_local_time', 'Not A Safe Code'] },
-          },
-        },
-      },
-    },
-  },
+  response: { status: 200, schema: { type: 'object' } },
+  validationError: { codePath: 'error.code', codes: ['past_local_time', 'Not A Safe Code'] },
 };
 
 const REQUEST = { apiId: 'app', endpointId: 'schedule', input: {}, operationId: 'schedule' };
@@ -86,6 +76,7 @@ createAuthenticatedRuntimeOperationTransport(auth)(request)`,
       URL,
       auth: { getSession: () => Promise.resolve(session) },
       createUnavailableRuntimeOperationTransport: () => () => Promise.resolve(UNAVAILABLE),
+      readAuthenticatedMediaResponseAsync,
       fetch: () => Promise.resolve(respond()),
       manifest: { infra: { apis: createApis(operation) } },
       process: { env: { EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL: 'https://host.example' } },
@@ -113,11 +104,42 @@ for (const [name, executeAsync] of TRANSPORTS) {
     expect(result).toEqual(REJECTED);
   });
 
+  test(`${name} transport follows the declared code path`, async () => {
+    const operation: DataOperationConfig = {
+      ...OPERATION,
+      validationError: { codePath: 'reason', codes: ['past_local_time'] },
+    };
+    const result = await executeAsync(operation, () =>
+      Response.json({ reason: 'past_local_time' }, { status: 400 }),
+    );
+
+    expect(result).toEqual(REJECTED);
+  });
+
+  test(`${name} transport leaves the success response unchanged`, async () => {
+    const result = await executeAsync(OPERATION, () =>
+      Response.json({ error: { code: 'past_local_time' } }),
+    );
+
+    expect(result).toEqual({
+      data: { error: { code: 'past_local_time' } },
+      diagnostics: [],
+      ok: true,
+    });
+  });
+
   test(`${name} transport keeps the generic failure for unapproved responses`, async () => {
     const declared = () => Response.json({ error: { code: 'past_local_time' } }, { status: 400 });
     const cases: readonly [DataOperationConfig, () => Response][] = [
-      [{ ...OPERATION, response: undefined }, declared],
-      [{ ...OPERATION, response: { ...OPERATION.response, status: 200 } }, declared],
+      [{ ...OPERATION, validationError: undefined }, declared],
+      [
+        { ...OPERATION, validationError: { codePath: 'code', codes: ['past_local_time'] } },
+        declared,
+      ],
+      [
+        { ...OPERATION, validationError: { codePath: 'error.code.length', codes: ['15'] } },
+        declared,
+      ],
       [OPERATION, () => Response.json({ error: { code: 'unknown_code' } }, { status: 400 })],
       [OPERATION, () => Response.json({ error: { code: 'Not A Safe Code' } }, { status: 400 })],
       [OPERATION, () => Response.json({ error: 'past_local_time' }, { status: 400 })],

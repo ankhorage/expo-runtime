@@ -6,7 +6,7 @@ import { readAuthenticatedMediaResponseAsync } from '../../uploadAsset';
 /***
  * Resolve a local host response to serializable data or a host code declared by the operation.
  *
- * @security A failed response exposes only an `error.code` enumerated by the declared HTTP 400 response.
+ * @security A failed response exposes only a code listed by the operation's `validationError`, and only for HTTP 400.
  */
 export async function resolveLocalOperationResultAsync(
   operation: DataOperationConfig,
@@ -19,17 +19,18 @@ export async function resolveLocalOperationResultAsync(
   return isSerializableValue(data) ? { data, diagnostics: [], ok: true } : fallback;
 }
 
-/*** Accept a host validation code only when the declared HTTP 400 response enumerates it. */
+/*** Accept a host validation code only for HTTP 400 and an exact entry of the operation's allow-list. */
 async function readDeclaredFailureAsync(
   operation: DataOperationConfig,
   response: Response,
 ): Promise<RuntimeCapabilityExecutionResult | undefined> {
-  if (response.status !== 400 || Number(operation.response?.status) !== 400) return undefined;
-  const declaredCodes = operation.response?.schema?.properties?.error?.properties?.code?.enum;
-  if (declaredCodes === undefined) return undefined;
+  const declared = operation.validationError;
+  if (response.status !== 400 || declared === undefined) return undefined;
 
-  const code = readErrorCode(await response.json().catch(() => undefined));
-  if (code === undefined || !declaredCodes.includes(code)) return undefined;
+  const body: unknown = await response.json().catch(() => undefined);
+  const value = readOwnPath(body, declared.codePath);
+  const code = declared.codes.find((candidate) => candidate === value);
+  if (code === undefined || !/^[a-z][a-z0-9_]{0,63}$/u.test(code)) return undefined;
 
   return {
     diagnostics: [{ code, message: 'The API operation was rejected.', severity: 'error' }],
@@ -37,11 +38,15 @@ async function readDeclaredFailureAsync(
   };
 }
 
-/*** Read only an identifier-shaped `error.code` from an untrusted response body. */
-function readErrorCode(body: unknown): string | undefined {
-  if (typeof body !== 'object' || body === null || !('error' in body)) return undefined;
-  const { error } = body;
-  if (typeof error !== 'object' || error === null || !('code' in error)) return undefined;
-  const { code } = error;
-  return typeof code === 'string' && /^[a-z][a-z0-9_]{0,63}$/u.test(code) ? code : undefined;
+/*** Follow a dot-separated chain of own properties through an untrusted parsed response body. */
+function readOwnPath(body: unknown, path: string): unknown {
+  return path
+    .split('.')
+    .reduce<unknown>(
+      (value, key) =>
+        typeof value === 'object' && value !== null
+          ? Object.getOwnPropertyDescriptor(value, key)?.value
+          : undefined,
+      body,
+    );
 }
