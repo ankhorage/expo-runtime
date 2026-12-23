@@ -10,8 +10,8 @@
         "@ankhorage/structure": "^0.4.3",
       },
       "devDependencies": {
-        "@ankhorage/ankh": "^0.13.44",
-        "@ankhorage/devtools": "^3.4.8",
+        "@ankhorage/ankh": "^0.13.45",
+        "@ankhorage/devtools": "^3.4.9",
         "@ankhorage/paradox": "^0.7.7",
         "@ankhorage/permissions": "^0.4.12",
         "@ankhorage/runtime": "^6.8.0",
