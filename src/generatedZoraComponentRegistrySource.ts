@@ -26,12 +26,9 @@ export function createGeneratedZoraComponentRegistrySource(
     manifestComponentTypes,
     reservedBindingNames,
   );
-  const components = Array.from(manifestComponentTypes)
-    .flatMap((component) =>
-      Object.entries(ZORA_COMPONENT_ENTRYPOINTS)
-        .filter(([name]) => name === component)
-        .map(([, entrypoint]) => ({ component, entrypoint })),
-    )
+  const components = Object.entries(ZORA_COMPONENT_ENTRYPOINTS)
+    .filter(([component]) => manifestComponentTypes.has(component))
+    .map(([component, entrypoint]) => ({ component, entrypoint }))
     .sort((left, right) =>
       left.entrypoint === right.entrypoint
         ? left.component.localeCompare(right.component)
@@ -179,6 +176,7 @@ const ZORA_COMPONENT_ENTRYPOINTS: Readonly<Record<string, string>> = {
   Card: 'card',
   CardBack: 'tabletop',
   CardHand: 'tabletop',
+  Carousel: 'carousel',
   ChatListItem: 'chat',
   ChatMessageBubble: 'chat',
   Checkbox: 'checkbox',

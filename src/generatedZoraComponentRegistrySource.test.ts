@@ -237,3 +237,22 @@ test('imports and registers ColorPicker only when the manifest selects it', () =
   expect(createSource('Screen').imports).not.toContain('@ankhorage/zora/color');
   expect(createSource('Screen').registry).not.toContain('ColorPicker');
 });
+
+test('imports and registers a manifest-selected Carousel from its published ZORA entrypoint', () => {
+  expect(
+    createGeneratedZoraComponentRegistrySource({
+      screens: {
+        gallery: {
+          id: 'gallery',
+          name: 'Gallery',
+          root: { id: 'gallery-root', type: 'Carousel' },
+        },
+      },
+    }),
+  ).toEqual({
+    imports: "import { Carousel } from '@ankhorage/zora/carousel';",
+    registry: `createZoraComponentRegistry({
+  Carousel,
+})`,
+  });
+});
