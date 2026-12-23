@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.9
+
+### Patch Changes
+
+- 5967a25: Register the ZORA `Carousel` entrypoint, sync the Expo SDK 58 platform to `expo` 58.1.5 and its bundled module patches, and raise the generated-app `@ankhorage/expo-runtime` floor to `^11.1.8`.
+
 ## 11.1.8
 
 ### Patch Changes
