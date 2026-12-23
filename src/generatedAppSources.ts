@@ -20,7 +20,7 @@ import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
 export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
-  '@ankhorage/contracts': '^29.19.0',
+  '@ankhorage/contracts': '^29.27.0',
   '@ankhorage/permissions': '^0.3.37',
   '@ankhorage/runtime': '^6.4.5',
   '@ankhorage/zora': '^33.2.0',

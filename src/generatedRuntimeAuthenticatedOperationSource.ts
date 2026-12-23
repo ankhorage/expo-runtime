@@ -48,9 +48,41 @@ async function sendAuthenticatedRuntimeOperationAsync(
       method: 'POST',
     },
   );
-  if (!response.ok) return createUnavailableRuntimeOperationTransport()(request);
+  if (!response.ok) {
+    const failure = await readDeclaredHostValidationFailureAsync(request, response);
+    return failure ?? createUnavailableRuntimeOperationTransport()(request);
+  }
   const data = await readAuthenticatedMediaResponseAsync(response);
   if (data === undefined) return createUnavailableRuntimeOperationTransport()(request);
   return { data, diagnostics: [], ok: true };
+}
+
+/** Forward a host validation code only for HTTP 400 and an exact entry of the operation's allow-list. */
+async function readDeclaredHostValidationFailureAsync(
+  request: Parameters<RuntimeApiOperationTransport>[0],
+  response: Response,
+): Promise<Awaited<ReturnType<RuntimeApiOperationTransport>> | undefined> {
+  const endpoints = manifest.infra.apis?.[request.apiId]?.endpoints ?? {};
+  const endpoint = Object.values(endpoints).find(({ id }) => id === request.endpointId);
+  const declared = endpoint?.operations[request.operationId]?.validationError;
+  if (response.status !== 400 || declared === undefined) return undefined;
+
+  const body: unknown = await response.json().catch(() => undefined);
+  const value = declared.codePath
+    .split('.')
+    .reduce<unknown>(
+      (current, key) =>
+        typeof current === 'object' && current !== null
+          ? Object.getOwnPropertyDescriptor(current, key)?.value
+          : undefined,
+      body,
+    );
+  const code = declared.codes.find((candidate) => candidate === value);
+  if (code === undefined || !/^[a-z][a-z0-9_]{0,63}$/.test(code)) return undefined;
+
+  return {
+    diagnostics: [{ code, message: 'The API operation was rejected.', severity: 'error' }],
+    ok: false,
+  };
 }
 `;
