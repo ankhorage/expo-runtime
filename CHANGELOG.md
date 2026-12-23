@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.11
+
+### Patch Changes
+
+- 9b62299: Register the ZORA `ColorPicker` entrypoint so generated applications import it from `@ankhorage/zora/color` when a manifest selects it.
+
 ## 11.1.10
 
 ### Patch Changes
