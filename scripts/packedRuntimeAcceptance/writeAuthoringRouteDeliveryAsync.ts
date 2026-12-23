@@ -60,8 +60,18 @@ const compositionSources = [
   '<RuntimeScreen manifest={manifest} registry={runtimeComponentRegistry} screen={screen} />',
 ];
 
+const canonicalRoutes = [
+  { id: 'screen-detail', relativePath: 'ankh/screens/[screenId].tsx' },
+  { id: 'theme', relativePath: 'ankh/theme.tsx' },
+  { id: 'theme-colors', relativePath: 'ankh/theme/colors.tsx' },
+];
+
 if (
-  !['screen-detail', 'theme'].every((id) => expectedRoutes.some((route) => route.id === id)) ||
+  !canonicalRoutes.every((canonical) =>
+    expectedRoutes.some(
+      (route) => route.id === canonical.id && route.relativePath === canonical.relativePath,
+    ),
+  ) ||
   files.length !== expectedRoutes.length ||
   new Set(files.map((file) => file.relativePath)).size !== files.length ||
   !expectedRoutes.every((expected) => {

@@ -139,7 +139,7 @@ function createPackedRuntimeDependencies(
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
     '@ankhorage/navigator': '3.10.7',
-    '@ankhorage/templates': '^13.12.2',
+    '@ankhorage/templates': '^13.15.0',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
     ...resolvePackedPeerDependencies(),
     [EXPO_PLATFORM.packages.camera.name]: EXPO_PLATFORM.packages.camera.version,
