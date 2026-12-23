@@ -219,3 +219,22 @@ test('registers components reachable only through declared nested UiNode slots',
   expect(source.registry).toContain('IconButton');
   expect(source.registry).toContain('Badge');
 });
+
+test('imports and registers a manifest-selected Carousel from its published ZORA entrypoint', () => {
+  expect(
+    createGeneratedZoraComponentRegistrySource({
+      screens: {
+        gallery: {
+          id: 'gallery',
+          name: 'Gallery',
+          root: { id: 'gallery-root', type: 'Carousel' },
+        },
+      },
+    }),
+  ).toEqual({
+    imports: "import { Carousel } from '@ankhorage/zora/carousel';",
+    registry: `createZoraComponentRegistry({
+  Carousel,
+})`,
+  });
+});
