@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.23
+
+### Patch Changes
+
+- ac5429d: Update dependencies: `@ankhorage/runtime`.
+
 ## 11.1.22
 
 ### Patch Changes
