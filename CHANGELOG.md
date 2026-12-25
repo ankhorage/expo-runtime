@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.29
+
+### Patch Changes
+
+- fbcda49: Update dependencies: `@ankhorage/contracts`.
+
 ## 11.1.28
 
 ### Patch Changes
