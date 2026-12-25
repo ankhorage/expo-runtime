@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.32
+
+### Patch Changes
+
+- 1e2c64f: Align generated application dependency floors with the current published Ankhorage releases and this package's dependency and peer contracts.
+
 ## 11.1.31
 
 ### Patch Changes
