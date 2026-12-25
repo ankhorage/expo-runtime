@@ -198,7 +198,41 @@
           }
         }
       }
-    ]
+    ],
+    "ciImpact": {
+      "complete": {
+        "smoke": true
+      },
+      "suites": [
+        {
+          "kind": "smoke",
+          "script": "validate:headless-platform",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "scripts/**"
+          ]
+        },
+        {
+          "kind": "smoke",
+          "script": "validate:action-bridge",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "scripts/**"
+          ]
+        },
+        {
+          "kind": "smoke",
+          "script": "validate:packed-runtime",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "scripts/**"
+          ]
+        }
+      ]
+    }
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun build src/generatedApp.ts --outdir dist --target node --format esm --external '@ankhorage/*' --silent >&2 && bun build src/planning.ts --outdir dist --target node --format esm --external '@ankhorage/expo-runtime' --silent >&2",
@@ -310,7 +344,7 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.50",
-    "@ankhorage/devtools": "^3.4.42",
+    "@ankhorage/devtools": "^3.4.46",
     "@ankhorage/paradox": "^0.7.7",
     "@ankhorage/permissions": "^0.4.18",
     "@ankhorage/runtime": "^6.8.10",
