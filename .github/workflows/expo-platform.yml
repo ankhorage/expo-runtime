@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
+# declares no suite ownership (declared suites would also run in the CI validate job).
+# Only documentation-only pull requests skip them; pushes to main always run everything.
 jobs:
   validate:
     if: >-
@@ -22,6 +25,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -39,11 +44,20 @@ jobs:
       - name: Validate Expo platform compatibility
         run: bun run validate:expo-platform
 
+      - name: Analyze test impact
+        id: impact
+        env:
+          ANKH_CI_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: bun ./node_modules/.bin/ankhorage-ci-impact plan
+
       - name: Validate packed headless platform subpath
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run validate:headless-platform
 
       - name: Validate packed action bridge subpath
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run validate:action-bridge
 
       - name: Validate packed runtime
+        if: steps.impact.outputs.unit != 'skip'
         run: bun run validate:packed-runtime
