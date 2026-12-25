@@ -160,11 +160,11 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain(
     `"@ankhorage/expo-runtime": "${GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime']}"`,
   );
-  expect(source).toMatch(/"@ankhorage\/contracts": "\^29\.\d+\.\d+"/u);
-  expect(source).toMatch(/"@ankhorage\/permissions": "\^0\.3\.\d+"/u);
+  expect(source).toMatch(/"@ankhorage\/contracts": "\^31\.\d+\.\d+"/u);
+  expect(source).toMatch(/"@ankhorage\/permissions": "\^0\.4\.\d+"/u);
   expect(source).toMatch(/"@ankhorage\/runtime": "\^6\.\d+\.\d+"/u);
   expect(source).not.toContain('@ankhorage/surface');
-  expect(source).toMatch(/"@ankhorage\/zora": "\^33\.\d+\.\d+"/u);
+  expect(source).toMatch(/"@ankhorage\/zora": "\^36\.\d+\.\d+"/u);
   expect(source).toMatch(/"@ankhorage\/expo-runtime": "\^11\.\d+\.\d+"/u);
 }
 

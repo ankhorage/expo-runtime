@@ -2,6 +2,8 @@ import { expect, test } from 'bun:test';
 
 import type { AppManifest } from '@ankhorage/contracts';
 
+import packageJson from '../package.json';
+
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { resolveExpoRuntimeGeneratedAppSources } from './generatedAppSources';
 
@@ -19,11 +21,7 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
 
   expect(first).toEqual(second);
   expect(first.diagnostics).toEqual([]);
-  expect(first.dependencies['@ankhorage/runtime']).toMatch(/^\^6\./u);
-  expect(first.dependencies['@ankhorage/contracts']).toMatch(/^\^29\./u);
-  expect(first.dependencies['@ankhorage/permissions']).toMatch(/^\^0\.3\./u);
   expect(first.dependencies['@ankhorage/surface']).toBeUndefined();
-  expect(first.dependencies['@ankhorage/zora']).toMatch(/^\^33\./u);
   expect(first.navigatorBindings).toEqual({
     brandingMediaResolver: {
       exportName: 'resolveNavigatorBrandingMedia',
@@ -77,6 +75,28 @@ test('adds published Legend and Store dependencies only for selected persisted s
   expect(persisted.dependencies['@ankhorage/store']).toBe('^0.2.0');
   expect(inMemory.dependencies['@ankhorage/state-legend']).toBeUndefined();
   expect(inMemory.dependencies['@ankhorage/store']).toBeUndefined();
+});
+
+test('keeps generated Ankhorage floors on the compatibility lines of the package contracts', () => {
+  const { dependencies } = resolveExpoRuntimeGeneratedAppSources(createManifest(), undefined, {
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  });
+  const floors = new Map(Object.entries(dependencies));
+  const contracts = new Map(
+    Object.entries({ ...packageJson.peerDependencies, ...packageJson.dependencies }),
+  );
+
+  for (const name of [
+    '@ankhorage/contracts',
+    '@ankhorage/permissions',
+    '@ankhorage/runtime',
+    '@ankhorage/zora',
+  ]) {
+    const floor = floors.get(name) ?? '';
+    expect(floor).toMatch(/^\^\d+\.\d+\.\d+$/u);
+    expect(Bun.semver.satisfies(floor.slice(1), contracts.get(name) ?? '')).toBe(true);
+  }
 });
 
 function expectGeneratedSources(

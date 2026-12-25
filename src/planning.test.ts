@@ -18,7 +18,7 @@ describe('planning entrypoint', () => {
       },
     });
     const permissions = plan.dependencies.find(({ name }) => name === '@ankhorage/permissions');
-    expect(permissions?.version).toMatch(/^\^0\.3\.\d+$/u);
+    expect(permissions?.version).toMatch(/^\^0\.4\.\d+$/u);
     expect(permissions?.reasons).toEqual(['permission:camera']);
   });
 });
