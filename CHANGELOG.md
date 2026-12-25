@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.31
+
+### Patch Changes
+
+- 9b57284: Update dependencies: `@ankhorage/runtime`.
+
 ## 11.1.30
 
 ### Patch Changes
