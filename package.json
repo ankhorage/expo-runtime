@@ -198,7 +198,41 @@
           }
         }
       }
-    ]
+    ],
+    "ciImpact": {
+      "complete": {
+        "smoke": true
+      },
+      "suites": [
+        {
+          "kind": "smoke",
+          "script": "validate:headless-platform",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "scripts/**"
+          ]
+        },
+        {
+          "kind": "smoke",
+          "script": "validate:action-bridge",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "scripts/**"
+          ]
+        },
+        {
+          "kind": "smoke",
+          "script": "validate:packed-runtime",
+          "execution": "external",
+          "paths": [
+            "src/**",
+            "scripts/**"
+          ]
+        }
+      ]
+    }
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json && bun build src/generatedApp.ts --outdir dist --target node --format esm --external '@ankhorage/*' --silent >&2 && bun build src/planning.ts --outdir dist --target node --format esm --external '@ankhorage/expo-runtime' --silent >&2",

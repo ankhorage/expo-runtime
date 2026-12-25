@@ -5,13 +5,13 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
 
-# Conservative full-run fallback: these suites overlap the whole package, so ankh.ciImpact
-# declares no suite ownership (declared suites would also run in the CI validate job).
-# Only documentation-only pull requests skip them; pushes to main always run everything.
+# The acceptance suites are declared as external `ankh.ciImpact.suites` in package.json.
+# Each step follows its own planner decision and runs when that decision is missing.
 jobs:
   validate:
     if: >-
@@ -51,13 +51,13 @@ jobs:
         run: bun ./node_modules/.bin/ankhorage-ci-impact plan
 
       - name: Validate packed headless platform subpath
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact || '{}').jobs['validate:headless-platform'].state != 'skipped'
         run: bun run validate:headless-platform
 
       - name: Validate packed action bridge subpath
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact || '{}').jobs['validate:action-bridge'].state != 'skipped'
         run: bun run validate:action-bridge
 
       - name: Validate packed runtime
-        if: steps.impact.outputs.unit != 'skip'
+        if: fromJSON(steps.impact.outputs.impact || '{}').jobs['validate:packed-runtime'].state != 'skipped'
         run: bun run validate:packed-runtime
