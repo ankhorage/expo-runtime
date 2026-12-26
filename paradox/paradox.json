@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.4.0",
+      "value": "v11.5.0",
       "color": "cb3837"
     },
     {
@@ -411,6 +411,14 @@
       "exports": [
         "ExpoZoraIconFontProvider",
         "ExpoZoraIconFontProviderProps"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveInternalOperationRequest"
       ]
     },
     {
@@ -938,10 +946,13 @@
       "path": "src/localOperationTransport.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/apiOperations/resolveInternalOperationRequest.ts",
         "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "src/uploadAsset.ts"
       ],
       "exports": [
+        "createAuthenticatedInternalRuntimeOperationTransport",
+        "CreateAuthenticatedInternalRuntimeOperationTransportOptions",
         "createLocalRuntimeOperationTransport",
         "CreateLocalRuntimeOperationTransportOptions"
       ]
@@ -4406,6 +4417,127 @@
       }
     },
     {
+      "name": "resolveInternalOperationRequest",
+      "description": "Resolve a declared internal API request without allowing the supplied host origin to change.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRequestAtTrustedHost",
+      "description": "Construct a request URL only when standard URL parsing preserves its declared internal location.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePath",
+      "description": "Resolve a declared endpoint or operation path with its path bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "composePath",
+      "description": "Compose validated API, endpoint, and operation paths without changing the declared terminal slash.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 92,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveInputValue",
+      "description": "Read one Runtime binding value by its declared operation field name.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "isAbsoluteInternalPath",
+      "description": "Accept a path only when it cannot select another authority or include URL query or fragment syntax.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 108,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSearch",
+      "description": "Serialize each declared query parameter as one or more standard URL query values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeQueryValue",
+      "description": "Render the scalar subset of portable binding values permitted in an HTTP query string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 136,
+        "column": 1
+      }
+    },
+    {
+      "name": "createBody",
+      "description": "Serialize the declared JSON request body while preserving the Runtime HTTP method contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 147,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveParameterValue",
+      "description": "Read an explicitly supplied parameter before falling back to its declared default.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
+      "name": "serializeUrlValue",
+      "description": "Render a portable binding value for the URL encoding used by declared path parameters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "line": 171,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveLocalOperationResultAsync",
       "description": "Resolve a local host response to serializable data or a host code declared by the operation.\n\nA failed response exposes only a code listed by the operation's `validationError` for HTTP 400 or by its\n`conflictError` for HTTP 409.\nThe body, host message and credentials of a failed response are never forwarded.",
       "see": [],
@@ -5833,7 +5965,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 50,
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthenticatedInternalRuntimeOperationTransport",
+      "description": "Create a fail-closed transport for declared internal operations at one configured authenticated host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 83,
         "column": 1
       }
     },
@@ -5844,7 +5987,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 76,
+        "line": 130,
         "column": 1
       }
     },
@@ -5855,7 +5998,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 104,
+        "line": 166,
         "column": 1
       }
     },
@@ -5866,7 +6009,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 112,
+        "line": 174,
         "column": 1
       }
     },
@@ -5877,18 +6020,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 146,
+        "line": 189,
         "column": 1
       }
     },
     {
       "name": "resolveDeclaredInternalOperation",
-      "description": "Resolve exactly one declared internal HTTP operation from Runtime's operation identity.",
+      "description": "Resolve exactly one declared internal HTTP or database operation from Runtime's operation identity.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 164,
+        "line": 207,
         "column": 1
       }
     },
@@ -5899,106 +6042,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 180,
+        "line": 228,
         "column": 1
       }
     },
     {
-      "name": "resolveOperationPath",
-      "description": "Substitute each path template parameter while rejecting routes that URL normalization would change.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 198,
-        "column": 1
-      }
-    },
-    {
-      "name": "composeInternalApiPath",
-      "description": "Compose a declared internal API base path with an already validated operation path.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 226,
-        "column": 1
-      }
-    },
-    {
-      "name": "isAbsoluteInternalPath",
-      "description": "Accept a path only when it cannot select another authority or include URL query or fragment syntax.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 233,
-        "column": 1
-      }
-    },
-    {
-      "name": "extractPathParameterNames",
-      "description": "Extract the parameter identities declared directly by one endpoint path template.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 238,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveInputValue",
-      "description": "Read one Runtime binding value by its declared operation field name.",
+      "name": "resolveAuthenticatedInternalHost",
+      "description": "Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
         "line": 246,
-        "column": 1
-      }
-    },
-    {
-      "name": "createOperationBody",
-      "description": "Serialize the declared JSON request body while preserving the Runtime HTTP method contract.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 254,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveOperationSearch",
-      "description": "Serialize each declared query parameter as one or more standard URL query values.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 271,
-        "column": 1
-      }
-    },
-    {
-      "name": "appendQueryParameter",
-      "description": "Append an explicitly declared scalar or flat scalar array query parameter.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 287,
-        "column": 1
-      }
-    },
-    {
-      "name": "serializeQueryValue",
-      "description": "Render the scalar subset of portable binding values permitted in an HTTP query string.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 303,
         "column": 1
       }
     },
@@ -6009,7 +6064,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 314,
+        "line": 263,
         "column": 1
       }
     },
@@ -6020,29 +6075,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 324,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveParameterValue",
-      "description": "Read an explicitly supplied parameter before falling back to its declared default.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 329,
-        "column": 1
-      }
-    },
-    {
-      "name": "serializeUrlValue",
-      "description": "Render a portable binding value for the URL encoding used by declared path parameters.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 337,
+        "line": 273,
         "column": 1
       }
     },
@@ -6053,7 +6086,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 348,
+        "line": 278,
         "column": 1
       }
     },
@@ -6334,7 +6367,7 @@
     },
     {
       "name": "readAuthenticatedMediaResponseAsync",
-      "description": "Decode JSON operation responses or expose authenticated browser media as a token-free object URL.",
+      "description": "Decode JSON operation responses or expose authenticated media through a token-free browser or native file URL.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -6350,7 +6383,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
-        "line": 9,
+        "line": 11,
         "column": 1
       }
     },
@@ -6361,7 +6394,84 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
-        "line": 15,
+        "line": 17,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNativeFileUrlAsync",
+      "description": "Persist authenticated response bytes with Expo's native file API when browser object URLs are unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 23,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNativeFileName",
+      "description": "Allocate a cache filename without allowing a response header to select a path outside the Expo cache.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "createNativeFileIdentifier",
+      "description": "Create a cache identifier without requiring a platform-specific random API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "readContentDispositionFileName",
+      "description": "Read one safe filename from a standard Content-Disposition attachment header.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 48,
+        "column": 1
+      }
+    },
+    {
+      "name": "readContentDispositionParameters",
+      "description": "Parse disposition parameters while preserving quoted values that contain delimiter characters.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "readExtendedFileName",
+      "description": "Decode the UTF-8 RFC 5987 filename form while rejecting malformed percent encodings and other charsets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 73,
+        "column": 1
+      }
+    },
+    {
+      "name": "sanitizeFileName",
+      "description": "Accept only one non-empty filename, never a path, URL, control-containing value, or reserved filename.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/readAuthenticatedMediaResponseAsync.ts",
+        "line": 85,
         "column": 1
       }
     },
@@ -7376,6 +7486,11 @@
       },
       {
         "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
         "toPath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "sourcePath": "src/localOperationTransport.ts"
       },
@@ -8371,6 +8486,36 @@
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
+        "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "resolveAuthenticatedInternalHost",
+        "callExpression": "resolveAuthenticatedInternalHost",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "resolveDeclaredInternalOperation",
+        "callExpression": "resolveDeclaredInternalOperation",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "resolveDevelopmentBearerToken",
+        "callExpression": "resolveDevelopmentBearerToken",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "serializeUploadAssetInputAsync",
+        "callExpression": "serializeUploadAssetInputAsync",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "resolveInternalOperationRequest",
+        "callExpression": "resolveInternalOperationRequest",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
         "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
         "toSymbol": "resolveLocalRuntimeOperationTarget",
         "callExpression": "resolveLocalRuntimeOperationTarget",
@@ -8396,26 +8541,14 @@
       },
       {
         "fromSymbol": "resolveLocalRuntimeOperationRequestAsync",
-        "toSymbol": "createOperationBody",
-        "callExpression": "createOperationBody",
+        "toSymbol": "resolveInternalOperationRequest",
+        "callExpression": "resolveInternalOperationRequest",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
         "fromSymbol": "resolveLocalRuntimeOperationUrl",
-        "toSymbol": "resolveOperationPath",
-        "callExpression": "resolveOperationPath",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveLocalRuntimeOperationUrl",
-        "toSymbol": "composeInternalApiPath",
-        "callExpression": "composeInternalApiPath",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveLocalRuntimeOperationUrl",
-        "toSymbol": "resolveOperationSearch",
-        "callExpression": "resolveOperationSearch",
+        "toSymbol": "resolveInternalOperationRequest",
+        "callExpression": "resolveInternalOperationRequest",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -8434,48 +8567,6 @@
         "fromSymbol": "resolveLocalRuntimeOperationTarget",
         "toSymbol": "resolveDevelopmentBearerToken",
         "callExpression": "resolveDevelopmentBearerToken",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveOperationPath",
-        "toSymbol": "isAbsoluteInternalPath",
-        "callExpression": "isAbsoluteInternalPath",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "resolveOperationPath",
-        "toSymbol": "extractPathParameterNames",
-        "callExpression": "extractPathParameterNames",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "resolveInputValue",
-        "callExpression": "resolveInputValue",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "resolveParameterValue",
-        "callExpression": "resolveParameterValue",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "serializeUrlValue",
-        "callExpression": "serializeUrlValue",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "composeInternalApiPath",
-        "toSymbol": "isAbsoluteInternalPath",
-        "callExpression": "isAbsoluteInternalPath",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "appendQueryParameter",
-        "callExpression": "appendQueryParameter",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -8534,8 +8625,50 @@
       },
       {
         "fromSymbol": "readAuthenticatedMediaResponseAsync",
+        "toSymbol": "readContentDispositionFileName",
+        "callExpression": "readContentDispositionFileName",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "readAuthenticatedMediaResponseAsync",
         "toSymbol": "createBrowserObjectUrl",
         "callExpression": "createBrowserObjectUrl",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "readAuthenticatedMediaResponseAsync",
+        "toSymbol": "createNativeFileUrlAsync",
+        "callExpression": "createNativeFileUrlAsync",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "createNativeFileUrlAsync",
+        "toSymbol": "createNativeFileName",
+        "callExpression": "createNativeFileName",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "createNativeFileName",
+        "toSymbol": "createNativeFileIdentifier",
+        "callExpression": "createNativeFileIdentifier",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "readContentDispositionFileName",
+        "toSymbol": "readContentDispositionParameters",
+        "callExpression": "readContentDispositionParameters",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "readContentDispositionFileName",
+        "toSymbol": "sanitizeFileName",
+        "callExpression": "sanitizeFileName",
+        "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
+      },
+      {
+        "fromSymbol": "readContentDispositionFileName",
+        "toSymbol": "readExtendedFileName",
+        "callExpression": "readExtendedFileName",
         "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
       },
       {
@@ -8903,6 +9036,60 @@
         "toSymbol": "arrayBuffer",
         "callExpression": "source.file.arrayBuffer",
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
+      },
+      {
+        "fromSymbol": "resolveInternalOperationRequest",
+        "toSymbol": "resolvePath",
+        "callExpression": "resolvePath",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "resolveInternalOperationRequest",
+        "toSymbol": "composePath",
+        "callExpression": "composePath",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "resolveInternalOperationRequest",
+        "toSymbol": "resolveSearch",
+        "callExpression": "resolveSearch",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "resolveInternalOperationRequest",
+        "toSymbol": "resolveRequestAtTrustedHost",
+        "callExpression": "resolveRequestAtTrustedHost",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "resolveRequestAtTrustedHost",
+        "toSymbol": "createBody",
+        "callExpression": "createBody",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "resolvePath",
+        "toSymbol": "isAbsoluteInternalPath",
+        "callExpression": "isAbsoluteInternalPath",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "toSymbol": "resolveInputValue",
+        "callExpression": "resolveInputValue",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "toSymbol": "resolveParameterValue",
+        "callExpression": "resolveParameterValue",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "toSymbol": "serializeUrlValue",
+        "callExpression": "serializeUrlValue",
+        "sourcePath": "src/features/apiOperations/resolveInternalOperationRequest.ts"
       },
       {
         "fromSymbol": "resolveLocalOperationResultAsync",

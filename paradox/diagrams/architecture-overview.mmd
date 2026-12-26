@@ -58,6 +58,8 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_tsx
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_web_tsx
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts["src/features/apiOperations/resolveInternalOperationRequest.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
@@ -200,6 +202,7 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_loadExpoRuntimeNativeMapMarkerImageAsync_ts
   module_src_localOperationTransport_ts["src/localOperationTransport.ts"]
   package__ankhorage_expo_runtime -.-> module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --> module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts["src/mediaPicker/createExpoMediaPickerAdapter.ts"]
