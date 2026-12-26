@@ -88,7 +88,7 @@ createAuthenticatedRuntimeOperationTransport(auth)(request)`,
   ) as Promise<unknown>;
 }
 
-test('exposes only a declared host code of an HTTP 400 response', async () => {
+test('exposes only a host code declared for the response status', async () => {
   const resolveAsync = (code: string, status: number) =>
     resolveLocalOperationResultAsync(
       OPERATION,
@@ -170,6 +170,51 @@ for (const [name, executeAsync] of TRANSPORTS) {
 
     for (const [operation, respond] of cases) {
       expect(await executeAsync(operation, respond)).toEqual(UNAVAILABLE);
+    }
+  });
+}
+
+const CONFLICT_OPERATION: DataOperationConfig = {
+  ...OPERATION,
+  conflictError: { codePath: 'conflict.code', codes: ['record_in_use', 'Not A Safe Code'] },
+};
+
+for (const [name, executeAsync] of TRANSPORTS) {
+  test(`${name} transport forwards only a declared conflict code of an HTTP 409 response`, async () => {
+    const result = await executeAsync(CONFLICT_OPERATION, () =>
+      Response.json(
+        { conflict: { code: 'record_in_use', message: 'secret' }, token: 'secret' },
+        { status: 409 },
+      ),
+    );
+
+    expect(result).toEqual({
+      diagnostics: [
+        { code: 'record_in_use', message: 'The API operation was rejected.', severity: 'error' },
+      ],
+      ok: false,
+    });
+  });
+
+  test(`${name} transport keeps the generic failure for unapproved conflicts`, async () => {
+    const respond =
+      (body: unknown, status = 409) =>
+      () =>
+        Response.json(body, { status });
+    const declared = respond({ conflict: { code: 'record_in_use' } });
+    const cases: readonly [DataOperationConfig, () => Response][] = [
+      [OPERATION, declared],
+      [CONFLICT_OPERATION, respond({ conflict: { code: 'record_in_use' } }, 400)],
+      [CONFLICT_OPERATION, respond({ error: { code: 'past_local_time' } })],
+      [CONFLICT_OPERATION, respond({ conflict: { code: 'unknown_code' } })],
+      [CONFLICT_OPERATION, respond({ conflict: { code: 'Not A Safe Code' } })],
+      [CONFLICT_OPERATION, respond({ conflict: 'record_in_use' })],
+      [CONFLICT_OPERATION, () => new Response('not json', { status: 409 })],
+      [CONFLICT_OPERATION, respond({ conflict: { code: 'record_in_use' } }, 500)],
+    ];
+
+    for (const [operation, response] of cases) {
+      expect(await executeAsync(operation, response)).toEqual(UNAVAILABLE);
     }
   });
 }

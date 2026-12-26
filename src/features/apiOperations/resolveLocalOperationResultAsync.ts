@@ -6,10 +6,11 @@ import { readAuthenticatedMediaResponseAsync } from '../../uploadAsset';
 /***
  * Resolve a local host response to serializable data or a host code declared by the operation.
  *
- * A failed response exposes only a code listed by the operation's `validationError`, and only for HTTP 400.
+ * A failed response exposes only a code listed by the operation's `validationError` for HTTP 400 or by its
+ * `conflictError` for HTTP 409.
  * The body, host message and credentials of a failed response are never forwarded.
  *
- * @security resolveLocalOperationResultAsync.test.ts#exposes only a declared host code of an HTTP 400 response
+ * @security resolveLocalOperationResultAsync.test.ts#exposes only a host code declared for the response status
  */
 export async function resolveLocalOperationResultAsync(
   operation: DataOperationConfig,
@@ -22,13 +23,18 @@ export async function resolveLocalOperationResultAsync(
   return isSerializableValue(data) ? { data, diagnostics: [], ok: true } : fallback;
 }
 
-/*** Accept a host validation code only for HTTP 400 and an exact entry of the operation's allow-list. */
+/*** Accept a host code only as an exact entry of the allow-list the operation declares for that status. */
 async function readDeclaredFailureAsync(
   operation: DataOperationConfig,
   response: Response,
 ): Promise<RuntimeCapabilityExecutionResult | undefined> {
-  const declared = operation.validationError;
-  if (response.status !== 400 || declared === undefined) return undefined;
+  const declared =
+    response.status === 400
+      ? operation.validationError
+      : response.status === 409
+        ? operation.conflictError
+        : undefined;
+  if (declared === undefined) return undefined;
 
   const body: unknown = await response.json().catch(() => undefined);
   const value = readOwnPath(body, declared.codePath);
