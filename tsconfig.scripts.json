@@ -3,6 +3,7 @@
   "compilerOptions": {
     "exactOptionalPropertyTypes": false,
     "forceConsistentCasingInFileNames": true,
+    "jsx": "react-native",
     "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
@@ -15,5 +16,5 @@
     "types": ["bun", "node"],
     "verbatimModuleSyntax": true
   },
-  "include": ["scripts/**/*.ts", "src/platform.ts"]
+  "include": ["scripts/**/*.ts", "src/platform.ts", "src/ExpoBarcodeScannerAdapter.test.tsx"]
 }

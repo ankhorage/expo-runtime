@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.3.1",
+      "value": "v11.4.0",
       "color": "cb3837"
     },
     {
@@ -4291,7 +4291,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/ExpoBarcodeScannerAdapter.tsx",
-        "line": 20,
+        "line": 23,
         "column": 1
       }
     },
@@ -4407,25 +4407,25 @@
     },
     {
       "name": "resolveLocalOperationResultAsync",
-      "description": "Resolve a local host response to serializable data or a host code declared by the operation.\n\nA failed response exposes only a code listed by the operation's `validationError`, and only for HTTP 400.\nThe body, host message and credentials of a failed response are never forwarded.",
+      "description": "Resolve a local host response to serializable data or a host code declared by the operation.\n\nA failed response exposes only a code listed by the operation's `validationError` for HTTP 400 or by its\n`conflictError` for HTTP 409.\nThe body, host message and credentials of a failed response are never forwarded.",
       "see": [],
       "security": [
-        "resolveLocalOperationResultAsync.test.ts#exposes only a declared host code of an HTTP 400 response"
+        "resolveLocalOperationResultAsync.test.ts#exposes only a host code declared for the response status"
       ],
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
-        "line": 14,
+        "line": 15,
         "column": 1
       }
     },
     {
       "name": "readDeclaredFailureAsync",
-      "description": "Accept a host validation code only for HTTP 400 and an exact entry of the operation's allow-list.",
+      "description": "Accept a host code only as an exact entry of the allow-list the operation declares for that status.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
-        "line": 26,
+        "line": 27,
         "column": 1
       }
     },
@@ -4436,7 +4436,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
-        "line": 45,
+        "line": 51,
         "column": 1
       }
     },

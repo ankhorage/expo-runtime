@@ -49,7 +49,7 @@ async function sendAuthenticatedRuntimeOperationAsync(
     },
   );
   if (!response.ok) {
-    const failure = await readDeclaredHostValidationFailureAsync(request, response);
+    const failure = await readDeclaredHostFailureAsync(request, response);
     return failure ?? createUnavailableRuntimeOperationTransport()(request);
   }
   const data = await readAuthenticatedMediaResponseAsync(response);
@@ -57,15 +57,21 @@ async function sendAuthenticatedRuntimeOperationAsync(
   return { data, diagnostics: [], ok: true };
 }
 
-/** Forward a host validation code only for HTTP 400 and an exact entry of the operation's allow-list. */
-async function readDeclaredHostValidationFailureAsync(
+/** Forward a host code only as an exact entry of the allow-list the operation declares for that status. */
+async function readDeclaredHostFailureAsync(
   request: Parameters<RuntimeApiOperationTransport>[0],
   response: Response,
 ): Promise<Awaited<ReturnType<RuntimeApiOperationTransport>> | undefined> {
   const endpoints = manifest.infra.apis?.[request.apiId]?.endpoints ?? {};
   const endpoint = Object.values(endpoints).find(({ id }) => id === request.endpointId);
-  const declared = endpoint?.operations[request.operationId]?.validationError;
-  if (response.status !== 400 || declared === undefined) return undefined;
+  const operation = endpoint?.operations[request.operationId];
+  const declared =
+    response.status === 400
+      ? operation?.validationError
+      : response.status === 409
+        ? operation?.conflictError
+        : undefined;
+  if (declared === undefined) return undefined;
 
   const body: unknown = await response.json().catch(() => undefined);
   const value = declared.codePath

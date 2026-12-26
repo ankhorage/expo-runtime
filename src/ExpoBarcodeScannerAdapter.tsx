@@ -12,7 +12,10 @@ import {
 
 const CAMERA_BARCODE_TYPES: BarcodeType[] = [...BARCODE_SCANNER_TYPES];
 
-export interface ExpoBarcodeScannerAdapterProps extends BarcodeScannerViewProps {
+export interface ExpoBarcodeScannerAdapterProps extends Omit<
+  BarcodeScannerViewProps,
+  'onBarcodeScanned'
+> {
   readonly onBarcodeScanned?: CameraViewProps['onBarcodeScanned'];
 }
 

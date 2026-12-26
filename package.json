@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/expo-runtime",
-  "version": "11.3.1",
+  "version": "11.4.0",
   "description": "Declarative runtime integration for Expo apps: maps app capabilities to permissions, packages, config plugins, providers, and adapters",
   "keywords": [
     "ankhorage",
@@ -265,13 +265,13 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^31.2.0",
+    "@ankhorage/contracts": "^31.4.0",
     "@ankhorage/structure": "^0.4.3"
   },
   "peerDependencies": {
     "@ankhorage/permissions": "^0.4.23",
     "@ankhorage/runtime": "^6.8.18",
-    "@ankhorage/zora": "^36.5.0",
+    "@ankhorage/zora": "^36.9.2",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
     "@react-native-vector-icons/fontawesome6": "^13.1.4",
@@ -358,7 +358,7 @@
     "@ankhorage/paradox": "^0.7.7",
     "@ankhorage/permissions": "^0.4.23",
     "@ankhorage/runtime": "^6.8.18",
-    "@ankhorage/zora": "^36.5.0",
+    "@ankhorage/zora": "^36.9.2",
     "@expo/metro-runtime": "~58.0.19",
     "@react-native-vector-icons/fontawesome": "^13.1.5",
     "@react-native-vector-icons/fontawesome5": "^13.1.5",

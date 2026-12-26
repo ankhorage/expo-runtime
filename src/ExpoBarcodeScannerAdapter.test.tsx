@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 
-import type { CameraViewProps } from 'expo-camera';
+import type { BarcodeScanningResult, CameraViewProps } from 'expo-camera';
+
+import type { BarcodeScannerViewProps, BarcodeScanResult } from '@ankhorage/zora';
 
 import {
   BARCODE_SCANNER_TYPES,
@@ -8,19 +10,54 @@ import {
 } from './barcodeScanRuntime';
 import type { ExpoBarcodeScannerAdapterProps } from './ExpoBarcodeScannerAdapter';
 
-describe('Expo barcode adapter configuration', () => {
-  it('uses the Expo Camera callback and payload contract at the adapter boundary', () => {
+const SCAN: BarcodeScanningResult = {
+  bounds: { origin: { x: 0, y: 0 }, size: { height: 0, width: 0 } },
+  cornerPoints: [],
+  data: '4006381333931',
+  type: 'ean13',
+};
+
+describe('Expo barcode adapter scan callback compatibility', () => {
+  it('keeps Expo Camera-typed callbacks valid at the adapter boundary', () => {
+    const received: BarcodeScanningResult[] = [];
     const callback: NonNullable<CameraViewProps['onBarcodeScanned']> = (result) => {
-      expect(result).toEqual({ data: '4006381333931', type: 'ean13' });
+      received.push(result);
     };
     const props: ExpoBarcodeScannerAdapterProps = {
       onBarcodeScanned: callback,
       permissionStatus: 'granted',
     };
 
-    expect(props.onBarcodeScanned).toBe(callback);
+    props.onBarcodeScanned?.(SCAN);
+
+    expect(received).toEqual([SCAN]);
   });
 
+  it('accepts ZORA scan callbacks and delivers the Expo Camera payload to them', () => {
+    const received: BarcodeScanResult[] = [];
+    const callback: NonNullable<BarcodeScannerViewProps['onBarcodeScanned']> = (result) => {
+      received.push(result);
+    };
+    const props: ExpoBarcodeScannerAdapterProps = {
+      onBarcodeScanned: callback,
+      permissionStatus: 'granted',
+    };
+
+    props.onBarcodeScanned?.(SCAN);
+
+    expect(received).toEqual([SCAN]);
+  });
+
+  it('accepts every prop the canonical registry passes to BarcodeScannerView', () => {
+    const acceptsRegistryProps: BarcodeScannerViewProps extends ExpoBarcodeScannerAdapterProps
+      ? true
+      : false = true;
+
+    expect(acceptsRegistryProps).toBe(true);
+  });
+});
+
+describe('Expo barcode adapter configuration', () => {
   it('maps permission states into the ZORA camera permission surface', () => {
     expect(mapPermissionStatusToCameraPermissionStatus('unknown', false)).toBe('unknown');
     expect(mapPermissionStatusToCameraPermissionStatus('granted', false)).toBe('granted');
