@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 11.2.0
+
+### Minor Changes
+
+- 75a494c: Export `EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES` from `@ankhorage/expo-runtime/media-picker` so
+  consumers can accept the picker's `application/*` font types without maintaining their own list.
+
 ## 11.1.37
 
 ### Patch Changes
