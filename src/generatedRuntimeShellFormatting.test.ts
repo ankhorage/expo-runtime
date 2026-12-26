@@ -28,7 +28,7 @@ test('emits canonical whitespace around empty optional shell slots', () => {
   expect(source).not.toMatch(/\n[ \t]+\n/u);
 });
 
-test('wraps the generated Map node-props resolver parameters', () => {
+test('wraps the generated Map node-props resolver parameters including host-owned artwork', () => {
   const source = createGeneratedRuntimeShellSource(
     {
       infra: { apis: {}, environments: {}, modules: {} },
@@ -46,8 +46,11 @@ test('wraps the generated Map node-props resolver parameters', () => {
     'production',
   );
 
-  expect(source).toContain(`function resolveGeneratedRuntimeNodeProps({
+  expect(source).toContain(`function resolveGeneratedRuntimeNodeProps(
+  nativeMarkerImages: Record<string, unknown> | undefined,
+  {
   node,
   props,
-}: RuntimeResolveNodePropsArgs): Record<string, unknown> {`);
+}: RuntimeResolveNodePropsArgs,
+): Record<string, unknown> {`);
 });

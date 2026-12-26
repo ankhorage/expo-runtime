@@ -128,6 +128,12 @@
       "import": "./dist/bundledMedia/index.js",
       "default": "./dist/bundledMedia/index.js"
     },
+    "./native-map-markers": {
+      "react-native": "./src/loadExpoRuntimeNativeMapMarkerImageAsync.ts",
+      "types": "./dist/loadExpoRuntimeNativeMapMarkerImageAsync.d.ts",
+      "import": "./dist/loadExpoRuntimeNativeMapMarkerImageAsync.js",
+      "default": "./dist/loadExpoRuntimeNativeMapMarkerImageAsync.js"
+    },
     "./providers": {
       "react-native": "./src/ExpoRuntimeProviders.tsx",
       "browser": "./src/ExpoRuntimeProviders.tsx",
@@ -265,7 +271,7 @@
   "peerDependencies": {
     "@ankhorage/permissions": "^0.4.23",
     "@ankhorage/runtime": "^6.8.18",
-    "@ankhorage/zora": "^36.0.0",
+    "@ankhorage/zora": "^36.4.0",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
     "@react-native-vector-icons/fontawesome6": "^13.1.4",
@@ -278,6 +284,7 @@
     "expo-document-picker": "~58.0.5",
     "expo-file-system": "~58.0.17",
     "expo-font": "~58.0.12",
+    "expo-image": "~58.0.19",
     "expo-image-picker": "~58.0.10",
     "expo-local-authentication": "~58.0.3",
     "react": "19.3.0",
@@ -329,6 +336,9 @@
     "expo-font": {
       "optional": true
     },
+    "expo-image": {
+      "optional": true
+    },
     "expo-image-picker": {
       "optional": true
     },
@@ -348,7 +358,7 @@
     "@ankhorage/paradox": "^0.7.7",
     "@ankhorage/permissions": "^0.4.23",
     "@ankhorage/runtime": "^6.8.18",
-    "@ankhorage/zora": "^36.0.0",
+    "@ankhorage/zora": "^36.4.0",
     "@expo/metro-runtime": "~58.0.19",
     "@react-native-vector-icons/fontawesome": "^13.1.5",
     "@react-native-vector-icons/fontawesome5": "^13.1.5",
@@ -367,6 +377,7 @@
     "expo-document-picker": "~58.0.5",
     "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
+    "expo-image": "~58.0.19",
     "expo-image-picker": "~58.0.10",
     "expo-local-authentication": "~58.0.3",
     "expo-router": "~58.1.2",

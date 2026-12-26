@@ -39,6 +39,11 @@ describe('capability-scoped adapter entrypoints', () => {
       'react-native': './src/uploadAsset.ts',
       types: './dist/uploadAsset.d.ts',
     });
+    expect(packageJson.exports['./native-map-markers']).toMatchObject({
+      import: './dist/loadExpoRuntimeNativeMapMarkerImageAsync.js',
+      'react-native': './src/loadExpoRuntimeNativeMapMarkerImageAsync.ts',
+      types: './dist/loadExpoRuntimeNativeMapMarkerImageAsync.d.ts',
+    });
     expect(packageJson.exports).not.toHaveProperty('./reader');
   });
 

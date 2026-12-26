@@ -145,6 +145,8 @@ function expectGeneratedFilePaths(
     expect.objectContaining({ relativePath: 'app.config.ts' }),
     expect.objectContaining({ relativePath: 'tsconfig.json' }),
     expect.objectContaining({ relativePath: 'expo-env.d.ts' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.native.ts' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.web.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),
   ]);
 }
@@ -153,6 +155,7 @@ function expectGeneratedPackageSource(source: string) {
   expect(source).toContain('"main": "expo-router/entry"');
   expect(source).toContain(`"expo": "${EXPO_PLATFORM.runtime.expo.version}"`);
   expect(source).toContain(`"expo-updates": "${EXPO_PLATFORM.packages.updates.version}"`);
+  expect(source).toContain(`"expo-image": "${EXPO_PLATFORM.packages.image.version}"`);
   expect(source).toContain(`"expo-router": "${EXPO_PLATFORM.navigation.expoRouter.version}"`);
   expect(source).toContain(`"expo-constants": "${EXPO_PLATFORM.packages.constants.version}"`);
   expect(source).toContain(`"expo-linking": "${EXPO_PLATFORM.packages.linking.version}"`);
