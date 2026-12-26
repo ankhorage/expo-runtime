@@ -1,7 +1,8 @@
 import type { MediaAssetKind } from '@ankhorage/contracts';
 
 const FONT_EXTENSIONS = /\.(eot|otf|ttf|woff2?)$/i;
-const FONT_CONTENT_TYPES = new Set([
+/*** Non-`font/*` MIME types that the Expo media picker also classifies as fonts. */
+export const EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES: readonly string[] = Object.freeze([
   'application/font-sfnt',
   'application/font-woff',
   'application/font-woff2',
@@ -14,7 +15,7 @@ const DOCUMENT_MIME_TYPES: Readonly<Record<Exclude<MediaAssetKind, 'file'>, read
   image: ['image/*'],
   audio: ['audio/*'],
   video: ['video/*'],
-  font: ['font/*', ...FONT_CONTENT_TYPES],
+  font: ['font/*', ...EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES],
 };
 
 export function inferMediaAssetKind(contentType: string | undefined, name: string): MediaAssetKind {
@@ -22,7 +23,10 @@ export function inferMediaAssetKind(contentType: string | undefined, name: strin
   if (normalizedType?.startsWith('image/')) return 'image';
   if (normalizedType?.startsWith('audio/')) return 'audio';
   if (normalizedType?.startsWith('video/')) return 'video';
-  if (normalizedType?.startsWith('font/') || FONT_CONTENT_TYPES.has(normalizedType ?? '')) {
+  if (
+    normalizedType?.startsWith('font/') ||
+    EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES.includes(normalizedType ?? '')
+  ) {
     return 'font';
   }
   return FONT_EXTENSIONS.test(name) ? 'font' : 'file';

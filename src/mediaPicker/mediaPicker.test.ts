@@ -5,6 +5,8 @@ import { inferMediaAssetKind, resolveDocumentPickerMimeTypes } from './mediaKind
 import { normalizePhotoLibraryResult, resolvePhotoLibraryMediaTypes } from './photoLibraryPicker';
 import { readSelectedMediaBytes } from './readSelectedBytes';
 
+import { EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES } from './index';
+
 const BYTES = new Uint8Array([1, 2, 3]);
 const readBytes = () => Promise.resolve(BYTES);
 
@@ -14,6 +16,25 @@ describe('Expo media picker boundary', () => {
     expect(inferMediaAssetKind(undefined, 'Brand.woff2')).toBe('font');
     expect(resolveDocumentPickerMimeTypes(['image', 'audio'])).toEqual(['image/*', 'audio/*']);
     expect(resolveDocumentPickerMimeTypes(['file'])).toBe('*/*');
+  });
+
+  test('exposes the font content types the picker requests and classifies', () => {
+    expect(EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES).toEqual([
+      'application/font-sfnt',
+      'application/font-woff',
+      'application/font-woff2',
+      'application/vnd.ms-fontobject',
+      'application/x-font-opentype',
+      'application/x-font-ttf',
+    ]);
+    expect(Object.isFrozen(EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES)).toBe(true);
+    expect(resolveDocumentPickerMimeTypes(['font'])).toEqual([
+      'font/*',
+      ...EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES,
+    ]);
+    for (const contentType of EXPO_MEDIA_PICKER_FONT_CONTENT_TYPES) {
+      expect(inferMediaAssetKind(contentType.toUpperCase(), 'brand')).toBe('font');
+    }
   });
 
   test('normalizes document selection to bytes without leaking the transient URI', async () => {
