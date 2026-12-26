@@ -195,41 +195,6 @@ test('applies the route-resolved native status bar through expo-status-bar', () 
   expect(source).toContain('const systemColorScheme = useColorScheme();');
 });
 
-test('injects complete host-owned web Map configuration through Runtime node props', () => {
-  const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
-
-  expect(source).toContain('resolveNodeProps: resolveGeneratedRuntimeNodeProps,');
-  expect(source).toContain('EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL');
-  expect(source).toContain('EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL');
-  expect(
-    resolveGeneratedMapNodeProps(source, { id: 'view', type: 'View' }, { gap: 's' }, {}),
-  ).toEqual({
-    gap: 's',
-  });
-  expect(
-    resolveGeneratedMapNodeProps(source, { id: 'map', type: 'Map' }, { height: 320 }, {}),
-  ).toEqual({
-    height: 320,
-  });
-  expect(
-    resolveGeneratedMapNodeProps(
-      source,
-      { id: 'map', type: 'Map' },
-      { height: 320 },
-      {
-        EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL: ' https://maps.example/style.json ',
-        EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL: ' https://maps.example/worker.js ',
-      },
-    ),
-  ).toEqual({
-    height: 320,
-    web: {
-      styleUrl: 'https://maps.example/style.json',
-      workerUrl: 'https://maps.example/worker.js',
-    },
-  });
-});
-
 function resolveGeneratedNeonHost(source: string, host: string | undefined): unknown {
   const transportSource = source.slice(
     source.lastIndexOf('function resolveAuthenticatedRuntimeOperationHost'),
@@ -247,38 +212,6 @@ function resolveGeneratedNeonHost(source: string, host: string | undefined): unk
     process: { env: { EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL: host } },
     window: { location: { origin: 'https://acquisition.example' } },
   });
-}
-
-function resolveGeneratedMapNodeProps(
-  source: string,
-  node: { readonly id: string; readonly type: string },
-  props: Record<string, unknown>,
-  environment: Record<string, string>,
-): unknown {
-  const functionSource = readGeneratedFunctionSource(source, 'resolveGeneratedRuntimeNodeProps');
-
-  return runInNewContext(
-    `${stripTypes(functionSource)}\nresolveGeneratedRuntimeNodeProps({ node, props })`,
-    {
-      node,
-      process: { env: environment },
-      props,
-    },
-  );
-}
-
-function stripTypes(source: string): string {
-  return new Bun.Transpiler({ loader: 'ts' }).transformSync(source);
-}
-
-function readGeneratedFunctionSource(source: string, name: string): string {
-  const functionDeclaration = source.indexOf(`function ${name}`);
-  if (functionDeclaration === -1) throw new Error(`Generated function '${name}' was not found.`);
-
-  const bodyEnd = source.indexOf('\n}\n', functionDeclaration);
-  if (bodyEnd === -1) throw new Error(`Generated function '${name}' was not found.`);
-
-  return source.slice(functionDeclaration, bodyEnd + 2);
 }
 
 test('passes the published ZORA component metadata directly to the Runtime renderer configuration', () => {

@@ -74,6 +74,7 @@ export const EXPO_PLATFORM = {
     documentPicker: definePackage('expo-document-picker', '~58.0.5'),
     fileSystem: definePackage('expo-file-system', '~58.0.18'),
     font: definePackage('expo-font', '~58.0.12'),
+    image: definePackage('expo-image', '~58.0.19'),
     imagePicker: definePackage('expo-image-picker', '~58.0.10'),
     localAuthentication: definePackage('expo-local-authentication', '~58.0.3'),
     linearGradient: definePackage('expo-linear-gradient', '~58.0.4'),

@@ -49,6 +49,7 @@ export function createGeneratedRuntimeShellImports(
     ),
     "import runtimeManifest from '../ankh.manifest';",
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
+    "import { useGeneratedRuntimeMapMarkerImages } from './runtimeMapMarkerImages';",
     ...(barcodeScannerEnabled
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
       : []),

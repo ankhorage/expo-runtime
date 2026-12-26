@@ -232,23 +232,30 @@ function useGeneratedRuntimeRouteContext() {
   );
   return routeContext;
 }
-/** Inject the host-owned web provider configuration required by published Map nodes. */
-function resolveGeneratedRuntimeNodeProps({
+/** Inject host-owned native artwork and web provider configuration required by published Map nodes. */
+function resolveGeneratedRuntimeNodeProps(
+  nativeMarkerImages: Record<string, unknown> | undefined,
+  {
   node,
   props,
-}: RuntimeResolveNodePropsArgs): Record<string, unknown> {
+}: RuntimeResolveNodePropsArgs,
+): Record<string, unknown> {
   if (node.type !== 'Map') return props;
   const styleUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL?.trim();
   const workerUrl = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL?.trim();
-  if (styleUrl === undefined || styleUrl === '' || workerUrl === undefined || workerUrl === '') {
-    return props;
-  }
-  return { ...props, web: { styleUrl, workerUrl } };
+  return {
+    ...props,
+    ...(nativeMarkerImages === undefined ? {} : { native: { markerImages: nativeMarkerImages } }),
+    ...(styleUrl === undefined || styleUrl === '' || workerUrl === undefined || workerUrl === ''
+      ? {}
+      : { web: { styleUrl, workerUrl } }),
+  };
 }
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   __PROTECTED_SESSION_HOOK_CALL__
   const { executeCapability, routeContext, stateAdapter__STATE_STATUS_DESTRUCTURE__ } = useGeneratedRuntimeConfig();
+  const nativeMarkerImages = useGeneratedRuntimeMapMarkerImages();
   const systemColorScheme = useColorScheme();
   const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
     route: routeContext.route,
@@ -262,9 +269,9 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       mediaAssets: manifest.media?.assets,
       registry: __RUNTIME_COMPONENT_REGISTRY__,
       resolveEventCapability: createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META),
-      resolveNodeProps: resolveGeneratedRuntimeNodeProps,
+      resolveNodeProps: resolveGeneratedRuntimeNodeProps.bind(undefined, nativeMarkerImages),
     }),
-    [executeCapability, routeContext],
+    [executeCapability, nativeMarkerImages, routeContext],
   );
   return (
     <ZoraProvider
