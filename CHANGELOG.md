@@ -1,5 +1,15 @@
 # @ankhorage/expo-runtime
 
+## 11.4.0
+
+### Minor Changes
+
+- 42ba6d7: Forward a host code declared by an operation's `conflictError` for HTTP 409 responses, in the local and generated authenticated operation transports. HTTP 400 `validationError` handling is unchanged. Requires `@ankhorage/contracts` 31.4.0, also in generated apps.
+
+### Patch Changes
+
+- 42ba6d7: Require `@ankhorage/zora` `^36.9.2`, also in generated apps. `ExpoBarcodeScannerAdapter` keeps its Expo Camera `onBarcodeScanned` signature under ZORA 36.9, so existing `BarcodeScanningResult` callbacks stay valid and ZORA `BarcodeScanResult` callbacks are accepted too.
+
 ## 11.3.1
 
 ### Patch Changes

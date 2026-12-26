@@ -4879,7 +4879,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/ExpoBarcodeScannerAdapter.tsx</h2>
       <article class="item" data-search="ExpoBarcodeScannerAdapter src/ExpoBarcodeScannerAdapter.tsx Renders the ZORA scanner surface with Expo Camera and its native scan callback.">
     <h3>ExpoBarcodeScannerAdapter</h3>
-    <p class="muted"><code>src/ExpoBarcodeScannerAdapter.tsx:20:1</code></p>
+    <p class="muted"><code>src/ExpoBarcodeScannerAdapter.tsx:23:1</code></p>
     <p>Renders the ZORA scanner surface with Expo Camera and its native scan callback.</p>
 </article>
     </section>
@@ -4956,20 +4956,21 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   </section><section id="view-src-features-apioperations-resolvelocaloperationresultasync-ts" class="view" data-view="src/features/apiOperations/resolveLocalOperationResultAsync.ts" hidden>
     <section class="panel">
       <h2>src/features/apiOperations/resolveLocalOperationResultAsync.ts</h2>
-      <article class="item" data-search="resolveLocalOperationResultAsync src/features/apiOperations/resolveLocalOperationResultAsync.ts Resolve a local host response to serializable data or a host code declared by the operation.&#10;&#10;A failed response exposes only a code listed by the operation&#39;s `validationError`, and only for HTTP 400.&#10;The body, host message and credentials of a failed response are never forwarded. resolveLocalOperationResultAsync.test.ts#exposes only a declared host code of an HTTP 400 response">
+      <article class="item" data-search="resolveLocalOperationResultAsync src/features/apiOperations/resolveLocalOperationResultAsync.ts Resolve a local host response to serializable data or a host code declared by the operation.&#10;&#10;A failed response exposes only a code listed by the operation&#39;s `validationError` for HTTP 400 or by its&#10;`conflictError` for HTTP 409.&#10;The body, host message and credentials of a failed response are never forwarded. resolveLocalOperationResultAsync.test.ts#exposes only a host code declared for the response status">
     <h3>resolveLocalOperationResultAsync</h3>
-    <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:14:1</code></p>
+    <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:15:1</code></p>
     <p>Resolve a local host response to serializable data or a host code declared by the operation.
 
-A failed response exposes only a code listed by the operation&#39;s `validationError`, and only for HTTP 400.
+A failed response exposes only a code listed by the operation&#39;s `validationError` for HTTP 400 or by its
+`conflictError` for HTTP 409.
 The body, host message and credentials of a failed response are never forwarded.</p>
-<p><strong>Security tests:</strong> <code>resolveLocalOperationResultAsync.test.ts#exposes only a declared host code of an HTTP 400 response</code></p></article><article class="item" data-search="readDeclaredFailureAsync src/features/apiOperations/resolveLocalOperationResultAsync.ts Accept a host validation code only for HTTP 400 and an exact entry of the operation&#39;s allow-list.">
+<p><strong>Security tests:</strong> <code>resolveLocalOperationResultAsync.test.ts#exposes only a host code declared for the response status</code></p></article><article class="item" data-search="readDeclaredFailureAsync src/features/apiOperations/resolveLocalOperationResultAsync.ts Accept a host code only as an exact entry of the allow-list the operation declares for that status.">
     <h3>readDeclaredFailureAsync</h3>
-    <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:26:1</code></p>
-    <p>Accept a host validation code only for HTTP 400 and an exact entry of the operation&#39;s allow-list.</p>
+    <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:27:1</code></p>
+    <p>Accept a host code only as an exact entry of the allow-list the operation declares for that status.</p>
 </article><article class="item" data-search="readOwnPath src/features/apiOperations/resolveLocalOperationResultAsync.ts Follow a dot-separated chain of own properties through an untrusted parsed response body.">
     <h3>readOwnPath</h3>
-    <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:45:1</code></p>
+    <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:51:1</code></p>
     <p>Follow a dot-separated chain of own properties through an untrusted parsed response body.</p>
 </article>
     </section>
