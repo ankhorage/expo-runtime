@@ -22,7 +22,7 @@ import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = {
   '@ankhorage/contracts': '^31.2.0',
   '@ankhorage/permissions': '^0.4.24',
-  '@ankhorage/runtime': '^6.8.11',
+  '@ankhorage/runtime': '^6.8.16',
   '@ankhorage/zora': '^36.0.3',
   'expo-local-authentication': '~58.0.3',
 } as const;

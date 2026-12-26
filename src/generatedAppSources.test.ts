@@ -4,6 +4,7 @@ import type { AppManifest } from '@ankhorage/contracts';
 
 import packageJson from '../package.json';
 
+import { GENERATED_RUNTIME_DEPENDENCY_VERSIONS } from './expoRuntimePlanningMetadata';
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 import { resolveExpoRuntimeGeneratedAppSources } from './generatedAppSources';
 
@@ -97,6 +98,10 @@ test('keeps generated Ankhorage floors on the compatibility lines of the package
     expect(floor).toMatch(/^\^\d+\.\d+\.\d+$/u);
     expect(Bun.semver.satisfies(floor.slice(1), contracts.get(name) ?? '')).toBe(true);
   }
+
+  expect(GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/permissions']).toBe(
+    floors.get('@ankhorage/permissions'),
+  );
 });
 
 function expectGeneratedSources(
