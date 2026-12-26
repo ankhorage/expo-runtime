@@ -1,5 +1,15 @@
 # @ankhorage/expo-runtime
 
+## 11.5.0
+
+### Minor Changes
+
+- 20d8de2: Route declared internal HTTP and database operations through the configured trusted host in loopback and generated authenticated transports. Preserve the external API broker for external APIs.
+
+### Patch Changes
+
+- f51d4e3: Preserve safe Content-Disposition filenames for authenticated binary responses.
+
 ## 11.4.0
 
 ### Minor Changes

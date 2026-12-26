@@ -213,6 +213,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/apiOperations/resolveInternalOperationRequest.ts">
+      src/features/apiOperations/resolveInternalOperationRequest.ts
+      <small>11 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/apiOperations/resolveLocalOperationResultAsync.ts">
       src/features/apiOperations/resolveLocalOperationResultAsync.ts
       <small>3 functions</small>
@@ -405,7 +410,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/localOperationTransport.ts">
       src/localOperationTransport.ts
-      <small>21 functions</small>
+      <small>12 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/mediaPicker/createExpoMediaPickerAdapter.ts">
@@ -470,7 +475,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/readAuthenticatedMediaResponseAsync.ts">
       src/readAuthenticatedMediaResponseAsync.ts
-      <small>3 functions</small>
+      <small>10 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/renderGeneratedRuntimeShellDeviceAuthentication.ts">
@@ -509,7 +514,7 @@
       <div class="summary">
         <div><strong>70</strong><span class="muted">public exports</span></div>
         <div><strong>1</strong><span class="muted">components</span></div>
-        <div><strong>91</strong><span class="muted">modules</span></div>
+        <div><strong>92</strong><span class="muted">modules</span></div>
         <div><strong>2</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -697,6 +702,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>ExpoZoraIconFontProvider</code>, <code>ExpoZoraIconFontProviderProps</code></p>
+  </article><article class="item" data-search="src/features/apiOperations/resolveInternalOperationRequest.ts resolveInternalOperationRequest">
+    <h3>src/features/apiOperations/resolveInternalOperationRequest.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>resolveInternalOperationRequest</code></p>
   </article><article class="item" data-search="src/features/apiOperations/resolveLocalOperationResultAsync.ts src/uploadAsset.ts resolveLocalOperationResultAsync">
     <h3>src/features/apiOperations/resolveLocalOperationResultAsync.ts</h3>
     <p class="muted">Referenced module</p>
@@ -897,11 +907,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>loadExpoRuntimeNativeMapMarkerImageAsync</code></p>
-  </article><article class="item" data-search="src/localOperationTransport.ts src/features/apiOperations/resolveLocalOperationResultAsync.ts src/uploadAsset.ts createLocalRuntimeOperationTransport CreateLocalRuntimeOperationTransportOptions">
+  </article><article class="item" data-search="src/localOperationTransport.ts src/features/apiOperations/resolveInternalOperationRequest.ts src/features/apiOperations/resolveLocalOperationResultAsync.ts src/uploadAsset.ts createAuthenticatedInternalRuntimeOperationTransport CreateAuthenticatedInternalRuntimeOperationTransportOptions createLocalRuntimeOperationTransport CreateLocalRuntimeOperationTransportOptions">
     <h3>src/localOperationTransport.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/apiOperations/resolveLocalOperationResultAsync.ts</code>, <code>src/uploadAsset.ts</code></p>
-    <p><strong>Exports:</strong> <code>createLocalRuntimeOperationTransport</code>, <code>CreateLocalRuntimeOperationTransportOptions</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/apiOperations/resolveInternalOperationRequest.ts</code>, <code>src/features/apiOperations/resolveLocalOperationResultAsync.ts</code>, <code>src/uploadAsset.ts</code></p>
+    <p><strong>Exports:</strong> <code>createAuthenticatedInternalRuntimeOperationTransport</code>, <code>CreateAuthenticatedInternalRuntimeOperationTransportOptions</code>, <code>createLocalRuntimeOperationTransport</code>, <code>CreateLocalRuntimeOperationTransportOptions</code></p>
   </article><article class="item" data-search="src/mediaPicker/createExpoMediaPickerAdapter.ts src/mediaPicker/documentPicker.ts src/mediaPicker/photoLibraryPicker.ts src/mediaPicker/types.ts createExpoMediaPickerAdapter">
     <h3>src/mediaPicker/createExpoMediaPickerAdapter.ts</h3>
     <p class="muted">Referenced module</p>
@@ -3075,6 +3085,8 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_ExpoZoraIconFontProvider_tsx
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_ExpoZoraIconFontProvider_web_tsx
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts[&quot;src/features/apiOperations/resolveInternalOperationRequest.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --&gt; module_src_uploadAsset_ts
@@ -3217,6 +3229,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_loadExpoRuntimeNativeMapMarkerImageAsync_ts
   module_src_localOperationTransport_ts[&quot;src/localOperationTransport.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts[&quot;src/mediaPicker/createExpoMediaPickerAdapter.ts&quot;]
@@ -3359,6 +3372,8 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_ExpoZoraIconFontProvider_tsx
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_ExpoZoraIconFontProvider_web_tsx
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts[&quot;src/features/apiOperations/resolveInternalOperationRequest.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --&gt; module_src_uploadAsset_ts
@@ -3501,6 +3516,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_loadExpoRuntimeNativeMapMarkerImageAsync_ts
   module_src_localOperationTransport_ts[&quot;src/localOperationTransport.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts[&quot;src/mediaPicker/createExpoMediaPickerAdapter.ts&quot;]
@@ -3607,6 +3623,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoRuntimeProviders_tsx[&quot;src/ExpoRuntimeProviders.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_tsx[&quot;src/ExpoZoraIconFontProvider.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts[&quot;src/features/apiOperations/resolveInternalOperationRequest.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -3750,6 +3767,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_generatedSourceValidation_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --&gt; module_src_platform_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
@@ -3797,6 +3815,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoRuntimeProviders_tsx[&quot;src/ExpoRuntimeProviders.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_tsx[&quot;src/ExpoZoraIconFontProvider.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts[&quot;src/features/apiOperations/resolveInternalOperationRequest.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -3940,6 +3959,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_generatedSourceValidation_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --&gt; module_src_platform_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveInternalOperationRequest_ts
   module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --&gt; module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts --&gt; module_src_mediaPicker_documentPicker_ts
@@ -3989,6 +4009,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoRuntimeProviders_tsx[&quot;src/ExpoRuntimeProviders.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_tsx[&quot;src/ExpoZoraIconFontProvider.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts[&quot;src/features/apiOperations/resolveInternalOperationRequest.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -4274,6 +4295,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_ExpoRuntimeProviders_tsx[&quot;src/ExpoRuntimeProviders.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_tsx[&quot;src/ExpoZoraIconFontProvider.tsx&quot;]
   module_src_ExpoZoraIconFontProvider_web_tsx[&quot;src/ExpoZoraIconFontProvider.web.tsx&quot;]
+  module_src_features_apiOperations_resolveInternalOperationRequest_ts[&quot;src/features/apiOperations/resolveInternalOperationRequest.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -4951,6 +4973,55 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>ExpoZoraIconFontProvider</h3>
     <p class="muted"><code>src/ExpoZoraIconFontProvider.web.tsx:29:1</code></p>
     <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-apioperations-resolveinternaloperationrequest-ts" class="view" data-view="src/features/apiOperations/resolveInternalOperationRequest.ts" hidden>
+    <section class="panel">
+      <h2>src/features/apiOperations/resolveInternalOperationRequest.ts</h2>
+      <article class="item" data-search="resolveInternalOperationRequest src/features/apiOperations/resolveInternalOperationRequest.ts Resolve a declared internal API request without allowing the supplied host origin to change.">
+    <h3>resolveInternalOperationRequest</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:8:1</code></p>
+    <p>Resolve a declared internal API request without allowing the supplied host origin to change.</p>
+</article><article class="item" data-search="resolveRequestAtTrustedHost src/features/apiOperations/resolveInternalOperationRequest.ts Construct a request URL only when standard URL parsing preserves its declared internal location.">
+    <h3>resolveRequestAtTrustedHost</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:42:1</code></p>
+    <p>Construct a request URL only when standard URL parsing preserves its declared internal location.</p>
+</article><article class="item" data-search="resolvePath src/features/apiOperations/resolveInternalOperationRequest.ts Resolve a declared endpoint or operation path with its path bindings.">
+    <h3>resolvePath</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:60:1</code></p>
+    <p>Resolve a declared endpoint or operation path with its path bindings.</p>
+</article><article class="item" data-search="composePath src/features/apiOperations/resolveInternalOperationRequest.ts Compose validated API, endpoint, and operation paths without changing the declared terminal slash.">
+    <h3>composePath</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:92:1</code></p>
+    <p>Compose validated API, endpoint, and operation paths without changing the declared terminal slash.</p>
+</article><article class="item" data-search="resolveInputValue src/features/apiOperations/resolveInternalOperationRequest.ts Read one Runtime binding value by its declared operation field name.">
+    <h3>resolveInputValue</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:100:1</code></p>
+    <p>Read one Runtime binding value by its declared operation field name.</p>
+</article><article class="item" data-search="isAbsoluteInternalPath src/features/apiOperations/resolveInternalOperationRequest.ts Accept a path only when it cannot select another authority or include URL query or fragment syntax.">
+    <h3>isAbsoluteInternalPath</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:108:1</code></p>
+    <p>Accept a path only when it cannot select another authority or include URL query or fragment syntax.</p>
+</article><article class="item" data-search="resolveSearch src/features/apiOperations/resolveInternalOperationRequest.ts Serialize each declared query parameter as one or more standard URL query values.">
+    <h3>resolveSearch</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:113:1</code></p>
+    <p>Serialize each declared query parameter as one or more standard URL query values.</p>
+</article><article class="item" data-search="serializeQueryValue src/features/apiOperations/resolveInternalOperationRequest.ts Render the scalar subset of portable binding values permitted in an HTTP query string.">
+    <h3>serializeQueryValue</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:136:1</code></p>
+    <p>Render the scalar subset of portable binding values permitted in an HTTP query string.</p>
+</article><article class="item" data-search="createBody src/features/apiOperations/resolveInternalOperationRequest.ts Serialize the declared JSON request body while preserving the Runtime HTTP method contract.">
+    <h3>createBody</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:147:1</code></p>
+    <p>Serialize the declared JSON request body while preserving the Runtime HTTP method contract.</p>
+</article><article class="item" data-search="resolveParameterValue src/features/apiOperations/resolveInternalOperationRequest.ts Read an explicitly supplied parameter before falling back to its declared default.">
+    <h3>resolveParameterValue</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:163:1</code></p>
+    <p>Read an explicitly supplied parameter before falling back to its declared default.</p>
+</article><article class="item" data-search="serializeUrlValue src/features/apiOperations/resolveInternalOperationRequest.ts Render a portable binding value for the URL encoding used by declared path parameters.">
+    <h3>serializeUrlValue</h3>
+    <p class="muted"><code>src/features/apiOperations/resolveInternalOperationRequest.ts:171:1</code></p>
+    <p>Render a portable binding value for the URL encoding used by declared path parameters.</p>
 </article>
     </section>
   </section><section id="view-src-features-apioperations-resolvelocaloperationresultasync-ts" class="view" data-view="src/features/apiOperations/resolveLocalOperationResultAsync.ts" hidden>
@@ -5671,90 +5742,54 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/localOperationTransport.ts</h2>
       <article class="item" data-search="createLocalRuntimeOperationTransport src/localOperationTransport.ts Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.&#10;&#10;Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,&#10;when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.">
     <h3>createLocalRuntimeOperationTransport</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:50:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:57:1</code></p>
     <p>Create a fail-closed transport for declared internal REST operations at one application-owned loopback host.
 
 Configure generated Expo applications with `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL=http://127.0.0.1:3333` and,
 when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN` development credential.</p>
+</article><article class="item" data-search="createAuthenticatedInternalRuntimeOperationTransport src/localOperationTransport.ts Create a fail-closed transport for declared internal operations at one configured authenticated host.">
+    <h3>createAuthenticatedInternalRuntimeOperationTransport</h3>
+    <p class="muted"><code>src/localOperationTransport.ts:83:1</code></p>
+    <p>Create a fail-closed transport for declared internal operations at one configured authenticated host.</p>
 </article><article class="item" data-search="resolveLocalRuntimeOperationRequestAsync src/localOperationTransport.ts Resolve a request only when the manifest identity, local host, and operation contract are all valid.">
     <h3>resolveLocalRuntimeOperationRequestAsync</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:76:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:130:1</code></p>
     <p>Resolve a request only when the manifest identity, local host, and operation contract are all valid.</p>
 </article><article class="item" data-search="hasLocalUploadAsset src/localOperationTransport.ts Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.">
     <h3>hasLocalUploadAsset</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:104:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:166:1</code></p>
     <p>Defer only inputs that can contain local bytes; all other declared operations retain synchronous request setup.</p>
 </article><article class="item" data-search="resolveLocalRuntimeOperationUrl src/localOperationTransport.ts Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.">
     <h3>resolveLocalRuntimeOperationUrl</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:112:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:174:1</code></p>
     <p>Resolve the final loopback URL only when declared paths and query values preserve the trusted origin.</p>
 </article><article class="item" data-search="resolveLocalRuntimeOperationTarget src/localOperationTransport.ts Resolve all trust-boundary values before a local operation can construct a request.">
     <h3>resolveLocalRuntimeOperationTarget</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:146:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:189:1</code></p>
     <p>Resolve all trust-boundary values before a local operation can construct a request.</p>
-</article><article class="item" data-search="resolveDeclaredInternalOperation src/localOperationTransport.ts Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.">
+</article><article class="item" data-search="resolveDeclaredInternalOperation src/localOperationTransport.ts Resolve exactly one declared internal HTTP or database operation from Runtime&#39;s operation identity.">
     <h3>resolveDeclaredInternalOperation</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:164:1</code></p>
-    <p>Resolve exactly one declared internal HTTP operation from Runtime&#39;s operation identity.</p>
+    <p class="muted"><code>src/localOperationTransport.ts:207:1</code></p>
+    <p>Resolve exactly one declared internal HTTP or database operation from Runtime&#39;s operation identity.</p>
 </article><article class="item" data-search="resolveLocalHost src/localOperationTransport.ts Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.">
     <h3>resolveLocalHost</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:180:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:228:1</code></p>
     <p>Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.</p>
-</article><article class="item" data-search="resolveOperationPath src/localOperationTransport.ts Substitute each path template parameter while rejecting routes that URL normalization would change.">
-    <h3>resolveOperationPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:198:1</code></p>
-    <p>Substitute each path template parameter while rejecting routes that URL normalization would change.</p>
-</article><article class="item" data-search="composeInternalApiPath src/localOperationTransport.ts Compose a declared internal API base path with an already validated operation path.">
-    <h3>composeInternalApiPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:226:1</code></p>
-    <p>Compose a declared internal API base path with an already validated operation path.</p>
-</article><article class="item" data-search="isAbsoluteInternalPath src/localOperationTransport.ts Accept a path only when it cannot select another authority or include URL query or fragment syntax.">
-    <h3>isAbsoluteInternalPath</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:233:1</code></p>
-    <p>Accept a path only when it cannot select another authority or include URL query or fragment syntax.</p>
-</article><article class="item" data-search="extractPathParameterNames src/localOperationTransport.ts Extract the parameter identities declared directly by one endpoint path template.">
-    <h3>extractPathParameterNames</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:238:1</code></p>
-    <p>Extract the parameter identities declared directly by one endpoint path template.</p>
-</article><article class="item" data-search="resolveInputValue src/localOperationTransport.ts Read one Runtime binding value by its declared operation field name.">
-    <h3>resolveInputValue</h3>
+</article><article class="item" data-search="resolveAuthenticatedInternalHost src/localOperationTransport.ts Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host.">
+    <h3>resolveAuthenticatedInternalHost</h3>
     <p class="muted"><code>src/localOperationTransport.ts:246:1</code></p>
-    <p>Read one Runtime binding value by its declared operation field name.</p>
-</article><article class="item" data-search="createOperationBody src/localOperationTransport.ts Serialize the declared JSON request body while preserving the Runtime HTTP method contract.">
-    <h3>createOperationBody</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:254:1</code></p>
-    <p>Serialize the declared JSON request body while preserving the Runtime HTTP method contract.</p>
-</article><article class="item" data-search="resolveOperationSearch src/localOperationTransport.ts Serialize each declared query parameter as one or more standard URL query values.">
-    <h3>resolveOperationSearch</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:271:1</code></p>
-    <p>Serialize each declared query parameter as one or more standard URL query values.</p>
-</article><article class="item" data-search="appendQueryParameter src/localOperationTransport.ts Append an explicitly declared scalar or flat scalar array query parameter.">
-    <h3>appendQueryParameter</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:287:1</code></p>
-    <p>Append an explicitly declared scalar or flat scalar array query parameter.</p>
-</article><article class="item" data-search="serializeQueryValue src/localOperationTransport.ts Render the scalar subset of portable binding values permitted in an HTTP query string.">
-    <h3>serializeQueryValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:303:1</code></p>
-    <p>Render the scalar subset of portable binding values permitted in an HTTP query string.</p>
+    <p>Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host.</p>
 </article><article class="item" data-search="createLocalOperationHeaders src/localOperationTransport.ts Add a development bearer credential only to a request that already passed the loopback origin gate.">
     <h3>createLocalOperationHeaders</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:314:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:263:1</code></p>
     <p>Add a development bearer credential only to a request that already passed the loopback origin gate.</p>
 </article><article class="item" data-search="resolveDevelopmentBearerToken src/localOperationTransport.ts Accept one explicit whitespace-free development bearer token or no local credential.">
     <h3>resolveDevelopmentBearerToken</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:324:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:273:1</code></p>
     <p>Accept one explicit whitespace-free development bearer token or no local credential.</p>
-</article><article class="item" data-search="resolveParameterValue src/localOperationTransport.ts Read an explicitly supplied parameter before falling back to its declared default.">
-    <h3>resolveParameterValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:329:1</code></p>
-    <p>Read an explicitly supplied parameter before falling back to its declared default.</p>
-</article><article class="item" data-search="serializeUrlValue src/localOperationTransport.ts Render a portable binding value for the URL encoding used by declared path parameters.">
-    <h3>serializeUrlValue</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:337:1</code></p>
-    <p>Render a portable binding value for the URL encoding used by declared path parameters.</p>
 </article><article class="item" data-search="unavailableLocalOperation src/localOperationTransport.ts Return the safe Runtime diagnostic used whenever local operation execution is unavailable.">
     <h3>unavailableLocalOperation</h3>
-    <p class="muted"><code>src/localOperationTransport.ts:348:1</code></p>
+    <p class="muted"><code>src/localOperationTransport.ts:278:1</code></p>
     <p>Return the safe Runtime diagnostic used whenever local operation execution is unavailable.</p>
 </article>
     </section>
@@ -5921,18 +5956,46 @@ when the local host requires it, an explicit `EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEA
   </section><section id="view-src-readauthenticatedmediaresponseasync-ts" class="view" data-view="src/readAuthenticatedMediaResponseAsync.ts" hidden>
     <section class="panel">
       <h2>src/readAuthenticatedMediaResponseAsync.ts</h2>
-      <article class="item" data-search="readAuthenticatedMediaResponseAsync src/readAuthenticatedMediaResponseAsync.ts Decode JSON operation responses or expose authenticated browser media as a token-free object URL.">
+      <article class="item" data-search="readAuthenticatedMediaResponseAsync src/readAuthenticatedMediaResponseAsync.ts Decode JSON operation responses or expose authenticated media through a token-free browser or native file URL.">
     <h3>readAuthenticatedMediaResponseAsync</h3>
     <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:2:1</code></p>
-    <p>Decode JSON operation responses or expose authenticated browser media as a token-free object URL.</p>
+    <p>Decode JSON operation responses or expose authenticated media through a token-free browser or native file URL.</p>
 </article><article class="item" data-search="isJsonResponse src/readAuthenticatedMediaResponseAsync.ts Identify JSON responses before selecting the browser Blob rendering path.">
     <h3>isJsonResponse</h3>
-    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:9:1</code></p>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:11:1</code></p>
     <p>Identify JSON responses before selecting the browser Blob rendering path.</p>
 </article><article class="item" data-search="createBrowserObjectUrl src/readAuthenticatedMediaResponseAsync.ts Create a browser-local media URL without disclosing an authenticated request credential in the URL.">
     <h3>createBrowserObjectUrl</h3>
-    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:15:1</code></p>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:17:1</code></p>
     <p>Create a browser-local media URL without disclosing an authenticated request credential in the URL.</p>
+</article><article class="item" data-search="createNativeFileUrlAsync src/readAuthenticatedMediaResponseAsync.ts Persist authenticated response bytes with Expo&#39;s native file API when browser object URLs are unavailable.">
+    <h3>createNativeFileUrlAsync</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:23:1</code></p>
+    <p>Persist authenticated response bytes with Expo&#39;s native file API when browser object URLs are unavailable.</p>
+</article><article class="item" data-search="createNativeFileName src/readAuthenticatedMediaResponseAsync.ts Allocate a cache filename without allowing a response header to select a path outside the Expo cache.">
+    <h3>createNativeFileName</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:38:1</code></p>
+    <p>Allocate a cache filename without allowing a response header to select a path outside the Expo cache.</p>
+</article><article class="item" data-search="createNativeFileIdentifier src/readAuthenticatedMediaResponseAsync.ts Create a cache identifier without requiring a platform-specific random API.">
+    <h3>createNativeFileIdentifier</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:43:1</code></p>
+    <p>Create a cache identifier without requiring a platform-specific random API.</p>
+</article><article class="item" data-search="readContentDispositionFileName src/readAuthenticatedMediaResponseAsync.ts Read one safe filename from a standard Content-Disposition attachment header.">
+    <h3>readContentDispositionFileName</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:48:1</code></p>
+    <p>Read one safe filename from a standard Content-Disposition attachment header.</p>
+</article><article class="item" data-search="readContentDispositionParameters src/readAuthenticatedMediaResponseAsync.ts Parse disposition parameters while preserving quoted values that contain delimiter characters.">
+    <h3>readContentDispositionParameters</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:57:1</code></p>
+    <p>Parse disposition parameters while preserving quoted values that contain delimiter characters.</p>
+</article><article class="item" data-search="readExtendedFileName src/readAuthenticatedMediaResponseAsync.ts Decode the UTF-8 RFC 5987 filename form while rejecting malformed percent encodings and other charsets.">
+    <h3>readExtendedFileName</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:73:1</code></p>
+    <p>Decode the UTF-8 RFC 5987 filename form while rejecting malformed percent encodings and other charsets.</p>
+</article><article class="item" data-search="sanitizeFileName src/readAuthenticatedMediaResponseAsync.ts Accept only one non-empty filename, never a path, URL, control-containing value, or reserved filename.">
+    <h3>sanitizeFileName</h3>
+    <p class="muted"><code>src/readAuthenticatedMediaResponseAsync.ts:85:1</code></p>
+    <p>Accept only one non-empty filename, never a path, URL, control-containing value, or reserved filename.</p>
 </article>
     </section>
   </section><section id="view-src-rendergeneratedruntimeshelldeviceauthentication-ts" class="view" data-view="src/renderGeneratedRuntimeShellDeviceAuthentication.ts" hidden>
