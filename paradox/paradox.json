@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.2.1",
+      "value": "v11.3.0",
       "color": "cb3837"
     },
     {
@@ -620,6 +620,7 @@
         "src/generatedAuthProvider.ts",
         "src/generatedExpoProjectSources.ts",
         "src/generatedRuntimeAuthSource.ts",
+        "src/generatedRuntimeMapMarkerImagesSource.ts",
         "src/generatedRuntimeShellSource.ts",
         "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedZoraComponentRegistrySource.ts",
@@ -644,6 +645,7 @@
         "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedSourceValidation.ts",
         "src/generatedZoraComponentRegistrySource.ts",
+        "src/getGeneratedAppScreenSourceDependencies.ts",
         "src/renderGeneratedSourceImports.ts",
         "src/resolveExpoRuntimePlan.ts"
       ],
@@ -728,6 +730,14 @@
       ],
       "exports": [
         "createGeneratedRuntimeCognitoAuthSource"
+      ]
+    },
+    {
+      "path": "src/generatedRuntimeMapMarkerImagesSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeMapMarkerImagesSource"
       ]
     },
     {
@@ -822,6 +832,16 @@
       ]
     },
     {
+      "path": "src/getGeneratedAppScreenSourceDependencies.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/platform.ts"
+      ],
+      "exports": [
+        "getGeneratedAppScreenSourceDependencies"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -904,6 +924,14 @@
       "exports": [
         "ExpoRuntimeLayoutIntegrationPlan",
         "resolveExpoRuntimeLayoutIntegration"
+      ]
+    },
+    {
+      "path": "src/loadExpoRuntimeNativeMapMarkerImageAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "loadExpoRuntimeNativeMapMarkerImageAsync"
       ]
     },
     {
@@ -2327,7 +2355,7 @@
       "modulePath": "src/platform.ts",
       "sourceLocation": {
         "filePath": "src/platform.ts",
-        "line": 106,
+        "line": 107,
         "column": 1
       },
       "exportPaths": [
@@ -2702,7 +2730,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 39,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -2734,7 +2762,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 19,
+        "line": 20,
         "column": 1
       },
       "exportPaths": [
@@ -2746,7 +2774,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
+          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeMapMarkerImages.native.ts\" | \"src/generated/runtimeMapMarkerImages.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
           "required": true,
           "description": null
         },
@@ -2771,7 +2799,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 33,
+        "line": 36,
         "column": 1
       },
       "exportPaths": [
@@ -2808,7 +2836,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 35,
+        "line": 30,
         "column": 1
       },
       "exportPaths": [
@@ -2859,7 +2887,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 30,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -2896,7 +2924,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 43,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -3279,7 +3307,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 22,
+        "line": 23,
         "column": 14
       },
       "exportPaths": [
@@ -3699,7 +3727,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 44,
+        "line": 47,
         "column": 1
       },
       "exportPaths": [
@@ -3751,7 +3779,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 64,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -3803,7 +3831,7 @@
       "modulePath": "src/generatedAppSources.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 49,
+        "line": 44,
         "column": 1
       },
       "exportPaths": [
@@ -5013,7 +5041,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 44,
+        "line": 47,
         "column": 1
       }
     },
@@ -5024,7 +5052,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 69,
+        "line": 72,
         "column": 1
       }
     },
@@ -5035,7 +5063,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 111,
+        "line": 115,
         "column": 1
       }
     },
@@ -5046,7 +5074,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 138,
+        "line": 142,
         "column": 1
       }
     },
@@ -5057,7 +5085,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 157,
+        "line": 161,
         "column": 1
       }
     },
@@ -5068,7 +5096,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 162,
+        "line": 166,
         "column": 1
       }
     },
@@ -5079,7 +5107,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 167,
+        "line": 171,
         "column": 1
       }
     },
@@ -5090,7 +5118,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 176,
+        "line": 180,
         "column": 1
       }
     },
@@ -5101,7 +5129,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 192,
+        "line": 196,
         "column": 1
       }
     },
@@ -5112,7 +5140,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 208,
+        "line": 212,
         "column": 1
       }
     },
@@ -5123,7 +5151,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 64,
+        "line": 59,
         "column": 1
       }
     },
@@ -5134,7 +5162,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 112,
+        "line": 107,
         "column": 1
       }
     },
@@ -5145,7 +5173,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 117,
+        "line": 112,
         "column": 1
       }
     },
@@ -5156,7 +5184,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 139,
+        "line": 134,
         "column": 1
       }
     },
@@ -5167,7 +5195,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 182,
+        "line": 177,
         "column": 1
       }
     },
@@ -5178,7 +5206,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 198,
+        "line": 193,
         "column": 1
       }
     },
@@ -5189,7 +5217,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 203,
+        "line": 198,
         "column": 1
       }
     },
@@ -5200,7 +5228,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 212,
+        "line": 207,
         "column": 1
       }
     },
@@ -5211,7 +5239,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 239,
+        "line": 234,
         "column": 1
       }
     },
@@ -5222,7 +5250,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 244,
+        "line": 239,
         "column": 1
       }
     },
@@ -5233,7 +5261,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 249,
+        "line": 244,
         "column": 1
       }
     },
@@ -5244,7 +5272,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 285,
+        "line": 280,
         "column": 1
       }
     },
@@ -5255,7 +5283,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 303,
+        "line": 298,
         "column": 1
       }
     },
@@ -5491,6 +5519,17 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeMapMarkerImagesSource",
+      "description": "Render the native and web host modules that provide Map marker artwork to the generated Runtime shell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeMapMarkerImagesSource.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeShellBindingNames",
       "description": "List bindings emitted by the Runtime shell before composing application-owned component imports.",
       "see": [],
@@ -5541,7 +5580,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },
@@ -5552,7 +5591,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 77,
+        "line": 78,
         "column": 1
       }
     },
@@ -5563,7 +5602,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -5574,7 +5613,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 104,
+        "line": 105,
         "column": 1
       }
     },
@@ -5755,6 +5794,17 @@
       }
     },
     {
+      "name": "getGeneratedAppScreenSourceDependencies",
+      "description": "Resolve the package dependencies required by Runtime-generated screens and their provider shell.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/getGeneratedAppScreenSourceDependencies.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveExpoRuntimeLayoutIntegration",
       "description": null,
       "see": [],
@@ -5762,6 +5812,17 @@
       "sourceLocation": {
         "filePath": "src/layoutIntegrationPlanning.ts",
         "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadExpoRuntimeNativeMapMarkerImageAsync",
+      "description": "Load native marker artwork at the pixel dimensions required by the published Maps contract.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/loadExpoRuntimeNativeMapMarkerImageAsync.ts",
+        "line": 5,
         "column": 1
       }
     },
@@ -7060,6 +7121,11 @@
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/generatedRuntimeMapMarkerImagesSource.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/generatedRuntimeShellSource.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
@@ -7116,6 +7182,11 @@
       {
         "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/generatedZoraComponentRegistrySource.ts",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromPath": "src/generatedAppSources.ts",
+        "toPath": "src/getGeneratedAppScreenSourceDependencies.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -7217,6 +7288,11 @@
         "fromPath": "src/generatedZoraComponentRegistrySource.ts",
         "toPath": "src/generatedSourceValidation.ts",
         "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
+      },
+      {
+        "fromPath": "src/getGeneratedAppScreenSourceDependencies.ts",
+        "toPath": "src/platform.ts",
+        "sourcePath": "src/getGeneratedAppScreenSourceDependencies.ts"
       },
       {
         "fromPath": "src/index.ts",
@@ -7816,6 +7892,12 @@
       },
       {
         "fromSymbol": "createGeneratedAppScaffoldFiles",
+        "toSymbol": "createGeneratedRuntimeMapMarkerImagesSource",
+        "callExpression": "createGeneratedRuntimeMapMarkerImagesSource",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedAppScaffoldFiles",
         "toSymbol": "createGeneratedRuntimeShellSource",
         "callExpression": "createGeneratedRuntimeShellSource",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -7861,6 +7943,12 @@
         "toSymbol": "toSourceStringLiteral",
         "callExpression": "toSourceStringLiteral",
         "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "src/generatedAppSources.ts",
+        "toSymbol": "getGeneratedAppScreenSourceDependencies",
+        "callExpression": "getGeneratedAppScreenSourceDependencies",
+        "sourcePath": "src/generatedAppSources.ts"
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",

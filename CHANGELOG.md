@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.3.0
+
+### Minor Changes
+
+- cd358e2: Load manifest-authored native Map marker artwork through the published Expo Image host API.
+
 ## 11.2.1
 
 ### Patch Changes

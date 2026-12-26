@@ -119,6 +119,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeAuthSource_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
@@ -133,6 +134,7 @@ graph TD
   module_src_generatedAppSources_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --> module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
+  module_src_generatedAppSources_ts --> module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_generatedAppSources_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
@@ -156,6 +158,8 @@ graph TD
   module_src_generatedRuntimeCognitoAuthSource_ts["src/generatedRuntimeCognitoAuthSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeCognitoAuthSource_ts
   module_src_generatedRuntimeCognitoAuthSource_ts --> module_src_generatedRuntimeAuthSource_ts
+  module_src_generatedRuntimeMapMarkerImagesSource_ts["src/generatedRuntimeMapMarkerImagesSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedRuntimeShellBindingNames_ts["src/generatedRuntimeShellBindingNames.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedRuntimeShellDeviceAuthenticationSource_ts["src/generatedRuntimeShellDeviceAuthenticationSource.ts"]
@@ -185,10 +189,15 @@ graph TD
   module_src_generatedZoraComponentRegistrySource_ts["src/generatedZoraComponentRegistrySource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedZoraComponentRegistrySource_ts --> module_src_generatedSourceValidation_ts
+  module_src_getGeneratedAppScreenSourceDependencies_ts["src/getGeneratedAppScreenSourceDependencies.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_getGeneratedAppScreenSourceDependencies_ts
+  module_src_getGeneratedAppScreenSourceDependencies_ts --> module_src_platform_ts
   module_src_index_ts["src/index.ts"]
   module_src_layoutIntegrationPlanning_ts["src/layoutIntegrationPlanning.ts"]
   package__ankhorage_expo_runtime -.-> module_src_layoutIntegrationPlanning_ts
   module_src_layoutIntegrationPlanning_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_loadExpoRuntimeNativeMapMarkerImageAsync_ts["src/loadExpoRuntimeNativeMapMarkerImageAsync.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_loadExpoRuntimeNativeMapMarkerImageAsync_ts
   module_src_localOperationTransport_ts["src/localOperationTransport.ts"]
   package__ankhorage_expo_runtime -.-> module_src_localOperationTransport_ts
   module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
