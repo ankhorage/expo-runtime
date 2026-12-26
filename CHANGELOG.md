@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.1.37
+
+### Patch Changes
+
+- 92baa77: Raise the generated app floors for `@ankhorage/runtime` to `^6.8.16` and the runtime planning floor for `@ankhorage/permissions` to `^0.4.24` so they satisfy the package contracts.
+
 ## 11.1.36
 
 ### Patch Changes
