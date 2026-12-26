@@ -258,7 +258,7 @@
     "validate:web-barcode": "bun scripts/webBarcodeAcceptance.ts"
   },
   "dependencies": {
-    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.1.0",
     "@ankhorage/structure": "^0.4.3"
   },
