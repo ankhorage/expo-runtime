@@ -4,7 +4,10 @@ import { runInNewContext } from 'node:vm';
 import type { ApiDefinitionRegistry, DataOperationConfig } from '@ankhorage/contracts';
 
 import { createGeneratedRuntimeAuthenticatedOperationSource } from '../../generatedRuntimeAuthenticatedOperationSource';
-import { createLocalRuntimeOperationTransport } from '../../localOperationTransport';
+import {
+  createAuthenticatedInternalRuntimeOperationTransport,
+  createLocalRuntimeOperationTransport,
+} from '../../localOperationTransport';
 import { readAuthenticatedMediaResponseAsync } from '../../uploadAsset';
 
 import { resolveLocalOperationResultAsync } from './resolveLocalOperationResultAsync';
@@ -75,7 +78,9 @@ function executeGeneratedAsync(operation: DataOperationConfig, respond: () => Re
 createAuthenticatedRuntimeOperationTransport(auth)(request)`,
     {
       URL,
+      URLSearchParams,
       auth: { getSession: () => Promise.resolve(session) },
+      createAuthenticatedInternalRuntimeOperationTransport,
       createUnavailableRuntimeOperationTransport: () => () => Promise.resolve(UNAVAILABLE),
       readAuthenticatedMediaResponseAsync,
       fetch: () => Promise.resolve(respond()),

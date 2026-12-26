@@ -2,7 +2,6 @@ import type {
   ApiDefinitionRegistry,
   BindingValue,
   DataOperationConfig,
-  DataOperationParameter,
 } from '@ankhorage/contracts';
 import type {
   RuntimeApiOperationTransport,
@@ -10,6 +9,7 @@ import type {
   RuntimeCapabilityExecutionResult,
 } from '@ankhorage/runtime';
 
+import { resolveInternalOperationRequest } from './features/apiOperations/resolveInternalOperationRequest';
 import { resolveLocalOperationResultAsync } from './features/apiOperations/resolveLocalOperationResultAsync';
 import { serializeUploadAssetInputAsync } from './uploadAsset';
 
@@ -19,6 +19,13 @@ export interface CreateLocalRuntimeOperationTransportOptions {
   readonly bearerToken?: string | undefined;
   readonly fetch?: typeof fetch;
   readonly readNativeBytes?: ((uri: string) => Promise<null | Uint8Array>) | undefined;
+}
+
+export interface CreateAuthenticatedInternalRuntimeOperationTransportOptions {
+  readonly apis: ApiDefinitionRegistry;
+  readonly bearerToken: string | undefined;
+  readonly host: string | undefined;
+  readonly fetch?: typeof fetch;
 }
 
 interface LocalRuntimeOperationRequest {
@@ -72,6 +79,53 @@ export function createLocalRuntimeOperationTransport(
   };
 }
 
+/*** Create a fail-closed transport for declared internal operations at one configured authenticated host. */
+export function createAuthenticatedInternalRuntimeOperationTransport(
+  options: CreateAuthenticatedInternalRuntimeOperationTransportOptions,
+): RuntimeApiOperationTransport {
+  return async (input) => {
+    const host = resolveAuthenticatedInternalHost(options.host);
+    const operation = resolveDeclaredInternalOperation(options.apis, input);
+    const bearerToken = resolveDevelopmentBearerToken(options.bearerToken);
+    if (host === undefined || operation === undefined || bearerToken === undefined) {
+      return unavailableLocalOperation();
+    }
+    const serializedInput = await serializeUploadAssetInputAsync(input.input, {
+      fetch: options.fetch,
+    });
+    if (serializedInput === undefined) return unavailableLocalOperation();
+    const request = resolveInternalOperationRequest({
+      basePath: operation.basePath,
+      endpointPath: operation.endpointPath,
+      host,
+      input: serializedInput,
+      operation: operation.operation,
+    });
+    if (request === undefined) return unavailableLocalOperation();
+    try {
+      const response = await (options.fetch ?? fetch)(request.url, {
+        body: request.body,
+        headers: createLocalOperationHeaders({
+          bearerToken,
+          body: request.body,
+          method: operation.operation.method ?? 'GET',
+          operation: operation.operation,
+          url: request.url,
+        }),
+        method: operation.operation.method ?? 'GET',
+        redirect: 'error',
+      });
+      return await resolveLocalOperationResultAsync(
+        operation.operation,
+        response,
+        unavailableLocalOperation(),
+      );
+    } catch {
+      return unavailableLocalOperation();
+    }
+  };
+}
+
 /*** Resolve a request only when the manifest identity, local host, and operation contract are all valid. */
 async function resolveLocalRuntimeOperationRequestAsync(
   options: CreateLocalRuntimeOperationTransportOptions,
@@ -91,8 +145,16 @@ async function resolveLocalRuntimeOperationRequestAsync(
     : input.input;
   if (serializedInput === undefined) return undefined;
 
+  const body = resolveInternalOperationRequest({
+    basePath: target.operation.basePath,
+    endpointPath: target.operation.endpointPath,
+    host: target.localHost,
+    input: serializedInput,
+    operation: target.operation.operation,
+  })?.body;
+
   return {
-    body: createOperationBody(target.operation.operation, serializedInput),
+    body,
     bearerToken: target.bearerToken,
     method: target.operation.operation.method ?? 'GET',
     operation: target.operation.operation,
@@ -113,33 +175,14 @@ function resolveLocalRuntimeOperationUrl(
   target: LocalRuntimeOperationTarget,
   input: Readonly<Record<string, BindingValue>>,
 ): undefined | URL {
-  const operationPath = target.operation.operation.path ?? target.operation.endpointPath;
-  if (operationPath === undefined) return undefined;
-  const resolvedOperationPath = resolveOperationPath(
-    operationPath,
-    target.operation.operation.request?.parameters ?? [],
+  const { endpointPath, operation } = target.operation;
+  return resolveInternalOperationRequest({
+    basePath: target.operation.basePath,
+    endpointPath,
+    host: target.localHost,
     input,
-  );
-  const resolvedPath =
-    resolvedOperationPath === undefined
-      ? undefined
-      : composeInternalApiPath(target.operation.basePath, resolvedOperationPath);
-  const search = resolveOperationSearch(
-    target.operation.operation.request?.parameters ?? [],
-    input,
-  );
-  if (resolvedPath === undefined || search === undefined) return undefined;
-  const url = new URL(resolvedPath, target.localHost);
-  url.search = search;
-  if (
-    url.origin !== target.localHost.origin ||
-    url.pathname !== resolvedPath ||
-    url.hash !== '' ||
-    url.search !== (search === '' ? '' : `?${search}`)
-  ) {
-    return undefined;
-  }
-  return url;
+    operation,
+  })?.url;
 }
 
 /*** Resolve all trust-boundary values before a local operation can construct a request. */
@@ -160,7 +203,7 @@ function resolveLocalRuntimeOperationTarget(
   return { bearerToken, localHost, operation };
 }
 
-/*** Resolve exactly one declared internal HTTP operation from Runtime's operation identity. */
+/*** Resolve exactly one declared internal HTTP or database operation from Runtime's operation identity. */
 function resolveDeclaredInternalOperation(
   apis: ApiDefinitionRegistry,
   input: RuntimeApiOperationTransportInput,
@@ -171,7 +214,12 @@ function resolveDeclaredInternalOperation(
     (candidate) => candidate.id === input.endpointId,
   );
   const operation = endpoint?.operations[input.operationId];
-  if (endpoint === undefined || operation?.protocol !== 'http') return undefined;
+  if (
+    endpoint === undefined ||
+    (operation?.protocol !== 'database' && operation?.protocol !== 'http')
+  ) {
+    return undefined;
+  }
 
   return { basePath: api.basePath, endpointPath: endpoint.path, operation };
 }
@@ -194,120 +242,21 @@ function resolveLocalHost(host: string | undefined): undefined | URL {
   }
 }
 
-/*** Substitute each path template parameter while rejecting routes that URL normalization would change. */
-function resolveOperationPath(
-  path: string,
-  parameters: readonly DataOperationParameter[],
-  input: Readonly<Record<string, BindingValue>>,
-): string | undefined {
-  if (!isAbsoluteInternalPath(path)) return undefined;
-
-  const resolved = extractPathParameterNames(path).reduce<string | undefined>((current, name) => {
-    if (current === undefined) return undefined;
-    const parameter = parameters.find(
-      (candidate) => candidate.location === 'path' && candidate.name === name,
-    );
-    const value =
-      parameter === undefined
-        ? resolveInputValue(name, input)
-        : resolveParameterValue(parameter, input);
-    if (value === undefined) return undefined;
-    return current
-      .replaceAll(`{${name}}`, encodeURIComponent(serializeUrlValue(value)))
-      .replaceAll(`:${name}`, encodeURIComponent(serializeUrlValue(value)));
-  }, path);
-
-  return resolved === undefined || /\{[^}]+\}|:[A-Za-z0-9_-]+/.test(resolved)
-    ? undefined
-    : resolved;
-}
-
-/*** Compose a declared internal API base path with an already validated operation path. */
-function composeInternalApiPath(basePath: string, operationPath: string): string | undefined {
-  if (!isAbsoluteInternalPath(basePath)) return undefined;
-  const normalizedBasePath = basePath === '/' ? '' : basePath.replace(/\/+$/u, '');
-  return `${normalizedBasePath}${operationPath}`;
-}
-
-/*** Accept a path only when it cannot select another authority or include URL query or fragment syntax. */
-function isAbsoluteInternalPath(path: string): boolean {
-  return path.startsWith('/') && !path.startsWith('//') && !/[\\?#]/u.test(path);
-}
-
-/*** Extract the parameter identities declared directly by one endpoint path template. */
-function extractPathParameterNames(path: string): readonly string[] {
-  return [...path.matchAll(/\{([^}]+)\}|:([A-Za-z0-9_-]+)/g)].flatMap((match) => {
-    const name = match[1] ?? match[2];
-    return name === undefined ? [] : [name];
-  });
-}
-
-/*** Read one Runtime binding value by its declared operation field name. */
-function resolveInputValue(
-  name: string,
-  input: Readonly<Record<string, BindingValue>>,
-): BindingValue | undefined {
-  return Object.entries(input).find(([key]) => key === name)?.[1];
-}
-
-/*** Serialize the declared JSON request body while preserving the Runtime HTTP method contract. */
-function createOperationBody(
-  operation: DataOperationConfig,
-  input: Readonly<Record<string, BindingValue>>,
-): string | undefined {
-  if (operation.method === 'GET' || operation.method === 'HEAD') return undefined;
-  if (Object.hasOwn(input, 'body')) return JSON.stringify(input.body);
-
-  const entries = (operation.request?.parameters ?? []).flatMap((parameter) => {
-    if (parameter.location !== 'body') return [];
-    const value = resolveParameterValue(parameter, input);
-    return value === undefined ? [] : [[parameter.name, value] as const];
-  });
-  if (entries.length > 0) return JSON.stringify(Object.fromEntries(entries));
-  return operation.request?.schema === undefined ? undefined : JSON.stringify(input);
-}
-
-/*** Serialize each declared query parameter as one or more standard URL query values. */
-function resolveOperationSearch(
-  parameters: readonly DataOperationParameter[],
-  input: Readonly<Record<string, BindingValue>>,
-): string | undefined {
-  const search = parameters
-    .filter((parameter) => parameter.location === 'query')
-    .reduce<undefined | URLSearchParams>((current, parameter) => {
-      if (current === undefined) return undefined;
-      const value = resolveParameterValue(parameter, input);
-      if (value === undefined) return parameter.required ? undefined : current;
-      return appendQueryParameter(current, parameter.name, value);
-    }, new URLSearchParams());
-  return search?.toString();
-}
-
-/*** Append an explicitly declared scalar or flat scalar array query parameter. */
-function appendQueryParameter(
-  search: URLSearchParams,
-  name: string,
-  value: BindingValue,
-): undefined | URLSearchParams {
-  const values = Array.isArray(value) ? value : [value];
-  const serializedValues = values.map(serializeQueryValue);
-  const next = new URLSearchParams(search);
-  for (const entry of serializedValues) {
-    if (entry === undefined) return undefined;
-    next.append(name, entry);
+/*** Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host. */
+function resolveAuthenticatedInternalHost(host: string | undefined): undefined | URL {
+  try {
+    const url = new URL(host ?? '');
+    return (url.protocol === 'http:' || url.protocol === 'https:') &&
+      url.pathname === '/' &&
+      url.search === '' &&
+      url.hash === '' &&
+      url.username === '' &&
+      url.password === ''
+      ? url
+      : undefined;
+  } catch {
+    return undefined;
   }
-  return next;
-}
-
-/*** Render the scalar subset of portable binding values permitted in an HTTP query string. */
-function serializeQueryValue(value: BindingValue): string | undefined {
-  return typeof value === 'string'
-    ? value
-    : typeof value === 'number' || typeof value === 'boolean'
-      ? value.toString()
-      : value === null
-        ? ''
-        : undefined;
 }
 
 /*** Add a development bearer credential only to a request that already passed the loopback origin gate. */
@@ -323,25 +272,6 @@ function createLocalOperationHeaders(request: LocalRuntimeOperationRequest): Hea
 /*** Accept one explicit whitespace-free development bearer token or no local credential. */
 function resolveDevelopmentBearerToken(token: string | undefined): string | undefined {
   return token === undefined || (/^\S+$/u.test(token) && token.length > 0) ? token : undefined;
-}
-
-/*** Read an explicitly supplied parameter before falling back to its declared default. */
-function resolveParameterValue(
-  parameter: DataOperationParameter,
-  input: Readonly<Record<string, BindingValue>>,
-): BindingValue | undefined {
-  return Object.hasOwn(input, parameter.name) ? input[parameter.name] : parameter.default;
-}
-
-/*** Render a portable binding value for the URL encoding used by declared path parameters. */
-function serializeUrlValue(value: BindingValue): string {
-  return typeof value === 'string'
-    ? value
-    : typeof value === 'number' || typeof value === 'boolean'
-      ? value.toString()
-      : value === null
-        ? ''
-        : JSON.stringify(value);
 }
 
 /*** Return the safe Runtime diagnostic used whenever local operation execution is unavailable. */

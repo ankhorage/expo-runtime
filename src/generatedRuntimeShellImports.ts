@@ -22,7 +22,7 @@ export function createGeneratedRuntimeShellImports(
   );
   return [
     CAPABILITY_BRIDGE_IMPORT,
-    "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
+    "import { createAuthenticatedInternalRuntimeOperationTransport, createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
     "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
     ...(statePersistenceEnabled
       ? [
