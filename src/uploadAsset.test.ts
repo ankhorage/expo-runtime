@@ -101,6 +101,59 @@ test('creates a browser-local object URL for authenticated private media', async
   URL.revokeObjectURL(objectUrl);
 });
 
+test('preserves a safe CSV filename from an authenticated binary response', async () => {
+  const value = await readAuthenticatedMediaResponseAsync(
+    new Response('id,name\n1,Uwm\n', {
+      headers: {
+        'content-disposition': 'attachment; filename="uwm-science-export.csv"',
+        'content-type': 'text/csv',
+      },
+    }),
+  );
+
+  expect(readFileName(value)).toBe('uwm-science-export.csv');
+  URL.revokeObjectURL(readObjectUrl(value));
+});
+
+test('prefers a UTF-8 XLSX filename from an authenticated binary response', async () => {
+  const value = await readAuthenticatedMediaResponseAsync(
+    new Response(new Uint8Array([80, 75, 3, 4]), {
+      headers: {
+        'content-disposition':
+          "attachment; filename=ignored.xlsx; filename*=UTF-8''UWM%20Export.xlsx",
+        'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      },
+    }),
+  );
+
+  expect(readFileName(value)).toBe('UWM Export.xlsx');
+  URL.revokeObjectURL(readObjectUrl(value));
+});
+
+test('omits missing, malformed, and unsafe authenticated response filenames', async () => {
+  const responses = [
+    new Response(new Uint8Array([1]), { headers: { 'content-type': 'image/png' } }),
+    new Response(new Uint8Array([1]), {
+      headers: {
+        'content-disposition': "attachment; filename*=UTF-8''%ZZ",
+        'content-type': 'image/png',
+      },
+    }),
+    new Response(new Uint8Array([1]), {
+      headers: {
+        'content-disposition': 'attachment; filename="../credentials.csv"',
+        'content-type': 'image/png',
+      },
+    }),
+  ];
+
+  for (const response of responses) {
+    const value = await readAuthenticatedMediaResponseAsync(response);
+    expect(readFileName(value)).toBeUndefined();
+    URL.revokeObjectURL(readObjectUrl(value));
+  }
+});
+
 function readObjectUrl(value: unknown): string {
   if (
     typeof value !== 'object' ||
@@ -111,4 +164,9 @@ function readObjectUrl(value: unknown): string {
     throw new Error('Expected an authenticated media object URL.');
   }
   return value.url;
+}
+
+function readFileName(value: unknown): string | undefined {
+  if (typeof value !== 'object' || value === null || !('fileName' in value)) return undefined;
+  return typeof value.fileName === 'string' ? value.fileName : undefined;
 }
