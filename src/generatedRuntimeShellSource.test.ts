@@ -48,7 +48,7 @@ test('emits explicit local transport configuration while keeping external reques
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], [], 'local');
 
   expect(source).toContain(
-    "import { createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
+    "import { createAuthenticatedInternalRuntimeOperationTransport, createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
   );
   expect(source).not.toContain('@ankhorage/expo-runtime/upload-asset');
   expect(source).not.toContain('type RuntimeCapabilityExecutor');

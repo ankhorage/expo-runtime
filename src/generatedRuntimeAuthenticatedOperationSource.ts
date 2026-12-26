@@ -8,7 +8,7 @@ export function createGeneratedRuntimeAuthenticatedOperationSource(
   return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}\n${AUTHENTICATED_OPERATION_TRANSPORT_SOURCE}`;
 }
 
-const AUTHENTICATED_OPERATION_TRANSPORT_SOURCE = `/** Execute only declared operation identity and binding input against the configured trusted host. */
+const AUTHENTICATED_OPERATION_TRANSPORT_SOURCE = `/** Execute declared internal operations at the configured trusted host and preserve the external broker. */
 function createAuthenticatedRuntimeOperationTransport(
   auth: Pick<typeof runtimeAuthPort, 'getSession'>,
 ): RuntimeApiOperationTransport {
@@ -31,6 +31,23 @@ async function sendAuthenticatedRuntimeOperationAsync(
   token: string,
   host: string,
 ): Promise<Awaited<ReturnType<RuntimeApiOperationTransport>>> {
+  if (manifest.infra.apis?.[request.apiId]?.origin === 'internal') {
+    return createAuthenticatedInternalRuntimeOperationTransport({
+      apis: manifest.infra.apis ?? {},
+      bearerToken: token,
+      fetch,
+      host,
+    })(request);
+  }
+  return sendExternalRuntimeOperationAsync(request, token, host);
+}
+
+/** Keep the external API broker request unchanged. */
+async function sendExternalRuntimeOperationAsync(
+  request: Parameters<RuntimeApiOperationTransport>[0],
+  token: string,
+  host: string,
+): Promise<Awaited<ReturnType<RuntimeApiOperationTransport>>> {
   const { apiId, endpointId, input, operationId } = request;
   const serializedInput = await serializeUploadAssetInputAsync(input);
   if (serializedInput === undefined) return createUnavailableRuntimeOperationTransport()(request);
@@ -48,13 +65,8 @@ async function sendAuthenticatedRuntimeOperationAsync(
       method: 'POST',
     },
   );
-  if (!response.ok) {
-    const failure = await readDeclaredHostFailureAsync(request, response);
-    return failure ?? createUnavailableRuntimeOperationTransport()(request);
-  }
-  const data = await readAuthenticatedMediaResponseAsync(response);
-  if (data === undefined) return createUnavailableRuntimeOperationTransport()(request);
-  return { data, diagnostics: [], ok: true };
+  if (!response.ok) return (await readDeclaredHostFailureAsync(request, response)) ?? createUnavailableRuntimeOperationTransport()(request);
+  const data = await readAuthenticatedMediaResponseAsync(response); return data === undefined ? createUnavailableRuntimeOperationTransport()(request) : { data, diagnostics: [], ok: true };
 }
 
 /** Forward a host code only as an exact entry of the allow-list the operation declares for that status. */

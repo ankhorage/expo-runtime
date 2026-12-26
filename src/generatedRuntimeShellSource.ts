@@ -162,17 +162,7 @@ const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
 __PROTECTED_SESSION_HOOK__
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
-  return () =>
-    Promise.resolve({
-      diagnostics: [
-        {
-          code: 'adapter-error',
-          message: 'The API operation is unavailable.',
-          severity: 'error',
-        },
-      ],
-      ok: false,
-    });
+  return () => Promise.resolve({ diagnostics: [{ code: 'adapter-error', message: 'The API operation is unavailable.', severity: 'error' }], ok: false });
 }
 __AUTHENTICATED_SOURCES__
 __STATE_PERSISTENCE_SOURCE__
