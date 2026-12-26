@@ -21,7 +21,13 @@ export interface ExpoRuntimeRouteContext {
 
 /** Minimal host router surface; the host supplies its one existing Expo Router instance. */
 export interface ExpoRuntimeRouterAdapter {
+  readonly back: () => void;
+  readonly canGoBack: () => boolean;
   readonly navigate: (target: {
+    readonly params: Readonly<Record<string, number | string>>;
+    readonly pathname: string;
+  }) => void;
+  readonly replace: (target: {
     readonly params: Readonly<Record<string, number | string>>;
     readonly pathname: string;
   }) => void;
@@ -29,7 +35,10 @@ export interface ExpoRuntimeRouterAdapter {
 
 /** The host-owned imperative navigation capability, which may have generated Expo Router route types. */
 export interface ExpoRuntimeRouterHost {
+  readonly back: () => void;
+  readonly canGoBack: () => boolean;
   readonly navigate: (target: never) => void;
+  readonly replace: (target: never) => void;
 }
 
 /** One manifest route that can be matched to or navigated by its canonical public path. */

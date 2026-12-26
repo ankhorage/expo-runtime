@@ -5,8 +5,15 @@ export function createExpoRuntimeRouterAdapter(
   router: ExpoRuntimeRouterHost,
 ): ExpoRuntimeRouterAdapter {
   return {
+    back: () => {
+      Reflect.apply(router.back, router, []);
+    },
+    canGoBack: () => Reflect.apply(router.canGoBack, router, []),
     navigate: (target) => {
       Reflect.apply(router.navigate, router, [target]);
+    },
+    replace: (target) => {
+      Reflect.apply(router.replace, router, [target]);
     },
   };
 }

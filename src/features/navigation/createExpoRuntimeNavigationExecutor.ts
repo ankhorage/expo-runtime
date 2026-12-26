@@ -17,14 +17,16 @@ export interface CreateExpoRuntimeNavigationExecutorOptions {
   readonly router: ExpoRuntimeRouterAdapter;
 }
 
-/*** Execute `navigator.navigate` once on the host's existing router and delegate every other capability unchanged. */
+/*** Execute declared Navigator actions on the host's existing router and delegate every other capability unchanged. */
 export function createExpoRuntimeNavigationExecutor(
   options: CreateExpoRuntimeNavigationExecutorOptions,
 ): RuntimeCapabilityExecutor {
   return (args) =>
     args.capability === 'navigator.navigate'
       ? Promise.resolve(navigate(options, args))
-      : options.fallback(args);
+      : args.capability === 'navigator.back'
+        ? Promise.resolve(back(options, args))
+        : options.fallback(args);
 }
 
 /*** Resolve one declared route and invoke the router exactly once. */
@@ -39,19 +41,38 @@ function navigate(
       "Capability 'navigator.navigate' requires a route and optional string or number params.",
     );
   }
-  const declared = collectExpoRuntimeRoutes(options.navigator).find(
-    (route) => route.name === input.route || route.path === input.route,
-  );
-  if (declared === undefined) {
-    return failure(
-      'invalid-input',
-      `Route '${input.route}' is not declared by the application navigator.`,
-    );
-  }
-  const resolution = resolveExpoRuntimeRoutePath(declared.path, input.params);
+  const target = resolveNavigationTarget(options, input);
+  if (target === undefined) return undeclaredRoute(input.route);
   try {
-    options.router.navigate({ pathname: resolution.resolvedPath, params: resolution.unusedParams });
-    return { ok: true, data: { route: declared.name, path: resolution.resolvedPath } };
+    options.router.navigate({ pathname: target.pathname, params: target.params });
+    return { ok: true, data: { route: target.route, path: target.pathname } };
+  } catch (error) {
+    return failure('adapter-error', error instanceof Error ? error.message : 'Navigation failed.');
+  }
+}
+
+/*** Return to history once, replace with a declared fallback when needed, or leave the route unchanged. */
+function back(
+  options: CreateExpoRuntimeNavigationExecutorOptions,
+  args: RuntimeCapabilityExecutionArgs,
+): RuntimeCapabilityExecutionResult {
+  try {
+    if (options.router.canGoBack()) {
+      options.router.back();
+      return { ok: true, data: null };
+    }
+    const input = readBackInput(args.input);
+    if (input === null) {
+      return failure(
+        'invalid-input',
+        "Capability 'navigator.back' accepts an optional fallback route with optional string or number params.",
+      );
+    }
+    if (input.fallback === undefined) return { ok: true, data: null };
+    const target = resolveNavigationTarget(options, input.fallback);
+    if (target === undefined) return undeclaredRoute(input.fallback.route);
+    options.router.replace({ pathname: target.pathname, params: target.params });
+    return { ok: true, data: null };
   } catch (error) {
     return failure('adapter-error', error instanceof Error ? error.message : 'Navigation failed.');
   }
@@ -72,6 +93,46 @@ function readNavigateInput(
       typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value)),
   );
   return valid ? { route, params: Object.fromEntries(entries) } : undefined;
+}
+
+/*** Accept an omitted fallback or one route input that uses the normal navigation parameter rules. */
+function readBackInput(input: unknown): null | {
+  readonly fallback?: { readonly params: Record<string, number | string>; readonly route: string };
+} {
+  if (input === undefined) return {};
+  if (typeof input !== 'object' || input === null || Array.isArray(input)) return null;
+  const fallback: unknown = Reflect.get(input, 'fallback');
+  if (fallback === undefined) return {};
+  const parsed = readNavigateInput(fallback);
+  return parsed === undefined ? null : { fallback: parsed };
+}
+
+/*** Resolve one validated public route name or path to the typed Expo Router target. */
+function resolveNavigationTarget(
+  options: CreateExpoRuntimeNavigationExecutorOptions,
+  input: { readonly params: Record<string, number | string>; readonly route: string },
+):
+  | undefined
+  | {
+      readonly params: Record<string, number | string>;
+      readonly pathname: string;
+      readonly route: string;
+    } {
+  const declared = collectExpoRuntimeRoutes(options.navigator).find(
+    (route) => route.name === input.route || route.path === input.route,
+  );
+  if (declared === undefined) return undefined;
+  const resolution = resolveExpoRuntimeRoutePath(declared.path, input.params);
+  return {
+    params: resolution.unusedParams,
+    pathname: resolution.resolvedPath,
+    route: declared.name,
+  };
+}
+
+/*** Build the shared diagnostic for a fallback or direct route outside the declared navigator. */
+function undeclaredRoute(route: string): RuntimeCapabilityExecutionResult {
+  return failure('invalid-input', `Route '${route}' is not declared by the application navigator.`);
 }
 
 /*** Build a failed capability result with one structured diagnostic. */
