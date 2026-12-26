@@ -1,4 +1,4 @@
-import { type BarcodeType, CameraView, type CameraViewProps } from 'expo-camera';
+import { type BarcodeType, CameraView } from 'expo-camera';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -12,11 +12,9 @@ import {
 
 const CAMERA_BARCODE_TYPES: BarcodeType[] = [...BARCODE_SCANNER_TYPES];
 
-export interface ExpoBarcodeScannerAdapterProps extends BarcodeScannerViewProps {
-  readonly onBarcodeScanned?: CameraViewProps['onBarcodeScanned'];
-}
+export type ExpoBarcodeScannerAdapterProps = BarcodeScannerViewProps;
 
-/*** Renders the ZORA scanner surface with Expo Camera and its native scan callback. */
+/*** Renders the ZORA scanner surface with Expo Camera and reports scans through ZORA's callback. */
 export function ExpoBarcodeScannerAdapter(props: ExpoBarcodeScannerAdapterProps) {
   const { onBarcodeScanned, onRequestPermission, ...viewProps } = props;
   const cameraPermission = usePermission(Permission.Camera);

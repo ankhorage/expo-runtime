@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 
-import type { CameraViewProps } from 'expo-camera';
+import type { BarcodeScannerViewProps } from '@ankhorage/zora';
 
 import {
   BARCODE_SCANNER_TYPES,
@@ -9,8 +9,8 @@ import {
 import type { ExpoBarcodeScannerAdapterProps } from './ExpoBarcodeScannerAdapter';
 
 describe('Expo barcode adapter configuration', () => {
-  it('uses the Expo Camera callback and payload contract at the adapter boundary', () => {
-    const callback: NonNullable<CameraViewProps['onBarcodeScanned']> = (result) => {
+  it('uses the ZORA scan callback contract at the adapter boundary', () => {
+    const callback: NonNullable<BarcodeScannerViewProps['onBarcodeScanned']> = (result) => {
       expect(result).toEqual({ data: '4006381333931', type: 'ean13' });
     };
     const props: ExpoBarcodeScannerAdapterProps = {
