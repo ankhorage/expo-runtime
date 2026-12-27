@@ -16,7 +16,9 @@ const MAX_RETRY_DELAY_MS = 30_000;
 /***
  * Create a shared, fail-closed invalidation stream for one declared internal API subscription.
  *
- * The stream is open only while at least one listener is registered. A dropped connection is
+ * The stream is open only while at least one listener is registered. Every accepted connection
+ * first invalidates all declared read identities once, because events sent before it are not
+ * replayed. A dropped connection is
  * reopened with exponential backoff; a rejected one stays closed until `restart` or until every
  * listener has left and a new one arrives.
  */
@@ -96,11 +98,17 @@ async function runConnectionAsync(
   publish: Listener,
 ): Promise<void> {
   let delay = 1_000;
+  /*** Deliver qualified read identities unless this connection was disposed. */
+  const deliver = (capabilities: readonly string[]) => {
+    if (!signal.aborted && capabilities.length > 0) publish({ capabilities });
+  };
   while (!signal.aborted) {
-    const retry = await openStreamAsync(options, target, signal, (capabilities) => {
-      delay = 1_000;
-      const qualified = capabilities.flatMap((name) => target.capabilityIds.get(name) ?? []);
-      if (!signal.aborted && qualified.length > 0) publish({ capabilities: qualified });
+    const retry = await openStreamAsync(options, target, signal, {
+      onConnected: () => deliver([...new Set(target.capabilityIds.values())]),
+      onCapabilities: (capabilities) => {
+        delay = 1_000;
+        deliver(capabilities.flatMap((name) => target.capabilityIds.get(name) ?? []));
+      },
     });
     if (!retry) return;
     await delayAsync(delay, signal);
@@ -113,7 +121,10 @@ async function openStreamAsync(
   options: CreateInvalidationStreamSourceOptions,
   target: StreamTarget,
   signal: AbortSignal,
-  onCapabilities: (capabilities: readonly string[]) => void,
+  handlers: {
+    readonly onCapabilities: (capabilities: readonly string[]) => void;
+    readonly onConnected: () => void;
+  },
 ): Promise<boolean> {
   try {
     const headers = await options.readHeadersAsync();
@@ -125,7 +136,8 @@ async function openStreamAsync(
     });
     const isStream = response.headers.get('content-type')?.startsWith('text/event-stream') === true;
     if (response.ok && isStream && response.body !== null) {
-      await readInvalidationStreamAsync(response.body, onCapabilities);
+      handlers.onConnected();
+      await readInvalidationStreamAsync(response.body, handlers.onCapabilities);
       return true;
     }
     await response.body?.cancel().catch(() => undefined);

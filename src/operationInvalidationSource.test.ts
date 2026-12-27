@@ -44,6 +44,7 @@ test('emits declared read owner capabilities as resolvable Runtime operation ide
   const source = createAuthenticatedSource(server.fetch, () => 'token-1');
   const dispose = source.subscribe(({ capabilities }) => received.push([...capabilities]));
   await settle();
+  received.length = 0;
 
   server.send(frame(['projects.publish', 'projects.missing', 'unknown', READ]));
   server.send(frame(['projects.calendar', 'projects.publish']));
@@ -70,6 +71,7 @@ test('keeps the token in the header and ignores non-canonical frames', async () 
     received.push(value),
   );
   await settle();
+  received.length = 0;
 
   server.send(': keep-alive\n\ndata: {"capabilities":["projects.calendar"]}\n\n');
   server.send('event: message\ndata: {"capabilities":["projects.calendar"]}\n\n');
@@ -127,6 +129,41 @@ test('reconnects with the current credential and stays closed after sign-out', a
     'Bearer token-2',
   ]);
   expect(server.requests.every(({ signal }) => signal.aborted)).toBe(true);
+});
+
+test('invalidates the declared reads once for each accepted connection', async () => {
+  const server = createStreamServer();
+  const received: string[][] = [];
+  const source = createAuthenticatedSource(server.fetch, () => 'token-1');
+  const dispose = source.subscribe(({ capabilities }) => received.push([...capabilities]));
+  await settle();
+  expect(received).toEqual([[`api.social-manager.${READ}`]]);
+
+  server.close();
+  await Bun.sleep(1_100);
+  expect(server.requests).toHaveLength(2);
+  expect(received).toEqual([[`api.social-manager.${READ}`], [`api.social-manager.${READ}`]]);
+
+  source.restart();
+  await settle();
+  dispose();
+  expect(received).toHaveLength(3);
+});
+
+test('invalidates nothing when a connection is rejected or disposed before it opens', async () => {
+  const received: unknown[] = [];
+  const rejected = createAuthenticatedSource(
+    () => Promise.resolve(new Response('forbidden', { status: 403 })),
+    () => 'token-1',
+  ).subscribe((value) => received.push(value));
+  const server = createStreamServer();
+  createAuthenticatedSource(server.fetch, () => 'token-1').subscribe((value) =>
+    received.push(value),
+  )();
+  await settle();
+  rejected();
+
+  expect(received).toEqual([]);
 });
 
 test('fails closed without a declared internal API or a trusted host', async () => {
@@ -206,6 +243,7 @@ function createStreamServer() {
     fetch,
     requests,
     send: (chunk: string) => controllers.at(-1)?.enqueue(new TextEncoder().encode(chunk)),
+    close: () => controllers.at(-1)?.close(),
   };
 }
 

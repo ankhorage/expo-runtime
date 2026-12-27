@@ -48,6 +48,8 @@ The server names owner capabilities, such as `example.items.list`. Screen loader
 ## Lifecycle
 
 - One stream is shared by all listeners and is aborted when the last one leaves.
+- Every accepted connection, including a reconnection or restart, first invalidates all declared read
+  identities once. Runtime then re-runs the mounted screen's loaders that name one of them.
 - A dropped connection, and a `401`, `408`, `429`, or `5xx` response, is retried with exponential
   backoff up to 30 seconds. Any other rejection stays closed until the source is restarted or
   subscribed afresh.
@@ -57,7 +59,9 @@ The server names owner capabilities, such as `example.items.list`. Screen loader
 
 ## Limits
 
-- Invalidations sent while no stream was connected are not replayed. The next loader run reads
-  current data.
+- Invalidations sent while no stream was connected are not replayed. The refresh on the next accepted
+  connection reads current data instead.
+- A connection counts as accepted when the response headers reach the client. A server that holds
+  them back until its first event delays that refresh until then.
 - A silent token refresh does not restart an open stream. The server keeps authorizing it with the
   token it was opened with until the connection is replaced.
