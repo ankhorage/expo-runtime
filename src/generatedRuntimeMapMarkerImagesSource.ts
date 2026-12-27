@@ -2,10 +2,15 @@
 export function createGeneratedRuntimeMapMarkerImagesSource(): readonly {
   readonly relativePath:
     | 'src/generated/runtimeMapMarkerImages.native.ts'
+    | 'src/generated/runtimeMapMarkerImages.ts'
     | 'src/generated/runtimeMapMarkerImages.web.ts';
   readonly source: string;
 }[] {
   return [
+    {
+      relativePath: 'src/generated/runtimeMapMarkerImages.ts',
+      source: NEUTRAL_RUNTIME_MAP_MARKER_IMAGES_SOURCE,
+    },
     {
       relativePath: 'src/generated/runtimeMapMarkerImages.native.ts',
       source: NATIVE_RUNTIME_MAP_MARKER_IMAGES_SOURCE,
@@ -17,9 +22,13 @@ export function createGeneratedRuntimeMapMarkerImagesSource(): readonly {
   ];
 }
 
-const NATIVE_RUNTIME_MAP_MARKER_IMAGES_SOURCE = `import { createExpoBundledMediaResolver } from '@ankhorage/expo-runtime/bundled-media';
+const NATIVE_RUNTIME_MAP_MARKER_IMAGES_SOURCE = `import {
+  createExpoBundledMediaResolver,
+  type ExpoBundledMediaValue,
+} from '@ankhorage/expo-runtime/bundled-media';
 import { loadExpoRuntimeNativeMapMarkerImageAsync } from '@ankhorage/expo-runtime/native-map-markers';
 import { useEffect, useMemo, useState } from 'react';
+import type { ImageURISource } from 'react-native';
 
 import runtimeManifest from '../ankh.manifest';
 
@@ -28,10 +37,10 @@ import { bundledMediaRegistry } from './runtimeBundledMedia';
 const resolveBundledMedia = createExpoBundledMediaResolver(bundledMediaRegistry);
 
 /** Resolve every manifest-authored Map marker image source through Runtime's existing media registry. */
-function collectMarkerImageSources(): readonly (number | string)[] {
+function collectMarkerImageSources(): readonly NativeMarkerImageSource[] {
   return Array.from(
     new Set(
-      collectMapNodes(Object.values(runtimeManifest.screens ?? {}).map(({ root }) => root)).flatMap(
+      collectMapNodes(Object.values(runtimeManifest.screens).map(({ root }) => root)).flatMap(
         (node) => {
           const props = isRecord(node.props) ? node.props : undefined;
           return Array.isArray(props?.markers)
@@ -68,13 +77,25 @@ function collectMapNodes(nodes: readonly unknown[]): readonly Record<string, unk
 }
 
 /** Resolve one serializable media reference to the published Runtime payload supplied to Map props. */
-function resolveMarkerImageSource(value: unknown): readonly (number | string)[] {
+function resolveMarkerImageSource(value: unknown): readonly NativeMarkerImageSource[] {
   if (!isRecord(value) || typeof value.mediaId !== 'string') return [];
-  const asset = runtimeManifest.media?.assets?.[value.mediaId];
+  const asset = runtimeManifest.media?.assets[value.mediaId];
   if (asset === undefined || asset.kind !== 'image') return [];
   if (asset.source.kind === 'url') return [asset.source.url];
   const source = resolveBundledMedia({ asset });
-  return source === null ? [] : [source];
+  return source === null || !isNativeMarkerImageSource(source) ? [] : [source];
+}
+
+/** Keep bundled image identity while excluding multi-source values the native Maps image loader cannot load. */
+function isNativeMarkerImageSource(
+  value: ExpoBundledMediaValue,
+): value is Exclude<ExpoBundledMediaValue, readonly ImageURISource[]> {
+  return !Array.isArray(value);
+}
+
+/** Derive the Maps registry key without coercing object-backed native image sources. */
+function getNativeMarkerImageKey(source: NativeMarkerImageSource): string | undefined {
+  return typeof source === 'object' ? source.uri : String(source);
 }
 
 /** Narrow one unknown value to the serializable record shapes used by an AppManifest. */
@@ -91,15 +112,17 @@ export function useGeneratedRuntimeMapMarkerImages() {
     let active = true;
     void Promise.all(
       sources.map(async (source) => {
+        const key = getNativeMarkerImageKey(source);
+        if (key === undefined) return null;
         try {
-          return [String(source), await loadExpoRuntimeNativeMapMarkerImageAsync(source)] as const;
+          return [key, await loadExpoRuntimeNativeMapMarkerImageAsync(source)] as const;
         } catch {
           return null;
         }
       }),
     ).then((entries) => {
       if (!active) return;
-      setMarkerImages(Object.fromEntries(entries.filter((entry): entry is readonly [string, Awaited<ReturnType<typeof loadExpoRuntimeNativeMapMarkerImageAsync>>] => entry !== null)));
+      setMarkerImages(Object.fromEntries(entries.filter(isLoadedMarkerImage)));
     });
     return () => {
       active = false;
@@ -108,10 +131,21 @@ export function useGeneratedRuntimeMapMarkerImages() {
 
   return markerImages;
 }
+
+type NativeMarkerImageSource = string | Exclude<ExpoBundledMediaValue, readonly ImageURISource[]>;
+
+/** Narrow successfully loaded marker entries before constructing the Maps image registry. */
+function isLoadedMarkerImage(
+  entry: readonly [string, Awaited<ReturnType<typeof loadExpoRuntimeNativeMapMarkerImageAsync>>] | null,
+): entry is readonly [string, Awaited<ReturnType<typeof loadExpoRuntimeNativeMapMarkerImageAsync>>] {
+  return entry !== null;
+}
 `;
 
-const WEB_RUNTIME_MAP_MARKER_IMAGES_SOURCE = `/** Preserve the web Map provider path without loading native image references. */
+const NEUTRAL_RUNTIME_MAP_MARKER_IMAGES_SOURCE = `/** Preserve the web Map provider path without loading native image references. */
 export function useGeneratedRuntimeMapMarkerImages(): undefined {
   return undefined;
 }
 `;
+
+const WEB_RUNTIME_MAP_MARKER_IMAGES_SOURCE = NEUTRAL_RUNTIME_MAP_MARKER_IMAGES_SOURCE;
