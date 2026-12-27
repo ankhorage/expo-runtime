@@ -68,8 +68,8 @@ function respond(status: number, code: string, imported: unknown = 3): Response 
   );
 }
 
-for (const [name, createTransport] of TRANSPORTS) {
-  test(`${name} transport forwards only the declared failure detail of a matching response`, async () => {
+test('forwards only the declared failure detail of a matching response', async () => {
+  for (const [, createTransport] of TRANSPORTS) {
     expect(await executeAsync(createTransport, respond(400, 'invalid_rows'))).toEqual({
       diagnostics: [
         { code: 'invalid_rows', message: 'The API operation was rejected.', severity: 'error' },
@@ -81,8 +81,10 @@ for (const [name, createTransport] of TRANSPORTS) {
       ...UNAVAILABLE,
       failureDetail: { importedCount: 3 },
     });
-  });
+  }
+});
 
+for (const [name, createTransport] of TRANSPORTS) {
   test(`${name} transport adds no detail to unmatched, malformed or undeclared responses`, async () => {
     const responses = [
       respond(500, 'invalid_rows'),
