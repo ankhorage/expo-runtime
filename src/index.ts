@@ -89,3 +89,4 @@ export {
   getExpoAuthoringRouteFiles,
   resolveExpoAuthoringRouteDelivery,
 } from './routeDelivery';
+export type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';

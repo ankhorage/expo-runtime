@@ -1,3 +1,5 @@
+import type { GeneratedRuntimeInvalidation } from './createGeneratedRuntimeInvalidation';
+
 const CAPABILITY_BRIDGE_IMPORT = `import {
   createExpoRuntimeEventCapabilityResolver,
   createExpoRuntimeNavigationExecutor,
@@ -14,6 +16,7 @@ export function createGeneratedRuntimeShellImports(
   deviceAuthenticationEnabled: boolean,
   protectedSessionEnabled: boolean,
   statePersistenceEnabled: boolean,
+  invalidation: GeneratedRuntimeInvalidation['mode'],
 ): readonly string[] {
   const runtimeBindings = createRuntimeBindings(
     authEnabled,
@@ -22,7 +25,7 @@ export function createGeneratedRuntimeShellImports(
   );
   return [
     CAPABILITY_BRIDGE_IMPORT,
-    "import { createAuthenticatedInternalRuntimeOperationTransport, createLocalRuntimeOperationTransport } from '@ankhorage/expo-runtime/local-operation-transport';",
+    ...createOperationTransportImports(invalidation),
     "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
     ...(statePersistenceEnabled
       ? [
@@ -54,6 +57,24 @@ export function createGeneratedRuntimeShellImports(
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
       : []),
     ...createAuthenticatedImports(authEnabled, protectedSessionEnabled),
+  ];
+}
+
+/*** Import the operation transports and only the invalidation source the shell composes. */
+function createOperationTransportImports(
+  invalidation: GeneratedRuntimeInvalidation['mode'],
+): readonly string[] {
+  const invalidationBindings =
+    invalidation === undefined
+      ? ''
+      : invalidation === 'local'
+        ? ', createLocalRuntimeOperationInvalidationSource'
+        : ', createAuthenticatedInternalRuntimeOperationInvalidationSource';
+  return [
+    `import { createAuthenticatedInternalRuntimeOperationTransport, createLocalRuntimeOperationTransport${invalidationBindings} } from '@ankhorage/expo-runtime/local-operation-transport';`,
+    ...(invalidation === undefined
+      ? []
+      : ["import { fetch as streamingFetch } from 'expo/fetch';"]),
   ];
 }
 

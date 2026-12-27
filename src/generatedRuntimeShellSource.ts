@@ -1,5 +1,9 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
+import {
+  createGeneratedRuntimeInvalidation,
+  type GeneratedRuntimeInvalidation,
+} from './createGeneratedRuntimeInvalidation';
 import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeAuthCapabilityExecutorSource } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
@@ -10,6 +14,7 @@ import { createGeneratedRuntimeStatePersistenceSource } from './generatedRuntime
 import { renderGeneratedRuntimeShellDeviceAuthentication } from './renderGeneratedRuntimeShellDeviceAuthentication';
 import { renderGeneratedRuntimeStatePersistence } from './renderGeneratedRuntimeStatePersistence';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
+import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
 
 export {
   createGeneratedRuntimeAuthSource,
@@ -25,6 +30,9 @@ export function createGeneratedRuntimeShellSource(
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
+  options: {
+    readonly operationInvalidationSubscription?: ExpoRuntimeOperationInvalidationTarget;
+  } = {},
 ): string {
   const authProvider = resolveGeneratedAuthProvider(manifest, environment);
   const authEnabled = authProvider !== undefined;
@@ -35,6 +43,7 @@ export function createGeneratedRuntimeShellSource(
   const statePersistenceEnabled =
     manifest.state?.persistence !== undefined && manifest.state.persistence !== false;
   const operationTransport = createRuntimeOperationTransportSource(authEnabled, environment);
+  const invalidation = createGeneratedRuntimeInvalidation(options, authEnabled, environment);
   const authenticatedSources = authEnabled
     ? [
         createGeneratedRuntimeAuthenticatedOperationSource(authProvider),
@@ -44,7 +53,7 @@ export function createGeneratedRuntimeShellSource(
   const capabilityExecutor = authEnabled
     ? `composeRuntimeCapabilityExecutor({
           apiCapabilityExecutor,
-          capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor),
+          capabilityExecutor: ${invalidation.authExecutor},
         })`
     : 'composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })';
   return renderGeneratedRuntimeShellSource({
@@ -53,6 +62,7 @@ export function createGeneratedRuntimeShellSource(
     barcodeScannerEnabled,
     capabilityExecutor,
     deviceAuthenticationEnabled,
+    invalidation,
     protectedSessionEnabled,
     statePersistenceEnabled,
     statePersistenceSource: createGeneratedRuntimeStatePersistenceSource(manifest),
@@ -67,6 +77,7 @@ interface GeneratedRuntimeShellSourceOptions {
   readonly barcodeScannerEnabled: boolean;
   readonly capabilityExecutor: string;
   readonly deviceAuthenticationEnabled: boolean;
+  readonly invalidation: GeneratedRuntimeInvalidation;
   readonly operationTransport: string;
   readonly protectedSessionEnabled: boolean;
   readonly providers: readonly string[];
@@ -94,9 +105,14 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources.trimEnd())
+    .replace('__INVALIDATION_SOURCE__\n', options.invalidation.source)
+    .replace('__INVALIDATION_CONFIG__\n', options.invalidation.config)
     .replace(
       '__PROTECTED_SESSION_HOOK__',
-      createProtectedSessionHostSource(protectedSessionEnabled),
+      createProtectedSessionHostSource(
+        protectedSessionEnabled,
+        options.invalidation.mode === 'authenticated',
+      ),
     )
     .replace(
       '  __PROTECTED_SESSION_HOOK_CALL__\n',
@@ -126,6 +142,7 @@ function createShellImports(options: GeneratedRuntimeShellSourceOptions): string
       options.deviceAuthenticationEnabled,
       options.protectedSessionEnabled,
       options.statePersistenceEnabled,
+      options.invalidation.mode,
     ),
   );
 }
@@ -166,6 +183,7 @@ function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransp
 }
 __AUTHENTICATED_SOURCES__
 __STATE_PERSISTENCE_SOURCE__
+__INVALIDATION_SOURCE__
 __DEVICE_AUTHENTICATION_IMPORTS__
 /** Route declared internal operations to the explicit local host only for the local target; all other declared APIs require the authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
@@ -257,6 +275,7 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
       componentMeta: ZORA_COMPONENT_META,
       executeCapability,
       mediaAssets: manifest.media?.assets,
+__INVALIDATION_CONFIG__
       registry: __RUNTIME_COMPONENT_REGISTRY__,
       resolveEventCapability: createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META),
       resolveNodeProps: resolveGeneratedRuntimeNodeProps.bind(undefined, nativeMarkerImages),

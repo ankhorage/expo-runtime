@@ -16,6 +16,7 @@ import { resolveGeneratedRuntimeStatePersistenceDependencies } from './generated
 import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
+import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
 
 export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly relativePath:
@@ -37,6 +38,11 @@ export interface ExpoRuntimeGeneratedAppScaffoldOptions {
   /** Explicit static application-owned registry entries composed with manifest-selected ZORA components. */
   readonly componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[];
   readonly environment?: string;
+  /***
+   * Subscribe the generated Runtime shell to one declared internal API's invalidation stream.
+   * Ignored unless the shell has a route to it: the local host, or a configured Auth provider.
+   */
+  readonly operationInvalidationSubscription?: ExpoRuntimeOperationInvalidationTarget;
 }
 
 export interface ExpoRuntimeGeneratedAppScaffold {
@@ -106,6 +112,7 @@ function createGeneratedAppScaffoldFiles(
         runtimePlan?.providers ?? [],
         runtimePlan?.runtimeAdapters ?? [],
         options.environment,
+        { operationInvalidationSubscription: options.operationInvalidationSubscription },
       ),
     },
   ];

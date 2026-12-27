@@ -9,9 +9,24 @@ import type {
   RuntimeCapabilityExecutionResult,
 } from '@ankhorage/runtime';
 
+import { resolveAuthenticatedInternalHost } from './features/apiOperations/resolveAuthenticatedInternalHost';
+import { resolveBearerToken } from './features/apiOperations/resolveBearerToken';
 import { resolveInternalOperationRequest } from './features/apiOperations/resolveInternalOperationRequest';
+import { resolveLocalHost } from './features/apiOperations/resolveLocalHost';
 import { resolveLocalOperationResultAsync } from './features/apiOperations/resolveLocalOperationResultAsync';
 import { serializeUploadAssetInputAsync } from './uploadAsset';
+
+export { createAuthenticatedInternalRuntimeOperationInvalidationSource } from './features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource';
+export { createLocalRuntimeOperationInvalidationSource } from './features/apiOperations/createLocalRuntimeOperationInvalidationSource';
+export type {
+  ExpoRuntimeOperationInvalidationTarget,
+  ExpoRuntimeStreamingFetch,
+  ExpoRuntimeStreamingResponse,
+} from './types/operationInvalidation';
+export type {
+  CreateRuntimeOperationInvalidationSourceOptions,
+  ExpoRuntimeOperationInvalidationSource,
+} from './types/operationInvalidationSource';
 
 export interface CreateLocalRuntimeOperationTransportOptions {
   readonly apis: ApiDefinitionRegistry;
@@ -86,7 +101,7 @@ export function createAuthenticatedInternalRuntimeOperationTransport(
   return async (input) => {
     const host = resolveAuthenticatedInternalHost(options.host);
     const operation = resolveDeclaredInternalOperation(options.apis, input);
-    const bearerToken = resolveDevelopmentBearerToken(options.bearerToken);
+    const bearerToken = resolveBearerToken(options.bearerToken);
     if (host === undefined || operation === undefined || bearerToken === undefined) {
       return unavailableLocalOperation();
     }
@@ -192,7 +207,7 @@ function resolveLocalRuntimeOperationTarget(
 ): LocalRuntimeOperationTarget | undefined {
   const localHost = resolveLocalHost(options.host);
   const operation = resolveDeclaredInternalOperation(options.apis, input);
-  const bearerToken = resolveDevelopmentBearerToken(options.bearerToken);
+  const bearerToken = resolveBearerToken(options.bearerToken);
   if (
     localHost === undefined ||
     operation === undefined ||
@@ -224,41 +239,6 @@ function resolveDeclaredInternalOperation(
   return { basePath: api.basePath, endpointPath: endpoint.path, operation };
 }
 
-/*** Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment. */
-function resolveLocalHost(host: string | undefined): undefined | URL {
-  try {
-    const url = new URL(host ?? '');
-    return url.protocol === 'http:' &&
-      url.hostname === '127.0.0.1' &&
-      url.pathname === '/' &&
-      url.search === '' &&
-      url.hash === '' &&
-      url.username === '' &&
-      url.password === ''
-      ? url
-      : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/*** Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host. */
-function resolveAuthenticatedInternalHost(host: string | undefined): undefined | URL {
-  try {
-    const url = new URL(host ?? '');
-    return (url.protocol === 'http:' || url.protocol === 'https:') &&
-      url.pathname === '/' &&
-      url.search === '' &&
-      url.hash === '' &&
-      url.username === '' &&
-      url.password === ''
-      ? url
-      : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
 /*** Add a development bearer credential only to a request that already passed the loopback origin gate. */
 function createLocalOperationHeaders(request: LocalRuntimeOperationRequest): HeadersInit {
   return {
@@ -267,11 +247,6 @@ function createLocalOperationHeaders(request: LocalRuntimeOperationRequest): Hea
       ? {}
       : { authorization: `Bearer ${request.bearerToken}` }),
   };
-}
-
-/*** Accept one explicit whitespace-free development bearer token or no local credential. */
-function resolveDevelopmentBearerToken(token: string | undefined): string | undefined {
-  return token === undefined || (/^\S+$/u.test(token) && token.length > 0) ? token : undefined;
 }
 
 /*** Return the safe Runtime diagnostic used whenever local operation execution is unavailable. */
