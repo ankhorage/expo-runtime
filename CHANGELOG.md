@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.6.0
+
+### Minor Changes
+
+- 43469c9: Execute the released `navigator.back` capability through Expo Router history, including declared fallback replacement when history is unavailable.
+
 ## 11.5.0
 
 ### Minor Changes

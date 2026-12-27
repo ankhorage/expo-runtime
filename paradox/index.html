@@ -250,7 +250,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/navigation/createExpoRuntimeNavigationExecutor.ts">
       src/features/navigation/createExpoRuntimeNavigationExecutor.ts
-      <small>4 functions</small>
+      <small>8 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/navigation/createExpoRuntimeRouterAdapter.ts">
@@ -5137,21 +5137,37 @@ The body, host message and credentials of a failed response are never forwarded.
   </section><section id="view-src-features-navigation-createexporuntimenavigationexecutor-ts" class="view" data-view="src/features/navigation/createExpoRuntimeNavigationExecutor.ts" hidden>
     <section class="panel">
       <h2>src/features/navigation/createExpoRuntimeNavigationExecutor.ts</h2>
-      <article class="item" data-search="createExpoRuntimeNavigationExecutor src/features/navigation/createExpoRuntimeNavigationExecutor.ts Execute `navigator.navigate` once on the host&#39;s existing router and delegate every other capability unchanged.">
+      <article class="item" data-search="createExpoRuntimeNavigationExecutor src/features/navigation/createExpoRuntimeNavigationExecutor.ts Execute declared Navigator actions on the host&#39;s existing router and delegate every other capability unchanged.">
     <h3>createExpoRuntimeNavigationExecutor</h3>
     <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:21:1</code></p>
-    <p>Execute `navigator.navigate` once on the host&#39;s existing router and delegate every other capability unchanged.</p>
+    <p>Execute declared Navigator actions on the host&#39;s existing router and delegate every other capability unchanged.</p>
 </article><article class="item" data-search="navigate src/features/navigation/createExpoRuntimeNavigationExecutor.ts Resolve one declared route and invoke the router exactly once.">
     <h3>navigate</h3>
-    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:31:1</code></p>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:33:1</code></p>
     <p>Resolve one declared route and invoke the router exactly once.</p>
+</article><article class="item" data-search="back src/features/navigation/createExpoRuntimeNavigationExecutor.ts Return to history once, replace with a declared fallback when needed, or leave the route unchanged.">
+    <h3>back</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:55:1</code></p>
+    <p>Return to history once, replace with a declared fallback when needed, or leave the route unchanged.</p>
 </article><article class="item" data-search="readNavigateInput src/features/navigation/createExpoRuntimeNavigationExecutor.ts Accept only a route string and primitive params that Expo Router can serialize.">
     <h3>readNavigateInput</h3>
-    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:61:1</code></p>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:82:1</code></p>
     <p>Accept only a route string and primitive params that Expo Router can serialize.</p>
+</article><article class="item" data-search="readBackInput src/features/navigation/createExpoRuntimeNavigationExecutor.ts Accept an omitted fallback or one route input that uses the normal navigation parameter rules.">
+    <h3>readBackInput</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:99:1</code></p>
+    <p>Accept an omitted fallback or one route input that uses the normal navigation parameter rules.</p>
+</article><article class="item" data-search="resolveNavigationTarget src/features/navigation/createExpoRuntimeNavigationExecutor.ts Resolve one validated public route name or path to the typed Expo Router target.">
+    <h3>resolveNavigationTarget</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:111:1</code></p>
+    <p>Resolve one validated public route name or path to the typed Expo Router target.</p>
+</article><article class="item" data-search="undeclaredRoute src/features/navigation/createExpoRuntimeNavigationExecutor.ts Build the shared diagnostic for a fallback or direct route outside the declared navigator.">
+    <h3>undeclaredRoute</h3>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:134:1</code></p>
+    <p>Build the shared diagnostic for a fallback or direct route outside the declared navigator.</p>
 </article><article class="item" data-search="failure src/features/navigation/createExpoRuntimeNavigationExecutor.ts Build a failed capability result with one structured diagnostic.">
     <h3>failure</h3>
-    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:78:1</code></p>
+    <p class="muted"><code>src/features/navigation/createExpoRuntimeNavigationExecutor.ts:139:1</code></p>
     <p>Build a failed capability result with one structured diagnostic.</p>
 </article>
     </section>

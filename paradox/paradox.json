@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.5.0",
+      "value": "v11.6.0",
       "color": "cb3837"
     },
     {
@@ -4750,7 +4750,7 @@
     },
     {
       "name": "createExpoRuntimeNavigationExecutor",
-      "description": "Execute `navigator.navigate` once on the host's existing router and delegate every other capability unchanged.",
+      "description": "Execute declared Navigator actions on the host's existing router and delegate every other capability unchanged.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -4766,7 +4766,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 31,
+        "line": 33,
+        "column": 1
+      }
+    },
+    {
+      "name": "back",
+      "description": "Return to history once, replace with a declared fallback when needed, or leave the route unchanged.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 55,
         "column": 1
       }
     },
@@ -4777,7 +4788,40 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 61,
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "readBackInput",
+      "description": "Accept an omitted fallback or one route input that uses the normal navigation parameter rules.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 99,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNavigationTarget",
+      "description": "Resolve one validated public route name or path to the typed Expo Router target.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 111,
+        "column": 1
+      }
+    },
+    {
+      "name": "undeclaredRoute",
+      "description": "Build the shared diagnostic for a fallback or direct route outside the declared navigator.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "line": 134,
         "column": 1
       }
     },
@@ -4788,7 +4832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
-        "line": 78,
+        "line": 139,
         "column": 1
       }
     },
@@ -9273,6 +9317,12 @@
       },
       {
         "fromSymbol": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
+        "toSymbol": "back",
+        "callExpression": "back",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts",
         "toSymbol": "fallback",
         "callExpression": "options.fallback",
         "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
@@ -9291,20 +9341,86 @@
       },
       {
         "fromSymbol": "navigate",
-        "toSymbol": "collectExpoRuntimeRoutes",
-        "callExpression": "collectExpoRuntimeRoutes",
+        "toSymbol": "resolveNavigationTarget",
+        "callExpression": "resolveNavigationTarget",
         "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
       },
       {
         "fromSymbol": "navigate",
-        "toSymbol": "resolveExpoRuntimeRoutePath",
-        "callExpression": "resolveExpoRuntimeRoutePath",
+        "toSymbol": "undeclaredRoute",
+        "callExpression": "undeclaredRoute",
         "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
       },
       {
         "fromSymbol": "navigate",
         "toSymbol": "navigate",
         "callExpression": "options.router.navigate",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "canGoBack",
+        "callExpression": "options.router.canGoBack",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "back",
+        "callExpression": "options.router.back",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "readBackInput",
+        "callExpression": "readBackInput",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "failure",
+        "callExpression": "failure",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "resolveNavigationTarget",
+        "callExpression": "resolveNavigationTarget",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "undeclaredRoute",
+        "callExpression": "undeclaredRoute",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "back",
+        "toSymbol": "replace",
+        "callExpression": "options.router.replace",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "readBackInput",
+        "toSymbol": "readNavigateInput",
+        "callExpression": "readNavigateInput",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "resolveNavigationTarget",
+        "toSymbol": "collectExpoRuntimeRoutes",
+        "callExpression": "collectExpoRuntimeRoutes",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "resolveNavigationTarget",
+        "toSymbol": "resolveExpoRuntimeRoutePath",
+        "callExpression": "resolveExpoRuntimeRoutePath",
+        "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
+      },
+      {
+        "fromSymbol": "undeclaredRoute",
+        "toSymbol": "failure",
+        "callExpression": "failure",
         "sourcePath": "src/features/navigation/createExpoRuntimeNavigationExecutor.ts"
       },
       {
