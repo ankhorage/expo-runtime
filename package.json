@@ -265,7 +265,7 @@
   },
   "dependencies": {
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^31.5.0",
+    "@ankhorage/contracts": "^31.6.0",
     "@ankhorage/structure": "^0.4.3"
   },
   "peerDependencies": {
