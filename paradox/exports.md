@@ -464,7 +464,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:48:1`
+Source: `src/generatedAppScaffold.ts:49:1`
 
 ### Members
 
@@ -482,14 +482,14 @@ Source: `src/generatedAppScaffold.ts:21:1`
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.native.ts" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeAuth.web.ts" \| "src/generated/runtimeMapMarkerImages.native.ts" \| "src/generated/runtimeMapMarkerImages.web.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
+| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.native.ts" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeAuth.web.ts" \| "src/generated/runtimeMapMarkerImages.native.ts" \| "src/generated/runtimeMapMarkerImages.ts" \| "src/generated/runtimeMapMarkerImages.web.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimeGeneratedAppScaffoldOptions
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:37:1`
+Source: `src/generatedAppScaffold.ts:38:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -794,7 +794,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:53:1`
+Source: `src/generatedAppScaffold.ts:54:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 

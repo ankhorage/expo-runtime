@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.7.1",
+      "value": "v11.7.2",
       "color": "cb3837"
     },
     {
@@ -2870,7 +2870,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 48,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -2914,7 +2914,7 @@
         {
           "name": "relativePath",
           "kind": "property",
-          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeMapMarkerImages.native.ts\" | \"src/generated/runtimeMapMarkerImages.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
+          "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeMapMarkerImages.native.ts\" | \"src/generated/runtimeMapMarkerImages.ts\" | \"src/generated/runtimeMapMarkerImages.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
           "required": true,
           "description": null
         },
@@ -2939,7 +2939,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 37,
+        "line": 38,
         "column": 1
       },
       "exportPaths": [
@@ -3913,7 +3913,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 53,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -4268,7 +4268,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/bundledMediaRegistrySource.ts",
-        "line": 28,
+        "line": 31,
         "column": 1
       }
     },
@@ -4279,7 +4279,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/bundledMediaRegistrySource.ts",
-        "line": 33,
+        "line": 36,
         "column": 1
       }
     },
@@ -5657,7 +5657,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 53,
+        "line": 54,
         "column": 1
       }
     },
@@ -5668,7 +5668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 78,
+        "line": 79,
         "column": 1
       }
     },
@@ -5679,7 +5679,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 122,
+        "line": 123,
         "column": 1
       }
     },
@@ -5690,7 +5690,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 149,
+        "line": 150,
         "column": 1
       }
     },
@@ -5701,7 +5701,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 168,
+        "line": 169,
         "column": 1
       }
     },
@@ -5712,7 +5712,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 173,
+        "line": 174,
         "column": 1
       }
     },
@@ -5723,7 +5723,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 178,
+        "line": 179,
         "column": 1
       }
     },
@@ -5734,7 +5734,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 187,
+        "line": 188,
         "column": 1
       }
     },
@@ -5745,7 +5745,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 203,
+        "line": 204,
         "column": 1
       }
     },
@@ -5756,7 +5756,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 219,
+        "line": 220,
         "column": 1
       }
     },

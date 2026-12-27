@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.7.2
+
+### Patch Changes
+
+- f786576: Fix generated Expo marker-image modules and empty bundled-media registries.
+
 ## 11.7.1
 
 ### Patch Changes
