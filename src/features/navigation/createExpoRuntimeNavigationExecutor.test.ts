@@ -18,18 +18,27 @@ const NAVIGATOR: NavigatorNode = {
 };
 
 /*** Create an executor with recording router and fallback doubles. */
-function setup() {
+function setup(canGoBack = false) {
+  let backCalls = 0;
   const navigations: unknown[] = [];
+  const replacements: unknown[] = [];
   const delegated: string[] = [];
   const execute = createExpoRuntimeNavigationExecutor({
     navigator: NAVIGATOR,
-    router: { navigate: (target) => void navigations.push(target) },
+    router: {
+      back: () => {
+        backCalls += 1;
+      },
+      canGoBack: () => canGoBack,
+      navigate: (target) => void navigations.push(target),
+      replace: (target) => void replacements.push(target),
+    },
     fallback: (args: RuntimeCapabilityExecutionArgs): Promise<RuntimeCapabilityExecutionResult> => {
       delegated.push(args.capability);
       return Promise.resolve({ ok: true, data: 'delegated' });
     },
   });
-  return { delegated, execute, navigations };
+  return { backCalls: () => backCalls, delegated, execute, navigations, replacements };
 }
 
 test('navigates once on the injected router, resolving dynamic params and keeping the rest as query', async () => {
@@ -67,6 +76,45 @@ test('delegates API and other capabilities to the fallback without navigating', 
   expect(navigations).toEqual([]);
 });
 
+test('goes back once and ignores a fallback when navigation history exists', async () => {
+  const { backCalls, execute, replacements } = setup(true);
+
+  const result = await execute({
+    capability: 'navigator.back',
+    input: { fallback: { route: 'detail', params: { id: 7 } } },
+  });
+
+  expect(result).toEqual({ ok: true, data: null });
+  expect(backCalls()).toBe(1);
+  expect(replacements).toEqual([]);
+});
+
+test('replaces with a resolved fallback when navigation history does not exist', async () => {
+  const { backCalls, execute, replacements } = setup();
+
+  const result = await execute({
+    capability: 'navigator.back',
+    input: { fallback: { route: 'detail', params: { id: 7, tab: 'info' } } },
+  });
+
+  expect(result).toEqual({ ok: true, data: null });
+  expect(backCalls()).toBe(0);
+  expect(replacements).toEqual([{ pathname: '/projects/7', params: { tab: 'info' } }]);
+});
+
+test('does nothing without history or a fallback and rejects unsafe fallback params', async () => {
+  const { execute, replacements } = setup();
+
+  expect(await execute({ capability: 'navigator.back' })).toEqual({ ok: true, data: null });
+  const invalid = await execute({
+    capability: 'navigator.back',
+    input: { fallback: { route: 'missing', params: { nested: { value: true } } } },
+  });
+
+  expect(invalid.ok).toBe(false);
+  expect(replacements).toEqual([]);
+});
+
 test('reports a router failure as a diagnostic', async () => {
   const execute = createExpoRuntimeNavigationExecutor({
     navigator: NAVIGATOR,
@@ -85,14 +133,28 @@ test('reports a router failure as a diagnostic', async () => {
 });
 
 test('adapts a generated typed host router while preserving resolved dynamic paths', () => {
+  let backCalls = 0;
   const navigations: unknown[] = [];
   const host = {
+    back: () => {
+      backCalls += 1;
+    },
+    canGoBack: () => true,
     navigate: (target: { readonly params: object; readonly pathname: `/projects/${string}` }) =>
+      void navigations.push(target),
+    replace: (target: { readonly params: object; readonly pathname: `/projects/${string}` }) =>
       void navigations.push(target),
   };
   const router = createExpoRuntimeRouterAdapter(host);
 
+  expect(router.canGoBack()).toBe(true);
+  router.back();
   router.navigate({ pathname: '/projects/7', params: { tab: 'info' } });
+  router.replace({ pathname: '/projects/8', params: { tab: 'activity' } });
 
-  expect(navigations).toEqual([{ pathname: '/projects/7', params: { tab: 'info' } }]);
+  expect(backCalls).toBe(1);
+  expect(navigations).toEqual([
+    { pathname: '/projects/7', params: { tab: 'info' } },
+    { pathname: '/projects/8', params: { tab: 'activity' } },
+  ]);
 });
