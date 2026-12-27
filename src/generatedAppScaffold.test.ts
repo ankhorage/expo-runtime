@@ -145,6 +145,7 @@ function expectGeneratedFilePaths(
     expect.objectContaining({ relativePath: 'app.config.ts' }),
     expect.objectContaining({ relativePath: 'tsconfig.json' }),
     expect.objectContaining({ relativePath: 'expo-env.d.ts' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.native.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.web.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),

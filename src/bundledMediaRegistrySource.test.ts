@@ -41,7 +41,6 @@ describe('Expo bundled media registry source', () => {
   test('renders an empty registry', () => {
     expect(getExpoBundledMediaRegistrySource([])).toBe(
       "import type { ExpoBundledMediaRegistry } from '@ankhorage/expo-runtime/bundled-media';\n\n" +
-        'declare const require: (path: string) => ExpoBundledMediaRegistry[string];\n\n' +
         'export const bundledMediaRegistry: ExpoBundledMediaRegistry = {};\n',
     );
   });

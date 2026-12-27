@@ -27,6 +27,7 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
     | 'src/generated/runtimeAuth.ts'
     | 'src/generated/runtimeAuth.web.ts'
     | 'src/generated/runtimeMapMarkerImages.native.ts'
+    | 'src/generated/runtimeMapMarkerImages.ts'
     | 'src/generated/runtimeMapMarkerImages.web.ts'
     | 'src/generated/runtimeShell.tsx'
     | 'tsconfig.json';

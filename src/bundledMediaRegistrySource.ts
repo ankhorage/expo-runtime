@@ -15,11 +15,14 @@ export function getExpoBundledMediaRegistrySource(
     normalized.length === 0
       ? ['export const bundledMediaRegistry: ExpoBundledMediaRegistry = {};']
       : ['export const bundledMediaRegistry: ExpoBundledMediaRegistry = {', ...rows, '};'];
+  const requireDeclaration =
+    normalized.length === 0
+      ? []
+      : ['declare const require: (path: string) => ExpoBundledMediaRegistry[string];', ''];
   return [
     "import type { ExpoBundledMediaRegistry } from '@ankhorage/expo-runtime/bundled-media';",
     '',
-    'declare const require: (path: string) => ExpoBundledMediaRegistry[string];',
-    '',
+    ...requireDeclaration,
     ...registry,
     '',
   ].join('\n');
