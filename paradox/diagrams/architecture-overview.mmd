@@ -32,6 +32,9 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_createGeneratedRuntimeComponentRegistrySource_ts
   module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_renderGeneratedSourceImports_ts
+  module_src_createGeneratedRuntimeInvalidation_ts["src/createGeneratedRuntimeInvalidation.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_createGeneratedRuntimeInvalidation_ts --> module_src_types_operationInvalidation_ts
   module_src_deviceAuthentication_tsx["src/deviceAuthentication.tsx"]
   package__ankhorage_expo_runtime -.-> module_src_deviceAuthentication_tsx
   module_src_deviceAuthentication_tsx --> module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts
@@ -58,8 +61,37 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_tsx
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
   package__ankhorage_expo_runtime -.-> module_src_ExpoZoraIconFontProvider_web_tsx
+  module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts["src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts
+  module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts --> module_src_features_apiOperations_createInvalidationStreamSource_ts
+  module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts --> module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts
+  module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts --> module_src_features_apiOperations_resolveBearerToken_ts
+  module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts --> module_src_types_operationInvalidationSource_ts
+  module_src_features_apiOperations_createInvalidationStreamSource_ts["src/features/apiOperations/createInvalidationStreamSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_createInvalidationStreamSource_ts
+  module_src_features_apiOperations_createInvalidationStreamSource_ts --> module_src_features_apiOperations_readInvalidationStreamAsync_ts
+  module_src_features_apiOperations_createInvalidationStreamSource_ts --> module_src_features_apiOperations_resolveInternalOperationRequest_ts
+  module_src_features_apiOperations_createInvalidationStreamSource_ts --> module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts
+  module_src_features_apiOperations_createInvalidationStreamSource_ts --> module_src_types_operationInvalidation_ts
+  module_src_features_apiOperations_createInvalidationStreamSource_ts --> module_src_types_operationInvalidationSource_ts
+  module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts["src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts
+  module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --> module_src_features_apiOperations_createInvalidationStreamSource_ts
+  module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --> module_src_features_apiOperations_resolveBearerToken_ts
+  module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --> module_src_features_apiOperations_resolveLocalHost_ts
+  module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --> module_src_types_operationInvalidationSource_ts
+  module_src_features_apiOperations_readInvalidationStreamAsync_ts["src/features/apiOperations/readInvalidationStreamAsync.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_readInvalidationStreamAsync_ts
+  module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts["src/features/apiOperations/resolveAuthenticatedInternalHost.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts
+  module_src_features_apiOperations_resolveBearerToken_ts["src/features/apiOperations/resolveBearerToken.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveBearerToken_ts
   module_src_features_apiOperations_resolveInternalOperationRequest_ts["src/features/apiOperations/resolveInternalOperationRequest.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveInternalOperationRequest_ts
+  module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts["src/features/apiOperations/resolveInvalidationCapabilityIds.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts
+  module_src_features_apiOperations_resolveLocalHost_ts["src/features/apiOperations/resolveLocalHost.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveLocalHost_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
@@ -127,6 +159,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAppSources_ts
   module_src_generatedAppSources_ts --> module_src_bundledMediaRegistrySource_ts
@@ -168,8 +201,10 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellImports_ts["src/generatedRuntimeShellImports.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellImports_ts
+  module_src_generatedRuntimeShellImports_ts --> module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts["src/generatedRuntimeShellSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
@@ -180,6 +215,7 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedRuntimeStatePersistenceDependencies_ts["src/generatedRuntimeStatePersistenceDependencies.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedRuntimeStatePersistenceSource_ts["src/generatedRuntimeStatePersistenceSource.ts"]
@@ -202,7 +238,10 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_loadExpoRuntimeNativeMapMarkerImageAsync_ts
   module_src_localOperationTransport_ts["src/localOperationTransport.ts"]
   package__ankhorage_expo_runtime -.-> module_src_localOperationTransport_ts
+  module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts
+  module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveBearerToken_ts
   module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveInternalOperationRequest_ts
+  module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveLocalHost_ts
   module_src_localOperationTransport_ts --> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_localOperationTransport_ts --> module_src_uploadAsset_ts
   module_src_mediaPicker_createExpoMediaPickerAdapter_ts["src/mediaPicker/createExpoMediaPickerAdapter.ts"]
@@ -280,5 +319,10 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_types_expoRuntimeRoute_ts
   module_src_types_expoRuntimeStatusBar_ts["src/types/expoRuntimeStatusBar.ts"]
   package__ankhorage_expo_runtime -.-> module_src_types_expoRuntimeStatusBar_ts
+  module_src_types_operationInvalidation_ts["src/types/operationInvalidation.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_types_operationInvalidation_ts
+  module_src_types_operationInvalidationSource_ts["src/types/operationInvalidationSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_types_operationInvalidationSource_ts
+  module_src_types_operationInvalidationSource_ts --> module_src_types_operationInvalidation_ts
   module_src_uploadAsset_ts["src/uploadAsset.ts"]
   package__ankhorage_expo_runtime -.-> module_src_uploadAsset_ts

@@ -1419,7 +1419,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 42,
+      "line": 48,
       "column": 1
     },
     "exportPaths": [
@@ -1451,7 +1451,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 20,
+      "line": 21,
       "column": 1
     },
     "exportPaths": [
@@ -1488,13 +1488,15 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 36,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
       "src/index.ts"
     ],
-    "relatedSymbols": [],
+    "relatedSymbols": [
+      "ExpoRuntimeOperationInvalidationTarget"
+    ],
     "signatures": [],
     "members": [
       {
@@ -1510,6 +1512,13 @@
         "type": "string | undefined",
         "required": false,
         "description": null
+      },
+      {
+        "name": "operationInvalidationSubscription",
+        "kind": "property",
+        "type": "ExpoRuntimeOperationInvalidationTarget | undefined",
+        "required": false,
+        "description": "Subscribe the generated Runtime shell to one declared internal API's invalidation stream.\nIgnored unless the shell has a route to it: the local host, or a configured Auth provider."
       }
     ],
     "structuredRows": []
@@ -1756,6 +1765,43 @@
         "name": "configPlugins",
         "kind": "property",
         "type": "readonly ExpoRuntimeConfigPluginOutput[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "ExpoRuntimeOperationInvalidationTarget",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/operationInvalidation.ts",
+    "sourceLocation": {
+      "filePath": "src/types/operationInvalidation.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "apiId",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "operationId",
+        "kind": "property",
+        "type": "string",
         "required": true,
         "description": null
       }
@@ -2416,7 +2462,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 47,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [

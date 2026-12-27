@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.6.0",
+      "value": "v11.7.0",
       "color": "cb3837"
     },
     {
@@ -301,6 +301,17 @@
       ]
     },
     {
+      "path": "src/createGeneratedRuntimeInvalidation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/operationInvalidation.ts"
+      ],
+      "exports": [
+        "createGeneratedRuntimeInvalidation",
+        "GeneratedRuntimeInvalidation"
+      ]
+    },
+    {
       "path": "src/deviceAuthentication.tsx",
       "isEntrypoint": false,
       "dependencies": [
@@ -414,11 +425,91 @@
       ]
     },
     {
+      "path": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "src/features/apiOperations/resolveAuthenticatedInternalHost.ts",
+        "src/features/apiOperations/resolveBearerToken.ts",
+        "src/types/operationInvalidationSource.ts"
+      ],
+      "exports": [
+        "createAuthenticatedInternalRuntimeOperationInvalidationSource"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/createInvalidationStreamSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/apiOperations/readInvalidationStreamAsync.ts",
+        "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "src/features/apiOperations/resolveInvalidationCapabilityIds.ts",
+        "src/types/operationInvalidation.ts",
+        "src/types/operationInvalidationSource.ts"
+      ],
+      "exports": [
+        "createInvalidationStreamSource"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "src/features/apiOperations/resolveBearerToken.ts",
+        "src/features/apiOperations/resolveLocalHost.ts",
+        "src/types/operationInvalidationSource.ts"
+      ],
+      "exports": [
+        "createLocalRuntimeOperationInvalidationSource"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/readInvalidationStreamAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "readInvalidationStreamAsync"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/resolveAuthenticatedInternalHost.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveAuthenticatedInternalHost"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/resolveBearerToken.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveBearerToken"
+      ]
+    },
+    {
       "path": "src/features/apiOperations/resolveInternalOperationRequest.ts",
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
         "resolveInternalOperationRequest"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/resolveInvalidationCapabilityIds.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveInvalidationCapabilityIds"
+      ]
+    },
+    {
+      "path": "src/features/apiOperations/resolveLocalHost.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveLocalHost"
       ]
     },
     {
@@ -591,6 +682,7 @@
         "ExpoRuntimeGeneratedAppSourceDiagnostic",
         "ExpoRuntimeGeneratedAppSourceFile",
         "ExpoRuntimeGeneratedAppSources",
+        "ExpoRuntimeOperationInvalidationTarget",
         "ExpoRuntimePlainExpoAppScaffold",
         "ExpoRuntimePlainExpoAppScaffoldFile",
         "GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES",
@@ -633,7 +725,8 @@
         "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/platform.ts",
-        "src/resolveExpoRuntimePlan.ts"
+        "src/resolveExpoRuntimePlan.ts",
+        "src/types/operationInvalidation.ts"
       ],
       "exports": [
         "ExpoRuntimeGeneratedAppScaffold",
@@ -768,7 +861,9 @@
     {
       "path": "src/generatedRuntimeShellImports.ts",
       "isEntrypoint": false,
-      "dependencies": [],
+      "dependencies": [
+        "src/createGeneratedRuntimeInvalidation.ts"
+      ],
       "exports": [
         "createGeneratedRuntimeShellImports"
       ]
@@ -777,6 +872,7 @@
       "path": "src/generatedRuntimeShellSource.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/createGeneratedRuntimeInvalidation.ts",
         "src/generatedAuthProvider.ts",
         "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
@@ -786,7 +882,8 @@
         "src/generatedRuntimeStatePersistenceSource.ts",
         "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
         "src/renderGeneratedRuntimeStatePersistence.ts",
-        "src/renderGeneratedSourceImports.ts"
+        "src/renderGeneratedSourceImports.ts",
+        "src/types/operationInvalidation.ts"
       ],
       "exports": [
         "createGeneratedRuntimeAuthSource",
@@ -898,6 +995,7 @@
         "ExpoRuntimeGeneratedAppSources",
         "ExpoRuntimeLayoutIntegrationPlan",
         "ExpoRuntimeNativeOutputPlan",
+        "ExpoRuntimeOperationInvalidationTarget",
         "ExpoRuntimePlainExpoAppScaffold",
         "ExpoRuntimePlainExpoAppScaffoldFile",
         "ExpoRuntimePlan",
@@ -946,15 +1044,25 @@
       "path": "src/localOperationTransport.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/features/apiOperations/resolveAuthenticatedInternalHost.ts",
+        "src/features/apiOperations/resolveBearerToken.ts",
         "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "src/features/apiOperations/resolveLocalHost.ts",
         "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "src/uploadAsset.ts"
       ],
       "exports": [
+        "createAuthenticatedInternalRuntimeOperationInvalidationSource",
         "createAuthenticatedInternalRuntimeOperationTransport",
         "CreateAuthenticatedInternalRuntimeOperationTransportOptions",
+        "createLocalRuntimeOperationInvalidationSource",
         "createLocalRuntimeOperationTransport",
-        "CreateLocalRuntimeOperationTransportOptions"
+        "CreateLocalRuntimeOperationTransportOptions",
+        "CreateRuntimeOperationInvalidationSourceOptions",
+        "ExpoRuntimeOperationInvalidationSource",
+        "ExpoRuntimeOperationInvalidationTarget",
+        "ExpoRuntimeStreamingFetch",
+        "ExpoRuntimeStreamingResponse"
       ]
     },
     {
@@ -1308,6 +1416,27 @@
       "exports": [
         "ExpoRuntimeStatusBarContext",
         "ExpoRuntimeStatusBarState"
+      ]
+    },
+    {
+      "path": "src/types/operationInvalidation.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ExpoRuntimeOperationInvalidationTarget",
+        "ExpoRuntimeStreamingFetch",
+        "ExpoRuntimeStreamingResponse"
+      ]
+    },
+    {
+      "path": "src/types/operationInvalidationSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/operationInvalidation.ts"
+      ],
+      "exports": [
+        "CreateRuntimeOperationInvalidationSourceOptions",
+        "ExpoRuntimeOperationInvalidationSource"
       ]
     },
     {
@@ -2741,7 +2870,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 42,
+        "line": 48,
         "column": 1
       },
       "exportPaths": [
@@ -2773,7 +2902,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 20,
+        "line": 21,
         "column": 1
       },
       "exportPaths": [
@@ -2810,13 +2939,15 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 36,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
         "src/index.ts"
       ],
-      "relatedSymbols": [],
+      "relatedSymbols": [
+        "ExpoRuntimeOperationInvalidationTarget"
+      ],
       "signatures": [],
       "members": [
         {
@@ -2832,6 +2963,13 @@
           "type": "string | undefined",
           "required": false,
           "description": null
+        },
+        {
+          "name": "operationInvalidationSubscription",
+          "kind": "property",
+          "type": "ExpoRuntimeOperationInvalidationTarget | undefined",
+          "required": false,
+          "description": "Subscribe the generated Runtime shell to one declared internal API's invalidation stream.\nIgnored unless the shell has a route to it: the local host, or a configured Auth provider."
         }
       ],
       "structuredRows": []
@@ -3078,6 +3216,43 @@
           "name": "configPlugins",
           "kind": "property",
           "type": "readonly ExpoRuntimeConfigPluginOutput[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "ExpoRuntimeOperationInvalidationTarget",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/operationInvalidation.ts",
+      "sourceLocation": {
+        "filePath": "src/types/operationInvalidation.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "apiId",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "operationId",
+          "kind": "property",
+          "type": "string",
           "required": true,
           "description": null
         }
@@ -3738,7 +3913,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 47,
+        "line": 53,
         "column": 1
       },
       "exportPaths": [
@@ -4219,6 +4394,50 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeInvalidation",
+      "description": "Render the shell fragments for one host-supplied subscription target. Routing follows the\noperation transport: the local host for `local`, otherwise the Auth session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeInvalidation.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveMode",
+      "description": "Select a route only when the shell can reach the internal API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeInvalidation.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "createLocalSource",
+      "description": "Render the loopback development subscription.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeInvalidation.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthenticatedSource",
+      "description": "Render the session-authenticated subscription and its declarative Auth restart.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeInvalidation.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
       "name": "ExpoDeviceAuthenticationProvider",
       "description": "Provides launch, background, manual, and sensitive-action device authentication for native Expo apps.",
       "see": [],
@@ -4417,6 +4636,193 @@
       }
     },
     {
+      "name": "createAuthenticatedInternalRuntimeOperationInvalidationSource",
+      "description": "Create the invalidation source for one declared subscription at the authenticated host. The token\nis read for every connection and is sent only in the `authorization` header.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInvalidationStreamSource",
+      "description": "Create a shared, fail-closed invalidation stream for one declared internal API subscription.\n\nThe stream is open only while at least one listener is registered. Every accepted connection\nfirst invalidates all declared read identities once, because events sent before it are not\nreplayed. A dropped connection is\nreopened with exponential backoff; a rejected one stays closed until `restart` or until every\nlistener has left and a new one arrives.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "restart",
+      "description": "Drop the current stream and, while anyone listens, open a new one with a fresh credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 33,
+        "column": 9
+      }
+    },
+    {
+      "name": "entry",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 48,
+        "column": 13
+      }
+    },
+    {
+      "name": "resolveTarget",
+      "description": "Resolve the subscription URL only for a declared internal API at the trusted host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "runConnectionAsync",
+      "description": "Keep one subscription open until it is aborted, rejected, or lacks a credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "deliver",
+      "description": "Deliver qualified read identities unless this connection was disposed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 102,
+        "column": 9
+      }
+    },
+    {
+      "name": "openStreamAsync",
+      "description": "Consume one response and report whether reconnecting could succeed.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "delayAsync",
+      "description": "Wait for the retry delay, ending early when the subscription is aborted.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 151,
+        "column": 1
+      }
+    },
+    {
+      "name": "finish",
+      "description": "Release the timer and the abort listener exactly once.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "line": 154,
+        "column": 11
+      }
+    },
+    {
+      "name": "createLocalRuntimeOperationInvalidationSource",
+      "description": "Create the invalidation source for one declared subscription at the loopback development host,\nwith the same optional development credential as the local operation transport.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "readInvalidationStreamAsync",
+      "description": "Read a Server-Sent Event body until it ends, reporting the capabilities of each canonical\n`invalidation` frame. Every other frame is ignored.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/readInvalidationStreamAsync.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "parseFrame",
+      "description": "Accept only one `invalidation` event line followed by one data line, apart from comments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/readInvalidationStreamAsync.ts",
+        "line": 36,
+        "column": 1
+      }
+    },
+    {
+      "name": "parsePayload",
+      "description": "Accept only a JSON object holding exactly a list of non-empty capability names.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/readInvalidationStreamAsync.ts",
+        "line": 43,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCapabilityName",
+      "description": "Narrow one payload entry to a non-empty string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/readInvalidationStreamAsync.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAuthenticatedInternalHost",
+      "description": "Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveAuthenticatedInternalHost.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBearerToken",
+      "description": "Accept one explicit whitespace-free bearer token or no credential.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveBearerToken.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveInternalOperationRequest",
       "description": "Resolve a declared internal API request without allowing the supplied host origin to change.",
       "see": [],
@@ -4538,26 +4944,60 @@
       }
     },
     {
+      "name": "resolveInvalidationCapabilityIds",
+      "description": "Map each declared owner capability of a read operation to the `api.<apiId>.<operationId>` identity\nthat screen loaders name. Undeclared and non-read capabilities have no entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveInvalidationCapabilityIds.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLocalHost",
+      "description": "Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveLocalHost.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "resolveLocalOperationResultAsync",
-      "description": "Resolve a local host response to serializable data or a host code declared by the operation.\n\nA failed response exposes only a code listed by the operation's `validationError` for HTTP 400 or by its\n`conflictError` for HTTP 409.\nThe body, host message and credentials of a failed response are never forwarded.",
+      "description": "Resolve a local host response to serializable data, a host code declared by the operation or a declared failure detail.\n\nA failed response exposes only a code listed by the operation's `validationError` for HTTP 400 or by its\n`conflictError` for HTTP 409, and the typed values Runtime projects for a matching `failureDetail` case.\nThe body, host message and credentials of a failed response are never forwarded.",
       "see": [],
       "security": [
-        "resolveLocalOperationResultAsync.test.ts#exposes only a host code declared for the response status"
+        "resolveLocalOperationResultAsync.test.ts#exposes only a host code declared for the response status",
+        "resolveLocalOperationFailureDetail.test.ts#forwards only the declared failure detail of a matching response"
       ],
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
-        "line": 15,
+        "line": 17,
         "column": 1
       }
     },
     {
       "name": "readDeclaredFailureAsync",
+      "description": "Read a failed response body once, and only when the operation declares a disclosure for its status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
+        "line": 29,
+        "column": 1
+      }
+    },
+    {
+      "name": "readDeclaredRejection",
       "description": "Accept a host code only as an exact entry of the allow-list the operation declares for that status.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
-        "line": 27,
+        "line": 52,
         "column": 1
       }
     },
@@ -4568,7 +5008,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
-        "line": 51,
+        "line": 69,
         "column": 1
       }
     },
@@ -5217,7 +5657,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 47,
+        "line": 53,
         "column": 1
       }
     },
@@ -5228,7 +5668,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 72,
+        "line": 78,
         "column": 1
       }
     },
@@ -5239,7 +5679,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 115,
+        "line": 122,
         "column": 1
       }
     },
@@ -5250,7 +5690,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 142,
+        "line": 149,
         "column": 1
       }
     },
@@ -5261,7 +5701,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 161,
+        "line": 168,
         "column": 1
       }
     },
@@ -5272,7 +5712,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 166,
+        "line": 173,
         "column": 1
       }
     },
@@ -5283,7 +5723,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 171,
+        "line": 178,
         "column": 1
       }
     },
@@ -5294,7 +5734,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 180,
+        "line": 187,
         "column": 1
       }
     },
@@ -5305,7 +5745,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 196,
+        "line": 203,
         "column": 1
       }
     },
@@ -5316,7 +5756,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 212,
+        "line": 219,
         "column": 1
       }
     },
@@ -5712,7 +6152,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellBindingNames.ts",
-        "line": 44,
+        "line": 49,
         "column": 1
       }
     },
@@ -5745,7 +6185,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 11,
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
+      "name": "createOperationTransportImports",
+      "description": "Import the operation transports and only the invalidation source the shell composes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 64,
         "column": 1
       }
     },
@@ -5756,7 +6207,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 61,
+        "line": 82,
         "column": 1
       }
     },
@@ -5767,7 +6218,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 78,
+        "line": 99,
         "column": 1
       }
     },
@@ -5778,7 +6229,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 90,
+        "line": 111,
         "column": 1
       }
     },
@@ -5789,7 +6240,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 105,
+        "line": 126,
         "column": 1
       }
     },
@@ -5800,7 +6251,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 20,
+        "line": 25,
         "column": 1
       }
     },
@@ -5811,7 +6262,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 78,
+        "line": 89,
         "column": 1
       }
     },
@@ -5822,7 +6273,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 121,
+        "line": 137,
         "column": 1
       }
     },
@@ -5833,7 +6284,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 134,
+        "line": 151,
         "column": 1
       }
     },
@@ -5844,7 +6295,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 141,
+        "line": 158,
         "column": 1
       }
     },
@@ -6009,7 +6460,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 57,
+        "line": 72,
         "column": 1
       }
     },
@@ -6020,7 +6471,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 83,
+        "line": 98,
         "column": 1
       }
     },
@@ -6031,7 +6482,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 130,
+        "line": 145,
         "column": 1
       }
     },
@@ -6042,7 +6493,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 166,
+        "line": 181,
         "column": 1
       }
     },
@@ -6053,7 +6504,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 174,
+        "line": 189,
         "column": 1
       }
     },
@@ -6064,7 +6515,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 189,
+        "line": 204,
         "column": 1
       }
     },
@@ -6075,29 +6526,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 207,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveLocalHost",
-      "description": "Accept only an explicit root loopback HTTP host without credentials, a path, query, or fragment.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 228,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveAuthenticatedInternalHost",
-      "description": "Accept only a credential-free root HTTP(S) URL as the configured authenticated operation host.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 246,
+        "line": 222,
         "column": 1
       }
     },
@@ -6108,18 +6537,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 263,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveDevelopmentBearerToken",
-      "description": "Accept one explicit whitespace-free development bearer token or no local credential.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/localOperationTransport.ts",
-        "line": 273,
+        "line": 243,
         "column": 1
       }
     },
@@ -6130,7 +6548,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 278,
+        "line": 253,
         "column": 1
       }
     },
@@ -7169,6 +7587,11 @@
         "sourcePath": "src/createGeneratedRuntimeComponentRegistrySource.ts"
       },
       {
+        "fromPath": "src/createGeneratedRuntimeInvalidation.ts",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/createGeneratedRuntimeInvalidation.ts"
+      },
+      {
         "fromPath": "src/deviceAuthentication.tsx",
         "toPath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts",
         "sourcePath": "src/deviceAuthentication.tsx"
@@ -7231,6 +7654,11 @@
       {
         "fromPath": "src/generatedApp.ts",
         "toPath": "src/plainExpoAppScaffold.ts",
+        "sourcePath": "src/generatedApp.ts"
+      },
+      {
+        "fromPath": "src/generatedApp.ts",
+        "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/generatedApp.ts"
       },
       {
@@ -7301,6 +7729,11 @@
       {
         "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
@@ -7389,6 +7822,16 @@
         "sourcePath": "src/generatedRuntimeCognitoAuthSource.ts"
       },
       {
+        "fromPath": "src/generatedRuntimeShellImports.ts",
+        "toPath": "src/createGeneratedRuntimeInvalidation.ts",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/createGeneratedRuntimeInvalidation.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
@@ -7436,6 +7879,11 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/renderGeneratedSourceImports.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -7524,13 +7972,33 @@
         "sourcePath": "src/index.ts"
       },
       {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
         "fromPath": "src/layoutIntegrationPlanning.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
         "sourcePath": "src/layoutIntegrationPlanning.ts"
       },
       {
         "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/resolveAuthenticatedInternalHost.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/resolveBearerToken.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
         "toPath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/resolveLocalHost.ts",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -7541,6 +8009,26 @@
       {
         "fromPath": "src/localOperationTransport.ts",
         "toPath": "src/uploadAsset.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromPath": "src/localOperationTransport.ts",
+        "toPath": "src/types/operationInvalidationSource.ts",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -7729,6 +8217,76 @@
         "sourcePath": "src/types/expoRuntimePlanning.ts"
       },
       {
+        "fromPath": "src/types/operationInvalidationSource.ts",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/types/operationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/types/operationInvalidationSource.ts",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/features/apiOperations/resolveAuthenticatedInternalHost.ts",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/features/apiOperations/resolveBearerToken.ts",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toPath": "src/types/operationInvalidation.ts",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toPath": "src/types/operationInvalidationSource.ts",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toPath": "src/features/apiOperations/readInvalidationStreamAsync.ts",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toPath": "src/features/apiOperations/resolveInternalOperationRequest.ts",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toPath": "src/features/apiOperations/resolveInvalidationCapabilityIds.ts",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/types/operationInvalidationSource.ts",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/features/apiOperations/resolveBearerToken.ts",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromPath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts",
+        "toPath": "src/features/apiOperations/resolveLocalHost.ts",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
         "fromPath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "toPath": "src/uploadAsset.ts",
         "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
@@ -7874,6 +8432,24 @@
         "toSymbol": "renderGeneratedSourceImports",
         "callExpression": "renderGeneratedSourceImports",
         "sourcePath": "src/createGeneratedRuntimeComponentRegistrySource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeInvalidation",
+        "toSymbol": "resolveMode",
+        "callExpression": "resolveMode",
+        "sourcePath": "src/createGeneratedRuntimeInvalidation.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeInvalidation",
+        "toSymbol": "createLocalSource",
+        "callExpression": "createLocalSource",
+        "sourcePath": "src/createGeneratedRuntimeInvalidation.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeInvalidation",
+        "toSymbol": "createAuthenticatedSource",
+        "callExpression": "createAuthenticatedSource",
+        "sourcePath": "src/createGeneratedRuntimeInvalidation.ts"
       },
       {
         "fromSymbol": "ExpoDeviceAuthenticationProvider",
@@ -8363,6 +8939,12 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createOperationTransportImports",
+        "callExpression": "createOperationTransportImports",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
         "toSymbol": "createReactHooksImport",
         "callExpression": "createReactHooksImport",
         "sourcePath": "src/generatedRuntimeShellImports.ts"
@@ -8395,6 +8977,12 @@
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createRuntimeOperationTransportSource",
         "callExpression": "createRuntimeOperationTransportSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeInvalidation",
+        "callExpression": "createGeneratedRuntimeInvalidation",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -8543,8 +9131,8 @@
       },
       {
         "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "resolveDevelopmentBearerToken",
-        "callExpression": "resolveDevelopmentBearerToken",
+        "toSymbol": "resolveBearerToken",
+        "callExpression": "resolveBearerToken",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -8609,8 +9197,8 @@
       },
       {
         "fromSymbol": "resolveLocalRuntimeOperationTarget",
-        "toSymbol": "resolveDevelopmentBearerToken",
-        "callExpression": "resolveDevelopmentBearerToken",
+        "toSymbol": "resolveBearerToken",
+        "callExpression": "resolveBearerToken",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -9082,6 +9670,186 @@
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
       },
       {
+        "fromSymbol": "createAuthenticatedInternalRuntimeOperationInvalidationSource",
+        "toSymbol": "createInvalidationStreamSource",
+        "callExpression": "createInvalidationStreamSource",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "createAuthenticatedInternalRuntimeOperationInvalidationSource",
+        "toSymbol": "resolveAuthenticatedInternalHost",
+        "callExpression": "resolveAuthenticatedInternalHost",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "readHeadersAsync",
+        "toSymbol": "resolveBearerToken",
+        "callExpression": "resolveBearerToken",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "readHeadersAsync",
+        "toSymbol": "readBearerTokenAsync",
+        "callExpression": "options.readBearerTokenAsync",
+        "sourcePath": "src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "createInvalidationStreamSource",
+        "toSymbol": "resolveTarget",
+        "callExpression": "resolveTarget",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "restart",
+        "toSymbol": "runConnectionAsync",
+        "callExpression": "runConnectionAsync",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "entry",
+        "toSymbol": "listener",
+        "callExpression": "listener",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "subscribe",
+        "toSymbol": "restart",
+        "callExpression": "restart",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toSymbol": "restart",
+        "callExpression": "restart",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "resolveTarget",
+        "toSymbol": "resolveInternalOperationRequest",
+        "callExpression": "resolveInternalOperationRequest",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "resolveTarget",
+        "toSymbol": "resolveInvalidationCapabilityIds",
+        "callExpression": "resolveInvalidationCapabilityIds",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "deliver",
+        "toSymbol": "publish",
+        "callExpression": "publish",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "runConnectionAsync",
+        "toSymbol": "openStreamAsync",
+        "callExpression": "openStreamAsync",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "onConnected",
+        "toSymbol": "deliver",
+        "callExpression": "deliver",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "onCapabilities",
+        "toSymbol": "deliver",
+        "callExpression": "deliver",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "runConnectionAsync",
+        "toSymbol": "delayAsync",
+        "callExpression": "delayAsync",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "openStreamAsync",
+        "toSymbol": "readHeadersAsync",
+        "callExpression": "options.readHeadersAsync",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "openStreamAsync",
+        "toSymbol": "fetch",
+        "callExpression": "options.fetch",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "openStreamAsync",
+        "toSymbol": "get",
+        "callExpression": "response.headers.get",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "openStreamAsync",
+        "toSymbol": "onConnected",
+        "callExpression": "handlers.onConnected",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "openStreamAsync",
+        "toSymbol": "readInvalidationStreamAsync",
+        "callExpression": "readInvalidationStreamAsync",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "finish",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "src/features/apiOperations/createInvalidationStreamSource.ts",
+        "toSymbol": "finish",
+        "callExpression": "finish",
+        "sourcePath": "src/features/apiOperations/createInvalidationStreamSource.ts"
+      },
+      {
+        "fromSymbol": "createLocalRuntimeOperationInvalidationSource",
+        "toSymbol": "resolveBearerToken",
+        "callExpression": "resolveBearerToken",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "createLocalRuntimeOperationInvalidationSource",
+        "toSymbol": "createInvalidationStreamSource",
+        "callExpression": "createInvalidationStreamSource",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "createLocalRuntimeOperationInvalidationSource",
+        "toSymbol": "resolveLocalHost",
+        "callExpression": "resolveLocalHost",
+        "sourcePath": "src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"
+      },
+      {
+        "fromSymbol": "readInvalidationStreamAsync",
+        "toSymbol": "parseFrame",
+        "callExpression": "parseFrame",
+        "sourcePath": "src/features/apiOperations/readInvalidationStreamAsync.ts"
+      },
+      {
+        "fromSymbol": "readInvalidationStreamAsync",
+        "toSymbol": "onCapabilities",
+        "callExpression": "onCapabilities",
+        "sourcePath": "src/features/apiOperations/readInvalidationStreamAsync.ts"
+      },
+      {
+        "fromSymbol": "parseFrame",
+        "toSymbol": "parsePayload",
+        "callExpression": "parsePayload",
+        "sourcePath": "src/features/apiOperations/readInvalidationStreamAsync.ts"
+      },
+      {
         "fromSymbol": "resolveInternalOperationRequest",
         "toSymbol": "resolvePath",
         "callExpression": "resolvePath",
@@ -9155,6 +9923,18 @@
       },
       {
         "fromSymbol": "readDeclaredFailureAsync",
+        "toSymbol": "readDeclaredRejection",
+        "callExpression": "readDeclaredRejection",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromSymbol": "readDeclaredFailureAsync",
+        "toSymbol": "projectRuntimeOperationFailureDetail",
+        "callExpression": "projectRuntimeOperationFailureDetail",
+        "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromSymbol": "readDeclaredRejection",
         "toSymbol": "readOwnPath",
         "callExpression": "readOwnPath",
         "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
@@ -9757,6 +10537,11 @@
       {
         "fromSymbol": "ExpoRuntimeGeneratedAppScaffoldOptions",
         "toType": "ExpoRuntimeGeneratedAppComponentRegistryEntry",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "ExpoRuntimeGeneratedAppScaffoldOptions",
+        "toType": "ExpoRuntimeOperationInvalidationTarget",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {

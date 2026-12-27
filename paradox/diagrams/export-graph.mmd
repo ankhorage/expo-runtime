@@ -11,6 +11,7 @@ graph LR
   module_src_createBrowserClipboardWriter_ts["src/createBrowserClipboardWriter.ts"]
   module_src_createExpoRuntimeRegistry_tsx["src/createExpoRuntimeRegistry.tsx"]
   module_src_createGeneratedRuntimeComponentRegistrySource_ts["src/createGeneratedRuntimeComponentRegistrySource.ts"]
+  module_src_createGeneratedRuntimeInvalidation_ts["src/createGeneratedRuntimeInvalidation.ts"]
   module_src_deviceAuthentication_tsx["src/deviceAuthentication.tsx"]
   module_src_deviceAuthentication_web_tsx["src/deviceAuthentication.web.tsx"]
   module_src_ExpoBarcodeScannerAdapter_tsx["src/ExpoBarcodeScannerAdapter.tsx"]
@@ -20,7 +21,15 @@ graph LR
   module_src_ExpoRuntimeProviders_tsx["src/ExpoRuntimeProviders.tsx"]
   module_src_ExpoZoraIconFontProvider_tsx["src/ExpoZoraIconFontProvider.tsx"]
   module_src_ExpoZoraIconFontProvider_web_tsx["src/ExpoZoraIconFontProvider.web.tsx"]
+  module_src_features_apiOperations_createAuthenticatedInternalRuntimeOperationInvalidationSource_ts["src/features/apiOperations/createAuthenticatedInternalRuntimeOperationInvalidationSource.ts"]
+  module_src_features_apiOperations_createInvalidationStreamSource_ts["src/features/apiOperations/createInvalidationStreamSource.ts"]
+  module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts["src/features/apiOperations/createLocalRuntimeOperationInvalidationSource.ts"]
+  module_src_features_apiOperations_readInvalidationStreamAsync_ts["src/features/apiOperations/readInvalidationStreamAsync.ts"]
+  module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts["src/features/apiOperations/resolveAuthenticatedInternalHost.ts"]
+  module_src_features_apiOperations_resolveBearerToken_ts["src/features/apiOperations/resolveBearerToken.ts"]
   module_src_features_apiOperations_resolveInternalOperationRequest_ts["src/features/apiOperations/resolveInternalOperationRequest.ts"]
+  module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts["src/features/apiOperations/resolveInvalidationCapabilityIds.ts"]
+  module_src_features_apiOperations_resolveLocalHost_ts["src/features/apiOperations/resolveLocalHost.ts"]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
@@ -90,6 +99,8 @@ graph LR
   module_src_types_expoRuntimePlanning_ts["src/types/expoRuntimePlanning.ts"]
   module_src_types_expoRuntimeRoute_ts["src/types/expoRuntimeRoute.ts"]
   module_src_types_expoRuntimeStatusBar_ts["src/types/expoRuntimeStatusBar.ts"]
+  module_src_types_operationInvalidation_ts["src/types/operationInvalidation.ts"]
+  module_src_types_operationInvalidationSource_ts["src/types/operationInvalidationSource.ts"]
   module_src_uploadAsset_ts["src/uploadAsset.ts"]
   export_BARCODE_SCANNER_TYPES["BARCODE_SCANNER_TYPES"]
   module_src_barcodeScanRuntime_ts --> export_BARCODE_SCANNER_TYPES
@@ -191,6 +202,7 @@ graph LR
   module_src_generatedAppScaffold_ts --> export_ExpoRuntimeGeneratedAppScaffoldFile
   export_ExpoRuntimeGeneratedAppScaffoldOptions["ExpoRuntimeGeneratedAppScaffoldOptions"]
   module_src_generatedAppScaffold_ts --> export_ExpoRuntimeGeneratedAppScaffoldOptions
+  export_ExpoRuntimeGeneratedAppScaffoldOptions -.-> export_ExpoRuntimeOperationInvalidationTarget
   export_ExpoRuntimeGeneratedAppSourceDiagnostic["ExpoRuntimeGeneratedAppSourceDiagnostic"]
   module_src_generatedAppSources_ts --> export_ExpoRuntimeGeneratedAppSourceDiagnostic
   export_ExpoRuntimeGeneratedAppSourceFile["ExpoRuntimeGeneratedAppSourceFile"]
@@ -206,6 +218,8 @@ graph LR
   export_ExpoRuntimeNativeOutputPlan["ExpoRuntimeNativeOutputPlan"]
   module_src_generatedAppOutput_ts --> export_ExpoRuntimeNativeOutputPlan
   export_ExpoRuntimeNativeOutputPlan -.-> export_ExpoRuntimeConfigPluginOutput
+  export_ExpoRuntimeOperationInvalidationTarget["ExpoRuntimeOperationInvalidationTarget"]
+  module_src_types_operationInvalidation_ts --> export_ExpoRuntimeOperationInvalidationTarget
   export_ExpoRuntimePlainExpoAppScaffold["ExpoRuntimePlainExpoAppScaffold"]
   module_src_plainExpoAppScaffold_ts --> export_ExpoRuntimePlainExpoAppScaffold
   export_ExpoRuntimePlainExpoAppScaffold -.-> export_ExpoRuntimePlainExpoAppScaffoldFile

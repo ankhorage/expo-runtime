@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 11.7.0
+
+### Minor Changes
+
+- 7b03000: Add an authenticated client transport for the API invalidation SSE stream. Each accepted connection or reconnection refreshes the mounted read loaders once. Generated apps opt in with the `operationInvalidationSubscription` scaffold option, and `@ankhorage/expo-runtime/local-operation-transport` exports the local and authenticated invalidation source factories. Requires `@ankhorage/runtime` 6.10.0 or later.
+- 1dbb028: Forward declared, typed `failureDetail` values from trusted internal hosts on failed local and authenticated operation results. Requires `@ankhorage/runtime` 6.10.0 and `@ankhorage/contracts` 31.5.0 or later.
+
 ## 11.6.0
 
 ### Minor Changes

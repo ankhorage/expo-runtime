@@ -464,7 +464,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:42:1`
+Source: `src/generatedAppScaffold.ts:48:1`
 
 ### Members
 
@@ -476,7 +476,7 @@ Source: `src/generatedAppScaffold.ts:42:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:20:1`
+Source: `src/generatedAppScaffold.ts:21:1`
 
 ### Members
 
@@ -489,7 +489,7 @@ Source: `src/generatedAppScaffold.ts:20:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:36:1`
+Source: `src/generatedAppScaffold.ts:37:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -499,6 +499,8 @@ Select the manifest environment whose Auth provider the generated client compose
 | --- | --- | --- | --- | --- |
 | componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] \| undefined` | no |  |
 | environment | property | `string \| undefined` | no |  |
+| operationInvalidationSubscription | property | `ExpoRuntimeOperationInvalidationTarget \| undefined` | no | Subscribe the generated Runtime shell to one declared internal API's invalidation stream.
+Ignored unless the shell has a route to it: the local host, or a configured Auth provider. |
 
 ## ExpoRuntimeGeneratedAppSourceDiagnostic
 
@@ -572,6 +574,19 @@ Source: `src/generatedAppOutput.ts:12:1`
 | --- | --- | --- | --- | --- |
 | androidPermissions | property | `readonly string[]` | yes |  |
 | configPlugins | property | `readonly ExpoRuntimeConfigPluginOutput[]` | yes |  |
+
+## ExpoRuntimeOperationInvalidationTarget
+
+Kind: `type`
+Module: `src/types/operationInvalidation.ts`
+Source: `src/types/operationInvalidation.ts:2:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| apiId | property | `string` | yes |  |
+| operationId | property | `string` | yes |  |
 
 ## ExpoRuntimePlainExpoAppScaffold
 
@@ -779,7 +794,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:47:1`
+Source: `src/generatedAppScaffold.ts:53:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
