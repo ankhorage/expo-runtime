@@ -18,8 +18,21 @@ function renderGeneratedRuntimeLockedContent({
 }
 
 /*** Render lifecycle cleanup only in native Supabase protected-session hosts. */
-export function createProtectedSessionHostSource(enabled: boolean): string {
-  return enabled ? PROTECTED_SESSION_HOST_SOURCE : '';
+export function createProtectedSessionHostSource(
+  enabled: boolean,
+  restartsInvalidations = false,
+): string {
+  if (!enabled) return '';
+  if (!restartsInvalidations) return PROTECTED_SESSION_HOST_SOURCE;
+  // Restore, suspend, and opt-out change which session an open invalidation stream belongs to.
+  const restart = 'runtimeOperationInvalidationSource.restart';
+  return PROTECTED_SESSION_HOST_SOURCE.replace(
+    'const next = lifecycleChainRef.current.then(operation, operation);',
+    `const next = lifecycleChainRef.current.then(operation, operation);\n      void next.then(${restart}, ${restart});`,
+  ).replace(
+    'const disabled = await optOutProtectedSessionAsync();',
+    `const disabled = await optOutProtectedSessionAsync();\n    ${restart}();`,
+  );
 }
 
 const PROTECTED_SESSION_HOST_SOURCE = `/** Restore only through the selected account scope and expose native opt-in as a host-owned choice. */

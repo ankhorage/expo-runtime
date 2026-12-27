@@ -1,0 +1,83 @@
+import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
+
+export interface GeneratedRuntimeInvalidation {
+  readonly authExecutor: string;
+  /*** The renderer configuration property that injects the source. */
+  readonly config: string;
+  readonly mode: 'authenticated' | 'local' | undefined;
+  /*** The module-level invalidation source declarations. */
+  readonly source: string;
+}
+
+const AUTH_EXECUTOR = 'createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)';
+
+/***
+ * Render the shell fragments for one host-supplied subscription target. Routing follows the
+ * operation transport: the local host for `local`, otherwise the Auth session.
+ */
+export function createGeneratedRuntimeInvalidation(
+  options: { readonly operationInvalidationSubscription?: ExpoRuntimeOperationInvalidationTarget },
+  authEnabled: boolean,
+  environment: string | undefined,
+): GeneratedRuntimeInvalidation {
+  const target = options.operationInvalidationSubscription;
+  const mode = resolveMode(target, authEnabled, environment);
+  if (target === undefined || mode === undefined) {
+    return { mode: undefined, source: '', config: '', authExecutor: AUTH_EXECUTOR };
+  }
+  const targetSource = JSON.stringify({ apiId: target.apiId, operationId: target.operationId });
+  return {
+    mode,
+    source:
+      mode === 'local' ? createLocalSource(targetSource) : createAuthenticatedSource(targetSource),
+    config: '      operationInvalidationSource: runtimeOperationInvalidationSource,\n',
+    authExecutor:
+      mode === 'local' ? AUTH_EXECUTOR : `restartInvalidationsAfterAuth(${AUTH_EXECUTOR})`,
+  };
+}
+
+/*** Select a route only when the shell can reach the internal API. */
+function resolveMode(
+  target: ExpoRuntimeOperationInvalidationTarget | undefined,
+  authEnabled: boolean,
+  environment: string | undefined,
+): GeneratedRuntimeInvalidation['mode'] {
+  if (target === undefined) return undefined;
+  if (environment === 'local') return 'local';
+  return authEnabled ? 'authenticated' : undefined;
+}
+
+/*** Render the loopback development subscription. */
+function createLocalSource(target: string): string {
+  return `const runtimeOperationInvalidationSource = createLocalRuntimeOperationInvalidationSource({
+  apis: manifest.infra.apis ?? {},
+  bearerToken: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN,
+  fetch: streamingFetch,
+  host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL,
+  target: ${target},
+});
+`;
+}
+
+/*** Render the session-authenticated subscription and its declarative Auth restart. */
+function createAuthenticatedSource(target: string): string {
+  return `const runtimeOperationInvalidationSource = createAuthenticatedInternalRuntimeOperationInvalidationSource({
+  apis: manifest.infra.apis ?? {},
+  fetch: streamingFetch,
+  host: resolveAuthenticatedRuntimeOperationHost(),
+  readBearerTokenAsync: async () => {
+    const session = await runtimeAuthPort.getSession();
+    return session.ok ? session.data?.accessToken.trim() : undefined;
+  },
+  target: ${target},
+});
+/** Reopen the invalidation stream with the session that a declarative Auth action left behind. */
+function restartInvalidationsAfterAuth(executor: RuntimeCapabilityExecutor): RuntimeCapabilityExecutor {
+  return async (args) => {
+    const result = await executor(args);
+    if (args.capability.startsWith('auth.')) runtimeOperationInvalidationSource.restart();
+    return result;
+  };
+}
+`;
+}
