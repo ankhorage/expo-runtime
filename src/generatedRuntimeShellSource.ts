@@ -171,12 +171,10 @@ function createRuntimeOperationTransportSource(
 const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
 const manifest = runtimeManifest;
-const localRuntimeBearerToken: unknown = process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN;
-const localRuntimeHost: unknown = process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL;
 const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
   apis: manifest.infra.apis ?? {},
-  bearerToken: typeof localRuntimeBearerToken === 'string' ? localRuntimeBearerToken : undefined,
-  host: typeof localRuntimeHost === 'string' ? localRuntimeHost : undefined,
+  bearerToken: typeof process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN === 'string' ? process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN : undefined,
+  host: typeof process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL === 'string' ? process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL : undefined,
 });
 __PROTECTED_SESSION_HOOK__
 /** Fail closed when a generated application has no configured trusted broker. */
@@ -251,10 +249,8 @@ function resolveGeneratedRuntimeNodeProps(
 }: RuntimeResolveNodePropsArgs,
 ): Record<string, unknown> {
   if (node.type !== 'Map') return props;
-  const configuredStyleUrl: unknown = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL;
-  const configuredWorkerUrl: unknown = process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL;
-  const styleUrl = typeof configuredStyleUrl === 'string' ? configuredStyleUrl.trim() : undefined;
-  const workerUrl = typeof configuredWorkerUrl === 'string' ? configuredWorkerUrl.trim() : undefined;
+  const styleUrl = typeof process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL === 'string' ? process.env.EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL.trim() : undefined;
+  const workerUrl = typeof process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL === 'string' ? process.env.EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL.trim() : undefined;
   return {
     ...props,
     ...(nativeMarkerImages === undefined ? {} : { native: { markerImages: nativeMarkerImages } }),
