@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.7.5
+
+### Patch Changes
+
+- 0c2d756: Require the published collection-write Contracts and Runtime support in generated Expo applications.
+
 ## 11.7.4
 
 ### Patch Changes
