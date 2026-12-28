@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.7.6
+
+### Patch Changes
+
+- 65dcf7c: Narrow generated Runtime shell environment values before configuring local transport and web Maps.
+
 ## 11.7.5
 
 ### Patch Changes
