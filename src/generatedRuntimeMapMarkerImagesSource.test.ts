@@ -20,6 +20,8 @@ test('emits platform-specific native marker artwork loading through the existing
   expect(native).toContain('type ExpoBundledMediaValue');
   expect(native).toContain("import type { ImageURISource } from 'react-native';");
   expect(native).toContain('marker.appearance.imageUri, marker.appearance.selectedImageUri');
+  expect(native).toContain('isUnknownArray(slot) ? slot : []');
+  expect(native).toContain("if (asset?.kind !== 'image') return [];");
   expect(native).toContain('loadExpoRuntimeNativeMapMarkerImageAsync(source)');
   expect(native).toContain('getNativeMarkerImageKey(source)');
   expect(native).not.toContain('as any');
