@@ -59,6 +59,79 @@ test('emits explicit local transport configuration while keeping external reques
   expect(source).toContain('createGeneratedRuntimeOperationTransport(undefined, true)');
 });
 
+test('narrows statically substituted local transport values before passing them to the fail-closed transport', () => {
+  const source = createGeneratedRuntimeShellSource(MANIFEST, [], [], 'local');
+  const declaration = source.slice(
+    source.indexOf('const manifest = runtimeManifest;'),
+    source.indexOf('/** Fail closed when a generated application'),
+  );
+
+  for (const [bearerToken, host, expectedToken, expectedHost] of [
+    ['secret', 'http://127.0.0.1:3333', 'secret', 'http://127.0.0.1:3333'],
+    [42, { url: 'http://127.0.0.1:3333' }, undefined, undefined],
+    [undefined, undefined, undefined, undefined],
+  ] as const) {
+    const options: unknown = runInNewContext(
+      `${new Bun.Transpiler({ loader: 'ts' }).transformSync(declaration)}\nlocalRuntimeOperationTransport`,
+      {
+        createLocalRuntimeOperationTransport: (value: unknown) => value,
+        process: {
+          env: {
+            EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN: bearerToken,
+            EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL: host,
+          },
+        },
+        runtimeManifest: MANIFEST,
+      },
+    );
+    expect(JSON.stringify(options)).toBe(
+      JSON.stringify({
+        apis: MANIFEST.infra?.apis ?? {},
+        bearerToken: expectedToken,
+        host: expectedHost,
+      }),
+    );
+  }
+});
+
+test('narrows and trims static Map web settings without changing native marker props', () => {
+  const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
+  const resolver = source.slice(
+    source.indexOf('function resolveGeneratedRuntimeNodeProps('),
+    source.indexOf('/** Render the generated Runtime providers'),
+  );
+
+  for (const [style, worker, expectedWeb] of [
+    [
+      ' https://example.test/style ',
+      ' https://example.test/worker ',
+      { styleUrl: 'https://example.test/style', workerUrl: 'https://example.test/worker' },
+    ],
+    [42, 'https://example.test/worker', undefined],
+    [' ', 'https://example.test/worker', undefined],
+    ['https://example.test/style', undefined, undefined],
+  ] as const) {
+    const props: unknown = runInNewContext(
+      `${new Bun.Transpiler({ loader: 'ts' }).transformSync(resolver)}\nresolveGeneratedRuntimeNodeProps({ marker: 'image' }, { node: { type: 'Map' }, props: { id: 'map' } })`,
+      {
+        process: {
+          env: {
+            EXPO_PUBLIC_ANKH_MAP_WEB_STYLE_URL: style,
+            EXPO_PUBLIC_ANKH_MAP_WEB_WORKER_URL: worker,
+          },
+        },
+      },
+    );
+    expect(JSON.stringify(props)).toBe(
+      JSON.stringify({
+        id: 'map',
+        native: { markerImages: { marker: 'image' } },
+        ...(expectedWeb === undefined ? {} : { web: expectedWeb }),
+      }),
+    );
+  }
+});
+
 test('routes declared internal APIs through the authenticated transport outside the local target', () => {
   const source = createGeneratedRuntimeShellSource(
     {
