@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.7.4
+
+### Patch Changes
+
+- f531863: Emit canonical lint-safe native map marker source.
+
 ## 11.7.3
 
 ### Patch Changes
