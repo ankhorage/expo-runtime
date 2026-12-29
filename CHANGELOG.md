@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.10.1
+
+### Patch Changes
+
+- 3b05ee6: Resolve the `./generated-app` declarations under `moduleResolution: "NodeNext"`, and require `@ankhorage/contracts` `^31.11.0` in generated apps, matching the package.
+
 ## 11.10.0
 
 ### Minor Changes
