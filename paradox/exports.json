@@ -1419,7 +1419,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 49,
+      "line": 51,
       "column": 1
     },
     "exportPaths": [
@@ -1451,7 +1451,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 21,
+      "line": 22,
       "column": 1
     },
     "exportPaths": [
@@ -1463,7 +1463,7 @@
       {
         "name": "relativePath",
         "kind": "property",
-        "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeMapMarkerImages.native.ts\" | \"src/generated/runtimeMapMarkerImages.ts\" | \"src/generated/runtimeMapMarkerImages.web.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
+        "type": "\"app.config.ts\" | \"expo-env.d.ts\" | \"package.json\" | \"src/generated/runtimeAuth.native.ts\" | \"src/generated/runtimeAuth.ts\" | \"src/generated/runtimeAuth.web.ts\" | \"src/generated/runtimeMapMarkerImages.native.ts\" | \"src/generated/runtimeMapMarkerImages.ts\" | \"src/generated/runtimeMapMarkerImages.web.ts\" | \"src/generated/runtimeNavigatorGuards.ts\" | \"src/generated/runtimeShell.tsx\" | \"tsconfig.json\"",
         "required": true,
         "description": null
       },
@@ -1488,7 +1488,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 38,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -1534,7 +1534,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 30,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -1585,7 +1585,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 25,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -1622,7 +1622,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 38,
+      "line": 40,
       "column": 1
     },
     "exportPaths": [
@@ -2042,7 +2042,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 23,
+      "line": 25,
       "column": 14
     },
     "exportPaths": [
@@ -2462,7 +2462,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 54,
+      "line": 56,
       "column": 1
     },
     "exportPaths": [
@@ -2514,7 +2514,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 59,
+      "line": 61,
       "column": 1
     },
     "exportPaths": [
@@ -2566,7 +2566,7 @@
     "modulePath": "src/generatedAppSources.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppSources.ts",
-      "line": 44,
+      "line": 46,
       "column": 1
     },
     "exportPaths": [

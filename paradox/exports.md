@@ -464,7 +464,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:49:1`
+Source: `src/generatedAppScaffold.ts:51:1`
 
 ### Members
 
@@ -476,20 +476,20 @@ Source: `src/generatedAppScaffold.ts:49:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:21:1`
+Source: `src/generatedAppScaffold.ts:22:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.native.ts" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeAuth.web.ts" \| "src/generated/runtimeMapMarkerImages.native.ts" \| "src/generated/runtimeMapMarkerImages.ts" \| "src/generated/runtimeMapMarkerImages.web.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
+| relativePath | property | `"app.config.ts" \| "expo-env.d.ts" \| "package.json" \| "src/generated/runtimeAuth.native.ts" \| "src/generated/runtimeAuth.ts" \| "src/generated/runtimeAuth.web.ts" \| "src/generated/runtimeMapMarkerImages.native.ts" \| "src/generated/runtimeMapMarkerImages.ts" \| "src/generated/runtimeMapMarkerImages.web.ts" \| "src/generated/runtimeNavigatorGuards.ts" \| "src/generated/runtimeShell.tsx" \| "tsconfig.json"` | yes |  |
 | source | property | `string` | yes |  |
 
 ## ExpoRuntimeGeneratedAppScaffoldOptions
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:38:1`
+Source: `src/generatedAppScaffold.ts:40:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -506,7 +506,7 @@ Ignored unless the shell has a route to it: the local host, or a configured Auth
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:30:1`
+Source: `src/generatedAppSources.ts:32:1`
 
 ### Members
 
@@ -521,7 +521,7 @@ Source: `src/generatedAppSources.ts:30:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:25:1`
+Source: `src/generatedAppSources.ts:27:1`
 
 ### Members
 
@@ -534,7 +534,7 @@ Source: `src/generatedAppSources.ts:25:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:38:1`
+Source: `src/generatedAppSources.ts:40:1`
 
 ### Members
 
@@ -657,7 +657,7 @@ Source: `src/types/expoRuntimeRoute.ts:1:1`
 
 Kind: `value`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:23:14`
+Source: `src/generatedAppSources.ts:25:14`
 
 ## getExpoAuthoringRouteFiles
 
@@ -794,7 +794,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:54:1`
+Source: `src/generatedAppScaffold.ts:56:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 
@@ -810,7 +810,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:59:1`
+Source: `src/generatedAppSources.ts:61:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -829,7 +829,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:44:1`
+Source: `src/generatedAppSources.ts:46:1`
 
 ### Members
 

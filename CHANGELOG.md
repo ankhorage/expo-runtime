@@ -1,5 +1,16 @@
 # @ankhorage/expo-runtime
 
+## 11.9.0
+
+### Minor Changes
+
+- b05de41: Expose reusable Navigator appearance resolvers for embedded applications and use them in generated applications.
+- 1cec1d8: Enable declarative signup and session-backed Navigator guards in generated Expo applications.
+
+### Patch Changes
+
+- 6ef34f0: Narrow nullable Auth sessions and validate authenticated operation responses against the published serializable Runtime contract.
+
 ## 11.8.1
 
 ### Patch Changes

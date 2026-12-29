@@ -97,6 +97,8 @@ graph TD
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
   module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts["src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
+  module_src_features_auth_createProtectedSessionSignUpSource_ts["src/features/auth/createProtectedSessionSignUpSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_auth_createProtectedSessionSignUpSource_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
@@ -110,6 +112,10 @@ graph TD
   module_src_features_navigation_collectExpoRuntimeRoutes_ts["src/features/navigation/collectExpoRuntimeRoutes.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_navigation_collectExpoRuntimeRoutes_ts
   module_src_features_navigation_collectExpoRuntimeRoutes_ts --> module_src_types_expoRuntimeRoute_ts
+  module_src_features_navigation_collectNavigatorGuardIds_ts["src/features/navigation/collectNavigatorGuardIds.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_navigation_collectNavigatorGuardIds_ts
+  module_src_features_navigation_collectNavigatorScreenIds_ts["src/features/navigation/collectNavigatorScreenIds.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_navigation_collectNavigatorScreenIds_ts
   module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts["src/features/navigation/createExpoRuntimeNavigationExecutor.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts
   module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --> module_src_features_navigation_collectExpoRuntimeRoutes_ts
@@ -156,6 +162,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedExpoProjectSources_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeMapMarkerImagesSource_ts
+  module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
@@ -166,6 +173,8 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedAppSources_ts
   module_src_generatedAppSources_ts --> module_src_bundledMediaRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_createGeneratedRuntimeComponentRegistrySource_ts
+  module_src_generatedAppSources_ts --> module_src_features_navigation_collectNavigatorGuardIds_ts
+  module_src_generatedAppSources_ts --> module_src_features_navigation_collectNavigatorScreenIds_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedAppSources_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
@@ -188,6 +197,7 @@ graph TD
   module_src_generatedRuntimeAuthenticatedOperationSource_ts --> module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthSource_ts
+  module_src_generatedRuntimeAuthSource_ts --> module_src_features_auth_createProtectedSessionSignUpSource_ts
   module_src_generatedRuntimeAuthSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeAuthSource_ts --> module_src_generatedRuntimeCognitoAuthSource_ts
   module_src_generatedRuntimeCognitoAuthSource_ts["src/generatedRuntimeCognitoAuthSource.ts"]
@@ -195,6 +205,8 @@ graph TD
   module_src_generatedRuntimeCognitoAuthSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeMapMarkerImagesSource_ts["src/generatedRuntimeMapMarkerImagesSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeMapMarkerImagesSource_ts
+  module_src_generatedRuntimeNavigatorGuardsSource_ts["src/generatedRuntimeNavigatorGuardsSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedRuntimeShellBindingNames_ts["src/generatedRuntimeShellBindingNames.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellBindingNames_ts
   module_src_generatedRuntimeShellDeviceAuthenticationSource_ts["src/generatedRuntimeShellDeviceAuthenticationSource.ts"]
@@ -274,6 +286,9 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_mediaPicker_types_ts
   module_src_nativeLinkingPlanning_ts["src/nativeLinkingPlanning.ts"]
   package__ankhorage_expo_runtime -.-> module_src_nativeLinkingPlanning_ts
+  module_src_navigatorAppearance_ts["src/navigatorAppearance.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_navigatorAppearance_ts
+  module_src_navigatorAppearance_ts --> module_src_bundledMedia_index_ts
   module_src_oauthBrowserRuntime_ts["src/oauthBrowserRuntime.ts"]
   package__ankhorage_expo_runtime -.-> module_src_oauthBrowserRuntime_ts
   module_src_oauthBrowserRuntime_ts --> module_src_oauthBrowserRuntimeCore_ts
