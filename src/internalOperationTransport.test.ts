@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { runInNewContext } from 'node:vm';
 
-import type { ApiDefinitionRegistry } from '@ankhorage/contracts';
+import { type ApiDefinitionRegistry, isSerializableValue } from '@ankhorage/contracts';
 import type { RuntimeApiOperationTransportInput } from '@ankhorage/runtime';
 
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
@@ -105,6 +105,7 @@ createAuthenticatedRuntimeOperationTransport(auth)(request)`,
         calls.push(new Request(input, init));
         return Promise.resolve(Response.json({ ok: true }));
       },
+      isSerializableValue,
       manifest: { infra: { apis } },
       process: { env: { EXPO_PUBLIC_ANKH_RUNTIME_HOST_URL: 'https://host.example' } },
       readAuthenticatedMediaResponseAsync,
@@ -175,7 +176,7 @@ test('keeps external API operations on the existing authenticated broker', async
     },
   };
 
-  await executeGeneratedAsync(
+  const result = await executeGeneratedAsync(
     apis,
     {
       apiId: 'external',
@@ -187,6 +188,7 @@ test('keeps external API operations on the existing authenticated broker', async
   );
 
   expect(calls).toHaveLength(1);
+  expect(result).toMatchObject({ data: { ok: true }, ok: true });
   expect(calls[0]?.method).toBe('POST');
   expect(calls[0]?.url).toBe('https://host.example/api/runtime/external/external/records/request');
   expect(await calls[0]?.text()).toBe('{"input":{"title":"One"}}');

@@ -14,7 +14,7 @@ function createAuthenticatedRuntimeOperationTransport(
 ): RuntimeApiOperationTransport {
   return async (request) => {
     const session = await auth.getSession().catch(() => undefined);
-    const accessToken = session?.ok ? session.data.accessToken.trim() : undefined;
+    const accessToken = session?.ok ? session.data?.accessToken.trim() : undefined;
     const host = resolveAuthenticatedRuntimeOperationHost();
     if (!accessToken || !host) return createUnavailableRuntimeOperationTransport()(request);
     try {
@@ -66,7 +66,8 @@ async function sendExternalRuntimeOperationAsync(
     },
   );
   if (!response.ok) return (await readDeclaredHostFailureAsync(request, response)) ?? createUnavailableRuntimeOperationTransport()(request);
-  const data = await readAuthenticatedMediaResponseAsync(response); return data === undefined ? createUnavailableRuntimeOperationTransport()(request) : { data, diagnostics: [], ok: true };
+  const data = await readAuthenticatedMediaResponseAsync(response);
+  return isSerializableValue(data) ? { data, diagnostics: [], ok: true } : createUnavailableRuntimeOperationTransport()(request);
 }
 
 /** Forward a host code only as an exact entry of the allow-list the operation declares for that status. */
