@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.9.3",
+      "value": "v11.10.0",
       "color": "cb3837"
     },
     {
@@ -601,6 +601,41 @@
       ]
     },
     {
+      "path": "src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeCapabilityExecutorSource"
+      ]
+    },
+    {
+      "path": "src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeOperationTransportSource"
+      ]
+    },
+    {
+      "path": "src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderGeneratedRuntimeHostExtensions"
+      ]
+    },
+    {
+      "path": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/generatedSourceValidation.ts",
+        "src/types/generatedRuntimeHostExtensions.ts"
+      ],
+      "exports": [
+        "resolveGeneratedRuntimeHostExtensions"
+      ]
+    },
+    {
       "path": "src/features/navigation/collectExpoRuntimeRoutes.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -728,8 +763,11 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "ExpoRuntimeApplicationCapabilityExecutor",
         "ExpoRuntimeExpoProjectIdentity",
+        "ExpoRuntimeGeneratedAppCapabilityExecutorEntry",
         "ExpoRuntimeGeneratedAppComponentRegistryEntry",
+        "ExpoRuntimeGeneratedAppHostExtensions",
         "ExpoRuntimeGeneratedAppScaffold",
         "ExpoRuntimeGeneratedAppScaffoldFile",
         "ExpoRuntimeGeneratedAppScaffoldOptions",
@@ -781,6 +819,7 @@
         "src/generatedZoraComponentRegistrySource.ts",
         "src/platform.ts",
         "src/resolveExpoRuntimePlan.ts",
+        "src/types/generatedRuntimeHostExtensions.ts",
         "src/types/operationInvalidation.ts"
       ],
       "exports": [
@@ -933,6 +972,10 @@
         "src/createGeneratedRuntimeAuthGuardFragments.ts",
         "src/createGeneratedRuntimeComponentRegistryExpression.ts",
         "src/createGeneratedRuntimeInvalidation.ts",
+        "src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts",
+        "src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts",
+        "src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts",
+        "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
         "src/generatedAuthProvider.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
         "src/generatedRuntimeAuthSource.ts",
@@ -942,6 +985,7 @@
         "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
         "src/renderGeneratedRuntimeStatePersistence.ts",
         "src/renderGeneratedSourceImports.ts",
+        "src/types/generatedRuntimeHostExtensions.ts",
         "src/types/operationInvalidation.ts"
       ],
       "exports": [
@@ -1118,6 +1162,8 @@
         "createLocalRuntimeOperationTransport",
         "CreateLocalRuntimeOperationTransportOptions",
         "CreateRuntimeOperationInvalidationSourceOptions",
+        "createSameOriginInternalRuntimeOperationTransport",
+        "CreateSameOriginInternalRuntimeOperationTransportOptions",
         "ExpoRuntimeOperationInvalidationSource",
         "ExpoRuntimeOperationInvalidationTarget",
         "ExpoRuntimeStreamingFetch",
@@ -1485,6 +1531,16 @@
       "exports": [
         "ExpoRuntimeStatusBarContext",
         "ExpoRuntimeStatusBarState"
+      ]
+    },
+    {
+      "path": "src/types/generatedRuntimeHostExtensions.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "ExpoRuntimeApplicationCapabilityExecutor",
+        "ExpoRuntimeGeneratedAppCapabilityExecutorEntry",
+        "ExpoRuntimeGeneratedAppHostExtensions"
       ]
     },
     {
@@ -2939,7 +2995,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 51,
+        "line": 54,
         "column": 1
       },
       "exportPaths": [
@@ -2971,7 +3027,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 22,
+        "line": 25,
         "column": 1
       },
       "exportPaths": [
@@ -3008,7 +3064,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 40,
+        "line": 43,
         "column": 1
       },
       "exportPaths": [
@@ -3019,6 +3075,13 @@
       ],
       "signatures": [],
       "members": [
+        {
+          "name": "applicationCapabilityExecutor",
+          "kind": "property",
+          "type": "ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined",
+          "required": false,
+          "description": "Executes the capabilities that Runtime, navigation, API operations and Auth do not own."
+        },
         {
           "name": "componentRegistryEntries",
           "kind": "property",
@@ -3039,6 +3102,13 @@
           "type": "ExpoRuntimeOperationInvalidationTarget | undefined",
           "required": false,
           "description": "Subscribe the generated Runtime shell to one declared internal API's invalidation stream.\nIgnored unless the shell has a route to it: the local host, or a configured Auth provider."
+        },
+        {
+          "name": "sameOriginInternalApiIds",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": "Declared internal APIs that the page's own origin serves. On web their operations use the browser\ncookie session; other platforms and APIs keep their configured route."
         }
       ],
       "structuredRows": []
@@ -3982,7 +4052,7 @@
       "modulePath": "src/generatedAppScaffold.ts",
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 56,
+        "line": 59,
         "column": 1
       },
       "exportPaths": [
@@ -4513,7 +4583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 62,
+        "line": 63,
         "column": 1
       }
     },
@@ -4524,7 +4594,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 73,
+        "line": 74,
         "column": 1
       }
     },
@@ -4535,7 +4605,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 85,
+        "line": 86,
         "column": 1
       }
     },
@@ -5390,6 +5460,83 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeCapabilityExecutorSource",
+      "description": "Compose the API executor with the Auth or application executor that takes precedence over it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRuntimeOperationTransportSource",
+      "description": "Render the generated operation transport property without referencing the optional Auth binding\nwhen absent. The loopback transport serves only a local target without Auth: with Auth, every\noperation carries the session of the signed-in caller, never a bundled credential. Configured\nsame-origin APIs are routed in front of both.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderGeneratedRuntimeHostExtensions",
+      "description": "Substitute the configured extension declarations and hand the shared state to the executor hook.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGeneratedRuntimeHostExtensions",
+      "description": "Validate the configured extensions against the manifest and render their generated shell fragments.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertDeclaredInternalApis",
+      "description": "Refuse a same-origin route for anything but a declared internal API.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "line": 50,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertStaticExecutorEntry",
+      "description": "Refuse an executor entry that cannot be written as one safe static import.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSameOriginSource",
+      "description": "Render the web-only route of the named APIs to the page's own origin.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "line": 79,
+        "column": 1
+      }
+    },
+    {
       "name": "collectExpoRuntimeRoutes",
       "description": "Flatten every declared route that has a canonical public path, preserving manifest order.",
       "see": [],
@@ -5902,7 +6049,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 56,
+        "line": 59,
         "column": 1
       }
     },
@@ -5913,7 +6060,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 81,
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveExpoRuntimeVersion",
+      "description": "Require the release that publishes the same-origin transport only for shells that import it.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedAppScaffold.ts",
+        "line": 136,
         "column": 1
       }
     },
@@ -5924,7 +6082,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 129,
+        "line": 143,
         "column": 1
       }
     },
@@ -5935,7 +6093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 156,
+        "line": 170,
         "column": 1
       }
     },
@@ -5946,7 +6104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 175,
+        "line": 189,
         "column": 1
       }
     },
@@ -5957,7 +6115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 180,
+        "line": 194,
         "column": 1
       }
     },
@@ -5968,7 +6126,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 185,
+        "line": 199,
         "column": 1
       }
     },
@@ -5979,7 +6137,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 194,
+        "line": 208,
         "column": 1
       }
     },
@@ -5990,7 +6148,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 210,
+        "line": 224,
         "column": 1
       }
     },
@@ -6001,7 +6159,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppScaffold.ts",
-        "line": 226,
+        "line": 240,
         "column": 1
       }
     },
@@ -6375,7 +6533,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellBindingNames.ts",
-        "line": 50,
+        "line": 55,
         "column": 1
       }
     },
@@ -6413,13 +6571,46 @@
       }
     },
     {
+      "name": "createContractsImports",
+      "description": "Import only the Contracts bindings the selected Auth and application executor reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStatePersistenceImports",
+      "description": "Import the persistent state adapter and Store only for declared state persistence.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "createRuntimeImport",
+      "description": "Render one named import for the selected Runtime bindings.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
       "name": "createCapabilityBridgeImport",
       "description": "Import the reusable Auth executor only for a selected Auth provider.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 65,
+        "line": 107,
         "column": 1
       }
     },
@@ -6430,7 +6621,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 75,
+        "line": 117,
         "column": 1
       }
     },
@@ -6441,7 +6632,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 94,
+        "line": 140,
         "column": 1
       }
     },
@@ -6452,7 +6643,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 112,
+        "line": 158,
         "column": 1
       }
     },
@@ -6463,7 +6654,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 124,
+        "line": 170,
         "column": 1
       }
     },
@@ -6474,7 +6665,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 139,
+        "line": 187,
         "column": 1
       }
     },
@@ -6485,7 +6676,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 31,
+        "line": 36,
         "column": 1
       }
     },
@@ -6496,7 +6687,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 96,
+        "line": 104,
         "column": 1
       }
     },
@@ -6507,18 +6698,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 146,
-        "column": 1
-      }
-    },
-    {
-      "name": "createRuntimeOperationTransportSource",
-      "description": "Render the generated operation transport property without referencing the optional Auth binding\nwhen absent. The loopback transport serves only a local target without Auth: with Auth, every\noperation carries the session of the signed-in caller, never a bundled credential.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 164,
+        "line": 156,
         "column": 1
       }
     },
@@ -6683,7 +6863,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 72,
+        "line": 87,
         "column": 1
       }
     },
@@ -6694,7 +6874,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 98,
+        "line": 113,
+        "column": 1
+      }
+    },
+    {
+      "name": "createSameOriginInternalRuntimeOperationTransport",
+      "description": "Create a fail-closed web transport for declared internal operations served by the page's own origin.\n\nThe browser sends its cookie session and no other credential: no bearer header is added, cookies never\nleave the origin and redirects are refused. The server keeps every authorization decision.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeInternalOperationAsync",
+      "description": "Send one declared internal operation to a trusted root host, or report it unavailable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/localOperationTransport.ts",
+        "line": 146,
         "column": 1
       }
     },
@@ -6705,7 +6907,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 145,
+        "line": 190,
         "column": 1
       }
     },
@@ -6716,7 +6918,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 181,
+        "line": 226,
         "column": 1
       }
     },
@@ -6727,7 +6929,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 189,
+        "line": 234,
         "column": 1
       }
     },
@@ -6738,7 +6940,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 204,
+        "line": 249,
         "column": 1
       }
     },
@@ -6749,7 +6951,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 222,
+        "line": 267,
         "column": 1
       }
     },
@@ -6760,7 +6962,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 243,
+        "line": 288,
         "column": 1
       }
     },
@@ -6771,7 +6973,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/localOperationTransport.ts",
-        "line": 253,
+        "line": 298,
         "column": 1
       }
     },
@@ -7902,6 +8104,11 @@
       },
       {
         "fromPath": "src/generatedApp.ts",
+        "toPath": "src/types/generatedRuntimeHostExtensions.ts",
+        "sourcePath": "src/generatedApp.ts"
+      },
+      {
+        "fromPath": "src/generatedApp.ts",
         "toPath": "src/types/operationInvalidation.ts",
         "sourcePath": "src/generatedApp.ts"
       },
@@ -7978,6 +8185,11 @@
       {
         "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/types/generatedRuntimeHostExtensions.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
@@ -8107,6 +8319,26 @@
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
@@ -8148,6 +8380,11 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/renderGeneratedSourceImports.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/types/generatedRuntimeHostExtensions.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -8576,6 +8813,16 @@
         "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"
       },
       {
+        "fromPath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "toPath": "src/generatedSourceValidation.ts",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
+        "fromPath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts",
+        "toPath": "src/types/generatedRuntimeHostExtensions.ts",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
         "fromPath": "src/features/navigation/collectExpoRuntimeRoutes.ts",
         "toPath": "src/types/expoRuntimeRoute.ts",
         "sourcePath": "src/features/navigation/collectExpoRuntimeRoutes.ts"
@@ -8907,6 +9154,12 @@
       },
       {
         "fromSymbol": "createGeneratedAppScaffoldFiles",
+        "toSymbol": "resolveExpoRuntimeVersion",
+        "callExpression": "resolveExpoRuntimeVersion",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedAppScaffoldFiles",
         "toSymbol": "createExpoConfigSource",
         "callExpression": "createExpoConfigSource",
         "sourcePath": "src/generatedAppScaffold.ts"
@@ -9231,12 +9484,6 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellImports",
-        "toSymbol": "createRuntimeBindings",
-        "callExpression": "createRuntimeBindings",
-        "sourcePath": "src/generatedRuntimeShellImports.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedRuntimeShellImports",
         "toSymbol": "createCapabilityBridgeImport",
         "callExpression": "createCapabilityBridgeImport",
         "sourcePath": "src/generatedRuntimeShellImports.ts"
@@ -9245,6 +9492,24 @@
         "fromSymbol": "createGeneratedRuntimeShellImports",
         "toSymbol": "createOperationTransportImports",
         "callExpression": "createOperationTransportImports",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createStatePersistenceImports",
+        "callExpression": "createStatePersistenceImports",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createContractsImports",
+        "callExpression": "createContractsImports",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createRuntimeImport",
+        "callExpression": "createRuntimeImport",
         "sourcePath": "src/generatedRuntimeShellImports.ts"
       },
       {
@@ -9266,6 +9531,12 @@
         "sourcePath": "src/generatedRuntimeShellImports.ts"
       },
       {
+        "fromSymbol": "createRuntimeImport",
+        "toSymbol": "createRuntimeBindings",
+        "callExpression": "createRuntimeBindings",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "resolveGeneratedAuthProvider",
         "callExpression": "resolveGeneratedAuthProvider",
@@ -9279,8 +9550,8 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
-        "toSymbol": "createRuntimeOperationTransportSource",
-        "callExpression": "createRuntimeOperationTransportSource",
+        "toSymbol": "resolveGeneratedRuntimeHostExtensions",
+        "callExpression": "resolveGeneratedRuntimeHostExtensions",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -9309,12 +9580,30 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeCapabilityExecutorSource",
+        "callExpression": "createGeneratedRuntimeCapabilityExecutorSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createGeneratedRuntimeStatePersistenceSource",
         "callExpression": "createGeneratedRuntimeStatePersistenceSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeOperationTransportSource",
+        "callExpression": "createGeneratedRuntimeOperationTransportSource",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
+        "toSymbol": "renderGeneratedRuntimeHostExtensions",
+        "callExpression": "renderGeneratedRuntimeHostExtensions",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "src/generatedRuntimeShellSource.ts",
         "toSymbol": "createShellImports",
         "callExpression": "createShellImports",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
@@ -9423,32 +9712,56 @@
       },
       {
         "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "resolveAuthenticatedInternalHost",
-        "callExpression": "resolveAuthenticatedInternalHost",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "src/localOperationTransport.ts",
-        "toSymbol": "resolveDeclaredInternalOperation",
-        "callExpression": "resolveDeclaredInternalOperation",
-        "sourcePath": "src/localOperationTransport.ts"
-      },
-      {
-        "fromSymbol": "src/localOperationTransport.ts",
         "toSymbol": "resolveBearerToken",
         "callExpression": "resolveBearerToken",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
         "fromSymbol": "src/localOperationTransport.ts",
+        "toSymbol": "executeInternalOperationAsync",
+        "callExpression": "executeInternalOperationAsync",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "executeInternalOperationAsync",
+        "toSymbol": "resolveAuthenticatedInternalHost",
+        "callExpression": "resolveAuthenticatedInternalHost",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "executeInternalOperationAsync",
+        "toSymbol": "resolveDeclaredInternalOperation",
+        "callExpression": "resolveDeclaredInternalOperation",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "executeInternalOperationAsync",
+        "toSymbol": "unavailableLocalOperation",
+        "callExpression": "unavailableLocalOperation",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "executeInternalOperationAsync",
         "toSymbol": "serializeUploadAssetInputAsync",
         "callExpression": "serializeUploadAssetInputAsync",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
-        "fromSymbol": "src/localOperationTransport.ts",
+        "fromSymbol": "executeInternalOperationAsync",
         "toSymbol": "resolveInternalOperationRequest",
         "callExpression": "resolveInternalOperationRequest",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "executeInternalOperationAsync",
+        "toSymbol": "createLocalOperationHeaders",
+        "callExpression": "createLocalOperationHeaders",
+        "sourcePath": "src/localOperationTransport.ts"
+      },
+      {
+        "fromSymbol": "executeInternalOperationAsync",
+        "toSymbol": "resolveLocalOperationResultAsync",
+        "callExpression": "resolveLocalOperationResultAsync",
         "sourcePath": "src/localOperationTransport.ts"
       },
       {
@@ -10502,6 +10815,36 @@
         "sourcePath": "src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"
       },
       {
+        "fromSymbol": "resolveGeneratedRuntimeHostExtensions",
+        "toSymbol": "assertDeclaredInternalApis",
+        "callExpression": "assertDeclaredInternalApis",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
+        "fromSymbol": "resolveGeneratedRuntimeHostExtensions",
+        "toSymbol": "assertStaticExecutorEntry",
+        "callExpression": "assertStaticExecutorEntry",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
+        "fromSymbol": "resolveGeneratedRuntimeHostExtensions",
+        "toSymbol": "createSameOriginSource",
+        "callExpression": "createSameOriginSource",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
+        "fromSymbol": "assertStaticExecutorEntry",
+        "toSymbol": "isGeneratedSourceIdentifier",
+        "callExpression": "isGeneratedSourceIdentifier",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
+        "fromSymbol": "assertStaticExecutorEntry",
+        "toSymbol": "isStaticModuleSpecifier",
+        "callExpression": "isStaticModuleSpecifier",
+        "sourcePath": "src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"
+      },
+      {
         "fromSymbol": "src/features/navigation/collectExpoRuntimeRoutes.ts",
         "toSymbol": "collectExpoRuntimeRoutes",
         "callExpression": "collectExpoRuntimeRoutes",
@@ -10968,6 +11311,11 @@
       {
         "fromSymbol": "ExpoRuntimeGeneratedAppScaffold",
         "toType": "ExpoRuntimeGeneratedAppScaffoldFile",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromSymbol": "ExpoRuntimeGeneratedAppScaffoldOptions",
+        "toType": "ExpoRuntimeGeneratedAppCapabilityExecutorEntry",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {

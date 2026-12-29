@@ -464,7 +464,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:51:1`
+Source: `src/generatedAppScaffold.ts:54:1`
 
 ### Members
 
@@ -476,7 +476,7 @@ Source: `src/generatedAppScaffold.ts:51:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:22:1`
+Source: `src/generatedAppScaffold.ts:25:1`
 
 ### Members
 
@@ -489,7 +489,7 @@ Source: `src/generatedAppScaffold.ts:22:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:40:1`
+Source: `src/generatedAppScaffold.ts:43:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -497,10 +497,13 @@ Select the manifest environment whose Auth provider the generated client compose
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| applicationCapabilityExecutor | property | `ExpoRuntimeGeneratedAppCapabilityExecutorEntry \| undefined` | no | Executes the capabilities that Runtime, navigation, API operations and Auth do not own. |
 | componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] \| undefined` | no |  |
 | environment | property | `string \| undefined` | no |  |
 | operationInvalidationSubscription | property | `ExpoRuntimeOperationInvalidationTarget \| undefined` | no | Subscribe the generated Runtime shell to one declared internal API's invalidation stream.
 Ignored unless the shell has a route to it: the local host, or a configured Auth provider. |
+| sameOriginInternalApiIds | property | `readonly string[] \| undefined` | no | Declared internal APIs that the page's own origin serves. On web their operations use the browser
+cookie session; other platforms and APIs keep their configured route. |
 
 ## ExpoRuntimeGeneratedAppSourceDiagnostic
 
@@ -794,7 +797,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:56:1`
+Source: `src/generatedAppScaffold.ts:59:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 

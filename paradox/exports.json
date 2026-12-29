@@ -1419,7 +1419,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 51,
+      "line": 54,
       "column": 1
     },
     "exportPaths": [
@@ -1451,7 +1451,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 22,
+      "line": 25,
       "column": 1
     },
     "exportPaths": [
@@ -1488,7 +1488,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 40,
+      "line": 43,
       "column": 1
     },
     "exportPaths": [
@@ -1499,6 +1499,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "applicationCapabilityExecutor",
+        "kind": "property",
+        "type": "ExpoRuntimeGeneratedAppCapabilityExecutorEntry | undefined",
+        "required": false,
+        "description": "Executes the capabilities that Runtime, navigation, API operations and Auth do not own."
+      },
       {
         "name": "componentRegistryEntries",
         "kind": "property",
@@ -1519,6 +1526,13 @@
         "type": "ExpoRuntimeOperationInvalidationTarget | undefined",
         "required": false,
         "description": "Subscribe the generated Runtime shell to one declared internal API's invalidation stream.\nIgnored unless the shell has a route to it: the local host, or a configured Auth provider."
+      },
+      {
+        "name": "sameOriginInternalApiIds",
+        "kind": "property",
+        "type": "readonly string[] | undefined",
+        "required": false,
+        "description": "Declared internal APIs that the page's own origin serves. On web their operations use the browser\ncookie session; other platforms and APIs keep their configured route."
       }
     ],
     "structuredRows": []
@@ -2462,7 +2476,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 56,
+      "line": 59,
       "column": 1
     },
     "exportPaths": [
