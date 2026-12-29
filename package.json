@@ -128,6 +128,13 @@
       "import": "./dist/bundledMedia/index.js",
       "default": "./dist/bundledMedia/index.js"
     },
+    "./navigator-appearance": {
+      "react-native": "./src/navigatorAppearance.ts",
+      "browser": "./src/navigatorAppearance.ts",
+      "types": "./dist/navigatorAppearance.d.ts",
+      "import": "./dist/navigatorAppearance.js",
+      "default": "./dist/navigatorAppearance.js"
+    },
     "./native-map-markers": {
       "react-native": "./src/loadExpoRuntimeNativeMapMarkerImageAsync.ts",
       "types": "./dist/loadExpoRuntimeNativeMapMarkerImageAsync.d.ts",
