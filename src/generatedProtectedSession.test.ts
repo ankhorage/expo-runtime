@@ -70,9 +70,9 @@ test('renders protected session sources that preserve platform and lifecycle bou
   expect(shell).toContain("if (state === 'active' && wasBackgroundedRef.current)");
   expect(shell).toContain("'Enable protected session'");
   expect(shell).toContain("'Disable protected session'");
-  expect(shell).toContain('result = await runtimeAuthPort.signOut().catch(() => undefined);');
-  expect(shell).toContain("const cleared = await clearProtectedSessionAsync('sign_out');");
-  expect(shell).toContain('return result?.ok && cleared');
+  expect(shell).toContain(
+    'createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor, clearProtectedSessionAsync })',
+  );
   expect(shell).not.toContain('if (result?.ok) {\n        await optInProtectedSessionAsync();');
 });
 

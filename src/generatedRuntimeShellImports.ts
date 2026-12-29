@@ -24,7 +24,7 @@ export function createGeneratedRuntimeShellImports(
     statePersistenceEnabled,
   );
   return [
-    CAPABILITY_BRIDGE_IMPORT,
+    createCapabilityBridgeImport(authEnabled),
     ...createOperationTransportImports(invalidation),
     "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
     ...(statePersistenceEnabled
@@ -58,6 +58,16 @@ export function createGeneratedRuntimeShellImports(
       : []),
     ...createAuthenticatedImports(authEnabled, protectedSessionEnabled),
   ];
+}
+
+/*** Import the reusable Auth executor only for a selected Auth provider. */
+function createCapabilityBridgeImport(authEnabled: boolean): string {
+  return authEnabled
+    ? CAPABILITY_BRIDGE_IMPORT.replace(
+        '  createExpoRuntimeEventCapabilityResolver,',
+        '  createExpoRuntimeAuthCapabilityExecutor,\n  createExpoRuntimeEventCapabilityResolver,',
+      )
+    : CAPABILITY_BRIDGE_IMPORT;
 }
 
 /*** Import the operation transports and only the invalidation source the shell composes. */

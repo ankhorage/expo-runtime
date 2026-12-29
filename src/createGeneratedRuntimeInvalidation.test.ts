@@ -26,7 +26,7 @@ test('injects the authenticated invalidation source only for a host-supplied tar
   expect(source).toContain('operationInvalidationSource: runtimeOperationInvalidationSource,');
   expect(source).toContain("import { fetch as streamingFetch } from 'expo/fetch';");
   expect(source).toContain(
-    'restartInvalidationsAfterAuth(createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor))',
+    'restartInvalidationsAfterAuth(createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor }))',
   );
   expect(source).not.toContain('__INVALIDATION');
 

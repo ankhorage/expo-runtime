@@ -9,7 +9,10 @@ export interface GeneratedRuntimeInvalidation {
   readonly source: string;
 }
 
-const AUTH_EXECUTOR = 'createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)';
+/*** Compose the published Auth executor with the selected generated Auth port. */
+function createAuthExecutorSource(protectedSessionEnabled: boolean): string {
+  return `createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor${protectedSessionEnabled ? ', clearProtectedSessionAsync' : ''} })`;
+}
 
 /***
  * Render the shell fragments for one host-supplied subscription target. Routing follows the
@@ -19,11 +22,13 @@ export function createGeneratedRuntimeInvalidation(
   options: { readonly operationInvalidationSubscription?: ExpoRuntimeOperationInvalidationTarget },
   authEnabled: boolean,
   environment: string | undefined,
+  protectedSessionEnabled = false,
 ): GeneratedRuntimeInvalidation {
+  const authExecutor = createAuthExecutorSource(protectedSessionEnabled);
   const target = options.operationInvalidationSubscription;
   const mode = resolveMode(target, authEnabled, environment);
   if (target === undefined || mode === undefined) {
-    return { mode: undefined, source: '', config: '', authExecutor: AUTH_EXECUTOR };
+    return { mode: undefined, source: '', config: '', authExecutor };
   }
   const targetSource = JSON.stringify({ apiId: target.apiId, operationId: target.operationId });
   return {
@@ -32,7 +37,7 @@ export function createGeneratedRuntimeInvalidation(
       mode === 'local' ? createLocalSource(targetSource) : createAuthenticatedSource(targetSource),
     config: '      operationInvalidationSource: runtimeOperationInvalidationSource,\n',
     authExecutor:
-      mode === 'local' ? AUTH_EXECUTOR : `restartInvalidationsAfterAuth(${AUTH_EXECUTOR})`,
+      mode === 'local' ? authExecutor : `restartInvalidationsAfterAuth(${authExecutor})`,
   };
 }
 
