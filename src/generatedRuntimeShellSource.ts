@@ -163,12 +163,16 @@ function createRuntimeComponentRegistrySource(barcodeScannerEnabled: boolean): s
     : 'runtimeComponentRegistry';
 }
 
-/*** Render the generated operation transport property without referencing the optional Auth binding when absent. */
+/***
+ * Render the generated operation transport property without referencing the optional Auth binding
+ * when absent. The loopback transport serves only a local target without Auth: with Auth, every
+ * operation carries the session of the signed-in caller, never a bundled credential.
+ */
 function createRuntimeOperationTransportSource(
   authEnabled: boolean,
   environment: string | undefined,
 ): string {
-  const localInternalTransportEnabled = environment === 'local';
+  const localInternalTransportEnabled = environment === 'local' && !authEnabled;
   return authEnabled
     ? `operationTransport: createGeneratedRuntimeOperationTransport(
           createAuthenticatedRuntimeOperationTransport(runtimeAuthPort),
@@ -194,7 +198,7 @@ __AUTHENTICATED_SOURCES__
 __STATE_PERSISTENCE_SOURCE__
 __INVALIDATION_SOURCE__
 __DEVICE_AUTHENTICATION_IMPORTS__
-/** Route declared internal operations to the explicit local host only for the local target; all other declared APIs require the authenticated broker. */
+/** Route declared internal operations to the explicit local host only for a local target without Auth; all other declared APIs require the authenticated broker. */
 function createGeneratedRuntimeOperationTransport(
   authenticatedTransport: RuntimeApiOperationTransport | undefined,
   localInternalTransportEnabled: boolean,

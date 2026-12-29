@@ -16,7 +16,7 @@ function createAuthExecutorSource(protectedSessionEnabled: boolean): string {
 
 /***
  * Render the shell fragments for one host-supplied subscription target. Routing follows the
- * operation transport: the local host for `local`, otherwise the Auth session.
+ * operation transport: the Auth session when the target has Auth, the local host for `local` without it.
  */
 export function createGeneratedRuntimeInvalidation(
   options: { readonly operationInvalidationSubscription?: ExpoRuntimeOperationInvalidationTarget },
@@ -65,8 +65,8 @@ function resolveMode(
   environment: string | undefined,
 ): GeneratedRuntimeInvalidation['mode'] {
   if (target === undefined) return undefined;
-  if (environment === 'local') return 'local';
-  return authEnabled ? 'authenticated' : undefined;
+  if (authEnabled) return 'authenticated';
+  return environment === 'local' ? 'local' : undefined;
 }
 
 /*** Render the loopback development subscription. */
