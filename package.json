@@ -279,7 +279,7 @@
   "peerDependencies": {
     "@ankhorage/permissions": "^0.4.23",
     "@ankhorage/runtime": "^6.13.1",
-    "@ankhorage/zora": "^36.11.4",
+    "@ankhorage/zora": "^36.12.1",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
     "@react-native-vector-icons/fontawesome6": "^13.1.4",
