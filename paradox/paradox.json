@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.9.0",
+      "value": "v11.9.1",
       "color": "cb3837"
     },
     {
@@ -4454,7 +4454,7 @@
     },
     {
       "name": "createGeneratedRuntimeInvalidation",
-      "description": "Render the shell fragments for one host-supplied subscription target. Routing follows the\noperation transport: the local host for `local`, otherwise the Auth session.",
+      "description": "Render the shell fragments for one host-supplied subscription target. Routing follows the\noperation transport: the Auth session when the target has Auth, the local host for `local` without it.",
       "see": [],
       "security": [],
       "sourceLocation": {
@@ -6492,12 +6492,12 @@
     },
     {
       "name": "createRuntimeOperationTransportSource",
-      "description": "Render the generated operation transport property without referencing the optional Auth binding when absent.",
+      "description": "Render the generated operation transport property without referencing the optional Auth binding\nwhen absent. The loopback transport serves only a local target without Auth: with Auth, every\noperation carries the session of the signed-in caller, never a bundled credential.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 167,
+        "line": 171,
         "column": 1
       }
     },

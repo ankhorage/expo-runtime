@@ -5291,11 +5291,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createAuthExecutorSource</h3>
     <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:13:1</code></p>
     <p>Compose the published Auth executor with the selected generated Auth port.</p>
-</article><article class="item" data-search="createGeneratedRuntimeInvalidation src/createGeneratedRuntimeInvalidation.ts Render the shell fragments for one host-supplied subscription target. Routing follows the&#10;operation transport: the local host for `local`, otherwise the Auth session.">
+</article><article class="item" data-search="createGeneratedRuntimeInvalidation src/createGeneratedRuntimeInvalidation.ts Render the shell fragments for one host-supplied subscription target. Routing follows the&#10;operation transport: the Auth session when the target has Auth, the local host for `local` without it.">
     <h3>createGeneratedRuntimeInvalidation</h3>
     <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:21:1</code></p>
     <p>Render the shell fragments for one host-supplied subscription target. Routing follows the
-operation transport: the local host for `local`, otherwise the Auth session.</p>
+operation transport: the Auth session when the target has Auth, the local host for `local` without it.</p>
 </article><article class="item" data-search="resolveMode src/createGeneratedRuntimeInvalidation.ts Select a route only when the shell can reach the internal API.">
     <h3>resolveMode</h3>
     <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:62:1</code></p>
@@ -6309,10 +6309,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createRuntimeComponentRegistrySource</h3>
     <p class="muted"><code>src/generatedRuntimeShellSource.ts:160:1</code></p>
     <p>Add the one Expo adapter override only when Runtime selected its corresponding platform capability.</p>
-</article><article class="item" data-search="createRuntimeOperationTransportSource src/generatedRuntimeShellSource.ts Render the generated operation transport property without referencing the optional Auth binding when absent.">
+</article><article class="item" data-search="createRuntimeOperationTransportSource src/generatedRuntimeShellSource.ts Render the generated operation transport property without referencing the optional Auth binding&#10;when absent. The loopback transport serves only a local target without Auth: with Auth, every&#10;operation carries the session of the signed-in caller, never a bundled credential.">
     <h3>createRuntimeOperationTransportSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:167:1</code></p>
-    <p>Render the generated operation transport property without referencing the optional Auth binding when absent.</p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:171:1</code></p>
+    <p>Render the generated operation transport property without referencing the optional Auth binding
+when absent. The loopback transport serves only a local target without Auth: with Auth, every
+operation carries the session of the signed-in caller, never a bundled credential.</p>
 </article>
     </section>
   </section><section id="view-src-generatedruntimestatepersistencedependencies-ts" class="view" data-view="src/generatedRuntimeStatePersistenceDependencies.ts" hidden>

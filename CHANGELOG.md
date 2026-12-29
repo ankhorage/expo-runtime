@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 11.9.1
+
+### Patch Changes
+
+- 346c50a: Send internal operations and invalidation subscriptions of a `local` target with Auth through the authenticated host and the signed-in session. The loopback transport and its static token now serve only a `local` target without Auth.
+- 93dab7f: Update dependencies: `@ankhorage/runtime`.
+
 ## 11.9.0
 
 ### Minor Changes
