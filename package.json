@@ -264,12 +264,12 @@
     "validate:web-barcode": "bun scripts/webBarcodeAcceptance.ts"
   },
   "dependencies": {
+    "@ankhorage/auth": "^0.4.0",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^31.7.0",
     "@ankhorage/structure": "^0.4.3"
   },
   "peerDependencies": {
-    "@ankhorage/auth": "^0.4.0",
     "@ankhorage/permissions": "^0.4.23",
     "@ankhorage/runtime": "^6.11.2",
     "@ankhorage/zora": "^36.10.9",
@@ -292,9 +292,6 @@
     "react-native": "0.88.2"
   },
   "peerDependenciesMeta": {
-    "@ankhorage/auth": {
-      "optional": true
-    },
     "@ankhorage/permissions": {
       "optional": true
     },
@@ -358,7 +355,6 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.59",
-    "@ankhorage/auth": "^0.4.0",
     "@ankhorage/devtools": "^4.0.30",
     "@ankhorage/paradox": "^0.7.8",
     "@ankhorage/permissions": "^0.4.23",

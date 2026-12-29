@@ -5,13 +5,13 @@
     "": {
       "name": "@ankhorage/expo-runtime",
       "dependencies": {
+        "@ankhorage/auth": "^0.4.0",
         "@ankhorage/capability": "^0.2.3",
         "@ankhorage/contracts": "^31.7.0",
         "@ankhorage/structure": "^0.4.3",
       },
       "devDependencies": {
         "@ankhorage/ankh": "^0.13.59",
-        "@ankhorage/auth": "^0.4.0",
         "@ankhorage/devtools": "^4.0.30",
         "@ankhorage/paradox": "^0.7.8",
         "@ankhorage/permissions": "^0.4.23",
@@ -49,7 +49,6 @@
         "typescript": "~6.0.3",
       },
       "peerDependencies": {
-        "@ankhorage/auth": "^0.4.0",
         "@ankhorage/permissions": "^0.4.23",
         "@ankhorage/runtime": "^6.11.2",
         "@ankhorage/zora": "^36.10.9",
@@ -72,7 +71,6 @@
         "react-native": "0.88.2",
       },
       "optionalPeers": [
-        "@ankhorage/auth",
         "@ankhorage/permissions",
         "@ankhorage/runtime",
         "@ankhorage/zora",
