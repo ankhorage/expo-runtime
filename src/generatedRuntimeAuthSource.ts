@@ -1,5 +1,6 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
+import { createProtectedSessionSignUpSource } from './features/auth/createProtectedSessionSignUpSource';
 import type { GeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeCognitoAuthSource } from './generatedRuntimeCognitoAuthSource';
 
@@ -83,10 +84,10 @@ const unavailable = () =>
     ok: false,
   } as const);
 
-export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> =
+export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut' | 'signUp'> =
   url.length > 0 && anonKey.length > 0
     ? createSupabaseAuthAdapter({ anonKey, url })
-    : { getSession: unavailable, signIn: unavailable, signOut: unavailable };
+    : { getSession: unavailable, signIn: unavailable, signOut: unavailable, signUp: unavailable };
 
 /** Native protected sessions are unavailable on web, so every lifecycle action fails closed. */
 export async function restoreProtectedSessionAsync(): Promise<boolean> {
@@ -140,7 +141,7 @@ const unavailable = () =>
 
 type ProtectedSessionContext = {
   readonly adapter:
-    | (Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> & {
+    | (Pick<AuthPort, 'getSession' | 'signIn' | 'signOut' | 'signUp'> & {
         readonly createProtectedClientSessionLifecycle?: CreateProtectedClientSessionLifecycle;
       })
     | undefined;
@@ -159,11 +160,10 @@ const createProtectedSessionContext = (): ProtectedSessionContext => ({
 
 let protectedSessionContext = createProtectedSessionContext();
 
-const resetProtectedSessionContext = () => {
-  protectedSessionContext = createProtectedSessionContext();
-};
+const resetProtectedSessionContext = () => { protectedSessionContext = createProtectedSessionContext(); };
 
-export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> = {
+${createProtectedSessionSignUpSource()}
+export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut' | 'signUp'> = {
   getSession: () => protectedSessionContext.adapter?.getSession() ?? unavailable(),
   signIn: async (input) => {
     if (protectedSessionContext.lifecycle !== undefined) {
@@ -173,6 +173,7 @@ export const runtimeAuthPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'
     return protectedSessionContext.adapter?.signIn(input) ?? unavailable();
   },
   signOut: () => protectedSessionContext.adapter?.signOut() ?? unavailable(),
+  signUp: signUpWithProtectedSessionAsync,
 };
 `;
 }

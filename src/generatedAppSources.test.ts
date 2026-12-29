@@ -47,6 +47,19 @@ test('emits deterministic Runtime source and Navigator bindings for every refere
   expectGeneratedSources(first);
 });
 
+test('binds nested Navigator guards to the generated session check', () => {
+  const manifest = createManifest();
+  Object.assign(manifest.navigator.routes[0] ?? {}, { guards: ['signed-in'] });
+  const result = resolveExpoRuntimeGeneratedAppSources(manifest, undefined, {
+    manifestModuleSpecifier: '../ankh.config.json',
+    screenModuleSpecifier: '@/generated/runtimeManifestScreens',
+  });
+  expect(result.navigatorBindings.guards['signed-in']).toEqual({
+    module: '@/generated/runtimeNavigatorGuards',
+    exportName: 'isAuthenticatedRoute',
+  });
+});
+
 test('adds published Legend and Store dependencies only for selected persisted state', () => {
   const manifest = createManifest();
   manifest.state = {

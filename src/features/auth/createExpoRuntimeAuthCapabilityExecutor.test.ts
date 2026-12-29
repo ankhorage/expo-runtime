@@ -88,3 +88,28 @@ test('clears protected sessions on sign-out and rejects a failed clear', async (
     diagnostics: [{ code: 'adapter-error' }],
   });
 });
+
+test('signs up through the configured port without leaking the session or user', async () => {
+  const calls: unknown[] = [];
+  const authPort: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut' | 'signUp'> = {
+    getSession: () => Promise.resolve({ data: null, ok: true }),
+    signIn: () => Promise.resolve({ error: { code: 'unavailable', message: '' }, ok: false }),
+    signOut: () => Promise.resolve({ ok: true }),
+    signUp: (value) => {
+      calls.push(value);
+      return Promise.resolve({ data: { id: 'private-user' }, ok: true });
+    },
+  };
+  const execute = createExpoRuntimeAuthCapabilityExecutor({
+    authPort,
+    fallback: apiCapabilityExecutor,
+  });
+  expect(await execute({ capability: 'auth.signUp', input })).toEqual({
+    data: { authenticated: false },
+    ok: true,
+  });
+  expect(calls).toEqual([
+    { identifier: { kind: 'email', value: 'user@example.com' }, password: 'secret' },
+  ]);
+  expect(await execute({ capability: 'auth.signUp', input: {} })).toMatchObject({ ok: false });
+});

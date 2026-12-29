@@ -262,6 +262,7 @@ function resolveGeneratedRuntimeNodeProps(
 }
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
+  const guardRevision = useRuntimeAuthGuardRevision();
   __PROTECTED_SESSION_HOOK_CALL__
   const { executeCapability, routeContext, stateAdapter__STATE_STATUS_DESTRUCTURE__ } = useGeneratedRuntimeConfig();
   const nativeMarkerImages = useGeneratedRuntimeMapMarkerImages();
@@ -294,7 +295,7 @@ __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
 __STATE_DEPENDENT_CONTENT_START__
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
-          <RuntimeRendererConfigProvider value={runtimeConfig}>
+          <RuntimeRendererConfigProvider key={guardRevision} value={runtimeConfig}>
             {children}
           </RuntimeRendererConfigProvider>
         </ManifestProvider>

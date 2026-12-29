@@ -53,6 +53,7 @@ export function createGeneratedRuntimeShellImports(
     "import runtimeManifest from '../ankh.manifest';",
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
     "import { useGeneratedRuntimeMapMarkerImages } from './runtimeMapMarkerImages';",
+    "import { useRuntimeAuthGuardRevision } from './runtimeNavigatorGuards';",
     ...(barcodeScannerEnabled
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
       : []),
@@ -103,6 +104,7 @@ function createAuthenticatedImports(
     protectedSessionEnabled
       ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, optOutProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
       : "import { runtimeAuthPort } from './runtimeAuth';",
+    "import { notifyRuntimeAuthSessionChanged } from './runtimeNavigatorGuards';",
   ];
 }
 

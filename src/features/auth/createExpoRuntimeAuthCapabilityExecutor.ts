@@ -3,7 +3,8 @@ import type { RuntimeCapabilityExecutor } from '@ankhorage/runtime';
 
 export interface CreateExpoRuntimeAuthCapabilityExecutorOptions {
   readonly fallback: RuntimeCapabilityExecutor;
-  readonly authPort?: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'>;
+  readonly authPort?: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'> &
+    Partial<Pick<AuthPort, 'signUp'>>;
   readonly clearProtectedSessionAsync?: (reason: 'sign_out') => Promise<boolean>;
 }
 
@@ -14,10 +15,29 @@ export function createExpoRuntimeAuthCapabilityExecutor(
   const { authPort, fallback, clearProtectedSessionAsync } = options;
   return async (args) => {
     if (args.capability === 'auth.signIn') return executeSignInAsync(authPort, args.input);
+    if (args.capability === 'auth.signUp') return executeSignUpAsync(authPort, args.input);
     if (args.capability === 'auth.signOut')
       return executeSignOutAsync(authPort, clearProtectedSessionAsync);
     return fallback(args);
   };
+}
+
+/*** Register through the configured Auth port and report whether signup established a session. */
+async function executeSignUpAsync(
+  authPort: CreateExpoRuntimeAuthCapabilityExecutorOptions['authPort'],
+  rawInput: unknown,
+) {
+  if (!authPort?.signUp)
+    return createAuthFailure('missing-auth-config', 'Authentication is unavailable.');
+  const input = readSignUpInput(rawInput);
+  if (!input) return createAuthFailure('adapter-error', 'Enter your credentials to sign up.');
+  const result = await authPort.signUp(input).catch(() => undefined);
+  return result?.ok
+    ? {
+        data: { authenticated: result.data !== undefined && 'accessToken' in result.data },
+        ok: true as const,
+      }
+    : createPortFailure(result, 'Sign-up failed.');
 }
 
 /*** Sign in through the configured Auth port without returning its session. */
@@ -73,6 +93,27 @@ function readSignInInput(input: unknown) {
   return (kind === 'email' || kind === 'phone' || kind === 'username') && value && password
     ? ({ identifier: { kind, value }, password } as const)
     : undefined;
+}
+
+/*** Read only canonical signup fields without forwarding arbitrary action input. */
+function readSignUpInput(input: unknown) {
+  const credentials = readSignInInput(input);
+  if (!credentials) return undefined;
+  const record = input as Record<string, unknown>;
+  return {
+    ...credentials,
+    ...(typeof record.redirectTo === 'string' ? { redirectTo: record.redirectTo } : {}),
+    ...(typeof record.metadata === 'object' &&
+    record.metadata !== null &&
+    !Array.isArray(record.metadata)
+      ? { metadata: record.metadata as Record<string, unknown> }
+      : {}),
+    ...(typeof record.profile === 'object' &&
+    record.profile !== null &&
+    !Array.isArray(record.profile)
+      ? { profile: record.profile as Record<string, unknown> }
+      : {}),
+  };
 }
 
 /*** Return a diagnostic without leaking credentials or provider errors. */

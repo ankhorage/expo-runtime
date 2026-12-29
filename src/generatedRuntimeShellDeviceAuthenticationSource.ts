@@ -58,6 +58,7 @@ function useProtectedSessionLifecycle() {
         const restored = await restoreProtectedSessionAsync();
         if (generation !== transitionGenerationRef.current) return;
         setProtectedSessionEnabled(restored);
+        notifyRuntimeAuthSessionChanged();
       });
     };
     void restoreAsync();
@@ -65,7 +66,7 @@ function useProtectedSessionLifecycle() {
       if (state === 'background') {
         transitionGenerationRef.current += 1;
         wasBackgroundedRef.current = true;
-        void enqueueLifecycleAsync(suspendProtectedSessionAsync);
+        void enqueueLifecycleAsync(suspendProtectedSessionAsync).then(notifyRuntimeAuthSessionChanged);
       }
       if (state === 'active' && wasBackgroundedRef.current) {
         wasBackgroundedRef.current = false;
@@ -83,6 +84,7 @@ function useProtectedSessionLifecycle() {
   const disableProtectedSessionAsync = async () => {
     const disabled = await optOutProtectedSessionAsync();
     setProtectedSessionEnabled(!disabled);
+    notifyRuntimeAuthSessionChanged();
     setProtectedSessionError(!disabled);
   };
   return (

@@ -11,7 +11,7 @@ export interface GeneratedRuntimeInvalidation {
 
 /*** Compose the published Auth executor with the selected generated Auth port. */
 function createAuthExecutorSource(protectedSessionEnabled: boolean): string {
-  return `createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor${protectedSessionEnabled ? ', clearProtectedSessionAsync' : ''} })`;
+  return `notifyGuardsAfterAuth(createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor${protectedSessionEnabled ? ', clearProtectedSessionAsync' : ''} }))`;
 }
 
 /***
@@ -28,18 +28,35 @@ export function createGeneratedRuntimeInvalidation(
   const target = options.operationInvalidationSubscription;
   const mode = resolveMode(target, authEnabled, environment);
   if (target === undefined || mode === undefined) {
-    return { mode: undefined, source: '', config: '', authExecutor };
+    return {
+      mode: undefined,
+      source: authEnabled ? AUTH_GUARD_NOTIFICATION_SOURCE : '',
+      config: '',
+      authExecutor,
+    };
   }
   const targetSource = JSON.stringify({ apiId: target.apiId, operationId: target.operationId });
   return {
     mode,
-    source:
-      mode === 'local' ? createLocalSource(targetSource) : createAuthenticatedSource(targetSource),
+    source: `${authEnabled ? AUTH_GUARD_NOTIFICATION_SOURCE : ''}${
+      mode === 'local' ? createLocalSource(targetSource) : createAuthenticatedSource(targetSource)
+    }`,
     config: '      operationInvalidationSource: runtimeOperationInvalidationSource,\n',
     authExecutor:
       mode === 'local' ? authExecutor : `restartInvalidationsAfterAuth(${authExecutor})`,
   };
 }
+
+const AUTH_GUARD_NOTIFICATION_SOURCE = `/** Recheck guarded routes after every declarative Auth transition. */
+function notifyGuardsAfterAuth(executor: RuntimeCapabilityExecutor): RuntimeCapabilityExecutor {
+  return async (args) => {
+    const result = await executor(args);
+    if (args.capability === 'auth.signIn' || args.capability === 'auth.signUp' || args.capability === 'auth.signOut')
+      notifyRuntimeAuthSessionChanged();
+    return result;
+  };
+}
+`;
 
 /*** Select a route only when the shell can reach the internal API. */
 function resolveMode(

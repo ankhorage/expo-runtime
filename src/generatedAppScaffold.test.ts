@@ -86,7 +86,7 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
   expect(shell).toContain(`      <ExpoRuntimeProviders providers={["permissions"]}>
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
-          <RuntimeRendererConfigProvider value={runtimeConfig}>
+          <RuntimeRendererConfigProvider key={guardRevision} value={runtimeConfig}>
             {children}
           </RuntimeRendererConfigProvider>
         </ManifestProvider>
@@ -148,6 +148,7 @@ function expectGeneratedFilePaths(
     expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.native.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeMapMarkerImages.web.ts' }),
+    expect.objectContaining({ relativePath: 'src/generated/runtimeNavigatorGuards.ts' }),
     expect.objectContaining({ relativePath: 'src/generated/runtimeShell.tsx' }),
   ]);
 }
@@ -272,7 +273,7 @@ test('emits the Neon Auth adapter and same-origin broker transport for a manifes
   expect(auth?.source).toContain("Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'>");
   expect(shell?.source).toContain('createExpoRuntimeAuthCapabilityExecutor,');
   expect(shell?.source).toContain(
-    'capabilityExecutor: createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor })',
+    'capabilityExecutor: notifyGuardsAfterAuth(createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor }))',
   );
   expect(shell?.source).not.toContain('accessToken: ');
 });
