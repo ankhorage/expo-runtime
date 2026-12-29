@@ -100,6 +100,7 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     statePersistenceSource,
   } = options;
   const source = GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
+    .replace('__AUTH_GUARD_REVISION__', createAuthGuardRevisionSource(options.authEnabled))
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
       createRuntimeComponentRegistrySource(barcodeScannerEnabled),
@@ -132,6 +133,13 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     statePersistenceEnabled,
     statePersistenceSource,
   );
+}
+
+/*** Subscribe generated shells to auth changes only when the selected target has Auth. */
+function createAuthGuardRevisionSource(authEnabled: boolean): string {
+  return authEnabled
+    ? 'const guardRevision = useRuntimeAuthGuardRevision();'
+    : 'const guardRevision = 0;';
 }
 
 /*** Render only imports referenced by the selected generated shell capabilities. */
@@ -262,7 +270,7 @@ function resolveGeneratedRuntimeNodeProps(
 }
 /** Render the generated Runtime providers around the application content. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
-  const guardRevision = useRuntimeAuthGuardRevision();
+  __AUTH_GUARD_REVISION__
   __PROTECTED_SESSION_HOOK_CALL__
   const { executeCapability, routeContext, stateAdapter__STATE_STATUS_DESTRUCTURE__ } = useGeneratedRuntimeConfig();
   const nativeMarkerImages = useGeneratedRuntimeMapMarkerImages();
