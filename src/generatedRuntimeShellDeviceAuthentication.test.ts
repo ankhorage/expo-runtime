@@ -53,7 +53,9 @@ test('uses explicit native protected-session controls and restores after a true 
   expect(source).toContain('const protectedSessionControls = useProtectedSessionLifecycle();');
   expect(source).toContain('{protectedSessionControls}');
   expect(source).toContain("if (state === 'background') {");
-  expect(source).toContain('void enqueueLifecycleAsync(suspendProtectedSessionAsync);');
+  expect(source).toContain(
+    'void enqueueLifecycleAsync(suspendProtectedSessionAsync).then(notifyRuntimeAuthSessionChanged);',
+  );
   expect(source).toContain("if (state === 'active' && wasBackgroundedRef.current)");
   expect(source).toContain("if (Platform.OS === 'web') return null;");
   expect(source).toContain('optInProtectedSessionAsync()');
