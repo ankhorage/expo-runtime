@@ -12,6 +12,7 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'runtimeOperationInvalidationSource',
   'restartInvalidationsAfterAuth',
   'readAuthenticatedMediaResponseAsync',
+  'isSerializableValue',
   'serializeUploadAssetInputAsync',
   'ExpoRuntimeProviders',
   'composeRuntimeCapabilityExecutor',

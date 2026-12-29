@@ -38,6 +38,7 @@ export function createGeneratedRuntimeShellImports(
           "import { ExpoDeviceAuthenticationProvider, type ExpoDeviceAuthenticationLockedContentProps } from '@ankhorage/expo-runtime/device-authentication';",
         ]
       : []),
+    ...(authEnabled ? ["import { isSerializableValue } from '@ankhorage/contracts';"] : []),
     `import {\n${runtimeBindings.map((binding) => `  ${binding},`).join('\n')}\n} from '@ankhorage/runtime';`,
     "import { ZoraProvider } from '@ankhorage/zora';",
     "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
