@@ -17,7 +17,10 @@ import { resolveGeneratedRuntimeStatePersistenceDependencies } from './generated
 import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
+import type { ExpoRuntimeGeneratedAppHostExtensions } from './types/generatedRuntimeHostExtensions';
 import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
+
+const SAME_ORIGIN_EXPO_RUNTIME_VERSION = '^11.10.0';
 
 export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly relativePath:
@@ -37,7 +40,7 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
 }
 
 /*** Select the manifest environment whose Auth provider the generated client composes. */
-export interface ExpoRuntimeGeneratedAppScaffoldOptions {
+export interface ExpoRuntimeGeneratedAppScaffoldOptions extends ExpoRuntimeGeneratedAppHostExtensions {
   /** Explicit static application-owned registry entries composed with manifest-selected ZORA components. */
   readonly componentRegistryEntries?: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[];
   readonly environment?: string;
@@ -93,7 +96,7 @@ function createGeneratedAppScaffoldFiles(
     ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
     ...resolveGeneratedRuntimeStatePersistenceDependencies(manifest),
     ...resolveAuthDependencies(authProvider, protectedSession !== undefined),
-    '@ankhorage/expo-runtime': GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
+    '@ankhorage/expo-runtime': resolveExpoRuntimeVersion(options),
     'expo-status-bar': EXPO_PLATFORM.packages.statusBar.version,
     'expo-updates': EXPO_PLATFORM.packages.updates.version,
   });
@@ -119,10 +122,21 @@ function createGeneratedAppScaffoldFiles(
         runtimePlan?.providers ?? [],
         runtimePlan?.runtimeAdapters ?? [],
         options.environment,
-        { operationInvalidationSubscription: options.operationInvalidationSubscription },
+        {
+          applicationCapabilityExecutor: options.applicationCapabilityExecutor,
+          operationInvalidationSubscription: options.operationInvalidationSubscription,
+          sameOriginInternalApiIds: options.sameOriginInternalApiIds,
+        },
       ),
     },
   ];
+}
+
+/*** Require the release that publishes the same-origin transport only for shells that import it. */
+function resolveExpoRuntimeVersion(options: ExpoRuntimeGeneratedAppScaffoldOptions): string {
+  return (options.sameOriginInternalApiIds?.length ?? 0) > 0
+    ? SAME_ORIGIN_EXPO_RUNTIME_VERSION
+    : GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'];
 }
 
 /*** Emit platform-specific Auth sources only when the selected manifest environment configures Auth. */

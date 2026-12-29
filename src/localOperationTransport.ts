@@ -43,6 +43,21 @@ export interface CreateAuthenticatedInternalRuntimeOperationTransportOptions {
   readonly fetch?: typeof fetch;
 }
 
+export interface CreateSameOriginInternalRuntimeOperationTransportOptions {
+  readonly apis: ApiDefinitionRegistry;
+  /** The origin of the page that serves the application; its browser session authorizes requests. */
+  readonly origin: string | undefined;
+  readonly fetch?: typeof fetch;
+}
+
+interface InternalRuntimeOperationConnection {
+  readonly apis: ApiDefinitionRegistry;
+  readonly bearerToken: string | undefined;
+  readonly host: string | undefined;
+  readonly credentials?: RequestCredentials;
+  readonly fetch?: typeof fetch;
+}
+
 interface LocalRuntimeOperationRequest {
   readonly bearerToken: string | undefined;
   readonly body: string | undefined;
@@ -99,46 +114,76 @@ export function createAuthenticatedInternalRuntimeOperationTransport(
   options: CreateAuthenticatedInternalRuntimeOperationTransportOptions,
 ): RuntimeApiOperationTransport {
   return async (input) => {
-    const host = resolveAuthenticatedInternalHost(options.host);
-    const operation = resolveDeclaredInternalOperation(options.apis, input);
     const bearerToken = resolveBearerToken(options.bearerToken);
-    if (host === undefined || operation === undefined || bearerToken === undefined) {
-      return unavailableLocalOperation();
-    }
-    const serializedInput = await serializeUploadAssetInputAsync(input.input, {
-      fetch: options.fetch,
-    });
-    if (serializedInput === undefined) return unavailableLocalOperation();
-    const request = resolveInternalOperationRequest({
-      basePath: operation.basePath,
-      endpointPath: operation.endpointPath,
-      host,
-      input: serializedInput,
-      operation: operation.operation,
-    });
-    if (request === undefined) return unavailableLocalOperation();
-    try {
-      const response = await (options.fetch ?? fetch)(request.url, {
-        body: request.body,
-        headers: createLocalOperationHeaders({
-          bearerToken,
-          body: request.body,
-          method: operation.operation.method ?? 'GET',
-          operation: operation.operation,
-          url: request.url,
-        }),
-        method: operation.operation.method ?? 'GET',
-        redirect: 'error',
-      });
-      return await resolveLocalOperationResultAsync(
-        operation.operation,
-        response,
-        unavailableLocalOperation(),
-      );
-    } catch {
-      return unavailableLocalOperation();
-    }
+    if (bearerToken === undefined) return unavailableLocalOperation();
+    return executeInternalOperationAsync({ ...options, bearerToken }, input);
   };
+}
+
+/***
+ * Create a fail-closed web transport for declared internal operations served by the page's own origin.
+ *
+ * The browser sends its cookie session and no other credential: no bearer header is added, cookies never
+ * leave the origin and redirects are refused. The server keeps every authorization decision.
+ */
+export function createSameOriginInternalRuntimeOperationTransport(
+  options: CreateSameOriginInternalRuntimeOperationTransportOptions,
+): RuntimeApiOperationTransport {
+  return (input) =>
+    executeInternalOperationAsync(
+      {
+        apis: options.apis,
+        bearerToken: undefined,
+        credentials: 'same-origin',
+        host: options.origin,
+        fetch: options.fetch,
+      },
+      input,
+    );
+}
+
+/*** Send one declared internal operation to a trusted root host, or report it unavailable. */
+async function executeInternalOperationAsync(
+  connection: InternalRuntimeOperationConnection,
+  input: RuntimeApiOperationTransportInput,
+): Promise<RuntimeCapabilityExecutionResult> {
+  const host = resolveAuthenticatedInternalHost(connection.host);
+  const operation = resolveDeclaredInternalOperation(connection.apis, input);
+  if (host === undefined || operation === undefined) return unavailableLocalOperation();
+  const serializedInput = await serializeUploadAssetInputAsync(input.input, {
+    fetch: connection.fetch,
+  });
+  if (serializedInput === undefined) return unavailableLocalOperation();
+  const request = resolveInternalOperationRequest({
+    basePath: operation.basePath,
+    endpointPath: operation.endpointPath,
+    host,
+    input: serializedInput,
+    operation: operation.operation,
+  });
+  if (request === undefined) return unavailableLocalOperation();
+  try {
+    const response = await (connection.fetch ?? fetch)(request.url, {
+      body: request.body,
+      ...(connection.credentials === undefined ? {} : { credentials: connection.credentials }),
+      headers: createLocalOperationHeaders({
+        bearerToken: connection.bearerToken,
+        body: request.body,
+        method: operation.operation.method ?? 'GET',
+        operation: operation.operation,
+        url: request.url,
+      }),
+      method: operation.operation.method ?? 'GET',
+      redirect: 'error',
+    });
+    return await resolveLocalOperationResultAsync(
+      operation.operation,
+      response,
+      unavailableLocalOperation(),
+    );
+  } catch {
+    return unavailableLocalOperation();
+  }
 }
 
 /*** Resolve a request only when the manifest identity, local host, and operation contract are all valid. */
