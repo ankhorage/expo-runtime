@@ -2,4 +2,4 @@
 '@ankhorage/expo-runtime': patch
 ---
 
-Consume published navigation theme mapping contracts from `@ankhorage/contracts`.
+Resolve authored per-mode Navigator navigation colors through the published ZORA theme swatch API, retaining the existing defaults for unmapped roles.

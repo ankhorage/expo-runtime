@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 
 import type { AppManifest } from '@ankhorage/contracts';
-import { compileZoraTheme } from '@ankhorage/zora/theme';
+import { compileZoraTheme, resolveZoraThemeSwatchPaint } from '@ankhorage/zora/theme';
 
 import { createNavigatorAppearanceResolvers } from './navigatorAppearance';
 
@@ -60,6 +60,38 @@ test('resolves supported Navigator roles from the authored active theme and mode
   expect(() => resolveNavigatorThemeRole({ themeRole: 'navigation.unknown' })).toThrow(
     "Navigator theme role is unsupported: 'navigation.unknown'.",
   );
+});
+
+test('resolves authored navigation swatches per mode while retaining unmapped defaults', () => {
+  const authoredTheme = manifest.themes.purple;
+  if (authoredTheme === undefined) throw new Error('Expected authored purple theme.');
+  const reference = { color: 'primary', step: 500 } as const;
+  const theme = {
+    ...authoredTheme,
+    navigation: {
+      dark: { background: reference },
+      light: { selected: reference },
+    },
+  };
+  const computed = compileZoraTheme(theme);
+
+  for (const mode of ['dark', 'light'] as const) {
+    const { resolveNavigatorThemeRole } = createNavigatorAppearanceResolvers(
+      { ...manifest, activeThemeMode: mode, themes: { purple: theme } },
+      {},
+    );
+    const mappedRole = mode === 'dark' ? 'navigation.background' : 'navigation.selected';
+    const defaultRole = mode === 'dark' ? 'navigation.selected' : 'navigation.background';
+    const expectedDefault =
+      mode === 'dark'
+        ? computed.dark.surfaceTheme.semantics.brand.base
+        : computed.light.surfaceTheme.semantics.brand.strong;
+
+    expect(resolveNavigatorThemeRole({ themeRole: mappedRole })).toBe(
+      resolveZoraThemeSwatchPaint(computed, mode, reference),
+    );
+    expect(resolveNavigatorThemeRole({ themeRole: defaultRole })).toBe(expectedDefault);
+  }
 });
 
 test('resolves branding by manifest identity through the bundled media registry', () => {
