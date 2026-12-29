@@ -83,25 +83,35 @@ function createPortFailure(
 function readSignInInput(input: unknown) {
   const record =
     typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
+  const identifier = readAuthIdentifier(record.identifier);
+  const password = typeof record.password === 'string' ? record.password : '';
+  return identifier !== undefined && password ? { identifier, password } : undefined;
+}
+
+/*** Accept only the portable identifier variants used by AuthPort. */
+function readAuthIdentifier(rawIdentifier: unknown) {
   const identifier =
-    typeof record.identifier === 'object' && record.identifier !== null
-      ? (record.identifier as Record<string, unknown>)
+    typeof rawIdentifier === 'object' && rawIdentifier !== null
+      ? (rawIdentifier as Record<string, unknown>)
       : {};
   const { kind } = identifier;
   const value = typeof identifier.value === 'string' ? identifier.value.trim() : '';
-  const password = typeof record.password === 'string' ? record.password : '';
-  return (kind === 'email' || kind === 'phone' || kind === 'username') && value && password
-    ? ({ identifier: { kind, value }, password } as const)
+  return (kind === 'email' || kind === 'phone' || kind === 'username') && value
+    ? ({ kind, value } as const)
     : undefined;
 }
 
 /*** Read only canonical signup fields without forwarding arbitrary action input. */
 function readSignUpInput(input: unknown) {
-  const credentials = readSignInInput(input);
-  if (!credentials) return undefined;
-  const record = input as Record<string, unknown>;
+  const record =
+    typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
+  const identifier = readAuthIdentifier(record.identifier);
+  if (identifier === undefined) return undefined;
   return {
-    ...credentials,
+    identifier,
+    ...(typeof record.password === 'string' && record.password.length > 0
+      ? { password: record.password }
+      : {}),
     ...(typeof record.redirectTo === 'string' ? { redirectTo: record.redirectTo } : {}),
     ...(typeof record.metadata === 'object' &&
     record.metadata !== null &&

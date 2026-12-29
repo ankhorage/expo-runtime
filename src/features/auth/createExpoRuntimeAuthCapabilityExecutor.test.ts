@@ -111,5 +111,12 @@ test('signs up through the configured port without leaking the session or user',
   expect(calls).toEqual([
     { identifier: { kind: 'email', value: 'user@example.com' }, password: 'secret' },
   ]);
+  expect(
+    await execute({ capability: 'auth.signUp', input: { identifier: input.identifier } }),
+  ).toEqual({
+    data: { authenticated: false },
+    ok: true,
+  });
+  expect(calls[1]).toEqual({ identifier: { kind: 'email', value: 'user@example.com' } });
   expect(await execute({ capability: 'auth.signUp', input: {} })).toMatchObject({ ok: false });
 });
