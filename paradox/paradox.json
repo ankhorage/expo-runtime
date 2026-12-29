@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.10.2",
+      "value": "v11.10.3",
       "color": "cb3837"
     },
     {
@@ -7138,7 +7138,18 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/navigatorAppearance.ts",
-        "line": 11,
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAuthoredNavigationReference",
+      "description": "Find a mode-specific authored swatch for a supported Navigator role.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/navigatorAppearance.ts",
+        "line": 63,
         "column": 1
       }
     },
@@ -9828,6 +9839,18 @@
         "fromSymbol": "createNavigatorAppearanceResolvers",
         "toSymbol": "createExpoBundledMediaResolver",
         "callExpression": "createExpoBundledMediaResolver",
+        "sourcePath": "src/navigatorAppearance.ts"
+      },
+      {
+        "fromSymbol": "resolveNavigatorThemeRole",
+        "toSymbol": "resolveAuthoredNavigationReference",
+        "callExpression": "resolveAuthoredNavigationReference",
+        "sourcePath": "src/navigatorAppearance.ts"
+      },
+      {
+        "fromSymbol": "resolveNavigatorThemeRole",
+        "toSymbol": "resolveZoraThemeSwatchPaint",
+        "callExpression": "resolveZoraThemeSwatchPaint",
         "sourcePath": "src/navigatorAppearance.ts"
       },
       {

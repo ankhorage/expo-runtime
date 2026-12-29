@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.10.3
+
+### Patch Changes
+
+- e14d972: Resolve authored per-mode Navigator navigation colors through the published ZORA theme swatch API, retaining the existing defaults for unmapped roles.
+
 ## 11.10.2
 
 ### Patch Changes
