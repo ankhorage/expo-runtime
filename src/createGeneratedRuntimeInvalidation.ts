@@ -39,7 +39,9 @@ export function createGeneratedRuntimeInvalidation(
   return {
     mode,
     source: `${authEnabled ? AUTH_GUARD_NOTIFICATION_SOURCE : ''}${
-      mode === 'local' ? createLocalSource(targetSource) : createAuthenticatedSource(targetSource)
+      mode === 'local'
+        ? createLocalSource(targetSource)
+        : createAuthenticatedSource(targetSource, environment === 'local')
     }`,
     config: '      operationInvalidationSource: runtimeOperationInvalidationSource,\n',
     authExecutor:
@@ -65,7 +67,7 @@ function resolveMode(
   environment: string | undefined,
 ): GeneratedRuntimeInvalidation['mode'] {
   if (target === undefined) return undefined;
-  if (environment === 'local') return 'local';
+  if (environment === 'local' && !authEnabled) return 'local';
   return authEnabled ? 'authenticated' : undefined;
 }
 
@@ -82,11 +84,11 @@ function createLocalSource(target: string): string {
 }
 
 /*** Render the session-authenticated subscription and its declarative Auth restart. */
-function createAuthenticatedSource(target: string): string {
+function createAuthenticatedSource(target: string, local: boolean): string {
   return `const runtimeOperationInvalidationSource = createAuthenticatedInternalRuntimeOperationInvalidationSource({
   apis: manifest.infra.apis ?? {},
   fetch: streamingFetch,
-  host: resolveAuthenticatedRuntimeOperationHost(),
+  host: ${local ? 'process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL' : 'resolveAuthenticatedRuntimeOperationHost()'},
   readBearerTokenAsync: async () => {
     const session = await runtimeAuthPort.getSession();
     return session.ok ? session.data?.accessToken.trim() : undefined;
