@@ -10,6 +10,8 @@ graph LR
   module_src_componentRegistry_ts["src/componentRegistry.ts"]
   module_src_createBrowserClipboardWriter_ts["src/createBrowserClipboardWriter.ts"]
   module_src_createExpoRuntimeRegistry_tsx["src/createExpoRuntimeRegistry.tsx"]
+  module_src_createGeneratedRuntimeAuthGuardFragments_ts["src/createGeneratedRuntimeAuthGuardFragments.ts"]
+  module_src_createGeneratedRuntimeComponentRegistryExpression_ts["src/createGeneratedRuntimeComponentRegistryExpression.ts"]
   module_src_createGeneratedRuntimeComponentRegistrySource_ts["src/createGeneratedRuntimeComponentRegistrySource.ts"]
   module_src_createGeneratedRuntimeInvalidation_ts["src/createGeneratedRuntimeInvalidation.ts"]
   module_src_deviceAuthentication_tsx["src/deviceAuthentication.tsx"]
@@ -109,6 +111,7 @@ graph LR
   module_src_uploadAsset_ts["src/uploadAsset.ts"]
   module_src_createExpoRuntimeRegistry_tsx --> module_src_componentRegistry_ts
   module_src_createExpoRuntimeRegistry_tsx --> module_src_ExpoBarcodeScannerAdapter_tsx
+  module_src_createGeneratedRuntimeAuthGuardFragments_ts --> module_src_features_navigation_collectNavigatorGuardIds_ts
   module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_createGeneratedRuntimeComponentRegistrySource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_createGeneratedRuntimeInvalidation_ts --> module_src_types_operationInvalidation_ts
@@ -187,6 +190,8 @@ graph LR
   module_src_generatedRuntimeAuthSource_ts --> module_src_generatedRuntimeCognitoAuthSource_ts
   module_src_generatedRuntimeCognitoAuthSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellImports_ts --> module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeAuthGuardFragments_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts

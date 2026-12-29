@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.9.1",
+      "value": "v11.9.2",
       "color": "cb3837"
     },
     {
@@ -289,6 +289,25 @@
       ],
       "exports": [
         "createExpoRuntimeRegistry"
+      ]
+    },
+    {
+      "path": "src/createGeneratedRuntimeAuthGuardFragments.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/navigation/collectNavigatorGuardIds.ts"
+      ],
+      "exports": [
+        "createGeneratedRuntimeAuthGuardFragments",
+        "GeneratedRuntimeAuthGuardFragments"
+      ]
+    },
+    {
+      "path": "src/createGeneratedRuntimeComponentRegistryExpression.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createGeneratedRuntimeComponentRegistryExpression"
       ]
     },
     {
@@ -911,6 +930,8 @@
       "path": "src/generatedRuntimeShellSource.ts",
       "isEntrypoint": false,
       "dependencies": [
+        "src/createGeneratedRuntimeAuthGuardFragments.ts",
+        "src/createGeneratedRuntimeComponentRegistryExpression.ts",
         "src/createGeneratedRuntimeInvalidation.ts",
         "src/generatedAuthProvider.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
@@ -4431,6 +4452,28 @@
       }
     },
     {
+      "name": "createGeneratedRuntimeAuthGuardFragments",
+      "description": "Render the shell fragments that keep route guards current. Only a guarded Navigator holds its\ncontent until the first session check and leaves the sign-in route once a session exists.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeAuthGuardFragments.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "createGeneratedRuntimeComponentRegistryExpression",
+      "description": "Add the one Expo adapter override only when Runtime selected its corresponding platform capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeComponentRegistryExpression.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeComponentRegistrySource",
       "description": "Render the one static ZORA component registry shared by generated Runtime screens and the provider shell.",
       "see": [],
@@ -6442,7 +6485,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 24,
+        "line": 31,
         "column": 1
       }
     },
@@ -6453,18 +6496,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 90,
-        "column": 1
-      }
-    },
-    {
-      "name": "createAuthGuardRevisionSource",
-      "description": "Subscribe generated shells to auth changes only when the selected target has Auth.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 139,
+        "line": 96,
         "column": 1
       }
     },
@@ -6480,24 +6512,13 @@
       }
     },
     {
-      "name": "createRuntimeComponentRegistrySource",
-      "description": "Add the one Expo adapter override only when Runtime selected its corresponding platform capability.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 160,
-        "column": 1
-      }
-    },
-    {
       "name": "createRuntimeOperationTransportSource",
       "description": "Render the generated operation transport property without referencing the optional Auth binding\nwhen absent. The loopback transport serves only a local target without Auth: with Auth, every\noperation carries the session of the signed-in caller, never a bundled credential.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 171,
+        "line": 164,
         "column": 1
       }
     },
@@ -7795,6 +7816,11 @@
         "sourcePath": "src/createExpoRuntimeRegistry.tsx"
       },
       {
+        "fromPath": "src/createGeneratedRuntimeAuthGuardFragments.ts",
+        "toPath": "src/features/navigation/collectNavigatorGuardIds.ts",
+        "sourcePath": "src/createGeneratedRuntimeAuthGuardFragments.ts"
+      },
+      {
         "fromPath": "src/createGeneratedRuntimeComponentRegistrySource.ts",
         "toPath": "src/generatedZoraComponentRegistrySource.ts",
         "sourcePath": "src/createGeneratedRuntimeComponentRegistrySource.ts"
@@ -8063,6 +8089,16 @@
         "fromPath": "src/generatedRuntimeShellImports.ts",
         "toPath": "src/createGeneratedRuntimeInvalidation.ts",
         "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/createGeneratedRuntimeAuthGuardFragments.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/createGeneratedRuntimeComponentRegistryExpression.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
@@ -8660,6 +8696,18 @@
         "sourcePath": "src/createExpoRuntimeRegistry.tsx"
       },
       {
+        "fromSymbol": "createGeneratedRuntimeAuthGuardFragments",
+        "toSymbol": "collectNavigatorGuardIds",
+        "callExpression": "collectNavigatorGuardIds",
+        "sourcePath": "src/createGeneratedRuntimeAuthGuardFragments.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeAuthGuardFragments",
+        "toSymbol": "resolveAuthFlow",
+        "callExpression": "resolveAuthFlow",
+        "sourcePath": "src/createGeneratedRuntimeAuthGuardFragments.ts"
+      },
+      {
         "fromSymbol": "createGeneratedRuntimeComponentRegistrySource",
         "toSymbol": "createGeneratedZoraComponentRegistrySource",
         "callExpression": "createGeneratedZoraComponentRegistrySource",
@@ -9255,6 +9303,12 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "createGeneratedRuntimeAuthGuardFragments",
+        "callExpression": "createGeneratedRuntimeAuthGuardFragments",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createGeneratedRuntimeStatePersistenceSource",
         "callExpression": "createGeneratedRuntimeStatePersistenceSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
@@ -9267,14 +9321,8 @@
       },
       {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "createAuthGuardRevisionSource",
-        "callExpression": "createAuthGuardRevisionSource",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "createRuntimeComponentRegistrySource",
-        "callExpression": "createRuntimeComponentRegistrySource",
+        "toSymbol": "createGeneratedRuntimeComponentRegistryExpression",
+        "callExpression": "createGeneratedRuntimeComponentRegistryExpression",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {

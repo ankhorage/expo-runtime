@@ -1,5 +1,12 @@
 # @ankhorage/expo-runtime
 
+## 11.9.2
+
+### Patch Changes
+
+- f6c67da: Require `@ankhorage/runtime` ^6.13.1 in generated applications, matching the package's own floor.
+- f6c67da: Keep guarded generated applications usable: hold content until the first session check and leave the sign-in route once a session exists.
+
 ## 11.9.1
 
 ### Patch Changes
