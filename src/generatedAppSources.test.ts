@@ -131,11 +131,9 @@ function expectGeneratedSources(
   expect(result.files[3]?.source).toContain(
     "\n\nimport runtimeManifest from '../ankh.config.json';\n\nimport { bundledMediaRegistry } from './runtimeBundledMedia';",
   );
-  expect(result.files[3]?.source).not.toContain('navigationThemeRoles[themeRole]');
-  expect(result.files[3]?.source).not.toContain('assets[mediaId]');
-  expect(result.files[3]?.source).toContain("from '@ankhorage/zora/theme'");
+  expect(result.files[3]?.source).toContain("from '@ankhorage/expo-runtime/navigator-appearance'");
   expect(result.files[3]?.source).toContain(
-    "'navigation.background': activeTheme.semantics.brand.strong",
+    'createNavigatorAppearanceResolvers(manifest, bundledMediaRegistry)',
   );
 }
 
