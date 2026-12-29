@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.8.1
+
+### Patch Changes
+
+- 336ca9f: Align the generated Runtime dependency floor with the published package contract.
+
 ## 11.8.0
 
 ### Minor Changes
