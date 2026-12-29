@@ -17,29 +17,25 @@ export function createGeneratedRuntimeShellImports(
   protectedSessionEnabled: boolean,
   statePersistenceEnabled: boolean,
   invalidation: GeneratedRuntimeInvalidation['mode'],
+  hostExtensions: GeneratedRuntimeHostExtensionImports,
 ): readonly string[] {
-  const runtimeBindings = createRuntimeBindings(
-    authEnabled,
-    barcodeScannerEnabled,
-    statePersistenceEnabled,
-  );
+  const { applicationExecutorEnabled, sameOriginEnabled } = hostExtensions;
   return [
     createCapabilityBridgeImport(authEnabled),
-    ...createOperationTransportImports(authEnabled, invalidation),
+    ...createOperationTransportImports(authEnabled, invalidation, sameOriginEnabled),
     "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
-    ...(statePersistenceEnabled
-      ? [
-          "import { createLegendStateAdapter } from '@ankhorage/state-legend';",
-          "import { createIndexedDbStore } from '@ankhorage/store';",
-        ]
-      : []),
+    ...createStatePersistenceImports(statePersistenceEnabled),
     ...(deviceAuthenticationEnabled
       ? [
           "import { ExpoDeviceAuthenticationProvider, type ExpoDeviceAuthenticationLockedContentProps } from '@ankhorage/expo-runtime/device-authentication';",
         ]
       : []),
-    ...(authEnabled ? ["import { isSerializableValue } from '@ankhorage/contracts';"] : []),
-    `import {\n${runtimeBindings.map((binding) => `  ${binding},`).join('\n')}\n} from '@ankhorage/runtime';`,
+    ...createContractsImports(authEnabled, applicationExecutorEnabled),
+    createRuntimeImport(
+      authEnabled || applicationExecutorEnabled,
+      barcodeScannerEnabled,
+      statePersistenceEnabled,
+    ),
     "import { ZoraProvider } from '@ankhorage/zora';",
     "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
     "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
@@ -50,6 +46,7 @@ export function createGeneratedRuntimeShellImports(
       deviceAuthenticationEnabled,
       protectedSessionEnabled,
       statePersistenceEnabled,
+      sameOriginEnabled,
     ),
     "import runtimeManifest from '../ankh.manifest';",
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
@@ -58,7 +55,52 @@ export function createGeneratedRuntimeShellImports(
       ? ["import { ExpoBarcodeScannerAdapter } from '@ankhorage/expo-runtime/barcode-scanner';"]
       : []),
     ...createAuthenticatedImports(authEnabled, protectedSessionEnabled),
+    ...hostExtensions.imports,
   ];
+}
+
+interface GeneratedRuntimeHostExtensionImports {
+  readonly applicationExecutorEnabled: boolean;
+  readonly imports: readonly string[];
+  readonly sameOriginEnabled: boolean;
+}
+
+/*** Import only the Contracts bindings the selected Auth and application executor reference. */
+function createContractsImports(
+  authEnabled: boolean,
+  applicationExecutorEnabled: boolean,
+): readonly string[] {
+  if (authEnabled) {
+    const stateAdapterType = applicationExecutorEnabled ? ', type StateAdapter' : '';
+    return [`import { isSerializableValue${stateAdapterType} } from '@ankhorage/contracts';`];
+  }
+  return applicationExecutorEnabled
+    ? ["import type { StateAdapter } from '@ankhorage/contracts';"]
+    : [];
+}
+
+/*** Import the persistent state adapter and Store only for declared state persistence. */
+function createStatePersistenceImports(statePersistenceEnabled: boolean): readonly string[] {
+  return statePersistenceEnabled
+    ? [
+        "import { createLegendStateAdapter } from '@ankhorage/state-legend';",
+        "import { createIndexedDbStore } from '@ankhorage/store';",
+      ]
+    : [];
+}
+
+/*** Render one named import for the selected Runtime bindings. */
+function createRuntimeImport(
+  capabilityExecutorTypeEnabled: boolean,
+  barcodeScannerEnabled: boolean,
+  statePersistenceEnabled: boolean,
+): string {
+  const bindings = createRuntimeBindings(
+    capabilityExecutorTypeEnabled,
+    barcodeScannerEnabled,
+    statePersistenceEnabled,
+  );
+  return `import {\n${bindings.map((binding) => `  ${binding},`).join('\n')}\n} from '@ankhorage/runtime';`;
 }
 
 /*** Import the reusable Auth executor only for a selected Auth provider. */
@@ -75,7 +117,11 @@ function createCapabilityBridgeImport(authEnabled: boolean): string {
 function createOperationTransportImports(
   authEnabled: boolean,
   invalidation: GeneratedRuntimeInvalidation['mode'],
+  sameOriginEnabled: boolean,
 ): readonly string[] {
+  const sameOriginBinding = sameOriginEnabled
+    ? ', createSameOriginInternalRuntimeOperationTransport'
+    : '';
   const invalidationBindings =
     invalidation === undefined
       ? ''
@@ -83,7 +129,7 @@ function createOperationTransportImports(
         ? ', createLocalRuntimeOperationInvalidationSource'
         : ', createAuthenticatedInternalRuntimeOperationInvalidationSource';
   return [
-    `import { ${authEnabled ? 'createAuthenticatedInternalRuntimeOperationTransport, ' : ''}createLocalRuntimeOperationTransport${invalidationBindings} } from '@ankhorage/expo-runtime/local-operation-transport';`,
+    `import { ${authEnabled ? 'createAuthenticatedInternalRuntimeOperationTransport, ' : ''}createLocalRuntimeOperationTransport${sameOriginBinding}${invalidationBindings} } from '@ankhorage/expo-runtime/local-operation-transport';`,
     ...(invalidation === undefined
       ? []
       : ["import { fetch as streamingFetch } from 'expo/fetch';"]),
@@ -125,19 +171,21 @@ function createReactNativeImport(
   deviceAuthenticationEnabled: boolean,
   protectedSessionEnabled: boolean,
   statePersistenceEnabled: boolean,
+  sameOriginEnabled: boolean,
 ): string {
+  const platformBinding = sameOriginEnabled ? 'Platform, ' : '';
   return protectedSessionEnabled
     ? "import { AppState, Platform, Pressable, Text, useColorScheme, View } from 'react-native';"
     : statePersistenceEnabled
       ? "import { Platform, Text, useColorScheme, View } from 'react-native';"
       : deviceAuthenticationEnabled
-        ? "import { Pressable, Text, useColorScheme, View } from 'react-native';"
-        : "import { useColorScheme } from 'react-native';";
+        ? `import { ${platformBinding}Pressable, Text, useColorScheme, View } from 'react-native';`
+        : `import { ${platformBinding}useColorScheme } from 'react-native';`;
 }
 
 /*** Select the Runtime bindings referenced by the generated shell's chosen optional capabilities. */
 function createRuntimeBindings(
-  authEnabled: boolean,
+  capabilityExecutorTypeEnabled: boolean,
   barcodeScannerEnabled: boolean,
   statePersistenceEnabled: boolean,
 ): string[] {
@@ -148,7 +196,7 @@ function createRuntimeBindings(
     ...(statePersistenceEnabled ? [] : ['createRuntimeMemoryStateAdapter']),
     'ManifestProvider',
     'type RuntimeApiOperationTransport',
-    ...(authEnabled ? ['type RuntimeCapabilityExecutor'] : []),
+    ...(capabilityExecutorTypeEnabled ? ['type RuntimeCapabilityExecutor'] : []),
     'RuntimeRendererConfigProvider',
     'type RuntimeResolveNodePropsArgs',
   ];
