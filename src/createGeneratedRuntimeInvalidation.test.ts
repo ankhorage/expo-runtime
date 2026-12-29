@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 
+import { createGeneratedRuntimeInvalidation } from './createGeneratedRuntimeInvalidation';
 import { resolveExpoRuntimeGeneratedAppScaffold } from './generatedAppScaffold';
 
 const metadata = {
@@ -42,6 +43,22 @@ test('follows local operation routing for the local target', () => {
   expect(source).toContain('createLocalRuntimeOperationInvalidationSource({');
   expect(source).not.toContain('createAuthenticatedInternalRuntimeOperationInvalidationSource');
   expect(source).not.toContain('restartInvalidationsAfterAuth');
+});
+
+test('uses the current Auth session for local invalidation subscriptions', () => {
+  const invalidation = createGeneratedRuntimeInvalidation(
+    { operationInvalidationSubscription },
+    true,
+    'local',
+  );
+
+  expect(invalidation.mode).toBe('authenticated');
+  expect(invalidation.source).toContain(
+    'host: process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL',
+  );
+  expect(invalidation.source).toContain('runtimeAuthPort.getSession()');
+  expect(invalidation.source).not.toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN');
+  expect(invalidation.authExecutor).toContain('restartInvalidationsAfterAuth');
 });
 
 /*** Emit the generated Runtime shell through the public scaffold boundary. */

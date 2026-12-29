@@ -149,12 +149,9 @@ test('routes declared internal APIs through the authenticated transport outside 
   expect(source).toContain(
     `createGeneratedRuntimeOperationTransport(
           createAuthenticatedRuntimeOperationTransport(runtimeAuthPort),
-          false,
         ),`,
   );
-  expect(source).toContain(
-    "localInternalTransportEnabled && manifest.infra.apis?.[input.apiId]?.origin === 'internal'",
-  );
+  expect(source).toContain('return (input) => authenticatedTransport?.(input)');
 });
 
 test('keeps the Acquisition shell without barcode overrides at canonical import owners', () => {
@@ -187,6 +184,7 @@ test('keeps the authenticated broker transport for external operations when Supa
   );
 
   expect(source).toContain('createAuthenticatedRuntimeOperationTransport(runtimeAuthPort)');
+  expect(source).not.toContain('EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN');
   expect(source).toContain('/api/runtime/external/');
   expect(source).toContain('const serializedInput = await serializeUploadAssetInputAsync(input);');
   expect(source).toContain('body: JSON.stringify({ input: serializedInput })');

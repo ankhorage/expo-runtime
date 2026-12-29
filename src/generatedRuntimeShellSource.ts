@@ -1,6 +1,11 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import {
+  AUTHENTICATED_TRANSPORT_ROUTING,
+  LOCAL_TRANSPORT_ROUTING,
+  LOCAL_TRANSPORT_SOURCE,
+} from './constants/generatedRuntimeTransport';
+import {
   createGeneratedRuntimeInvalidation,
   type GeneratedRuntimeInvalidation,
 } from './createGeneratedRuntimeInvalidation';
@@ -10,6 +15,7 @@ import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntim
 import { createProtectedSessionHostSource } from './generatedRuntimeShellDeviceAuthenticationSource';
 import { createGeneratedRuntimeShellImports } from './generatedRuntimeShellImports';
 import { createGeneratedRuntimeStatePersistenceSource } from './generatedRuntimeStatePersistenceSource';
+import { createRuntimeOperationTransportSource } from './generatedRuntimeTransportSource';
 import { renderGeneratedRuntimeShellDeviceAuthentication } from './renderGeneratedRuntimeShellDeviceAuthentication';
 import { renderGeneratedRuntimeStatePersistence } from './renderGeneratedRuntimeStatePersistence';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
@@ -49,7 +55,7 @@ export function createGeneratedRuntimeShellSource(
     protectedSessionEnabled,
   );
   const authenticatedSources = authEnabled
-    ? createGeneratedRuntimeAuthenticatedOperationSource(authProvider)
+    ? createGeneratedRuntimeAuthenticatedOperationSource(authProvider, environment === 'local')
     : '';
   const capabilityExecutor = authEnabled
     ? `composeRuntimeCapabilityExecutor({
@@ -99,7 +105,10 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     statePersistenceEnabled,
     statePersistenceSource,
   } = options;
+  const routing = options.authEnabled ? AUTHENTICATED_TRANSPORT_ROUTING : LOCAL_TRANSPORT_ROUTING;
   const source = GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
+    .replace('__LOCAL_TRANSPORT__', options.authEnabled ? '' : LOCAL_TRANSPORT_SOURCE)
+    .replace('__TRANSPORT_ROUTING__', routing)
     .replace('__AUTH_GUARD_REVISION__', createAuthGuardRevisionSource(options.authEnabled))
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
@@ -163,28 +172,10 @@ function createRuntimeComponentRegistrySource(barcodeScannerEnabled: boolean): s
     : 'runtimeComponentRegistry';
 }
 
-/*** Render the generated operation transport property without referencing the optional Auth binding when absent. */
-function createRuntimeOperationTransportSource(
-  authEnabled: boolean,
-  environment: string | undefined,
-): string {
-  const localInternalTransportEnabled = environment === 'local';
-  return authEnabled
-    ? `operationTransport: createGeneratedRuntimeOperationTransport(
-          createAuthenticatedRuntimeOperationTransport(runtimeAuthPort),
-          ${localInternalTransportEnabled},
-        ),`
-    : `operationTransport: createGeneratedRuntimeOperationTransport(undefined, ${localInternalTransportEnabled}),`;
-}
-
 const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__
 
 const manifest = runtimeManifest;
-const localRuntimeOperationTransport = createLocalRuntimeOperationTransport({
-  apis: manifest.infra.apis ?? {},
-  bearerToken: typeof process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN === 'string' ? process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_BEARER_TOKEN : undefined,
-  host: typeof process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL === 'string' ? process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL : undefined,
-});
+__LOCAL_TRANSPORT__
 __PROTECTED_SESSION_HOOK__
 /** Fail closed when a generated application has no configured trusted broker. */
 function createUnavailableRuntimeOperationTransport(): RuntimeApiOperationTransport {
@@ -194,15 +185,12 @@ __AUTHENTICATED_SOURCES__
 __STATE_PERSISTENCE_SOURCE__
 __INVALIDATION_SOURCE__
 __DEVICE_AUTHENTICATION_IMPORTS__
-/** Route declared internal operations to the explicit local host only for the local target; all other declared APIs require the authenticated broker. */
+/** Route local unauthenticated operations to the loopback host; authenticated operations use the current session. */
 function createGeneratedRuntimeOperationTransport(
   authenticatedTransport: RuntimeApiOperationTransport | undefined,
-  localInternalTransportEnabled: boolean,
+  localInternalTransportEnabled = false,
 ): RuntimeApiOperationTransport {
-  return (input) =>
-    localInternalTransportEnabled && manifest.infra.apis?.[input.apiId]?.origin === 'internal'
-      ? localRuntimeOperationTransport(input)
-      : (authenticatedTransport?.(input) ?? createUnavailableRuntimeOperationTransport()(input));
+  __TRANSPORT_ROUTING__
 }
 /** Compose generated transport, navigation, and route context once for each shell instance. */
 function useGeneratedRuntimeConfig() {

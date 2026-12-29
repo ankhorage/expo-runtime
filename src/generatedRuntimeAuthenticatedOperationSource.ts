@@ -4,8 +4,9 @@ import { createGeneratedRuntimeAuthenticatedHostSource } from './generatedRuntim
 /*** Render the authenticated operation transport with local asset serialization and token-free media response handling. */
 export function createGeneratedRuntimeAuthenticatedOperationSource(
   authProvider: GeneratedAuthProvider,
+  localInternalTransportEnabled = false,
 ): string {
-  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}\n${AUTHENTICATED_OPERATION_TRANSPORT_SOURCE}`;
+  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}\n${AUTHENTICATED_OPERATION_TRANSPORT_SOURCE.replace('__LOCAL_INTERNAL_TRANSPORT_ENABLED__', String(localInternalTransportEnabled))}`;
 }
 
 const AUTHENTICATED_OPERATION_TRANSPORT_SOURCE = `/** Execute declared internal operations at the configured trusted host and preserve the external broker. */
@@ -15,7 +16,9 @@ function createAuthenticatedRuntimeOperationTransport(
   return async (request) => {
     const session = await auth.getSession().catch(() => undefined);
     const accessToken = session?.ok ? session.data?.accessToken.trim() : undefined;
-    const host = resolveAuthenticatedRuntimeOperationHost();
+    const host = __LOCAL_INTERNAL_TRANSPORT_ENABLED__ && manifest.infra.apis?.[request.apiId]?.origin === 'internal'
+      ? process.env.EXPO_PUBLIC_ANKH_LOCAL_RUNTIME_HOST_URL
+      : resolveAuthenticatedRuntimeOperationHost();
     if (!accessToken || !host) return createUnavailableRuntimeOperationTransport()(request);
     try {
       return await sendAuthenticatedRuntimeOperationAsync(request, accessToken, host);
@@ -32,7 +35,7 @@ async function sendAuthenticatedRuntimeOperationAsync(
   host: string,
 ): Promise<Awaited<ReturnType<RuntimeApiOperationTransport>>> {
   if (manifest.infra.apis?.[request.apiId]?.origin === 'internal') {
-    return createAuthenticatedInternalRuntimeOperationTransport({
+    return (__LOCAL_INTERNAL_TRANSPORT_ENABLED__ ? createLocalRuntimeOperationTransport : createAuthenticatedInternalRuntimeOperationTransport)({
       apis: manifest.infra.apis ?? {},
       bearerToken: token,
       fetch,
