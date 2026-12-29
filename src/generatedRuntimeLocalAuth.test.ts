@@ -8,6 +8,7 @@ test('reads the current Supabase session for each local internal request', async
   expect(source).toContain(
     'createLocalRuntimeOperationTransport : createAuthenticatedInternalRuntimeOperationTransport',
   );
+  expect(source).not.toContain('__LOCAL_INTERNAL_TRANSPORT_ENABLED__');
   const declaration = source.slice(
     source.indexOf('/** Execute declared internal operations'),
     source.indexOf('/** Send one declared operation'),

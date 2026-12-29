@@ -6,7 +6,7 @@ export function createGeneratedRuntimeAuthenticatedOperationSource(
   authProvider: GeneratedAuthProvider,
   localInternalTransportEnabled = false,
 ): string {
-  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}\n${AUTHENTICATED_OPERATION_TRANSPORT_SOURCE.replace('__LOCAL_INTERNAL_TRANSPORT_ENABLED__', String(localInternalTransportEnabled))}`;
+  return `${createGeneratedRuntimeAuthenticatedHostSource(authProvider)}\n${AUTHENTICATED_OPERATION_TRANSPORT_SOURCE.replaceAll('__LOCAL_INTERNAL_TRANSPORT_ENABLED__', String(localInternalTransportEnabled))}`;
 }
 
 const AUTHENTICATED_OPERATION_TRANSPORT_SOURCE = `/** Execute declared internal operations at the configured trusted host and preserve the external broker. */

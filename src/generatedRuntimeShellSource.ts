@@ -107,7 +107,7 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
   } = options;
   const routing = options.authEnabled ? AUTHENTICATED_TRANSPORT_ROUTING : LOCAL_TRANSPORT_ROUTING;
   const source = GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
-    .replace('__LOCAL_TRANSPORT__', options.authEnabled ? '' : LOCAL_TRANSPORT_SOURCE)
+    .replace('__LOCAL_TRANSPORT__\n', options.authEnabled ? '' : `${LOCAL_TRANSPORT_SOURCE}\n`)
     .replace('__TRANSPORT_ROUTING__', routing)
     .replace('__AUTH_GUARD_REVISION__', createAuthGuardRevisionSource(options.authEnabled))
     .replace(
