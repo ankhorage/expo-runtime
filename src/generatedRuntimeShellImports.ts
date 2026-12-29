@@ -25,7 +25,7 @@ export function createGeneratedRuntimeShellImports(
   );
   return [
     createCapabilityBridgeImport(authEnabled),
-    ...createOperationTransportImports(invalidation),
+    ...createOperationTransportImports(authEnabled, invalidation),
     "import { ExpoRuntimeProviders } from '@ankhorage/expo-runtime/providers';",
     ...(statePersistenceEnabled
       ? [
@@ -72,6 +72,7 @@ function createCapabilityBridgeImport(authEnabled: boolean): string {
 
 /*** Import the operation transports and only the invalidation source the shell composes. */
 function createOperationTransportImports(
+  authEnabled: boolean,
   invalidation: GeneratedRuntimeInvalidation['mode'],
 ): readonly string[] {
   const invalidationBindings =
@@ -81,7 +82,7 @@ function createOperationTransportImports(
         ? ', createLocalRuntimeOperationInvalidationSource'
         : ', createAuthenticatedInternalRuntimeOperationInvalidationSource';
   return [
-    `import { createAuthenticatedInternalRuntimeOperationTransport, createLocalRuntimeOperationTransport${invalidationBindings} } from '@ankhorage/expo-runtime/local-operation-transport';`,
+    `import { ${authEnabled ? 'createAuthenticatedInternalRuntimeOperationTransport, ' : ''}createLocalRuntimeOperationTransport${invalidationBindings} } from '@ankhorage/expo-runtime/local-operation-transport';`,
     ...(invalidation === undefined
       ? []
       : ["import { fetch as streamingFetch } from 'expo/fetch';"]),
