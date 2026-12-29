@@ -1,6 +1,11 @@
 import type { AppManifest } from '@ankhorage/contracts';
 
 import {
+  createGeneratedRuntimeAuthGuardFragments,
+  type GeneratedRuntimeAuthGuardFragments,
+} from './createGeneratedRuntimeAuthGuardFragments';
+import { createGeneratedRuntimeComponentRegistryExpression } from './createGeneratedRuntimeComponentRegistryExpression';
+import {
   createGeneratedRuntimeInvalidation,
   type GeneratedRuntimeInvalidation,
 } from './createGeneratedRuntimeInvalidation';
@@ -20,12 +25,11 @@ export {
   resolveGeneratedProtectedSessionConfiguration,
 } from './generatedRuntimeAuthSource';
 
+type GeneratedRuntimeShellManifest = Pick<AppManifest, 'metadata'> & Partial<AppManifest>;
+
 /*** Render the one standalone Runtime composition root used by generated Expo applications. */
 export function createGeneratedRuntimeShellSource(
-  manifest: Pick<AppManifest, 'metadata'> &
-    Partial<
-      Pick<AppManifest, 'deviceAuthentication' | 'infra' | 'localStores' | 'screens' | 'state'>
-    >,
+  manifest: GeneratedRuntimeShellManifest,
   providers: readonly string[],
   runtimeAdapters: readonly string[],
   environment?: string,
@@ -58,6 +62,7 @@ export function createGeneratedRuntimeShellSource(
         })`
     : 'composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })';
   return renderGeneratedRuntimeShellSource({
+    authGuard: createGeneratedRuntimeAuthGuardFragments(manifest, authEnabled, environment),
     authenticatedSources,
     authEnabled,
     barcodeScannerEnabled,
@@ -75,6 +80,7 @@ export function createGeneratedRuntimeShellSource(
 interface GeneratedRuntimeShellSourceOptions {
   readonly authEnabled: boolean;
   readonly authenticatedSources: string;
+  readonly authGuard: GeneratedRuntimeAuthGuardFragments;
   readonly barcodeScannerEnabled: boolean;
   readonly capabilityExecutor: string;
   readonly deviceAuthenticationEnabled: boolean;
@@ -100,10 +106,11 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     statePersistenceSource,
   } = options;
   const source = GENERATED_RUNTIME_SHELL_SOURCE.replace('__IMPORTS__', createShellImports(options))
-    .replace('__AUTH_GUARD_REVISION__', createAuthGuardRevisionSource(options.authEnabled))
+    .replace('__AUTH_GUARD_REVISION__', options.authGuard.hook)
+    .replace('__AUTH_GUARDED_CHILDREN__', options.authGuard.children)
     .replace(
       '__RUNTIME_COMPONENT_REGISTRY__',
-      createRuntimeComponentRegistrySource(barcodeScannerEnabled),
+      createGeneratedRuntimeComponentRegistryExpression(barcodeScannerEnabled),
     )
     .replace('__OPERATION_TRANSPORT__', operationTransport)
     .replace('__AUTHENTICATED_SOURCES__', authenticatedSources.trimEnd())
@@ -135,13 +142,6 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
   );
 }
 
-/*** Subscribe generated shells to auth changes only when the selected target has Auth. */
-function createAuthGuardRevisionSource(authEnabled: boolean): string {
-  return authEnabled
-    ? 'const guardRevision = useRuntimeAuthGuardRevision();'
-    : 'const guardRevision = 0;';
-}
-
 /*** Render only imports referenced by the selected generated shell capabilities. */
 function createShellImports(options: GeneratedRuntimeShellSourceOptions): string {
   return renderGeneratedSourceImports(
@@ -154,13 +154,6 @@ function createShellImports(options: GeneratedRuntimeShellSourceOptions): string
       options.invalidation.mode,
     ),
   );
-}
-
-/*** Add the one Expo adapter override only when Runtime selected its corresponding platform capability. */
-function createRuntimeComponentRegistrySource(barcodeScannerEnabled: boolean): string {
-  return barcodeScannerEnabled
-    ? 'createComponentRegistry(runtimeComponentRegistry, { BarcodeScannerView: ExpoBarcodeScannerAdapter })'
-    : 'runtimeComponentRegistry';
 }
 
 /***
@@ -308,7 +301,7 @@ __DEVICE_AUTHENTICATION_PROVIDER_START__
 __STATE_DEPENDENT_CONTENT_START__
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider key={guardRevision} value={runtimeConfig}>
-            {children}
+            __AUTH_GUARDED_CHILDREN__
           </RuntimeRendererConfigProvider>
         </ManifestProvider>
 __STATE_DEPENDENT_CONTENT_END__
