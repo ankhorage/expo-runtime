@@ -1,5 +1,29 @@
 # @ankhorage/expo-runtime
 
+## 11.10.2
+
+### Patch Changes
+
+- 5bbc2a3: Update dependencies: `@ankhorage/zora`.
+
+## 11.10.1
+
+### Patch Changes
+
+- 3b05ee6: Resolve the `./generated-app` declarations under `moduleResolution: "NodeNext"`, and require `@ankhorage/contracts` `^31.11.0` in generated apps, matching the package.
+
+## 11.10.0
+
+### Minor Changes
+
+- 6e60d70: Add two opt-in extensions to the generated Runtime shell. `sameOriginInternalApiIds` sends the named internal APIs of a web application to the page's own origin with the browser cookie session, through the new `createSameOriginInternalRuntimeOperationTransport`. `applicationCapabilityExecutor` composes one statically imported application executor, which receives the shared `StateAdapter` and only the capabilities that Runtime and the host do not own. Generated output is unchanged without these options.
+
+## 11.9.3
+
+### Patch Changes
+
+- aba003b: Update dependencies: `@ankhorage/contracts`.
+
 ## 11.9.2
 
 ### Patch Changes

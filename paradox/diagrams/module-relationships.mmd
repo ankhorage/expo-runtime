@@ -39,6 +39,10 @@ graph LR
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts["src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"]
   module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts["src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"]
+  module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts["src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts"]
+  module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts["src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts"]
+  module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts["src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts"]
+  module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts["src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"]
   module_src_features_navigation_collectExpoRuntimeRoutes_ts["src/features/navigation/collectExpoRuntimeRoutes.ts"]
   module_src_features_navigation_collectNavigatorGuardIds_ts["src/features/navigation/collectNavigatorGuardIds.ts"]
   module_src_features_navigation_collectNavigatorScreenIds_ts["src/features/navigation/collectNavigatorScreenIds.ts"]
@@ -106,6 +110,7 @@ graph LR
   module_src_types_expoRuntimePlanning_ts["src/types/expoRuntimePlanning.ts"]
   module_src_types_expoRuntimeRoute_ts["src/types/expoRuntimeRoute.ts"]
   module_src_types_expoRuntimeStatusBar_ts["src/types/expoRuntimeStatusBar.ts"]
+  module_src_types_generatedRuntimeHostExtensions_ts["src/types/generatedRuntimeHostExtensions.ts"]
   module_src_types_operationInvalidation_ts["src/types/operationInvalidation.ts"]
   module_src_types_operationInvalidationSource_ts["src/types/operationInvalidationSource.ts"]
   module_src_uploadAsset_ts["src/uploadAsset.ts"]
@@ -139,6 +144,8 @@ graph LR
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --> module_src_types_expoRuntimeCapability_ts
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts --> module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
+  module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts --> module_src_generatedSourceValidation_ts
+  module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_features_navigation_collectExpoRuntimeRoutes_ts --> module_src_types_expoRuntimeRoute_ts
   module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --> module_src_features_navigation_collectExpoRuntimeRoutes_ts
   module_src_features_navigation_createExpoRuntimeNavigationExecutor_ts --> module_src_features_navigation_resolveExpoRuntimeRoutePath_ts
@@ -168,6 +175,7 @@ graph LR
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts --> module_src_bundledMediaRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_createGeneratedRuntimeComponentRegistrySource_ts
@@ -193,6 +201,10 @@ graph LR
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
@@ -202,6 +214,7 @@ graph LR
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedZoraComponentRegistrySource_ts --> module_src_generatedSourceValidation_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --> module_src_platform_ts

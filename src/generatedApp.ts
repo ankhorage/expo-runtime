@@ -20,4 +20,9 @@ export {
   type ExpoRuntimePlainExpoAppScaffoldFile,
   resolveExpoRuntimePlainExpoAppScaffold,
 } from './plainExpoAppScaffold';
+export type {
+  ExpoRuntimeApplicationCapabilityExecutor,
+  ExpoRuntimeGeneratedAppCapabilityExecutorEntry,
+  ExpoRuntimeGeneratedAppHostExtensions,
+} from './types/generatedRuntimeHostExtensions';
 export type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';

@@ -114,6 +114,16 @@ graph TD
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts --> module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
   module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts["src/features/deviceAuthentication/deviceAuthenticationRuntime.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
+  module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts["src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
+  module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts["src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
+  module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts["src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
+  module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts["src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts
+  module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts --> module_src_generatedSourceValidation_ts
+  module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_features_navigation_collectExpoRuntimeRoutes_ts["src/features/navigation/collectExpoRuntimeRoutes.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_navigation_collectExpoRuntimeRoutes_ts
   module_src_features_navigation_collectExpoRuntimeRoutes_ts --> module_src_types_expoRuntimeRoute_ts
@@ -173,6 +183,7 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAppSources_ts
@@ -224,6 +235,10 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
@@ -233,6 +248,7 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedRuntimeStatePersistenceDependencies_ts["src/generatedRuntimeStatePersistenceDependencies.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeStatePersistenceDependencies_ts
@@ -340,6 +356,8 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_types_expoRuntimeRoute_ts
   module_src_types_expoRuntimeStatusBar_ts["src/types/expoRuntimeStatusBar.ts"]
   package__ankhorage_expo_runtime -.-> module_src_types_expoRuntimeStatusBar_ts
+  module_src_types_generatedRuntimeHostExtensions_ts["src/types/generatedRuntimeHostExtensions.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_types_operationInvalidation_ts["src/types/operationInvalidation.ts"]
   package__ankhorage_expo_runtime -.-> module_src_types_operationInvalidation_ts
   module_src_types_operationInvalidationSource_ts["src/types/operationInvalidationSource.ts"]

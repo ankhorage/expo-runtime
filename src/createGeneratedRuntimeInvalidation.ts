@@ -10,8 +10,8 @@ export interface GeneratedRuntimeInvalidation {
 }
 
 /*** Compose the published Auth executor with the selected generated Auth port. */
-function createAuthExecutorSource(protectedSessionEnabled: boolean): string {
-  return `notifyGuardsAfterAuth(createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor${protectedSessionEnabled ? ', clearProtectedSessionAsync' : ''} }))`;
+function createAuthExecutorSource(protectedSessionEnabled: boolean, fallback: string): string {
+  return `notifyGuardsAfterAuth(createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: ${fallback}${protectedSessionEnabled ? ', clearProtectedSessionAsync' : ''} }))`;
 }
 
 /***
@@ -23,8 +23,9 @@ export function createGeneratedRuntimeInvalidation(
   authEnabled: boolean,
   environment: string | undefined,
   protectedSessionEnabled = false,
+  authFallback = 'apiCapabilityExecutor',
 ): GeneratedRuntimeInvalidation {
-  const authExecutor = createAuthExecutorSource(protectedSessionEnabled);
+  const authExecutor = createAuthExecutorSource(protectedSessionEnabled, authFallback);
   const target = options.operationInvalidationSubscription;
   const mode = resolveMode(target, authEnabled, environment);
   if (target === undefined || mode === undefined) {
