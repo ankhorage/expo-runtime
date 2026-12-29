@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.7.6",
+      "value": "v11.8.0",
       "color": "cb3837"
     },
     {
@@ -229,6 +229,8 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "createExpoRuntimeAuthCapabilityExecutor",
+        "CreateExpoRuntimeAuthCapabilityExecutorOptions",
         "createExpoRuntimeEventCapabilityResolver",
         "createExpoRuntimeNavigationExecutor",
         "CreateExpoRuntimeNavigationExecutorOptions",
@@ -523,6 +525,15 @@
       ]
     },
     {
+      "path": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "createExpoRuntimeAuthCapabilityExecutor",
+        "CreateExpoRuntimeAuthCapabilityExecutorOptions"
+      ]
+    },
+    {
       "path": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -780,14 +791,6 @@
       ]
     },
     {
-      "path": "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
-      "isEntrypoint": false,
-      "dependencies": [],
-      "exports": [
-        "createGeneratedRuntimeAuthCapabilityExecutorSource"
-      ]
-    },
-    {
       "path": "src/generatedRuntimeAuthenticatedHostSource.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -874,7 +877,6 @@
       "dependencies": [
         "src/createGeneratedRuntimeInvalidation.ts",
         "src/generatedAuthProvider.ts",
-        "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "src/generatedRuntimeAuthenticatedOperationSource.ts",
         "src/generatedRuntimeAuthSource.ts",
         "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
@@ -4394,13 +4396,24 @@
       }
     },
     {
+      "name": "createAuthExecutorSource",
+      "description": "Compose the published Auth executor with the selected generated Auth port.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/createGeneratedRuntimeInvalidation.ts",
+        "line": 13,
+        "column": 1
+      }
+    },
+    {
       "name": "createGeneratedRuntimeInvalidation",
       "description": "Render the shell fragments for one host-supplied subscription target. Routing follows the\noperation transport: the local host for `local`, otherwise the Auth session.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 18,
+        "line": 21,
         "column": 1
       }
     },
@@ -4411,7 +4424,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 40,
+        "line": 45,
         "column": 1
       }
     },
@@ -4422,7 +4435,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 51,
+        "line": 56,
         "column": 1
       }
     },
@@ -4433,7 +4446,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/createGeneratedRuntimeInvalidation.ts",
-        "line": 63,
+        "line": 68,
         "column": 1
       }
     },
@@ -5009,6 +5022,72 @@
       "sourceLocation": {
         "filePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "createExpoRuntimeAuthCapabilityExecutor",
+      "description": "Execute declarative Auth through the selected target's Auth port and expose only authentication status.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeSignInAsync",
+      "description": "Sign in through the configured Auth port without returning its session.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "line": 24,
+        "column": 1
+      }
+    },
+    {
+      "name": "executeSignOutAsync",
+      "description": "Sign out and clear a protected session when the selected provider uses one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "createPortFailure",
+      "description": "Preserve the missing-configuration code while hiding provider error details.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "line": 53,
+        "column": 1
+      }
+    },
+    {
+      "name": "readSignInInput",
+      "description": "Read only the credential fields accepted by a declarative sign-in binding.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "line": 63,
+        "column": 1
+      }
+    },
+    {
+      "name": "createAuthFailure",
+      "description": "Return a diagnostic without leaking credentials or provider errors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "line": 79,
         "column": 1
       }
     },
@@ -5926,17 +6005,6 @@
       }
     },
     {
-      "name": "createGeneratedRuntimeAuthCapabilityExecutorSource",
-      "description": "Render Auth capability handling with protected-session lifecycle hooks only for the selected native Supabase composition.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
-        "line": 63,
-        "column": 1
-      }
-    },
-    {
       "name": "createGeneratedRuntimeAuthenticatedHostSource",
       "description": "Render the generated authenticated broker-host resolver for the selected Auth provider.",
       "see": [],
@@ -6190,13 +6258,24 @@
       }
     },
     {
+      "name": "createCapabilityBridgeImport",
+      "description": "Import the reusable Auth executor only for a selected Auth provider.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/generatedRuntimeShellImports.ts",
+        "line": 64,
+        "column": 1
+      }
+    },
+    {
       "name": "createOperationTransportImports",
       "description": "Import the operation transports and only the invalidation source the shell composes.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 64,
+        "line": 74,
         "column": 1
       }
     },
@@ -6207,7 +6286,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 82,
+        "line": 93,
         "column": 1
       }
     },
@@ -6218,7 +6297,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 99,
+        "line": 110,
         "column": 1
       }
     },
@@ -6229,7 +6308,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 111,
+        "line": 122,
         "column": 1
       }
     },
@@ -6240,7 +6319,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellImports.ts",
-        "line": 126,
+        "line": 137,
         "column": 1
       }
     },
@@ -6251,7 +6330,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 25,
+        "line": 24,
         "column": 1
       }
     },
@@ -6262,7 +6341,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 89,
+        "line": 90,
         "column": 1
       }
     },
@@ -6273,7 +6352,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 137,
+        "line": 138,
         "column": 1
       }
     },
@@ -6284,7 +6363,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 151,
+        "line": 152,
         "column": 1
       }
     },
@@ -6295,7 +6374,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 158,
+        "line": 159,
         "column": 1
       }
     },
@@ -7518,6 +7597,11 @@
       },
       {
         "fromPath": "src/capabilityBridge.ts",
+        "toPath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "sourcePath": "src/capabilityBridge.ts"
+      },
+      {
+        "fromPath": "src/capabilityBridge.ts",
         "toPath": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
         "sourcePath": "src/capabilityBridge.ts"
       },
@@ -7834,11 +7918,6 @@
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/generatedAuthProvider.ts",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromPath": "src/generatedRuntimeShellSource.ts",
-        "toPath": "src/generatedRuntimeAuthCapabilityExecutorSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -8435,6 +8514,12 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeInvalidation",
+        "toSymbol": "createAuthExecutorSource",
+        "callExpression": "createAuthExecutorSource",
+        "sourcePath": "src/createGeneratedRuntimeInvalidation.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeInvalidation",
         "toSymbol": "resolveMode",
         "callExpression": "resolveMode",
         "sourcePath": "src/createGeneratedRuntimeInvalidation.ts"
@@ -8939,6 +9024,12 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellImports",
+        "toSymbol": "createCapabilityBridgeImport",
+        "callExpression": "createCapabilityBridgeImport",
+        "sourcePath": "src/generatedRuntimeShellImports.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellImports",
         "toSymbol": "createOperationTransportImports",
         "callExpression": "createOperationTransportImports",
         "sourcePath": "src/generatedRuntimeShellImports.ts"
@@ -8989,12 +9080,6 @@
         "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createGeneratedRuntimeAuthenticatedOperationSource",
         "callExpression": "createGeneratedRuntimeAuthenticatedOperationSource",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromSymbol": "createGeneratedRuntimeShellSource",
-        "toSymbol": "createGeneratedRuntimeAuthCapabilityExecutorSource",
-        "callExpression": "createGeneratedRuntimeAuthCapabilityExecutorSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -9938,6 +10023,66 @@
         "toSymbol": "readOwnPath",
         "callExpression": "readOwnPath",
         "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "toSymbol": "executeSignInAsync",
+        "callExpression": "executeSignInAsync",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "toSymbol": "executeSignOutAsync",
+        "callExpression": "executeSignOutAsync",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts",
+        "toSymbol": "fallback",
+        "callExpression": "fallback",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeSignInAsync",
+        "toSymbol": "createAuthFailure",
+        "callExpression": "createAuthFailure",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeSignInAsync",
+        "toSymbol": "readSignInInput",
+        "callExpression": "readSignInInput",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeSignInAsync",
+        "toSymbol": "createPortFailure",
+        "callExpression": "createPortFailure",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeSignOutAsync",
+        "toSymbol": "createAuthFailure",
+        "callExpression": "createAuthFailure",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeSignOutAsync",
+        "toSymbol": "clearProtectedSessionAsync",
+        "callExpression": "clearProtectedSessionAsync",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "executeSignOutAsync",
+        "toSymbol": "createPortFailure",
+        "callExpression": "createPortFailure",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "createPortFailure",
+        "toSymbol": "createAuthFailure",
+        "callExpression": "createAuthFailure",
+        "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
       },
       {
         "fromSymbol": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",

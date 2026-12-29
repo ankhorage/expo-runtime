@@ -1,5 +1,16 @@
 # @ankhorage/expo-runtime
 
+## 11.8.0
+
+### Minor Changes
+
+- 46d2646: Expose the AuthPort-backed runtime capability executor for embedded targets and use it in generated Expo applications.
+
+### Patch Changes
+
+- 46d2646: Correct generated Map marker and Runtime shell source ordering and omit an unused transport import when Auth is absent.
+- 6da6a0a: Update dependencies: `@ankhorage/runtime`.
+
 ## 11.7.6
 
 ### Patch Changes

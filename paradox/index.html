@@ -170,7 +170,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/createGeneratedRuntimeInvalidation.ts">
       src/createGeneratedRuntimeInvalidation.ts
-      <small>4 functions</small>
+      <small>5 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/deviceAuthentication.tsx">
@@ -268,6 +268,11 @@
       <small>4 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts">
+      src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts
+      <small>6 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts">
       src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts
       <small>1 function</small>
@@ -363,11 +368,6 @@
       <small>1 function</small>
     </button>
   </li><li>
-    <button class="nav-button" type="button" data-target="src/generatedRuntimeAuthCapabilityExecutorSource.ts">
-      src/generatedRuntimeAuthCapabilityExecutorSource.ts
-      <small>1 function</small>
-    </button>
-  </li><li>
     <button class="nav-button" type="button" data-target="src/generatedRuntimeAuthenticatedHostSource.ts">
       src/generatedRuntimeAuthenticatedHostSource.ts
       <small>1 function</small>
@@ -405,7 +405,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/generatedRuntimeShellImports.ts">
       src/generatedRuntimeShellImports.ts
-      <small>6 functions</small>
+      <small>7 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/generatedRuntimeShellSource.ts">
@@ -672,11 +672,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>CAPABILITIES</code></p>
-  </article><article class="item" data-search="src/capabilityBridge.ts createExpoRuntimeEventCapabilityResolver createExpoRuntimeNavigationExecutor CreateExpoRuntimeNavigationExecutorOptions createExpoRuntimeRouterAdapter ExecuteExpoRuntimeCapabilityArgs executeExpoRuntimeCapabilityAsync ExpoRuntimeCapabilityDiagnostic ExpoRuntimeCapabilityDiagnosticCode ExpoRuntimeCapabilityExecutionResult ExpoRuntimeCapabilityHandler ExpoRuntimeCapabilityHandlerArgs ExpoRuntimeRouteContext ExpoRuntimeRouterAdapter ExpoRuntimeRouteResolution ExpoRuntimeRouterHost ExpoRuntimeRouteSnapshot ExpoRuntimeStatusBarContext ExpoRuntimeStatusBarState parseExpoRuntimeRouteParams resolveExpoRuntimeRouteContext resolveExpoRuntimeRoutePath resolveExpoRuntimeStatusBar">
+  </article><article class="item" data-search="src/capabilityBridge.ts createExpoRuntimeAuthCapabilityExecutor CreateExpoRuntimeAuthCapabilityExecutorOptions createExpoRuntimeEventCapabilityResolver createExpoRuntimeNavigationExecutor CreateExpoRuntimeNavigationExecutorOptions createExpoRuntimeRouterAdapter ExecuteExpoRuntimeCapabilityArgs executeExpoRuntimeCapabilityAsync ExpoRuntimeCapabilityDiagnostic ExpoRuntimeCapabilityDiagnosticCode ExpoRuntimeCapabilityExecutionResult ExpoRuntimeCapabilityHandler ExpoRuntimeCapabilityHandlerArgs ExpoRuntimeRouteContext ExpoRuntimeRouterAdapter ExpoRuntimeRouteResolution ExpoRuntimeRouterHost ExpoRuntimeRouteSnapshot ExpoRuntimeStatusBarContext ExpoRuntimeStatusBarState parseExpoRuntimeRouteParams resolveExpoRuntimeRouteContext resolveExpoRuntimeRoutePath resolveExpoRuntimeStatusBar">
     <h3>src/capabilityBridge.ts</h3>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createExpoRuntimeEventCapabilityResolver</code>, <code>createExpoRuntimeNavigationExecutor</code>, <code>CreateExpoRuntimeNavigationExecutorOptions</code>, <code>createExpoRuntimeRouterAdapter</code>, <code>ExecuteExpoRuntimeCapabilityArgs</code>, <code>executeExpoRuntimeCapabilityAsync</code>, <code>ExpoRuntimeCapabilityDiagnostic</code>, <code>ExpoRuntimeCapabilityDiagnosticCode</code>, <code>ExpoRuntimeCapabilityExecutionResult</code>, <code>ExpoRuntimeCapabilityHandler</code>, <code>ExpoRuntimeCapabilityHandlerArgs</code>, <code>ExpoRuntimeRouteContext</code>, <code>ExpoRuntimeRouterAdapter</code>, <code>ExpoRuntimeRouteResolution</code>, <code>ExpoRuntimeRouterHost</code>, <code>ExpoRuntimeRouteSnapshot</code>, <code>ExpoRuntimeStatusBarContext</code>, <code>ExpoRuntimeStatusBarState</code>, <code>parseExpoRuntimeRouteParams</code>, <code>resolveExpoRuntimeRouteContext</code>, <code>resolveExpoRuntimeRoutePath</code>, <code>resolveExpoRuntimeStatusBar</code></p>
+    <p><strong>Exports:</strong> <code>createExpoRuntimeAuthCapabilityExecutor</code>, <code>CreateExpoRuntimeAuthCapabilityExecutorOptions</code>, <code>createExpoRuntimeEventCapabilityResolver</code>, <code>createExpoRuntimeNavigationExecutor</code>, <code>CreateExpoRuntimeNavigationExecutorOptions</code>, <code>createExpoRuntimeRouterAdapter</code>, <code>ExecuteExpoRuntimeCapabilityArgs</code>, <code>executeExpoRuntimeCapabilityAsync</code>, <code>ExpoRuntimeCapabilityDiagnostic</code>, <code>ExpoRuntimeCapabilityDiagnosticCode</code>, <code>ExpoRuntimeCapabilityExecutionResult</code>, <code>ExpoRuntimeCapabilityHandler</code>, <code>ExpoRuntimeCapabilityHandlerArgs</code>, <code>ExpoRuntimeRouteContext</code>, <code>ExpoRuntimeRouterAdapter</code>, <code>ExpoRuntimeRouteResolution</code>, <code>ExpoRuntimeRouterHost</code>, <code>ExpoRuntimeRouteSnapshot</code>, <code>ExpoRuntimeStatusBarContext</code>, <code>ExpoRuntimeStatusBarState</code>, <code>parseExpoRuntimeRouteParams</code>, <code>resolveExpoRuntimeRouteContext</code>, <code>resolveExpoRuntimeRoutePath</code>, <code>resolveExpoRuntimeStatusBar</code></p>
   </article><article class="item" data-search="src/collectExpoRuntimeManifestRequirements.ts collectExpoRuntimeManifestRequirements">
     <h3>src/collectExpoRuntimeManifestRequirements.ts</h3>
     <p class="muted">Referenced module</p>
@@ -802,6 +802,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/uploadAsset.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveLocalOperationResultAsync</code></p>
+  </article><article class="item" data-search="src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts createExpoRuntimeAuthCapabilityExecutor CreateExpoRuntimeAuthCapabilityExecutorOptions">
+    <h3>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>createExpoRuntimeAuthCapabilityExecutor</code>, <code>CreateExpoRuntimeAuthCapabilityExecutorOptions</code></p>
   </article><article class="item" data-search="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts createExpoRuntimeEventCapabilityResolver">
     <h3>src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts</h3>
     <p class="muted">Referenced module</p>
@@ -902,11 +907,6 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/platform.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeExpoProjectIdentity</code>, <code>resolveExpoRuntimeExpoProjectSources</code></p>
-  </article><article class="item" data-search="src/generatedRuntimeAuthCapabilityExecutorSource.ts createGeneratedRuntimeAuthCapabilityExecutorSource">
-    <h3>src/generatedRuntimeAuthCapabilityExecutorSource.ts</h3>
-    <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createGeneratedRuntimeAuthCapabilityExecutorSource</code></p>
   </article><article class="item" data-search="src/generatedRuntimeAuthenticatedHostSource.ts src/generatedAuthProvider.ts createGeneratedRuntimeAuthenticatedHostSource">
     <h3>src/generatedRuntimeAuthenticatedHostSource.ts</h3>
     <p class="muted">Referenced module</p>
@@ -947,10 +947,10 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/createGeneratedRuntimeInvalidation.ts</code></p>
     <p><strong>Exports:</strong> <code>createGeneratedRuntimeShellImports</code></p>
-  </article><article class="item" data-search="src/generatedRuntimeShellSource.ts src/createGeneratedRuntimeInvalidation.ts src/generatedAuthProvider.ts src/generatedRuntimeAuthCapabilityExecutorSource.ts src/generatedRuntimeAuthenticatedOperationSource.ts src/generatedRuntimeAuthSource.ts src/generatedRuntimeShellDeviceAuthenticationSource.ts src/generatedRuntimeShellImports.ts src/generatedRuntimeStatePersistenceSource.ts src/renderGeneratedRuntimeShellDeviceAuthentication.ts src/renderGeneratedRuntimeStatePersistence.ts src/renderGeneratedSourceImports.ts src/types/operationInvalidation.ts createGeneratedRuntimeAuthSource createGeneratedRuntimeShellSource resolveGeneratedProtectedSessionConfiguration">
+  </article><article class="item" data-search="src/generatedRuntimeShellSource.ts src/createGeneratedRuntimeInvalidation.ts src/generatedAuthProvider.ts src/generatedRuntimeAuthenticatedOperationSource.ts src/generatedRuntimeAuthSource.ts src/generatedRuntimeShellDeviceAuthenticationSource.ts src/generatedRuntimeShellImports.ts src/generatedRuntimeStatePersistenceSource.ts src/renderGeneratedRuntimeShellDeviceAuthentication.ts src/renderGeneratedRuntimeStatePersistence.ts src/renderGeneratedSourceImports.ts src/types/operationInvalidation.ts createGeneratedRuntimeAuthSource createGeneratedRuntimeShellSource resolveGeneratedProtectedSessionConfiguration">
     <h3>src/generatedRuntimeShellSource.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/createGeneratedRuntimeInvalidation.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedRuntimeAuthCapabilityExecutorSource.ts</code>, <code>src/generatedRuntimeAuthenticatedOperationSource.ts</code>, <code>src/generatedRuntimeAuthSource.ts</code>, <code>src/generatedRuntimeShellDeviceAuthenticationSource.ts</code>, <code>src/generatedRuntimeShellImports.ts</code>, <code>src/generatedRuntimeStatePersistenceSource.ts</code>, <code>src/renderGeneratedRuntimeShellDeviceAuthentication.ts</code>, <code>src/renderGeneratedRuntimeStatePersistence.ts</code>, <code>src/renderGeneratedSourceImports.ts</code>, <code>src/types/operationInvalidation.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/createGeneratedRuntimeInvalidation.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedRuntimeAuthenticatedOperationSource.ts</code>, <code>src/generatedRuntimeAuthSource.ts</code>, <code>src/generatedRuntimeShellDeviceAuthenticationSource.ts</code>, <code>src/generatedRuntimeShellImports.ts</code>, <code>src/generatedRuntimeStatePersistenceSource.ts</code>, <code>src/renderGeneratedRuntimeShellDeviceAuthentication.ts</code>, <code>src/renderGeneratedRuntimeStatePersistence.ts</code>, <code>src/renderGeneratedSourceImports.ts</code>, <code>src/types/operationInvalidation.ts</code></p>
     <p><strong>Exports:</strong> <code>createGeneratedRuntimeAuthSource</code>, <code>createGeneratedRuntimeShellSource</code>, <code>resolveGeneratedProtectedSessionConfiguration</code></p>
   </article><article class="item" data-search="src/generatedRuntimeStatePersistenceDependencies.ts resolveGeneratedRuntimeStatePersistenceDependencies">
     <h3>src/generatedRuntimeStatePersistenceDependencies.ts</h3>
@@ -3260,6 +3260,8 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --&gt; module_src_uploadAsset_ts
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -3342,8 +3344,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedExpoProjectSources_ts
   module_src_generatedExpoProjectSources_ts --&gt; module_src_platform_ts
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts[&quot;src/generatedRuntimeAuthCapabilityExecutorSource.ts&quot;]
-  package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts[&quot;src/generatedRuntimeAuthenticatedHostSource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --&gt; module_src_generatedAuthProvider_ts
@@ -3371,7 +3371,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -3591,6 +3590,8 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --&gt; module_src_uploadAsset_ts
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -3673,8 +3674,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedExpoProjectSources_ts
   module_src_generatedExpoProjectSources_ts --&gt; module_src_platform_ts
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts[&quot;src/generatedRuntimeAuthCapabilityExecutorSource.ts&quot;]
-  package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts[&quot;src/generatedRuntimeAuthenticatedHostSource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --&gt; module_src_generatedAuthProvider_ts
@@ -3702,7 +3701,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -3860,6 +3858,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts[&quot;src/features/apiOperations/resolveInvalidationCapabilityIds.ts&quot;]
   module_src_features_apiOperations_resolveLocalHost_ts[&quot;src/features/apiOperations/resolveLocalHost.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -3880,7 +3879,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts[&quot;src/generatedRuntimeAuthCapabilityExecutorSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedHostSource_ts[&quot;src/generatedRuntimeAuthenticatedHostSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedOperationSource_ts[&quot;src/generatedRuntimeAuthenticatedOperationSource.ts&quot;]
   module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
@@ -4009,7 +4007,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellImports_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -4085,6 +4082,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts[&quot;src/features/apiOperations/resolveInvalidationCapabilityIds.ts&quot;]
   module_src_features_apiOperations_resolveLocalHost_ts[&quot;src/features/apiOperations/resolveLocalHost.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4105,7 +4103,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts[&quot;src/generatedRuntimeAuthCapabilityExecutorSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedHostSource_ts[&quot;src/generatedRuntimeAuthenticatedHostSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedOperationSource_ts[&quot;src/generatedRuntimeAuthenticatedOperationSource.ts&quot;]
   module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
@@ -4234,7 +4231,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellImports_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -4312,6 +4308,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts[&quot;src/features/apiOperations/resolveInvalidationCapabilityIds.ts&quot;]
   module_src_features_apiOperations_resolveLocalHost_ts[&quot;src/features/apiOperations/resolveLocalHost.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4332,7 +4329,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts[&quot;src/generatedRuntimeAuthCapabilityExecutorSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedHostSource_ts[&quot;src/generatedRuntimeAuthenticatedHostSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedOperationSource_ts[&quot;src/generatedRuntimeAuthenticatedOperationSource.ts&quot;]
   module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
@@ -4612,6 +4608,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts[&quot;src/features/apiOperations/resolveInvalidationCapabilityIds.ts&quot;]
   module_src_features_apiOperations_resolveLocalHost_ts[&quot;src/features/apiOperations/resolveLocalHost.ts&quot;]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4632,7 +4629,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts[&quot;src/generatedRuntimeAuthCapabilityExecutorSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedHostSource_ts[&quot;src/generatedRuntimeAuthenticatedHostSource.ts&quot;]
   module_src_generatedRuntimeAuthenticatedOperationSource_ts[&quot;src/generatedRuntimeAuthenticatedOperationSource.ts&quot;]
   module_src_generatedRuntimeAuthSource_ts[&quot;src/generatedRuntimeAuthSource.ts&quot;]
@@ -5181,22 +5177,26 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   </section><section id="view-src-creategeneratedruntimeinvalidation-ts" class="view" data-view="src/createGeneratedRuntimeInvalidation.ts" hidden>
     <section class="panel">
       <h2>src/createGeneratedRuntimeInvalidation.ts</h2>
-      <article class="item" data-search="createGeneratedRuntimeInvalidation src/createGeneratedRuntimeInvalidation.ts Render the shell fragments for one host-supplied subscription target. Routing follows the&#10;operation transport: the local host for `local`, otherwise the Auth session.">
+      <article class="item" data-search="createAuthExecutorSource src/createGeneratedRuntimeInvalidation.ts Compose the published Auth executor with the selected generated Auth port.">
+    <h3>createAuthExecutorSource</h3>
+    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:13:1</code></p>
+    <p>Compose the published Auth executor with the selected generated Auth port.</p>
+</article><article class="item" data-search="createGeneratedRuntimeInvalidation src/createGeneratedRuntimeInvalidation.ts Render the shell fragments for one host-supplied subscription target. Routing follows the&#10;operation transport: the local host for `local`, otherwise the Auth session.">
     <h3>createGeneratedRuntimeInvalidation</h3>
-    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:18:1</code></p>
+    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:21:1</code></p>
     <p>Render the shell fragments for one host-supplied subscription target. Routing follows the
 operation transport: the local host for `local`, otherwise the Auth session.</p>
 </article><article class="item" data-search="resolveMode src/createGeneratedRuntimeInvalidation.ts Select a route only when the shell can reach the internal API.">
     <h3>resolveMode</h3>
-    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:40:1</code></p>
+    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:45:1</code></p>
     <p>Select a route only when the shell can reach the internal API.</p>
 </article><article class="item" data-search="createLocalSource src/createGeneratedRuntimeInvalidation.ts Render the loopback development subscription.">
     <h3>createLocalSource</h3>
-    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:51:1</code></p>
+    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:56:1</code></p>
     <p>Render the loopback development subscription.</p>
 </article><article class="item" data-search="createAuthenticatedSource src/createGeneratedRuntimeInvalidation.ts Render the session-authenticated subscription and its declarative Auth restart.">
     <h3>createAuthenticatedSource</h3>
-    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:63:1</code></p>
+    <p class="muted"><code>src/createGeneratedRuntimeInvalidation.ts:68:1</code></p>
     <p>Render the session-authenticated subscription and its declarative Auth restart.</p>
 </article>
     </section>
@@ -5515,6 +5515,35 @@ The body, host message and credentials of a failed response are never forwarded.
     <h3>readOwnPath</h3>
     <p class="muted"><code>src/features/apiOperations/resolveLocalOperationResultAsync.ts:69:1</code></p>
     <p>Follow a dot-separated chain of own properties through an untrusted parsed response body.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-auth-createexporuntimeauthcapabilityexecutor-ts" class="view" data-view="src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts" hidden>
+    <section class="panel">
+      <h2>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts</h2>
+      <article class="item" data-search="createExpoRuntimeAuthCapabilityExecutor src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts Execute declarative Auth through the selected target&#39;s Auth port and expose only authentication status.">
+    <h3>createExpoRuntimeAuthCapabilityExecutor</h3>
+    <p class="muted"><code>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts:11:1</code></p>
+    <p>Execute declarative Auth through the selected target&#39;s Auth port and expose only authentication status.</p>
+</article><article class="item" data-search="executeSignInAsync src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts Sign in through the configured Auth port without returning its session.">
+    <h3>executeSignInAsync</h3>
+    <p class="muted"><code>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts:24:1</code></p>
+    <p>Sign in through the configured Auth port without returning its session.</p>
+</article><article class="item" data-search="executeSignOutAsync src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts Sign out and clear a protected session when the selected provider uses one.">
+    <h3>executeSignOutAsync</h3>
+    <p class="muted"><code>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts:38:1</code></p>
+    <p>Sign out and clear a protected session when the selected provider uses one.</p>
+</article><article class="item" data-search="createPortFailure src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts Preserve the missing-configuration code while hiding provider error details.">
+    <h3>createPortFailure</h3>
+    <p class="muted"><code>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts:53:1</code></p>
+    <p>Preserve the missing-configuration code while hiding provider error details.</p>
+</article><article class="item" data-search="readSignInInput src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts Read only the credential fields accepted by a declarative sign-in binding.">
+    <h3>readSignInInput</h3>
+    <p class="muted"><code>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts:63:1</code></p>
+    <p>Read only the credential fields accepted by a declarative sign-in binding.</p>
+</article><article class="item" data-search="createAuthFailure src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts Return a diagnostic without leaking credentials or provider errors.">
+    <h3>createAuthFailure</h3>
+    <p class="muted"><code>src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts:79:1</code></p>
+    <p>Return a diagnostic without leaking credentials or provider errors.</p>
 </article>
     </section>
   </section><section id="view-src-features-capabilities-createexporuntimeeventcapabilityresolver-ts" class="view" data-view="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts" hidden>
@@ -5947,15 +5976,6 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <p>Render the shared, independently installable Expo project sources for a supplied project identity.</p>
 </article>
     </section>
-  </section><section id="view-src-generatedruntimeauthcapabilityexecutorsource-ts" class="view" data-view="src/generatedRuntimeAuthCapabilityExecutorSource.ts" hidden>
-    <section class="panel">
-      <h2>src/generatedRuntimeAuthCapabilityExecutorSource.ts</h2>
-      <article class="item" data-search="createGeneratedRuntimeAuthCapabilityExecutorSource src/generatedRuntimeAuthCapabilityExecutorSource.ts Render Auth capability handling with protected-session lifecycle hooks only for the selected native Supabase composition.">
-    <h3>createGeneratedRuntimeAuthCapabilityExecutorSource</h3>
-    <p class="muted"><code>src/generatedRuntimeAuthCapabilityExecutorSource.ts:63:1</code></p>
-    <p>Render Auth capability handling with protected-session lifecycle hooks only for the selected native Supabase composition.</p>
-</article>
-    </section>
   </section><section id="view-src-generatedruntimeauthenticatedhostsource-ts" class="view" data-view="src/generatedRuntimeAuthenticatedHostSource.ts" hidden>
     <section class="panel">
       <h2>src/generatedRuntimeAuthenticatedHostSource.ts</h2>
@@ -6086,25 +6106,29 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <h3>createGeneratedRuntimeShellImports</h3>
     <p class="muted"><code>src/generatedRuntimeShellImports.ts:13:1</code></p>
     <p>Select exactly the import statements the emitted shell references so no optional binding is left unused.</p>
+</article><article class="item" data-search="createCapabilityBridgeImport src/generatedRuntimeShellImports.ts Import the reusable Auth executor only for a selected Auth provider.">
+    <h3>createCapabilityBridgeImport</h3>
+    <p class="muted"><code>src/generatedRuntimeShellImports.ts:64:1</code></p>
+    <p>Import the reusable Auth executor only for a selected Auth provider.</p>
 </article><article class="item" data-search="createOperationTransportImports src/generatedRuntimeShellImports.ts Import the operation transports and only the invalidation source the shell composes.">
     <h3>createOperationTransportImports</h3>
-    <p class="muted"><code>src/generatedRuntimeShellImports.ts:64:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellImports.ts:74:1</code></p>
     <p>Import the operation transports and only the invalidation source the shell composes.</p>
 </article><article class="item" data-search="createAuthenticatedImports src/generatedRuntimeShellImports.ts Render imports for the optional generated Auth capability.">
     <h3>createAuthenticatedImports</h3>
-    <p class="muted"><code>src/generatedRuntimeShellImports.ts:82:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellImports.ts:93:1</code></p>
     <p>Render imports for the optional generated Auth capability.</p>
 </article><article class="item" data-search="createReactHooksImport src/generatedRuntimeShellImports.ts Render only the React hooks selected by generated optional capabilities.">
     <h3>createReactHooksImport</h3>
-    <p class="muted"><code>src/generatedRuntimeShellImports.ts:99:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellImports.ts:110:1</code></p>
     <p>Render only the React hooks selected by generated optional capabilities.</p>
 </article><article class="item" data-search="createReactNativeImport src/generatedRuntimeShellImports.ts Render only the React Native bindings selected by generated optional capabilities.">
     <h3>createReactNativeImport</h3>
-    <p class="muted"><code>src/generatedRuntimeShellImports.ts:111:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellImports.ts:122:1</code></p>
     <p>Render only the React Native bindings selected by generated optional capabilities.</p>
 </article><article class="item" data-search="createRuntimeBindings src/generatedRuntimeShellImports.ts Select the Runtime bindings referenced by the generated shell&#39;s chosen optional capabilities.">
     <h3>createRuntimeBindings</h3>
-    <p class="muted"><code>src/generatedRuntimeShellImports.ts:126:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellImports.ts:137:1</code></p>
     <p>Select the Runtime bindings referenced by the generated shell&#39;s chosen optional capabilities.</p>
 </article>
     </section>
@@ -6113,23 +6137,23 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/generatedRuntimeShellSource.ts</h2>
       <article class="item" data-search="createGeneratedRuntimeShellSource src/generatedRuntimeShellSource.ts Render the one standalone Runtime composition root used by generated Expo applications.">
     <h3>createGeneratedRuntimeShellSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:25:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:24:1</code></p>
     <p>Render the one standalone Runtime composition root used by generated Expo applications.</p>
 </article><article class="item" data-search="renderGeneratedRuntimeShellSource src/generatedRuntimeShellSource.ts Substitute the selected Runtime capability fragments into the stable generated shell template.">
     <h3>renderGeneratedRuntimeShellSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:89:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:90:1</code></p>
     <p>Substitute the selected Runtime capability fragments into the stable generated shell template.</p>
 </article><article class="item" data-search="createShellImports src/generatedRuntimeShellSource.ts Render only imports referenced by the selected generated shell capabilities.">
     <h3>createShellImports</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:137:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:138:1</code></p>
     <p>Render only imports referenced by the selected generated shell capabilities.</p>
 </article><article class="item" data-search="createRuntimeComponentRegistrySource src/generatedRuntimeShellSource.ts Add the one Expo adapter override only when Runtime selected its corresponding platform capability.">
     <h3>createRuntimeComponentRegistrySource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:151:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:152:1</code></p>
     <p>Add the one Expo adapter override only when Runtime selected its corresponding platform capability.</p>
 </article><article class="item" data-search="createRuntimeOperationTransportSource src/generatedRuntimeShellSource.ts Render the generated operation transport property without referencing the optional Auth binding when absent.">
     <h3>createRuntimeOperationTransportSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:158:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:159:1</code></p>
     <p>Render the generated operation transport property without referencing the optional Auth binding when absent.</p>
 </article>
     </section>

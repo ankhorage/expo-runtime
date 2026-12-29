@@ -31,6 +31,7 @@ graph LR
   module_src_features_apiOperations_resolveInvalidationCapabilityIds_ts["src/features/apiOperations/resolveInvalidationCapabilityIds.ts"]
   module_src_features_apiOperations_resolveLocalHost_ts["src/features/apiOperations/resolveLocalHost.ts"]
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts["src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts["src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts"]
@@ -51,7 +52,6 @@ graph LR
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts["src/generatedRuntimeAuthCapabilityExecutorSource.ts"]
   module_src_generatedRuntimeAuthenticatedHostSource_ts["src/generatedRuntimeAuthenticatedHostSource.ts"]
   module_src_generatedRuntimeAuthenticatedOperationSource_ts["src/generatedRuntimeAuthenticatedOperationSource.ts"]
   module_src_generatedRuntimeAuthSource_ts["src/generatedRuntimeAuthSource.ts"]
@@ -180,7 +180,6 @@ graph LR
   module_src_generatedRuntimeShellImports_ts --> module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts

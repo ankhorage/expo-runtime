@@ -95,6 +95,8 @@ graph TD
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts["src/features/apiOperations/resolveLocalOperationResultAsync.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_apiOperations_resolveLocalOperationResultAsync_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --> module_src_uploadAsset_ts
+  module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts["src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
@@ -177,8 +179,6 @@ graph TD
   module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedExpoProjectSources_ts
   module_src_generatedExpoProjectSources_ts --> module_src_platform_ts
-  module_src_generatedRuntimeAuthCapabilityExecutorSource_ts["src/generatedRuntimeAuthCapabilityExecutorSource.ts"]
-  package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts["src/generatedRuntimeAuthenticatedHostSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeAuthenticatedHostSource_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --> module_src_generatedAuthProvider_ts
@@ -206,7 +206,6 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_generatedRuntimeShellSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedAuthProvider_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthenticatedOperationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeAuthSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
