@@ -7,6 +7,8 @@ import type {
 
 import { getExpoBundledMediaRegistrySource } from './bundledMediaRegistrySource';
 import { createGeneratedRuntimeComponentRegistrySource } from './createGeneratedRuntimeComponentRegistrySource';
+import { collectNavigatorGuardIds } from './features/navigation/collectNavigatorGuardIds';
+import { collectNavigatorScreenIds } from './features/navigation/collectNavigatorScreenIds';
 import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
@@ -64,7 +66,11 @@ export function resolveExpoRuntimeGeneratedAppSources(
   const output = resolveExpoRuntimeGeneratedAppOutput(runtimePlan);
   const diagnostics = collectDiagnostics(manifest, options);
   const screenIds = collectNavigatorScreenIds(manifest.navigator);
-  const navigatorBindings = createNavigatorBindings(screenIds, options.screenModuleSpecifier);
+  const navigatorBindings = createNavigatorBindings(
+    manifest.navigator,
+    screenIds,
+    options.screenModuleSpecifier,
+  );
 
   return {
     ...output,
@@ -101,33 +107,6 @@ export function resolveExpoRuntimeGeneratedAppSources(
         : [],
     navigatorBindings: diagnostics.length === 0 ? navigatorBindings : { guards: {}, screens: {} },
   };
-}
-
-/*** Collect every manifest screen identity that Navigator can render or reference as a native accessory. */
-function collectNavigatorScreenIds(navigator: NavigatorNode): readonly string[] {
-  return Array.from(collectNavigatorScreenIdSet(navigator)).sort();
-}
-
-/*** Traverse one navigator subtree without treating unowned Authoring paths as Runtime screens. */
-function collectNavigatorScreenIdSet(navigator: NavigatorNode): ReadonlySet<string> {
-  const screenIds = new Set<string>();
-  for (const route of navigator.routes) {
-    if (route.screenId !== undefined) screenIds.add(route.screenId);
-    if (route.navigator !== undefined) {
-      for (const screenId of collectNavigatorScreenIdSet(route.navigator)) screenIds.add(screenId);
-    }
-  }
-  if (navigator.type === 'split-view') {
-    screenIds.add(navigator.columns.primary.screenId);
-    if (navigator.columns.supplementary !== undefined) {
-      screenIds.add(navigator.columns.supplementary.screenId);
-    }
-    if (navigator.inspector !== undefined) screenIds.add(navigator.inspector.screenId);
-  }
-  if (navigator.type === 'tabs' && navigator.implementation === 'native') {
-    if (navigator.bottomAccessory !== undefined) screenIds.add(navigator.bottomAccessory.screenId);
-  }
-  return screenIds;
 }
 
 /*** Report invalid caller module bindings and every Navigator screen that the manifest does not define. */
@@ -205,6 +184,7 @@ function collectBundledMediaEntries(manifest: AppManifest) {
 
 /*** Map each actual Navigator screen identity onto a stable named export in the generated Runtime module. */
 function createNavigatorBindings(
+  navigator: NavigatorNode,
   screenIds: readonly string[],
   screenModuleSpecifier: string,
 ): NavigatorGenerationBindings {
@@ -213,7 +193,12 @@ function createNavigatorBindings(
       exportName: 'resolveNavigatorBrandingMedia',
       module: '@/generated/runtimeNavigatorAppearance',
     },
-    guards: {},
+    guards: Object.fromEntries(
+      collectNavigatorGuardIds(navigator).map((guardId) => [
+        guardId,
+        { module: '@/generated/runtimeNavigatorGuards', exportName: 'isAuthenticatedRoute' },
+      ]),
+    ),
     screens: Object.fromEntries(
       screenIds.map((screenId, index) => [
         screenId,

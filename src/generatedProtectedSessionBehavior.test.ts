@@ -15,6 +15,7 @@ interface Lifecycle {
 interface ProtectedSessionRuntime {
   readonly runtimeAuthPort: {
     readonly signIn: (input: object) => Promise<{ readonly ok: boolean }>;
+    readonly signUp: (input: object) => Promise<{ readonly ok: boolean }>;
   };
   readonly clearProtectedSessionAsync: (
     reason: 'account_switch' | 'disabled' | 'sign_out',
@@ -80,6 +81,7 @@ function createDeferredAdapter(input: {
     getSession: () => Promise.resolve({ data: { user: { id: 'account-a' } }, ok: true } as const),
     signIn: () => Promise.resolve({ ok: true } as const),
     signOut: () => Promise.resolve({ ok: true } as const),
+    signUp: () => Promise.resolve({ ok: true } as const),
   };
 }
 
@@ -135,6 +137,7 @@ test('keeps the bound context and fails the caller when protected cleanup fails'
   await runtime.restoreProtectedSessionAsync();
   expect(await runtime.clearProtectedSessionAsync('sign_out')).toBe(false);
   expect(await runtime.runtimeAuthPort.signIn({})).toMatchObject({ ok: false });
+  expect(await runtime.runtimeAuthPort.signUp({})).toMatchObject({ ok: false });
   expect(adapterContexts).toHaveLength(1);
 });
 
@@ -162,7 +165,7 @@ async function loadProtectedSessionHook() {
   const harness = createProtectedSessionHookHarness();
   Object.assign(globalThis, { [key]: harness.dependencies });
   const executable = new Bun.Transpiler({ loader: 'tsx', target: 'bun' }).transformSync(
-    `const React = { createElement: () => null };\nconst { AppState, Platform, restoreProtectedSessionAsync, suspendProtectedSessionAsync, useEffect, useRef, useState } = globalThis[${JSON.stringify(key)}];\n${createProtectedSessionHostSource(true)}\nexport { useProtectedSessionLifecycle };`,
+    `const React = { createElement: () => null };\nconst { AppState, Platform, restoreProtectedSessionAsync, suspendProtectedSessionAsync, useEffect, useRef, useState } = globalThis[${JSON.stringify(key)}];\nconst notifyRuntimeAuthSessionChanged = () => {};\n${createProtectedSessionHostSource(true)}\nexport { useProtectedSessionLifecycle };`,
   );
   const imported: unknown = await import(createDataModuleUrl(executable));
   const module = readImportedModule(imported) as {

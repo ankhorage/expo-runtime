@@ -104,6 +104,7 @@ function createAuthenticatedImports(
     protectedSessionEnabled
       ? "import { clearProtectedSessionAsync, optInProtectedSessionAsync, optOutProtectedSessionAsync, restoreProtectedSessionAsync, runtimeAuthPort, suspendProtectedSessionAsync } from './runtimeAuth';"
       : "import { runtimeAuthPort } from './runtimeAuth';",
+    "import { notifyRuntimeAuthSessionChanged, useRuntimeAuthGuardRevision } from './runtimeNavigatorGuards';",
   ];
 }
 

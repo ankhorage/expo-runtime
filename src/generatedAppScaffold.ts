@@ -7,6 +7,7 @@ import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { resolveExpoRuntimeExpoProjectSources } from './generatedExpoProjectSources';
 import { resolveGeneratedCognitoConfiguration } from './generatedRuntimeAuthSource';
 import { createGeneratedRuntimeMapMarkerImagesSource } from './generatedRuntimeMapMarkerImagesSource';
+import { createGeneratedRuntimeNavigatorGuardsSource } from './generatedRuntimeNavigatorGuardsSource';
 import {
   createGeneratedRuntimeAuthSource,
   createGeneratedRuntimeShellSource,
@@ -29,6 +30,7 @@ export interface ExpoRuntimeGeneratedAppScaffoldFile {
     | 'src/generated/runtimeMapMarkerImages.native.ts'
     | 'src/generated/runtimeMapMarkerImages.ts'
     | 'src/generated/runtimeMapMarkerImages.web.ts'
+    | 'src/generated/runtimeNavigatorGuards.ts'
     | 'src/generated/runtimeShell.tsx'
     | 'tsconfig.json';
   readonly source: string;
@@ -106,6 +108,10 @@ function createGeneratedAppScaffoldFiles(
     { relativePath: 'expo-env.d.ts', source: project.expoEnvironmentDeclarationSource },
     ...createGeneratedAuthFiles(authProvider, protectedSession, cognito),
     ...createGeneratedRuntimeMapMarkerImagesSource(),
+    {
+      relativePath: 'src/generated/runtimeNavigatorGuards.ts',
+      source: createGeneratedRuntimeNavigatorGuardsSource(authProvider !== undefined),
+    },
     {
       relativePath: 'src/generated/runtimeShell.tsx',
       source: createGeneratedRuntimeShellSource(
