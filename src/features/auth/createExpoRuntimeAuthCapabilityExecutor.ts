@@ -1,0 +1,81 @@
+import type { AuthPort } from '@ankhorage/auth';
+import type { RuntimeCapabilityExecutor } from '@ankhorage/runtime';
+
+export interface CreateExpoRuntimeAuthCapabilityExecutorOptions {
+  readonly fallback: RuntimeCapabilityExecutor;
+  readonly authPort?: Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'>;
+  readonly clearProtectedSessionAsync?: (reason: 'sign_out') => Promise<boolean>;
+}
+
+/*** Execute declarative Auth through the selected target's Auth port and expose only authentication status. */
+export function createExpoRuntimeAuthCapabilityExecutor(
+  options: CreateExpoRuntimeAuthCapabilityExecutorOptions,
+): RuntimeCapabilityExecutor {
+  const { authPort, fallback, clearProtectedSessionAsync } = options;
+  return async (args) => {
+    if (args.capability === 'auth.signIn') return executeSignInAsync(authPort, args.input);
+    if (args.capability === 'auth.signOut')
+      return executeSignOutAsync(authPort, clearProtectedSessionAsync);
+    return fallback(args);
+  };
+}
+
+/*** Sign in through the configured Auth port without returning its session. */
+async function executeSignInAsync(
+  authPort: CreateExpoRuntimeAuthCapabilityExecutorOptions['authPort'],
+  rawInput: unknown,
+) {
+  if (!authPort) return createAuthFailure('missing-auth-config', 'Authentication is unavailable.');
+  const input = readSignInInput(rawInput);
+  if (!input) return createAuthFailure('adapter-error', 'Enter your credentials to sign in.');
+  const result = await authPort.signIn(input).catch(() => undefined);
+  return result?.ok
+    ? { data: { authenticated: true }, ok: true as const }
+    : createPortFailure(result, 'Sign-in failed.');
+}
+
+/*** Sign out and clear a protected session when the selected provider uses one. */
+async function executeSignOutAsync(
+  authPort: CreateExpoRuntimeAuthCapabilityExecutorOptions['authPort'],
+  clearProtectedSessionAsync: CreateExpoRuntimeAuthCapabilityExecutorOptions['clearProtectedSessionAsync'],
+) {
+  if (!authPort) return createAuthFailure('missing-auth-config', 'Authentication is unavailable.');
+  const result = await authPort.signOut().catch(() => undefined);
+  const cleared = clearProtectedSessionAsync
+    ? await clearProtectedSessionAsync('sign_out').catch(() => false)
+    : true;
+  return result?.ok && cleared
+    ? { data: { authenticated: false }, ok: true as const }
+    : createPortFailure(result, 'Sign-out failed.');
+}
+
+/*** Preserve the missing-configuration code while hiding provider error details. */
+function createPortFailure(
+  result: undefined | { readonly ok: boolean; readonly error?: { readonly code: string } },
+  fallbackMessage: string,
+) {
+  return result?.error?.code === 'missing-auth-config'
+    ? createAuthFailure('missing-auth-config', 'Authentication is unavailable.')
+    : createAuthFailure('adapter-error', fallbackMessage);
+}
+
+/*** Read only the credential fields accepted by a declarative sign-in binding. */
+function readSignInInput(input: unknown) {
+  const record =
+    typeof input === 'object' && input !== null ? (input as Record<string, unknown>) : {};
+  const identifier =
+    typeof record.identifier === 'object' && record.identifier !== null
+      ? (record.identifier as Record<string, unknown>)
+      : {};
+  const { kind } = identifier;
+  const value = typeof identifier.value === 'string' ? identifier.value.trim() : '';
+  const password = typeof record.password === 'string' ? record.password : '';
+  return (kind === 'email' || kind === 'phone' || kind === 'username') && value && password
+    ? ({ identifier: { kind, value }, password } as const)
+    : undefined;
+}
+
+/*** Return a diagnostic without leaking credentials or provider errors. */
+function createAuthFailure(code: 'adapter-error' | 'missing-auth-config', message: string) {
+  return { diagnostics: [{ code, message, severity: 'error' as const }], ok: false as const };
+}

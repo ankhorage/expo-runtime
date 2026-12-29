@@ -270,10 +270,9 @@ test('emits the Neon Auth adapter and same-origin broker transport for a manifes
   expect(shell?.source).not.toContain('zefix-credentials');
   // Declarative sign-in and sign-out execute through the Auth port, not only getSession.
   expect(auth?.source).toContain("Pick<AuthPort, 'getSession' | 'signIn' | 'signOut'>");
-  expect(shell?.source).toContain("args.capability === 'auth.signIn'");
-  expect(shell?.source).toContain("args.capability === 'auth.signOut'");
+  expect(shell?.source).toContain('createExpoRuntimeAuthCapabilityExecutor,');
   expect(shell?.source).toContain(
-    'capabilityExecutor: createAuthRuntimeCapabilityExecutor(apiCapabilityExecutor)',
+    'capabilityExecutor: createExpoRuntimeAuthCapabilityExecutor({ authPort: runtimeAuthPort, fallback: apiCapabilityExecutor })',
   );
   expect(shell?.source).not.toContain('accessToken: ');
 });

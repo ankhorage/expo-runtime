@@ -5,7 +5,6 @@ import {
   type GeneratedRuntimeInvalidation,
 } from './createGeneratedRuntimeInvalidation';
 import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
-import { createGeneratedRuntimeAuthCapabilityExecutorSource } from './generatedRuntimeAuthCapabilityExecutorSource';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntimeAuthSource';
 import { createProtectedSessionHostSource } from './generatedRuntimeShellDeviceAuthenticationSource';
@@ -43,12 +42,14 @@ export function createGeneratedRuntimeShellSource(
   const statePersistenceEnabled =
     manifest.state?.persistence !== undefined && manifest.state.persistence !== false;
   const operationTransport = createRuntimeOperationTransportSource(authEnabled, environment);
-  const invalidation = createGeneratedRuntimeInvalidation(options, authEnabled, environment);
+  const invalidation = createGeneratedRuntimeInvalidation(
+    options,
+    authEnabled,
+    environment,
+    protectedSessionEnabled,
+  );
   const authenticatedSources = authEnabled
-    ? [
-        createGeneratedRuntimeAuthenticatedOperationSource(authProvider),
-        createGeneratedRuntimeAuthCapabilityExecutorSource(protectedSessionEnabled),
-      ].join('\n')
+    ? createGeneratedRuntimeAuthenticatedOperationSource(authProvider)
     : '';
   const capabilityExecutor = authEnabled
     ? `composeRuntimeCapabilityExecutor({

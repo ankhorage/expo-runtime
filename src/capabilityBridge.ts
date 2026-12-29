@@ -1,3 +1,7 @@
+export {
+  createExpoRuntimeAuthCapabilityExecutor,
+  type CreateExpoRuntimeAuthCapabilityExecutorOptions,
+} from './features/auth/createExpoRuntimeAuthCapabilityExecutor';
 export { createExpoRuntimeEventCapabilityResolver } from './features/capabilities/createExpoRuntimeEventCapabilityResolver';
 export { executeExpoRuntimeCapabilityAsync } from './features/capabilities/executeExpoRuntimeCapabilityAsync';
 export {

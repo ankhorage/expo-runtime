@@ -37,7 +37,7 @@ function createGeneratedRuntimeStateAdapter() {
 }
 /** Read only the provider explicitly selected for the current platform. */
 function resolveGeneratedRuntimeStateStoreProvider(
-  providers: { readonly android?: { readonly provider: string }; readonly ios?: { readonly provider: string }; readonly web?: { readonly provider: string } } | undefined,
+  providers: undefined | { readonly android?: { readonly provider: string }; readonly ios?: { readonly provider: string }; readonly web?: { readonly provider: string } },
 ): string | undefined {
   return Platform.OS === 'android'
     ? providers?.android?.provider
