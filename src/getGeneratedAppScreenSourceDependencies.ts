@@ -5,7 +5,7 @@ export function getGeneratedAppScreenSourceDependencies(): Readonly<Record<strin
   return {
     '@ankhorage/contracts': '^31.7.0',
     '@ankhorage/permissions': '^0.4.24',
-    '@ankhorage/runtime': '^6.11.2',
+    '@ankhorage/runtime': '^6.12.1',
     '@ankhorage/zora': '^36.10.9',
     'expo-image': EXPO_PLATFORM.packages.image.version,
     'expo-local-authentication': '~58.0.3',
