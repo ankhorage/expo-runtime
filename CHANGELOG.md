@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.11.1
+
+### Patch Changes
+
+- fba69ea: Update dependencies: `@ankhorage/contracts`.
+
 ## 11.11.0
 
 ### Minor Changes
