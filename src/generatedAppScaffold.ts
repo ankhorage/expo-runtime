@@ -263,7 +263,7 @@ function resolveAuthDependencies(
   return authProvider === 'supabase'
     ? {
         '@ankhorage/auth': '^0.4.0',
-        '@ankhorage/auth-supabase': '^2.3.0',
+        '@ankhorage/auth-supabase': '^2.3.19',
         ...(protectedSession
           ? {
               '@ankhorage/store-secure-store': '^0.2.0',
