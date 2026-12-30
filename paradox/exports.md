@@ -464,7 +464,7 @@ Source: `src/generatedAppOutput.ts:17:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:54:1`
+Source: `src/generatedAppScaffold.ts:52:1`
 
 ### Members
 
@@ -476,7 +476,7 @@ Source: `src/generatedAppScaffold.ts:54:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:25:1`
+Source: `src/generatedAppScaffold.ts:23:1`
 
 ### Members
 
@@ -489,7 +489,7 @@ Source: `src/generatedAppScaffold.ts:25:1`
 
 Kind: `type`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:43:1`
+Source: `src/generatedAppScaffold.ts:41:1`
 
 Select the manifest environment whose Auth provider the generated client composes.
 
@@ -497,6 +497,8 @@ Select the manifest environment whose Auth provider the generated client compose
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
+| applicationBindingContext | property | `ExpoRuntimeGeneratedAppBindingContextEntry \| undefined` | no | Derives the Runtime binding context from the shared application state, so manifest `context.*`
+bindings follow the declared state paths. |
 | applicationCapabilityExecutor | property | `ExpoRuntimeGeneratedAppCapabilityExecutorEntry \| undefined` | no | Executes the capabilities that Runtime, navigation, API operations and Auth do not own. |
 | componentRegistryEntries | property | `readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] \| undefined` | no |  |
 | environment | property | `string \| undefined` | no |  |
@@ -797,7 +799,7 @@ Source: `src/generatedAppOutput.ts:48:1`
 
 Kind: `function`
 Module: `src/generatedAppScaffold.ts`
-Source: `src/generatedAppScaffold.ts:59:1`
+Source: `src/generatedAppScaffold.ts:57:1`
 
 Emit the Runtime-owned files needed to finish a generated Expo application without writing to disk.
 

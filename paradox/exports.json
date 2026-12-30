@@ -1419,7 +1419,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 54,
+      "line": 52,
       "column": 1
     },
     "exportPaths": [
@@ -1451,7 +1451,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 25,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -1488,7 +1488,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 43,
+      "line": 41,
       "column": 1
     },
     "exportPaths": [
@@ -1499,6 +1499,13 @@
     ],
     "signatures": [],
     "members": [
+      {
+        "name": "applicationBindingContext",
+        "kind": "property",
+        "type": "ExpoRuntimeGeneratedAppBindingContextEntry | undefined",
+        "required": false,
+        "description": "Derives the Runtime binding context from the shared application state, so manifest `context.*`\nbindings follow the declared state paths."
+      },
       {
         "name": "applicationCapabilityExecutor",
         "kind": "property",
@@ -2476,7 +2483,7 @@
     "modulePath": "src/generatedAppScaffold.ts",
     "sourceLocation": {
       "filePath": "src/generatedAppScaffold.ts",
-      "line": 59,
+      "line": 57,
       "column": 1
     },
     "exportPaths": [
