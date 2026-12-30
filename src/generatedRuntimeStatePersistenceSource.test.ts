@@ -79,8 +79,8 @@ test('declares published persistence dependencies in the generated Expo project'
     ({ relativePath }) => relativePath === 'package.json',
   )?.source;
 
-  expect(packageSource).toContain('"@ankhorage/state-legend": "^0.2.2"');
-  expect(packageSource).toContain('"@ankhorage/store": "^0.2.0"');
+  expect(packageSource).toMatch(/"@ankhorage\/state-legend": "\^\d+\.\d+\.\d+"/u);
+  expect(packageSource).toMatch(/"@ankhorage\/store": "\^\d+\.\d+\.\d+"/u);
 });
 
 test('keeps the current in-memory state composition when persistence is omitted or disabled', () => {

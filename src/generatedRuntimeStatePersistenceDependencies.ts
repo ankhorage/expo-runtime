@@ -10,6 +10,6 @@ export function resolveGeneratedRuntimeStatePersistenceDependencies(
 }
 
 const GENERATED_RUNTIME_STATE_PERSISTENCE_DEPENDENCIES = {
-  '@ankhorage/state-legend': '^0.2.2',
+  '@ankhorage/state-legend': '^0.2.23',
   '@ankhorage/store': '^0.2.0',
 } as const;

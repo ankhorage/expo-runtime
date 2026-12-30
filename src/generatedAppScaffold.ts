@@ -20,8 +20,6 @@ import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
 import type { ExpoRuntimeGeneratedAppHostExtensions } from './types/generatedRuntimeHostExtensions';
 import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
 
-const SAME_ORIGIN_EXPO_RUNTIME_VERSION = '^11.10.0';
-
 export interface ExpoRuntimeGeneratedAppScaffoldFile {
   readonly relativePath:
     | 'app.config.ts'
@@ -96,7 +94,7 @@ function createGeneratedAppScaffoldFiles(
     ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
     ...resolveGeneratedRuntimeStatePersistenceDependencies(manifest),
     ...resolveAuthDependencies(authProvider, protectedSession !== undefined),
-    '@ankhorage/expo-runtime': resolveExpoRuntimeVersion(options),
+    '@ankhorage/expo-runtime': GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
     'expo-status-bar': EXPO_PLATFORM.packages.statusBar.version,
     'expo-updates': EXPO_PLATFORM.packages.updates.version,
   });
@@ -123,6 +121,7 @@ function createGeneratedAppScaffoldFiles(
         runtimePlan?.runtimeAdapters ?? [],
         options.environment,
         {
+          applicationBindingContext: options.applicationBindingContext,
           applicationCapabilityExecutor: options.applicationCapabilityExecutor,
           operationInvalidationSubscription: options.operationInvalidationSubscription,
           sameOriginInternalApiIds: options.sameOriginInternalApiIds,
@@ -130,13 +129,6 @@ function createGeneratedAppScaffoldFiles(
       ),
     },
   ];
-}
-
-/*** Require the release that publishes the same-origin transport only for shells that import it. */
-function resolveExpoRuntimeVersion(options: ExpoRuntimeGeneratedAppScaffoldOptions): string {
-  return (options.sameOriginInternalApiIds?.length ?? 0) > 0
-    ? SAME_ORIGIN_EXPO_RUNTIME_VERSION
-    : GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'];
 }
 
 /*** Emit platform-specific Auth sources only when the selected manifest environment configures Auth. */
@@ -262,7 +254,7 @@ function resolveAuthDependencies(
   return authProvider === 'supabase'
     ? {
         '@ankhorage/auth': '^0.4.0',
-        '@ankhorage/auth-supabase': '^2.3.0',
+        '@ankhorage/auth-supabase': '^2.3.19',
         ...(protectedSession
           ? {
               '@ankhorage/store-secure-store': '^0.2.0',

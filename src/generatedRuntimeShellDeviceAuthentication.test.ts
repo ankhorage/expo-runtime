@@ -49,7 +49,7 @@ test('uses explicit native protected-session controls and restores after a true 
   );
 
   expect(source).toContain("import { useEffect, useMemo, useRef, useState } from 'react';");
-  expect(source).toContain('AppState, Platform, Pressable, Text, useColorScheme, View');
+  expect(source).toContain('AppState, Platform, Pressable, Text, View');
   expect(source).toContain('const protectedSessionControls = useProtectedSessionLifecycle();');
   expect(source).toContain('{protectedSessionControls}');
   expect(source).toContain("if (state === 'background') {");

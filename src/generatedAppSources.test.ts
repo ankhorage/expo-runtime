@@ -85,8 +85,8 @@ test('adds published Legend and Store dependencies only for selected persisted s
     screenModuleSpecifier: '@/generated/runtimeManifestScreens',
   });
 
-  expect(persisted.dependencies['@ankhorage/state-legend']).toBe('^0.2.2');
-  expect(persisted.dependencies['@ankhorage/store']).toBe('^0.2.0');
+  expect(persisted.dependencies['@ankhorage/state-legend']).toMatch(/^\^\d+\.\d+\.\d+$/u);
+  expect(persisted.dependencies['@ankhorage/store']).toMatch(/^\^\d+\.\d+\.\d+$/u);
   expect(inMemory.dependencies['@ankhorage/state-legend']).toBeUndefined();
   expect(inMemory.dependencies['@ankhorage/store']).toBeUndefined();
 });

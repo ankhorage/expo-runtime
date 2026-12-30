@@ -24,6 +24,11 @@ const MANIFEST: Pick<AppManifest, 'metadata'> & Partial<Pick<AppManifest, 'infra
   },
 };
 const EXECUTOR = { exportName: 'executeAsync', moduleSpecifier: '@/application/executeAsync' };
+const BINDING_CONTEXT = {
+  exportName: 'resolveContext',
+  moduleSpecifier: '@/application/resolveContext',
+  statePaths: ['repositorySource'],
+};
 
 test('leaves the generated files unchanged without host extensions', () => {
   expect(render('local', { sameOriginInternalApiIds: [] })).toEqual(render('local', {}));
@@ -48,8 +53,8 @@ test('routes only the named APIs to the page origin, and only on web', () => {
     );
 
   expect(shell).toContain('operationTransport: routeSameOriginRuntimeOperations(');
-  expect(shell).toContain("import { Platform, useColorScheme } from 'react-native';");
-  expect(manifestJson).toContain('"@ankhorage/expo-runtime": "^11.10.0"');
+  expect(shell).toContain("import { Platform } from 'react-native';");
+  expect(manifestJson).toContain('"@ankhorage/expo-runtime": "^11.10.4"');
   expect(route('web', 'graph')).toBe('same-origin');
   expect(route('web', 'remote')).toBe('fallback');
   expect(route('ios', 'graph')).toBe('fallback');
@@ -100,6 +105,29 @@ test('keeps the Auth executor in front of the application executor', () => {
   expect(shell).toContain('import { isSerializableValue, type StateAdapter }');
 });
 
+test('composes the application binding context only when it is configured', () => {
+  const { shell } = render('local', { applicationBindingContext: BINDING_CONTEXT });
+
+  expect(shell).toContain(
+    "import { resolveContext as generatedApplicationBindingContext } from '@/application/resolveContext';",
+  );
+  expect(shell).toContain('<GeneratedApplicationBindingContext stateAdapter={stateAdapter}>');
+  expect(shell).toContain('const statePaths: readonly string[] = ["repositorySource"];');
+  expect(shell).toContain('generatedApplicationBindingContext(stateAdapter)');
+  expect(shell).toContain("import type { StateAdapter } from '@ankhorage/contracts';");
+  expect(shell).toContain("import { useEffect, useMemo, useState } from 'react';");
+  expect(render('local', {}).shell).not.toContain('GeneratedApplicationBindingContext');
+  expect(() => transpile(shell)).not.toThrow();
+});
+
+test('refuses a binding context that is not one static import or declares no state path', () => {
+  for (const override of [{ moduleSpecifier: "a';import 'b" }, { statePaths: [] }]) {
+    expect(() =>
+      render('local', { applicationBindingContext: { ...BINDING_CONTEXT, ...override } }),
+    ).toThrow('non-empty statePaths');
+  }
+});
+
 test('refuses an application executor that is not one static import', () => {
   expect(() =>
     render('local', {
@@ -120,5 +148,5 @@ function render(environment: string, extensions: ExpoRuntimeGeneratedAppHostExte
 
 /*** Turn one generated TypeScript fragment into executable JavaScript. */
 function transpile(source: string): string {
-  return new Bun.Transpiler({ loader: 'ts' }).transformSync(source);
+  return new Bun.Transpiler({ loader: 'tsx' }).transformSync(source);
 }

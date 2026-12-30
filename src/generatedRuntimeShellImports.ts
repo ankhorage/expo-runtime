@@ -19,7 +19,7 @@ export function createGeneratedRuntimeShellImports(
   invalidation: GeneratedRuntimeInvalidation['mode'],
   hostExtensions: GeneratedRuntimeHostExtensionImports,
 ): readonly string[] {
-  const { applicationExecutorEnabled, sameOriginEnabled } = hostExtensions;
+  const { applicationExecutorEnabled, bindingContextEnabled, sameOriginEnabled } = hostExtensions;
   return [
     createCapabilityBridgeImport(authEnabled),
     ...createOperationTransportImports(authEnabled, invalidation, sameOriginEnabled),
@@ -30,19 +30,19 @@ export function createGeneratedRuntimeShellImports(
           "import { ExpoDeviceAuthenticationProvider, type ExpoDeviceAuthenticationLockedContentProps } from '@ankhorage/expo-runtime/device-authentication';",
         ]
       : []),
-    ...createContractsImports(authEnabled, applicationExecutorEnabled),
+    ...createContractsImports(authEnabled, applicationExecutorEnabled || bindingContextEnabled),
     createRuntimeImport(
       authEnabled || applicationExecutorEnabled,
       barcodeScannerEnabled,
       statePersistenceEnabled,
     ),
-    "import { ZoraProvider } from '@ankhorage/zora';",
+    "import { useZoraTheme, ZoraProvider } from '@ankhorage/zora';",
     "import { ZORA_COMPONENT_META } from '@ankhorage/zora/metadata';",
     "import { useGlobalSearchParams, usePathname, useRouter } from 'expo-router';",
     "import { StatusBar } from 'expo-status-bar';",
     "import type { ReactNode } from 'react';",
-    createReactHooksImport(protectedSessionEnabled, statePersistenceEnabled),
-    createReactNativeImport(
+    createReactHooksImport(protectedSessionEnabled, statePersistenceEnabled, bindingContextEnabled),
+    ...createReactNativeImports(
       deviceAuthenticationEnabled,
       protectedSessionEnabled,
       statePersistenceEnabled,
@@ -61,20 +61,21 @@ export function createGeneratedRuntimeShellImports(
 
 interface GeneratedRuntimeHostExtensionImports {
   readonly applicationExecutorEnabled: boolean;
+  readonly bindingContextEnabled: boolean;
   readonly imports: readonly string[];
   readonly sameOriginEnabled: boolean;
 }
 
-/*** Import only the Contracts bindings the selected Auth and application executor reference. */
+/*** Import only the Contracts bindings the selected Auth and host extensions reference. */
 function createContractsImports(
   authEnabled: boolean,
-  applicationExecutorEnabled: boolean,
+  stateAdapterTypeEnabled: boolean,
 ): readonly string[] {
   if (authEnabled) {
-    const stateAdapterType = applicationExecutorEnabled ? ', type StateAdapter' : '';
+    const stateAdapterType = stateAdapterTypeEnabled ? ', type StateAdapter' : '';
     return [`import { isSerializableValue${stateAdapterType} } from '@ankhorage/contracts';`];
   }
-  return applicationExecutorEnabled
+  return stateAdapterTypeEnabled
     ? ["import type { StateAdapter } from '@ankhorage/contracts';"]
     : [];
 }
@@ -158,29 +159,31 @@ function createAuthenticatedImports(
 function createReactHooksImport(
   protectedSessionEnabled: boolean,
   statePersistenceEnabled: boolean,
+  bindingContextEnabled: boolean,
 ): string {
   return protectedSessionEnabled
     ? "import { useEffect, useMemo, useRef, useState } from 'react';"
-    : statePersistenceEnabled
+    : statePersistenceEnabled || bindingContextEnabled
       ? "import { useEffect, useMemo, useState } from 'react';"
       : "import { useMemo } from 'react';";
 }
 
 /*** Render only the React Native bindings selected by generated optional capabilities. */
-function createReactNativeImport(
+function createReactNativeImports(
   deviceAuthenticationEnabled: boolean,
   protectedSessionEnabled: boolean,
   statePersistenceEnabled: boolean,
   sameOriginEnabled: boolean,
-): string {
-  const platformBinding = sameOriginEnabled ? 'Platform, ' : '';
-  return protectedSessionEnabled
-    ? "import { AppState, Platform, Pressable, Text, useColorScheme, View } from 'react-native';"
+): readonly string[] {
+  const bindings = protectedSessionEnabled
+    ? ['AppState', 'Platform', 'Pressable', 'Text', 'View']
     : statePersistenceEnabled
-      ? "import { Platform, Text, useColorScheme, View } from 'react-native';"
-      : deviceAuthenticationEnabled
-        ? `import { ${platformBinding}Pressable, Text, useColorScheme, View } from 'react-native';`
-        : `import { ${platformBinding}useColorScheme } from 'react-native';`;
+      ? ['Platform', 'Text', 'View']
+      : [
+          ...(sameOriginEnabled ? ['Platform'] : []),
+          ...(deviceAuthenticationEnabled ? ['Pressable', 'Text', 'View'] : []),
+        ];
+  return bindings.length === 0 ? [] : [`import { ${bindings.join(', ')} } from 'react-native';`];
 }
 
 /*** Select the Runtime bindings referenced by the generated shell's chosen optional capabilities. */
