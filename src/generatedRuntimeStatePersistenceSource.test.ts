@@ -79,7 +79,7 @@ test('declares published persistence dependencies in the generated Expo project'
     ({ relativePath }) => relativePath === 'package.json',
   )?.source;
 
-  expect(packageSource).toContain('"@ankhorage/state-legend": "^0.2.2"');
+  expect(packageSource).toContain('"@ankhorage/state-legend": "^0.2.23"');
   expect(packageSource).toContain('"@ankhorage/store": "^0.2.0"');
 });
 

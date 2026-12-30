@@ -54,7 +54,7 @@ test('routes only the named APIs to the page origin, and only on web', () => {
 
   expect(shell).toContain('operationTransport: routeSameOriginRuntimeOperations(');
   expect(shell).toContain("import { Platform } from 'react-native';");
-  expect(manifestJson).toContain('"@ankhorage/expo-runtime": "^11.10.0"');
+  expect(manifestJson).toContain('"@ankhorage/expo-runtime": "^11.10.4"');
   expect(route('web', 'graph')).toBe('same-origin');
   expect(route('web', 'remote')).toBe('fallback');
   expect(route('ios', 'graph')).toBe('fallback');
