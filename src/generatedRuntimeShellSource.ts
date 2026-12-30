@@ -13,6 +13,7 @@ import { createGeneratedRuntimeCapabilityExecutorSource } from './features/hostE
 import { createGeneratedRuntimeOperationTransportSource } from './features/hostExtensions/createGeneratedRuntimeOperationTransportSource';
 import { renderGeneratedRuntimeHostExtensions } from './features/hostExtensions/renderGeneratedRuntimeHostExtensions';
 import { resolveGeneratedRuntimeHostExtensions } from './features/hostExtensions/resolveGeneratedRuntimeHostExtensions';
+import { GENERATED_RUNTIME_STATUS_BAR_SOURCE } from './features/statusBar/constants/generatedRuntimeStatusBar';
 import { resolveGeneratedAuthProvider } from './generatedAuthProvider';
 import { createGeneratedRuntimeAuthenticatedOperationSource } from './generatedRuntimeAuthenticatedOperationSource';
 import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntimeAuthSource';
@@ -240,6 +241,7 @@ function useGeneratedRuntimeRouteContext() {
   );
   return routeContext;
 }
+${GENERATED_RUNTIME_STATUS_BAR_SOURCE}
 /** Inject host-owned native artwork and web provider configuration required by published Map nodes. */
 function resolveGeneratedRuntimeNodeProps(
   nativeMarkerImages: Record<string, unknown> | undefined,
@@ -265,11 +267,6 @@ export function GeneratedRuntimeShell({ children }: { readonly children: ReactNo
   __PROTECTED_SESSION_HOOK_CALL__
   const { executeCapability, routeContext, stateAdapter__STATE_STATUS_DESTRUCTURE__ } = useGeneratedRuntimeConfig();
   const nativeMarkerImages = useGeneratedRuntimeMapMarkerImages();
-  const systemColorScheme = useColorScheme();
-  const { hidden, style } = resolveExpoRuntimeStatusBar(manifest, {
-    route: routeContext.route,
-    systemColorScheme,
-  });
   const runtimeConfig = useMemo(
     () => ({
       capabilityValues: { 'navigator.route': routeContext },
@@ -285,17 +282,19 @@ __INVALIDATION_CONFIG__
   );
   return (
     <ZoraProvider
-      mode={manifest.activeThemeMode}
+      initialMode={manifest.activeThemeMode}
       themeConfig={manifest.themes[manifest.activeThemeId]}
     >
-      <StatusBar hidden={hidden} style={style} />
+      <GeneratedRuntimeStatusBar route={routeContext.route} />
 __PROTECTED_SESSION_CONTROLS__
 __DEVICE_AUTHENTICATION_PROVIDER_START__
       <ExpoRuntimeProviders providers={__PROVIDERS__}>
 __STATE_DEPENDENT_CONTENT_START__
         <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
           <RuntimeRendererConfigProvider key={guardRevision} value={runtimeConfig}>
+__BINDING_CONTEXT_START__
             __AUTH_GUARDED_CHILDREN__
+__BINDING_CONTEXT_END__
           </RuntimeRendererConfigProvider>
         </ManifestProvider>
 __STATE_DEPENDENT_CONTENT_END__

@@ -123,6 +123,7 @@ function createGeneratedAppScaffoldFiles(
         runtimePlan?.runtimeAdapters ?? [],
         options.environment,
         {
+          applicationBindingContext: options.applicationBindingContext,
           applicationCapabilityExecutor: options.applicationCapabilityExecutor,
           operationInvalidationSubscription: options.operationInvalidationSubscription,
           sameOriginInternalApiIds: options.sameOriginInternalApiIds,

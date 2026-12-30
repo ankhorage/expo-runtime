@@ -13,24 +13,33 @@ export function resolveGeneratedRuntimeHostExtensions(
 ) {
   const apiIds = [...new Set(extensions.sameOriginInternalApiIds ?? [])].sort();
   const executor = extensions.applicationCapabilityExecutor;
+  const bindingContext = extensions.applicationBindingContext;
   assertDeclaredInternalApis(manifest, apiIds);
   assertStaticExecutorEntry(executor);
+  assertStaticBindingContextEntry(bindingContext);
   return {
     applicationExecutor:
       executor === undefined
         ? undefined
         : 'createGeneratedApplicationCapabilityExecutor(apiCapabilityExecutor, stateAdapter)',
     applicationExecutorEnabled: executor !== undefined,
+    bindingContextEnabled: bindingContext !== undefined,
     sameOriginEnabled: apiIds.length > 0,
-    imports:
-      executor === undefined
+    imports: [
+      ...(executor === undefined
         ? []
         : [
             `import { ${executor.exportName} as generatedApplicationCapabilityExecutor } from '${executor.moduleSpecifier}';`,
-          ],
+          ]),
+      ...(bindingContext === undefined
+        ? []
+        : [
+            `import { ${bindingContext.exportName} as generatedApplicationBindingContext } from '${bindingContext.moduleSpecifier}';`,
+          ]),
+    ],
     source: `${apiIds.length > 0 ? createSameOriginSource(apiIds) : ''}${
       executor === undefined ? '' : APPLICATION_EXECUTOR_SOURCE
-    }`,
+    }${bindingContext === undefined ? '' : createBindingContextSource(bindingContext.statePaths)}`,
   };
 }
 
@@ -73,6 +82,59 @@ function assertStaticExecutorEntry(
       'The application capability executor requires an identifier exportName and a static moduleSpecifier.',
     );
   }
+}
+
+/*** Refuse a binding context that cannot be imported statically or could never update. */
+function assertStaticBindingContextEntry(
+  entry: ExpoRuntimeGeneratedAppHostExtensions['applicationBindingContext'],
+): void {
+  if (
+    entry !== undefined &&
+    (!isGeneratedSourceIdentifier(entry.exportName) ||
+      !isStaticModuleSpecifier(entry.moduleSpecifier) ||
+      entry.statePaths.length === 0 ||
+      entry.statePaths.some((path) => path.split('.').some((segment) => segment.trim() === '')))
+  ) {
+    throw new Error(
+      'The application binding context requires an identifier exportName, a static moduleSpecifier and non-empty statePaths.',
+    );
+  }
+}
+
+/*** Render the provider that resolves the binding context again when a declared state path changes. */
+function createBindingContextSource(statePaths: readonly string[]): string {
+  return `/** Supply the application-owned binding context through the Runtime renderer configuration. */
+function GeneratedApplicationBindingContext({
+  children,
+  stateAdapter,
+}: {
+  readonly children: ReactNode;
+  readonly stateAdapter: StateAdapter | undefined;
+}) {
+  const [revision, setRevision] = useState(0);
+  useEffect(() => {
+    if (stateAdapter === undefined) return;
+    const notify = () => setRevision((current) => current + 1);
+    const statePaths: readonly string[] = ${JSON.stringify([...new Set(statePaths)].sort())};
+    const subscriptions = statePaths.map((path) => stateAdapter.subscribe(path, notify));
+    // Child effects run first, so resolve again for state they wrote before this subscription.
+    notify();
+    return () => {
+      for (const subscription of subscriptions) {
+        if (subscription.ok) void subscription.data.unsubscribe();
+      }
+    };
+  }, [stateAdapter]);
+  const value = useMemo(
+    () => ({
+      bindingContext:
+        stateAdapter === undefined ? undefined : generatedApplicationBindingContext(stateAdapter),
+    }),
+    [revision, stateAdapter],
+  );
+  return <RuntimeRendererConfigProvider value={value}>{children}</RuntimeRendererConfigProvider>;
+}
+`;
 }
 
 /*** Render the web-only route of the named APIs to the page's own origin. */

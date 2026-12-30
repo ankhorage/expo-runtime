@@ -21,7 +21,9 @@ export {
   resolveExpoRuntimePlainExpoAppScaffold,
 } from './plainExpoAppScaffold';
 export type {
+  ExpoRuntimeApplicationBindingContextResolver,
   ExpoRuntimeApplicationCapabilityExecutor,
+  ExpoRuntimeGeneratedAppBindingContextEntry,
   ExpoRuntimeGeneratedAppCapabilityExecutorEntry,
   ExpoRuntimeGeneratedAppHostExtensions,
 } from './types/generatedRuntimeHostExtensions';

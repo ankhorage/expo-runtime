@@ -248,7 +248,7 @@ test('applies the manifest theme, owns one application state adapter and compose
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
 
   expect(source).toContain('themeConfig={manifest.themes[manifest.activeThemeId]}');
-  expect(source).toContain('mode={manifest.activeThemeMode}');
+  expect(source).toContain('initialMode={manifest.activeThemeMode}');
   expect(source).toContain('<ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>');
   expect(source).toContain('useMemo(createRuntimeMemoryStateAdapter, [])');
   expect(source).toContain('fallback: composeRuntimeCapabilityExecutor({ apiCapabilityExecutor })');
@@ -262,10 +262,10 @@ test('applies the route-resolved native status bar through expo-status-bar', () 
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
 
   expect(source).toContain("import { StatusBar } from 'expo-status-bar';");
-  expect(source).toContain('resolveExpoRuntimeStatusBar(manifest, {');
+  expect(source).toContain('const { mode } = useZoraTheme();');
+  expect(source).toContain('{ ...manifest, activeThemeMode: mode },');
   expect(source).toContain('<StatusBar hidden={hidden} style={style} />');
-  expect(source).toContain('route: routeContext.route,');
-  expect(source).toContain('const systemColorScheme = useColorScheme();');
+  expect(source).toContain('<GeneratedRuntimeStatusBar route={routeContext.route} />');
 });
 
 function resolveGeneratedNeonHost(source: string, host: string | undefined): unknown {
@@ -326,5 +326,5 @@ test('emits only referenced optional imports in canonical group and specifier or
   expect(withAuth.indexOf("import runtimeManifest from '../ankh.manifest';")).toBeLessThan(
     withAuth.indexOf("import { runtimeAuthPort } from './runtimeAuth';"),
   );
-  expect(withAuth).toContain('route: routeContext.route,');
+  expect(withAuth).toContain('route={routeContext.route}');
 });
