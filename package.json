@@ -277,7 +277,7 @@
     "@ankhorage/structure": "^0.5.1"
   },
   "peerDependencies": {
-    "@ankhorage/permissions": "^0.4.40",
+    "@ankhorage/permissions": "^0.4.41",
     "@ankhorage/runtime": "^6.15.6",
     "@ankhorage/zora": "^36.15.2",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
@@ -364,7 +364,7 @@
     "@ankhorage/ankh": "^0.13.69",
     "@ankhorage/devtools": "^4.0.78",
     "@ankhorage/paradox": "^0.7.8",
-    "@ankhorage/permissions": "^0.4.40",
+    "@ankhorage/permissions": "^0.4.41",
     "@ankhorage/runtime": "^6.15.6",
     "@ankhorage/zora": "^36.15.2",
     "@expo/metro-runtime": "~58.0.19",
