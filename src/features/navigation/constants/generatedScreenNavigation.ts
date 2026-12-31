@@ -11,19 +11,21 @@ function GeneratedScreenNavigation({ children }: { readonly children: ReactNode 
     latestBack.current = navigatorBack;
   });
   const router = useRouter();
-  const screenExecutor = useMemo(
+  // The executor is composed per action, so the latest back ref is never handed out during render.
+  const screenExecutor = useMemo<RuntimeCapabilityExecutor | undefined>(
     () =>
       executeCapability === undefined
         ? undefined
-        : createExpoRuntimeNavigationExecutor({
-            fallback: executeCapability,
-            navigator: manifest.navigator,
-            router: {
-              ...createExpoRuntimeRouterAdapter(router),
-              back: () => latestBack.current.back(),
-              canGoBack: () => latestBack.current.canGoBack,
-            },
-          }),
+        : (args) =>
+            createExpoRuntimeNavigationExecutor({
+              fallback: executeCapability,
+              navigator: manifest.navigator,
+              router: {
+                ...createExpoRuntimeRouterAdapter(router),
+                back: () => latestBack.current.back(),
+                canGoBack: () => latestBack.current.canGoBack,
+              },
+            })(args),
     [executeCapability, router],
   );
   const route = capabilityValues?.['navigator.route'];

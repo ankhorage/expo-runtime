@@ -4,9 +4,13 @@ export function renderGeneratedRuntimeBottomSheet(
   bottomSheetEnabled: boolean,
 ): string {
   if (!bottomSheetEnabled) return source;
-  return source.replace(/^ {4}<ZoraProvider\n[\s\S]*?^ {4}<\/ZoraProvider>$/mu, (provider) =>
+  const styled = source.replace(
+    /^\/\*\* Render the generated Runtime providers/mu,
+    (comment) => `const GESTURE_ROOT_STYLE = { flex: 1 } as const;\n${comment}`,
+  );
+  return styled.replace(/^ {4}<ZoraProvider\n[\s\S]*?^ {4}<\/ZoraProvider>$/mu, (provider) =>
     [
-      '    <GestureHandlerRootView style={{ flex: 1 }}>',
+      '    <GestureHandlerRootView style={GESTURE_ROOT_STYLE}>',
       ...provider
         .replace('<ZoraProvider\n', '<ZoraProvider\n      bottomSheet\n')
         .split('\n')

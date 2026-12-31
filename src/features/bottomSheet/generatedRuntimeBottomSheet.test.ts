@@ -30,7 +30,8 @@ test('enables the ZORA sheet host for a responsive Popover inside an AppBar slot
   expect(result.shell).toContain(
     "import { GestureHandlerRootView } from 'react-native-gesture-handler';",
   );
-  expect(result.shell).toContain(`    <GestureHandlerRootView style={{ flex: 1 }}>
+  expect(result.shell).toContain('const GESTURE_ROOT_STYLE = { flex: 1 } as const;');
+  expect(result.shell).toContain(`    <GestureHandlerRootView style={GESTURE_ROOT_STYLE}>
       <ZoraProvider
         bottomSheet
         initialMode={manifest.activeThemeMode}`);
