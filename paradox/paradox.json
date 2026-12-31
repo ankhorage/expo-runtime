@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.13.3",
+      "value": "v11.13.4",
       "color": "cb3837"
     },
     {
@@ -5397,7 +5397,7 @@
     },
     {
       "name": "isBottomSheetNode",
-      "description": "Match sheet-backed components; a Popover only mounts a sheet with its responsive presentation.",
+      "description": "Match sheet-backed components; a Popover mounts a sheet with its responsive or inline presentation.",
       "see": [],
       "security": [],
       "sourceLocation": {

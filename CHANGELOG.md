@@ -1,5 +1,13 @@
 # @ankhorage/expo-runtime
 
+## 11.13.4
+
+### Patch Changes
+
+- 0f5ef5a: Compose the generated manifest, renderer and binding contexts around the ZORA overlay host, so
+  registered components rendered in overlays keep the manifest, shared state and renderer
+  configuration. An inline `Popover` now enables the bottom-sheet host.
+
 ## 11.13.3
 
 ### Patch Changes
