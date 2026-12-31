@@ -138,7 +138,7 @@ function createPackedRuntimeDependencies(
     ),
     [candidateName]: `file:${candidatePath}`,
     '@ankhorage/permissions': requireVersion(runtimePeers, '@ankhorage/permissions'),
-    '@ankhorage/navigator': '3.10.7',
+    '@ankhorage/navigator': '3.18.1',
     '@ankhorage/templates': '^13.15.0',
     '@ankhorage/zora': requireVersion(runtimePeers, '@ankhorage/zora'),
     ...resolvePackedPeerDependencies(),

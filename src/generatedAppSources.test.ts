@@ -130,7 +130,9 @@ function expectGeneratedSources(
   expect(result.files[0]?.source).toContain(`createZoraComponentRegistry({
   Screen,
 })`);
-  expect(result.files[1]?.source).toContain("import { RuntimeScreen } from '@ankhorage/runtime';");
+  expect(result.files[1]?.source).toContain(`  RuntimeScreen,
+  useRuntimeRendererConfig,
+} from '@ankhorage/runtime';`);
   expect(result.files[1]?.source).toContain(
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
   );
