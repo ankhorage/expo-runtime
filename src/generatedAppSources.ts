@@ -15,12 +15,12 @@ import {
   resolveExpoRuntimeGeneratedAppOutput,
 } from './generatedAppOutput';
 import { createGeneratedRuntimeShellBindingNames } from './generatedRuntimeShellBindingNames';
-import { resolveGeneratedRuntimeStatePersistenceDependencies } from './generatedRuntimeStatePersistenceDependencies';
 import { isStaticModuleSpecifier } from './generatedSourceValidation';
 import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { getGeneratedAppScreenSourceDependencies } from './getGeneratedAppScreenSourceDependencies';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
+import { resolveGeneratedRuntimeManifestDependencies } from './resolveGeneratedRuntimeManifestDependencies';
 
 /** Dependencies required by the Runtime-owned generated screen and provider-shell sources. */
 export const GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES = getGeneratedAppScreenSourceDependencies();
@@ -78,7 +78,7 @@ export function resolveExpoRuntimeGeneratedAppSources(
     dependencies: {
       ...output.dependencies,
       ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
-      ...resolveGeneratedRuntimeStatePersistenceDependencies(manifest),
+      ...resolveGeneratedRuntimeManifestDependencies(manifest),
     },
     diagnostics,
     files:

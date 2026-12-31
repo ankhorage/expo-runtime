@@ -273,13 +273,13 @@
   "dependencies": {
     "@ankhorage/auth": "^0.4.0",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.16.1",
+    "@ankhorage/contracts": "^31.17.0",
     "@ankhorage/structure": "^0.5.1"
   },
   "peerDependencies": {
-    "@ankhorage/permissions": "^0.4.39",
+    "@ankhorage/permissions": "^0.4.40",
     "@ankhorage/runtime": "^6.15.4",
-    "@ankhorage/zora": "^36.14.4",
+    "@ankhorage/zora": "^36.15.2",
     "@react-native-vector-icons/fontawesome": "^13.1.4",
     "@react-native-vector-icons/fontawesome5": "^13.1.4",
     "@react-native-vector-icons/fontawesome6": "^13.1.4",
@@ -362,11 +362,11 @@
   },
   "devDependencies": {
     "@ankhorage/ankh": "^0.13.69",
-    "@ankhorage/devtools": "^4.0.70",
+    "@ankhorage/devtools": "^4.0.72",
     "@ankhorage/paradox": "^0.7.8",
-    "@ankhorage/permissions": "^0.4.39",
-    "@ankhorage/runtime": "^6.15.4",
-    "@ankhorage/zora": "^36.14.4",
+    "@ankhorage/permissions": "^0.4.40",
+    "@ankhorage/runtime": "^6.15.6",
+    "@ankhorage/zora": "^36.15.2",
     "@expo/metro-runtime": "~58.0.19",
     "@react-native-vector-icons/fontawesome": "^13.1.5",
     "@react-native-vector-icons/fontawesome5": "^13.1.5",

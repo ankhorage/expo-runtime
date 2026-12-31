@@ -1,6 +1,7 @@
-import type { AppManifest, UiNode } from '@ankhorage/contracts';
+import type { AppManifest } from '@ankhorage/contracts';
 
 import { isGeneratedSourceIdentifier, isStaticModuleSpecifier } from './generatedSourceValidation';
+import { collectManifestNodes } from './utils/collectManifestNodes';
 
 export interface GeneratedZoraComponentRegistrySource {
   readonly imports: string;
@@ -20,7 +21,7 @@ export function createGeneratedZoraComponentRegistrySource(
   componentRegistryEntries: readonly ExpoRuntimeGeneratedAppComponentRegistryEntry[] = [],
   reservedBindingNames: ReadonlySet<string> = new Set(),
 ): GeneratedZoraComponentRegistrySource {
-  const manifestComponentTypes = collectManifestComponentTypes(manifest);
+  const manifestComponentTypes = new Set(collectManifestNodes(manifest).map(({ type }) => type));
   assertStaticComponentRegistryEntries(
     componentRegistryEntries,
     manifestComponentTypes,
@@ -99,25 +100,6 @@ function assertStaticComponentRegistryEntries(
     }
     seenTypes.add(entry.type);
   }
-}
-
-/*** Collect ZORA component types from every screen root, nested child, declared slot, and repeat-empty fallback. */
-function collectManifestComponentTypes(
-  manifest: Partial<Pick<AppManifest, 'screens'>>,
-): ReadonlySet<string> {
-  return new Set(
-    Object.values(manifest.screens ?? {}).flatMap(({ root }) => collectNodeTypes(root)),
-  );
-}
-
-/*** Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI. */
-function collectNodeTypes(node: UiNode): readonly string[] {
-  return [
-    node.type,
-    ...(node.children?.flatMap(collectNodeTypes) ?? []),
-    ...Object.values(node.slots ?? {}).flatMap((slotNodes) => slotNodes.flatMap(collectNodeTypes)),
-    ...(node.repeat?.empty?.flatMap(collectNodeTypes) ?? []),
-  ];
 }
 
 /*** Render one deterministic named import per published ZORA component entrypoint. */
