@@ -511,7 +511,7 @@ cookie session; other platforms and APIs keep their configured route. |
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:32:1`
+Source: `src/generatedAppSources.ts:33:1`
 
 ### Members
 
@@ -526,7 +526,7 @@ Source: `src/generatedAppSources.ts:32:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:27:1`
+Source: `src/generatedAppSources.ts:28:1`
 
 ### Members
 
@@ -539,7 +539,7 @@ Source: `src/generatedAppSources.ts:27:1`
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:40:1`
+Source: `src/generatedAppSources.ts:41:1`
 
 ### Members
 
@@ -662,7 +662,7 @@ Source: `src/types/expoRuntimeRoute.ts:1:1`
 
 Kind: `value`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:25:14`
+Source: `src/generatedAppSources.ts:26:14`
 
 ## getExpoAuthoringRouteFiles
 
@@ -815,7 +815,7 @@ Emit the Runtime-owned files needed to finish a generated Expo application witho
 
 Kind: `function`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:61:1`
+Source: `src/generatedAppSources.ts:62:1`
 
 Emit the Runtime-owned, filesystem-independent source module and Navigator screen bindings for one manifest.
 
@@ -834,7 +834,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
 
 Kind: `type`
 Module: `src/generatedAppSources.ts`
-Source: `src/generatedAppSources.ts:46:1`
+Source: `src/generatedAppSources.ts:47:1`
 
 ### Members
 
