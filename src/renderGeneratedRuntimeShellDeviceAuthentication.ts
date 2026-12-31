@@ -13,11 +13,11 @@ export function renderGeneratedRuntimeShellDeviceAuthentication(
     .replace(
       '__DEVICE_AUTHENTICATION_PROVIDER_START__\n',
       deviceAuthenticationEnabled
-        ? '      <ExpoDeviceAuthenticationProvider\n        lockedContent={renderGeneratedRuntimeLockedContent}\n        policy={manifest.deviceAuthentication}\n      >\n'
+        ? '          <ExpoDeviceAuthenticationProvider\n            lockedContent={renderGeneratedRuntimeLockedContent}\n            policy={manifest.deviceAuthentication}\n          >\n'
         : '',
     )
     .replace(
       '__DEVICE_AUTHENTICATION_PROVIDER_END__\n',
-      deviceAuthenticationEnabled ? '      </ExpoDeviceAuthenticationProvider>\n' : '',
+      deviceAuthenticationEnabled ? '          </ExpoDeviceAuthenticationProvider>\n' : '',
     );
 }

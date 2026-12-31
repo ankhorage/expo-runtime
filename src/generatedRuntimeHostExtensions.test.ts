@@ -115,7 +115,7 @@ test('composes the application binding context only when it is configured', () =
   expect(shell).toContain('const statePaths: readonly string[] = ["repositorySource"];');
   expect(shell).toContain('generatedApplicationBindingContext(stateAdapter)');
   expect(shell).toContain("import type { StateAdapter } from '@ankhorage/contracts';");
-  expect(shell).toContain("import { useEffect, useMemo, useState } from 'react';");
+  expect(shell).toContain("import { Fragment, useEffect, useMemo, useState } from 'react';");
   expect(render('local', {}).shell).not.toContain('GeneratedApplicationBindingContext');
   expect(() => transpile(shell)).not.toThrow();
 });

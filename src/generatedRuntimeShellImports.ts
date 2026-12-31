@@ -162,10 +162,10 @@ function createReactHooksImport(
   bindingContextEnabled: boolean,
 ): string {
   return protectedSessionEnabled
-    ? "import { useEffect, useMemo, useRef, useState } from 'react';"
+    ? "import { Fragment, useEffect, useMemo, useRef, useState } from 'react';"
     : statePersistenceEnabled || bindingContextEnabled
-      ? "import { useEffect, useMemo, useState } from 'react';"
-      : "import { useMemo } from 'react';";
+      ? "import { Fragment, useEffect, useMemo, useState } from 'react';"
+      : "import { Fragment, useMemo } from 'react';";
 }
 
 /*** Render only the React Native bindings selected by generated optional capabilities. */

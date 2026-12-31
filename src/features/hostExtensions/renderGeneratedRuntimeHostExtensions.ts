@@ -13,12 +13,12 @@ export function renderGeneratedRuntimeHostExtensions(
     .replace(
       '__BINDING_CONTEXT_START__\n',
       bindingContextEnabled
-        ? '            <GeneratedApplicationBindingContext stateAdapter={stateAdapter}>\n'
+        ? '        <GeneratedApplicationBindingContext stateAdapter={stateAdapter}>\n'
         : '',
     )
     .replace(
       '__BINDING_CONTEXT_END__\n',
-      bindingContextEnabled ? '            </GeneratedApplicationBindingContext>\n' : '',
+      bindingContextEnabled ? '        </GeneratedApplicationBindingContext>\n' : '',
     )
     .replace(
       '__EXECUTOR_STATE_PARAMETER__',

@@ -31,12 +31,12 @@ test('enables the ZORA sheet host for a responsive Popover inside an AppBar slot
     "import { GestureHandlerRootView } from 'react-native-gesture-handler';",
   );
   expect(result.shell).toContain('const GESTURE_ROOT_STYLE = { flex: 1 } as const;');
-  expect(result.shell).toContain(`    <GestureHandlerRootView style={GESTURE_ROOT_STYLE}>
-      <ZoraProvider
-        bottomSheet
-        initialMode={manifest.activeThemeMode}`);
-  expect(result.shell).toContain(`      </ZoraProvider>
-    </GestureHandlerRootView>`);
+  expect(result.shell).toContain(`        <GestureHandlerRootView style={GESTURE_ROOT_STYLE}>
+          <ZoraProvider
+            bottomSheet
+            initialMode={manifest.activeThemeMode}`);
+  expect(result.shell).toContain(`          </ZoraProvider>
+        </GestureHandlerRootView>`);
   for (const name of ANIMATION_PEERS) expect(result.dependencies).toContain(name);
 });
 
@@ -49,10 +49,18 @@ test.each(['BottomSheet', 'ColorPicker', 'DatePicker', 'Select', 'TimePicker'])(
       repeat: { source: { kind: 'literal', value: [] }, empty: [{ id: 'control', type }] },
     });
 
-    expect(result.shell).toContain('\n        bottomSheet\n');
+    expect(result.shell).toContain('\n            bottomSheet\n');
     for (const name of ANIMATION_PEERS) expect(result.dependencies).toContain(name);
   },
 );
+
+test('enables the ZORA sheet host for an inline Popover', () => {
+  const result = scaffold({ id: 'filter', type: 'Popover', props: { presentation: 'inline' } });
+
+  expect(result.shell).toContain('<GestureHandlerRootView style={GESTURE_ROOT_STYLE}>');
+  expect(result.shell).toContain('\n            bottomSheet\n');
+  for (const name of ANIMATION_PEERS) expect(result.dependencies).toContain(name);
+});
 
 test.each([undefined, 'anchored'])(
   'leaves the shell without a sheet host for Popover presentation %s',

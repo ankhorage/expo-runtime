@@ -84,13 +84,11 @@ test('emits deterministic portable package, Expo config, and Runtime shell sourc
   expect(shell).not.toContain('__COMPONENT_REGISTRY_IMPORT__');
   expect(shell).not.toContain('composeRuntimeCapabilityExecutor,\n  \n');
   expect(shell).not.toContain("@ankhorage/zora';\n\n\nimport runtimeManifest");
-  expect(shell).toContain(`      <ExpoRuntimeProviders providers={["permissions"]}>
-        <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
-          <RuntimeRendererConfigProvider key={guardRevision} value={runtimeConfig}>
-            {children}
-          </RuntimeRendererConfigProvider>
-        </ManifestProvider>
-      </ExpoRuntimeProviders>`);
+  expect(shell).toContain(`          <ExpoRuntimeProviders providers={["permissions"]}>
+            <Fragment key={guardRevision}>
+              {children}
+            </Fragment>
+          </ExpoRuntimeProviders>`);
 });
 test('resolves component events from the published metadata instead of local callback names', () => {
   const resolveEventCapability = createExpoRuntimeEventCapabilityResolver(ZORA_COMPONENT_META);
