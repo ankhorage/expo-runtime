@@ -246,6 +246,7 @@ function createRuntimeManifestScreensSource(
 } from '@ankhorage/expo-runtime/capability-bridge';`,
     "import { useNavigatorBack } from '@ankhorage/navigator/master-detail';",
     `import {
+  type RuntimeCapabilityExecutor,
   RuntimeRendererConfigProvider,
   RuntimeScreen,
   useRuntimeRendererConfig,

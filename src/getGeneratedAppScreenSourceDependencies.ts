@@ -3,7 +3,7 @@ import { EXPO_PLATFORM } from './platform';
 /*** Resolve the package dependencies required by Runtime-generated screens and their provider shell. */
 export function getGeneratedAppScreenSourceDependencies(): Readonly<Record<string, string>> {
   return {
-    '@ankhorage/contracts': '^31.17.0',
+    '@ankhorage/contracts': '^31.17.1',
     '@ankhorage/navigator': '^3.18.1',
     '@ankhorage/permissions': '^0.4.40',
     '@ankhorage/runtime': '^6.15.6',
