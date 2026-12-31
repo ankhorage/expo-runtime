@@ -98,7 +98,7 @@ test('narrows and trims static Map web settings without changing native marker p
   const source = createGeneratedRuntimeShellSource(MANIFEST, [], []);
   const resolver = source.slice(
     source.indexOf('function resolveGeneratedRuntimeNodeProps('),
-    source.indexOf('/** Render the generated Runtime providers'),
+    source.indexOf('/** Compose the Runtime contexts'),
   );
 
   for (const [style, worker, expectedWeb] of [

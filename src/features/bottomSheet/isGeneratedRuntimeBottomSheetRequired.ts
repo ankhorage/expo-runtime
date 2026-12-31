@@ -18,10 +18,10 @@ export function isGeneratedRuntimeBottomSheetRequired(
   return collectManifestNodes(manifest).some(isBottomSheetNode);
 }
 
-/*** Match sheet-backed components; a Popover only mounts a sheet with its responsive presentation. */
+/*** Match sheet-backed components; a Popover mounts a sheet with its responsive or inline presentation. */
 function isBottomSheetNode({ props, type }: UiNode): boolean {
   return (
     BOTTOM_SHEET_COMPONENT_TYPES.has(type) ||
-    (type === 'Popover' && props?.presentation === 'responsive')
+    (type === 'Popover' && ['inline', 'responsive'].includes(String(props?.presentation)))
   );
 }

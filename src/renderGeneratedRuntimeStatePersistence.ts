@@ -28,11 +28,11 @@ export function renderGeneratedRuntimeStatePersistence(
     .replace(
       '__STATE_DEPENDENT_CONTENT_START__\n',
       statePersistenceEnabled
-        ? '        <GeneratedRuntimeStatePersistenceBoundary status={statePersistenceStatus}>\n'
+        ? '    <GeneratedRuntimeStatePersistenceBoundary status={statePersistenceStatus}>\n'
         : '',
     )
     .replace(
       '__STATE_DEPENDENT_CONTENT_END__\n',
-      statePersistenceEnabled ? '        </GeneratedRuntimeStatePersistenceBoundary>\n' : '',
+      statePersistenceEnabled ? '    </GeneratedRuntimeStatePersistenceBoundary>\n' : '',
     );
 }

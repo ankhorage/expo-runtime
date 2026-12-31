@@ -136,7 +136,7 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     )
     .replace(
       '__PROTECTED_SESSION_CONTROLS__\n',
-      protectedSessionEnabled ? '      {protectedSessionControls}\n' : '',
+      protectedSessionEnabled ? '          {protectedSessionControls}\n' : '',
     )
     .replace('__CAPABILITY_EXECUTOR__', options.capabilityExecutor)
     .replace('__PROVIDERS__', JSON.stringify(options.providers));
@@ -254,7 +254,7 @@ function resolveGeneratedRuntimeNodeProps(
       : { web: { styleUrl, workerUrl } }),
   };
 }
-/** Render the generated Runtime providers around the application content. */
+/** Compose the Runtime contexts around the ZORA overlay host so overlay content inherits them. */
 export function GeneratedRuntimeShell({ children }: { readonly children: ReactNode }) {
   __AUTH_GUARD_REVISION__
   __PROTECTED_SESSION_HOOK_CALL__
@@ -274,26 +274,28 @@ __INVALIDATION_CONFIG__
     [executeCapability, nativeMarkerImages, routeContext],
   );
   return (
-    <ZoraProvider
-      initialMode={manifest.activeThemeMode}
-      themeConfig={manifest.themes[manifest.activeThemeId]}
-    >
-      <GeneratedRuntimeStatusBar route={routeContext.route} />
+__STATE_DEPENDENT_CONTENT_START__
+    <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
+      <RuntimeRendererConfigProvider value={runtimeConfig}>
+__BINDING_CONTEXT_START__
+        <ZoraProvider
+          initialMode={manifest.activeThemeMode}
+          themeConfig={manifest.themes[manifest.activeThemeId]}
+        >
+          <GeneratedRuntimeStatusBar route={routeContext.route} />
 __PROTECTED_SESSION_CONTROLS__
 __DEVICE_AUTHENTICATION_PROVIDER_START__
-      <ExpoRuntimeProviders providers={__PROVIDERS__}>
-__STATE_DEPENDENT_CONTENT_START__
-        <ManifestProvider manifest={manifest} stateAdapter={stateAdapter}>
-          <RuntimeRendererConfigProvider key={guardRevision} value={runtimeConfig}>
-__BINDING_CONTEXT_START__
-            __AUTH_GUARDED_CHILDREN__
-__BINDING_CONTEXT_END__
-          </RuntimeRendererConfigProvider>
-        </ManifestProvider>
-__STATE_DEPENDENT_CONTENT_END__
-      </ExpoRuntimeProviders>
+          <ExpoRuntimeProviders providers={__PROVIDERS__}>
+            <Fragment key={guardRevision}>
+              __AUTH_GUARDED_CHILDREN__
+            </Fragment>
+          </ExpoRuntimeProviders>
 __DEVICE_AUTHENTICATION_PROVIDER_END__
-    </ZoraProvider>
+        </ZoraProvider>
+__BINDING_CONTEXT_END__
+      </RuntimeRendererConfigProvider>
+    </ManifestProvider>
+__STATE_DEPENDENT_CONTENT_END__
   );
 }
 `;
