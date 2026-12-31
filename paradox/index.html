@@ -288,6 +288,21 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts">
+      src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts">
+      src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts">
+      src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts">
       src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts
       <small>1 function</small>
@@ -485,7 +500,7 @@
   </li><li>
     <button class="nav-button" type="button" data-target="src/generatedZoraComponentRegistrySource.ts">
       src/generatedZoraComponentRegistrySource.ts
-      <small>6 functions</small>
+      <small>4 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/getGeneratedAppScreenSourceDependencies.ts">
@@ -578,6 +593,11 @@
       <small>10 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/renderGeneratedRuntimeShellCapabilities.ts">
+      src/renderGeneratedRuntimeShellCapabilities.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/renderGeneratedRuntimeShellDeviceAuthentication.ts">
       src/renderGeneratedRuntimeShellDeviceAuthentication.ts
       <small>1 function</small>
@@ -598,9 +618,19 @@
       <small>16 functions</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/resolveGeneratedRuntimeManifestDependencies.ts">
+      src/resolveGeneratedRuntimeManifestDependencies.ts
+      <small>1 function</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/serializeUploadAssetInputAsync.ts">
       src/serializeUploadAssetInputAsync.ts
       <small>15 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/utils/collectManifestNodes.ts">
+      src/utils/collectManifestNodes.ts
+      <small>2 functions</small>
     </button>
   </li>
           </ul>
@@ -614,7 +644,7 @@
       <div class="summary">
         <div><strong>71</strong><span class="muted">public exports</span></div>
         <div><strong>1</strong><span class="muted">components</span></div>
-        <div><strong>117</strong><span class="muted">modules</span></div>
+        <div><strong>123</strong><span class="muted">modules</span></div>
         <div><strong>2</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -877,6 +907,21 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>createProtectedSessionSignUpSource</code></p>
+  </article><article class="item" data-search="src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts src/utils/collectManifestNodes.ts isGeneratedRuntimeBottomSheetRequired">
+    <h3>src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/utils/collectManifestNodes.ts</code></p>
+    <p><strong>Exports:</strong> <code>isGeneratedRuntimeBottomSheetRequired</code></p>
+  </article><article class="item" data-search="src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts renderGeneratedRuntimeBottomSheet">
+    <h3>src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>renderGeneratedRuntimeBottomSheet</code></p>
+  </article><article class="item" data-search="src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts src/platform.ts resolveGeneratedRuntimeBottomSheetDependencies">
+    <h3>src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts</code>, <code>src/platform.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveGeneratedRuntimeBottomSheetDependencies</code></p>
   </article><article class="item" data-search="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts createExpoRuntimeEventCapabilityResolver">
     <h3>src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts</h3>
     <p class="muted">Referenced module</p>
@@ -997,15 +1042,15 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/layoutIntegrationPlanning.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeConfigPluginOutput</code>, <code>ExpoRuntimeDependencyMap</code>, <code>ExpoRuntimeGeneratedAppOutputPlan</code>, <code>ExpoRuntimeNativeOutputPlan</code>, <code>resolveExpoRuntimeConfigPluginOutput</code>, <code>resolveExpoRuntimeDependencyMap</code>, <code>resolveExpoRuntimeGeneratedAppOutput</code>, <code>resolveExpoRuntimeNativeOutput</code></p>
-  </article><article class="item" data-search="src/generatedAppScaffold.ts src/expoRuntimePlanningMetadata.ts src/generatedAppOutput.ts src/generatedAppSources.ts src/generatedAuthProvider.ts src/generatedExpoProjectSources.ts src/generatedRuntimeAuthSource.ts src/generatedRuntimeMapMarkerImagesSource.ts src/generatedRuntimeNavigatorGuardsSource.ts src/generatedRuntimeShellSource.ts src/generatedRuntimeStatePersistenceDependencies.ts src/generatedZoraComponentRegistrySource.ts src/platform.ts src/resolveExpoRuntimePlan.ts src/types/generatedRuntimeHostExtensions.ts src/types/operationInvalidation.ts ExpoRuntimeGeneratedAppScaffold ExpoRuntimeGeneratedAppScaffoldFile ExpoRuntimeGeneratedAppScaffoldOptions resolveExpoRuntimeGeneratedAppScaffold">
+  </article><article class="item" data-search="src/generatedAppScaffold.ts src/expoRuntimePlanningMetadata.ts src/generatedAppOutput.ts src/generatedAppSources.ts src/generatedAuthProvider.ts src/generatedExpoProjectSources.ts src/generatedRuntimeAuthSource.ts src/generatedRuntimeMapMarkerImagesSource.ts src/generatedRuntimeNavigatorGuardsSource.ts src/generatedRuntimeShellSource.ts src/generatedZoraComponentRegistrySource.ts src/platform.ts src/resolveExpoRuntimePlan.ts src/resolveGeneratedRuntimeManifestDependencies.ts src/types/generatedRuntimeHostExtensions.ts src/types/operationInvalidation.ts ExpoRuntimeGeneratedAppScaffold ExpoRuntimeGeneratedAppScaffoldFile ExpoRuntimeGeneratedAppScaffoldOptions resolveExpoRuntimeGeneratedAppScaffold">
     <h3>src/generatedAppScaffold.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/expoRuntimePlanningMetadata.ts</code>, <code>src/generatedAppOutput.ts</code>, <code>src/generatedAppSources.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedExpoProjectSources.ts</code>, <code>src/generatedRuntimeAuthSource.ts</code>, <code>src/generatedRuntimeMapMarkerImagesSource.ts</code>, <code>src/generatedRuntimeNavigatorGuardsSource.ts</code>, <code>src/generatedRuntimeShellSource.ts</code>, <code>src/generatedRuntimeStatePersistenceDependencies.ts</code>, <code>src/generatedZoraComponentRegistrySource.ts</code>, <code>src/platform.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code>, <code>src/types/generatedRuntimeHostExtensions.ts</code>, <code>src/types/operationInvalidation.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/expoRuntimePlanningMetadata.ts</code>, <code>src/generatedAppOutput.ts</code>, <code>src/generatedAppSources.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedExpoProjectSources.ts</code>, <code>src/generatedRuntimeAuthSource.ts</code>, <code>src/generatedRuntimeMapMarkerImagesSource.ts</code>, <code>src/generatedRuntimeNavigatorGuardsSource.ts</code>, <code>src/generatedRuntimeShellSource.ts</code>, <code>src/generatedZoraComponentRegistrySource.ts</code>, <code>src/platform.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code>, <code>src/resolveGeneratedRuntimeManifestDependencies.ts</code>, <code>src/types/generatedRuntimeHostExtensions.ts</code>, <code>src/types/operationInvalidation.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeGeneratedAppScaffold</code>, <code>ExpoRuntimeGeneratedAppScaffoldFile</code>, <code>ExpoRuntimeGeneratedAppScaffoldOptions</code>, <code>resolveExpoRuntimeGeneratedAppScaffold</code></p>
-  </article><article class="item" data-search="src/generatedAppSources.ts src/bundledMediaRegistrySource.ts src/createGeneratedRuntimeComponentRegistrySource.ts src/features/navigation/collectNavigatorGuardIds.ts src/features/navigation/collectNavigatorScreenIds.ts src/features/navigation/constants/generatedScreenNavigation.ts src/generatedAppOutput.ts src/generatedRuntimeShellBindingNames.ts src/generatedRuntimeStatePersistenceDependencies.ts src/generatedSourceValidation.ts src/generatedZoraComponentRegistrySource.ts src/getGeneratedAppScreenSourceDependencies.ts src/renderGeneratedSourceImports.ts src/resolveExpoRuntimePlan.ts ExpoRuntimeGeneratedAppSourceDiagnostic ExpoRuntimeGeneratedAppSourceFile ExpoRuntimeGeneratedAppSources GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES resolveExpoRuntimeGeneratedAppSources ResolveExpoRuntimeGeneratedAppSourcesOptions">
+  </article><article class="item" data-search="src/generatedAppSources.ts src/bundledMediaRegistrySource.ts src/createGeneratedRuntimeComponentRegistrySource.ts src/features/navigation/collectNavigatorGuardIds.ts src/features/navigation/collectNavigatorScreenIds.ts src/features/navigation/constants/generatedScreenNavigation.ts src/generatedAppOutput.ts src/generatedRuntimeShellBindingNames.ts src/generatedSourceValidation.ts src/generatedZoraComponentRegistrySource.ts src/getGeneratedAppScreenSourceDependencies.ts src/renderGeneratedSourceImports.ts src/resolveExpoRuntimePlan.ts src/resolveGeneratedRuntimeManifestDependencies.ts ExpoRuntimeGeneratedAppSourceDiagnostic ExpoRuntimeGeneratedAppSourceFile ExpoRuntimeGeneratedAppSources GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES resolveExpoRuntimeGeneratedAppSources ResolveExpoRuntimeGeneratedAppSourcesOptions">
     <h3>src/generatedAppSources.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/bundledMediaRegistrySource.ts</code>, <code>src/createGeneratedRuntimeComponentRegistrySource.ts</code>, <code>src/features/navigation/collectNavigatorGuardIds.ts</code>, <code>src/features/navigation/collectNavigatorScreenIds.ts</code>, <code>src/features/navigation/constants/generatedScreenNavigation.ts</code>, <code>src/generatedAppOutput.ts</code>, <code>src/generatedRuntimeShellBindingNames.ts</code>, <code>src/generatedRuntimeStatePersistenceDependencies.ts</code>, <code>src/generatedSourceValidation.ts</code>, <code>src/generatedZoraComponentRegistrySource.ts</code>, <code>src/getGeneratedAppScreenSourceDependencies.ts</code>, <code>src/renderGeneratedSourceImports.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/bundledMediaRegistrySource.ts</code>, <code>src/createGeneratedRuntimeComponentRegistrySource.ts</code>, <code>src/features/navigation/collectNavigatorGuardIds.ts</code>, <code>src/features/navigation/collectNavigatorScreenIds.ts</code>, <code>src/features/navigation/constants/generatedScreenNavigation.ts</code>, <code>src/generatedAppOutput.ts</code>, <code>src/generatedRuntimeShellBindingNames.ts</code>, <code>src/generatedSourceValidation.ts</code>, <code>src/generatedZoraComponentRegistrySource.ts</code>, <code>src/getGeneratedAppScreenSourceDependencies.ts</code>, <code>src/renderGeneratedSourceImports.ts</code>, <code>src/resolveExpoRuntimePlan.ts</code>, <code>src/resolveGeneratedRuntimeManifestDependencies.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeGeneratedAppSourceDiagnostic</code>, <code>ExpoRuntimeGeneratedAppSourceFile</code>, <code>ExpoRuntimeGeneratedAppSources</code>, <code>GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES</code>, <code>resolveExpoRuntimeGeneratedAppSources</code>, <code>ResolveExpoRuntimeGeneratedAppSourcesOptions</code></p>
   </article><article class="item" data-search="src/generatedAuthProvider.ts GeneratedAuthProvider resolveGeneratedAuthProvider">
     <h3>src/generatedAuthProvider.ts</h3>
@@ -1062,10 +1107,10 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/createGeneratedRuntimeInvalidation.ts</code></p>
     <p><strong>Exports:</strong> <code>createGeneratedRuntimeShellImports</code></p>
-  </article><article class="item" data-search="src/generatedRuntimeShellSource.ts src/createGeneratedRuntimeAuthGuardFragments.ts src/createGeneratedRuntimeComponentRegistryExpression.ts src/createGeneratedRuntimeInvalidation.ts src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts src/features/statusBar/constants/generatedRuntimeStatusBar.ts src/generatedAuthProvider.ts src/generatedRuntimeAuthenticatedOperationSource.ts src/generatedRuntimeAuthSource.ts src/generatedRuntimeShellDeviceAuthenticationSource.ts src/generatedRuntimeShellImports.ts src/generatedRuntimeStatePersistenceSource.ts src/renderGeneratedRuntimeShellDeviceAuthentication.ts src/renderGeneratedRuntimeStatePersistence.ts src/renderGeneratedSourceImports.ts src/types/generatedRuntimeHostExtensions.ts src/types/operationInvalidation.ts createGeneratedRuntimeAuthSource createGeneratedRuntimeShellSource resolveGeneratedProtectedSessionConfiguration">
+  </article><article class="item" data-search="src/generatedRuntimeShellSource.ts src/createGeneratedRuntimeAuthGuardFragments.ts src/createGeneratedRuntimeComponentRegistryExpression.ts src/createGeneratedRuntimeInvalidation.ts src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts src/features/statusBar/constants/generatedRuntimeStatusBar.ts src/generatedAuthProvider.ts src/generatedRuntimeAuthenticatedOperationSource.ts src/generatedRuntimeAuthSource.ts src/generatedRuntimeShellDeviceAuthenticationSource.ts src/generatedRuntimeShellImports.ts src/generatedRuntimeStatePersistenceSource.ts src/renderGeneratedRuntimeShellCapabilities.ts src/renderGeneratedSourceImports.ts src/types/generatedRuntimeHostExtensions.ts src/types/operationInvalidation.ts createGeneratedRuntimeAuthSource createGeneratedRuntimeShellSource resolveGeneratedProtectedSessionConfiguration">
     <h3>src/generatedRuntimeShellSource.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/createGeneratedRuntimeAuthGuardFragments.ts</code>, <code>src/createGeneratedRuntimeComponentRegistryExpression.ts</code>, <code>src/createGeneratedRuntimeInvalidation.ts</code>, <code>src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts</code>, <code>src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts</code>, <code>src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts</code>, <code>src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts</code>, <code>src/features/statusBar/constants/generatedRuntimeStatusBar.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedRuntimeAuthenticatedOperationSource.ts</code>, <code>src/generatedRuntimeAuthSource.ts</code>, <code>src/generatedRuntimeShellDeviceAuthenticationSource.ts</code>, <code>src/generatedRuntimeShellImports.ts</code>, <code>src/generatedRuntimeStatePersistenceSource.ts</code>, <code>src/renderGeneratedRuntimeShellDeviceAuthentication.ts</code>, <code>src/renderGeneratedRuntimeStatePersistence.ts</code>, <code>src/renderGeneratedSourceImports.ts</code>, <code>src/types/generatedRuntimeHostExtensions.ts</code>, <code>src/types/operationInvalidation.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/createGeneratedRuntimeAuthGuardFragments.ts</code>, <code>src/createGeneratedRuntimeComponentRegistryExpression.ts</code>, <code>src/createGeneratedRuntimeInvalidation.ts</code>, <code>src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts</code>, <code>src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts</code>, <code>src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts</code>, <code>src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts</code>, <code>src/features/hostExtensions/resolveGeneratedRuntimeHostExtensions.ts</code>, <code>src/features/statusBar/constants/generatedRuntimeStatusBar.ts</code>, <code>src/generatedAuthProvider.ts</code>, <code>src/generatedRuntimeAuthenticatedOperationSource.ts</code>, <code>src/generatedRuntimeAuthSource.ts</code>, <code>src/generatedRuntimeShellDeviceAuthenticationSource.ts</code>, <code>src/generatedRuntimeShellImports.ts</code>, <code>src/generatedRuntimeStatePersistenceSource.ts</code>, <code>src/renderGeneratedRuntimeShellCapabilities.ts</code>, <code>src/renderGeneratedSourceImports.ts</code>, <code>src/types/generatedRuntimeHostExtensions.ts</code>, <code>src/types/operationInvalidation.ts</code></p>
     <p><strong>Exports:</strong> <code>createGeneratedRuntimeAuthSource</code>, <code>createGeneratedRuntimeShellSource</code>, <code>resolveGeneratedProtectedSessionConfiguration</code></p>
   </article><article class="item" data-search="src/generatedRuntimeStatePersistenceDependencies.ts resolveGeneratedRuntimeStatePersistenceDependencies">
     <h3>src/generatedRuntimeStatePersistenceDependencies.ts</h3>
@@ -1087,10 +1132,10 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>isGeneratedSourceIdentifier</code>, <code>isStaticModuleSpecifier</code></p>
-  </article><article class="item" data-search="src/generatedZoraComponentRegistrySource.ts src/generatedSourceValidation.ts createGeneratedZoraComponentRegistrySource ExpoRuntimeGeneratedAppComponentRegistryEntry GeneratedZoraComponentRegistrySource">
+  </article><article class="item" data-search="src/generatedZoraComponentRegistrySource.ts src/generatedSourceValidation.ts src/utils/collectManifestNodes.ts createGeneratedZoraComponentRegistrySource ExpoRuntimeGeneratedAppComponentRegistryEntry GeneratedZoraComponentRegistrySource">
     <h3>src/generatedZoraComponentRegistrySource.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/generatedSourceValidation.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/generatedSourceValidation.ts</code>, <code>src/utils/collectManifestNodes.ts</code></p>
     <p><strong>Exports:</strong> <code>createGeneratedZoraComponentRegistrySource</code>, <code>ExpoRuntimeGeneratedAppComponentRegistryEntry</code>, <code>GeneratedZoraComponentRegistrySource</code></p>
   </article><article class="item" data-search="src/getGeneratedAppScreenSourceDependencies.ts src/platform.ts getGeneratedAppScreenSourceDependencies">
     <h3>src/getGeneratedAppScreenSourceDependencies.ts</h3>
@@ -1207,6 +1252,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>readAuthenticatedMediaResponseAsync</code></p>
+  </article><article class="item" data-search="src/renderGeneratedRuntimeShellCapabilities.ts src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts src/renderGeneratedRuntimeShellDeviceAuthentication.ts src/renderGeneratedRuntimeStatePersistence.ts renderGeneratedRuntimeShellCapabilities">
+    <h3>src/renderGeneratedRuntimeShellCapabilities.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts</code>, <code>src/renderGeneratedRuntimeShellDeviceAuthentication.ts</code>, <code>src/renderGeneratedRuntimeStatePersistence.ts</code></p>
+    <p><strong>Exports:</strong> <code>renderGeneratedRuntimeShellCapabilities</code></p>
   </article><article class="item" data-search="src/renderGeneratedRuntimeShellDeviceAuthentication.ts src/generatedRuntimeShellDeviceAuthenticationSource.ts renderGeneratedRuntimeShellDeviceAuthentication">
     <h3>src/renderGeneratedRuntimeShellDeviceAuthentication.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1227,6 +1277,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/collectExpoRuntimeManifestRequirements.ts</code>, <code>src/expoRuntimePlanningMetadata.ts</code>, <code>src/types/expoRuntimePlanning.ts</code></p>
     <p><strong>Exports:</strong> <code>ExpoRuntimeAdapterId</code>, <code>ExpoRuntimePlan</code>, <code>ExpoRuntimePlanningManifest</code>, <code>ExpoRuntimePlanningScreen</code>, <code>ExpoRuntimeProviderId</code>, <code>resolveExpoRuntimePlan</code></p>
+  </article><article class="item" data-search="src/resolveGeneratedRuntimeManifestDependencies.ts src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts src/generatedRuntimeStatePersistenceDependencies.ts resolveGeneratedRuntimeManifestDependencies">
+    <h3>src/resolveGeneratedRuntimeManifestDependencies.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts</code>, <code>src/generatedRuntimeStatePersistenceDependencies.ts</code></p>
+    <p><strong>Exports:</strong> <code>resolveGeneratedRuntimeManifestDependencies</code></p>
   </article><article class="item" data-search="src/routeDelivery.ts ExpoAuthoringLiveConfiguration ExpoAuthoringProjectRevision ExpoAuthoringResolvedRoute ExpoAuthoringRouteConfiguration ExpoAuthoringRouteDelivery ExpoAuthoringRouteDeliveryAvailable ExpoAuthoringRouteDeliveryUnavailable ExpoAuthoringRouteFile ExpoAuthoringRouteHost ExpoAuthoringRouteParameter ExpoAuthoringRouteParameters ExpoAuthoringRouteRuntime ExpoAuthoringRouteScreen getExpoAuthoringRouteFiles resolveExpoAuthoringRouteDelivery">
     <h3>src/routeDelivery.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1282,6 +1337,11 @@ implied camera permission, Expo Camera dependency, permissions provider, and bar
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>readAuthenticatedMediaResponseAsync</code>, <code>serializeUploadAssetInputAsync</code></p>
+  </article><article class="item" data-search="src/utils/collectManifestNodes.ts collectManifestNodes">
+    <h3>src/utils/collectManifestNodes.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>collectManifestNodes</code></p>
   </article>
     </section>
     <section class="panel">
@@ -3414,6 +3474,15 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
   module_src_features_auth_createProtectedSessionSignUpSource_ts[&quot;src/features/auth/createProtectedSessionSignUpSource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_auth_createProtectedSessionSignUpSource_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts[&quot;src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts --&gt; module_src_utils_collectManifestNodes_ts
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts[&quot;src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts[&quot;src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_platform_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -3493,10 +3562,10 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeShellSource_ts
-  module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_platform_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
@@ -3508,12 +3577,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts --&gt; module_src_features_navigation_constants_generatedScreenNavigation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeShellBindingNames_ts
-  module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --&gt; module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppSources_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedAuthProvider_ts
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
@@ -3550,6 +3619,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
@@ -3561,8 +3631,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeStatePersistenceSource_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellCapabilities_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_operationInvalidation_ts
@@ -3577,6 +3646,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedZoraComponentRegistrySource_ts[&quot;src/generatedZoraComponentRegistrySource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_generatedSourceValidation_ts
+  module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_utils_collectManifestNodes_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts[&quot;src/getGeneratedAppScreenSourceDependencies.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --&gt; module_src_platform_ts
@@ -3645,6 +3715,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_platform_ts[&quot;src/platform.ts&quot;]
   module_src_readAuthenticatedMediaResponseAsync_ts[&quot;src/readAuthenticatedMediaResponseAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_readAuthenticatedMediaResponseAsync_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts[&quot;src/renderGeneratedRuntimeShellCapabilities.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_renderGeneratedRuntimeShellCapabilities_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts[&quot;src/renderGeneratedRuntimeShellDeviceAuthentication.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -3657,6 +3732,10 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_types_expoRuntimePlanning_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts[&quot;src/resolveGeneratedRuntimeManifestDependencies.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_routeDelivery_ts[&quot;src/routeDelivery.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_routeDelivery_ts
   module_src_serializeUploadAssetInputAsync_ts[&quot;src/serializeUploadAssetInputAsync.ts&quot;]
@@ -3681,6 +3760,8 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_types_operationInvalidationSource_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_uploadAsset_ts[&quot;src/uploadAsset.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_uploadAsset_ts
+  module_src_utils_collectManifestNodes_ts[&quot;src/utils/collectManifestNodes.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_utils_collectManifestNodes_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -3790,6 +3871,15 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   package__ankhorage_expo_runtime -.-&gt; module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
   module_src_features_auth_createProtectedSessionSignUpSource_ts[&quot;src/features/auth/createProtectedSessionSignUpSource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_auth_createProtectedSessionSignUpSource_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts[&quot;src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts --&gt; module_src_utils_collectManifestNodes_ts
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts[&quot;src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts[&quot;src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_platform_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
@@ -3869,10 +3959,10 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeShellSource_ts
-  module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_platform_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts[&quot;src/generatedAppSources.ts&quot;]
@@ -3884,12 +3974,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts --&gt; module_src_features_navigation_constants_generatedScreenNavigation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeShellBindingNames_ts
-  module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --&gt; module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppSources_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAuthProvider_ts[&quot;src/generatedAuthProvider.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedAuthProvider_ts
   module_src_generatedExpoProjectSources_ts[&quot;src/generatedExpoProjectSources.ts&quot;]
@@ -3926,6 +4016,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
@@ -3937,8 +4028,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeStatePersistenceSource_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellCapabilities_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_operationInvalidation_ts
@@ -3953,6 +4043,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedZoraComponentRegistrySource_ts[&quot;src/generatedZoraComponentRegistrySource.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_generatedSourceValidation_ts
+  module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_utils_collectManifestNodes_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts[&quot;src/getGeneratedAppScreenSourceDependencies.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --&gt; module_src_platform_ts
@@ -4021,6 +4112,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_platform_ts[&quot;src/platform.ts&quot;]
   module_src_readAuthenticatedMediaResponseAsync_ts[&quot;src/readAuthenticatedMediaResponseAsync.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_readAuthenticatedMediaResponseAsync_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts[&quot;src/renderGeneratedRuntimeShellCapabilities.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_renderGeneratedRuntimeShellCapabilities_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts[&quot;src/renderGeneratedRuntimeShellDeviceAuthentication.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -4033,6 +4129,10 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_types_expoRuntimePlanning_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts[&quot;src/resolveGeneratedRuntimeManifestDependencies.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_routeDelivery_ts[&quot;src/routeDelivery.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_routeDelivery_ts
   module_src_serializeUploadAssetInputAsync_ts[&quot;src/serializeUploadAssetInputAsync.ts&quot;]
@@ -4057,6 +4157,8 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_types_operationInvalidationSource_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_uploadAsset_ts[&quot;src/uploadAsset.ts&quot;]
   package__ankhorage_expo_runtime -.-&gt; module_src_uploadAsset_ts
+  module_src_utils_collectManifestNodes_ts[&quot;src/utils/collectManifestNodes.ts&quot;]
+  package__ankhorage_expo_runtime -.-&gt; module_src_utils_collectManifestNodes_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
@@ -4099,6 +4201,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_auth_createProtectedSessionSignUpSource_ts[&quot;src/features/auth/createProtectedSessionSignUpSource.ts&quot;]
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts[&quot;src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts&quot;]
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts[&quot;src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts&quot;]
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts[&quot;src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4165,10 +4270,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_planning_ts[&quot;src/planning.ts&quot;]
   module_src_platform_ts[&quot;src/platform.ts&quot;]
   module_src_readAuthenticatedMediaResponseAsync_ts[&quot;src/readAuthenticatedMediaResponseAsync.ts&quot;]
+  module_src_renderGeneratedRuntimeShellCapabilities_ts[&quot;src/renderGeneratedRuntimeShellCapabilities.ts&quot;]
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts[&quot;src/renderGeneratedRuntimeShellDeviceAuthentication.ts&quot;]
   module_src_renderGeneratedRuntimeStatePersistence_ts[&quot;src/renderGeneratedRuntimeStatePersistence.ts&quot;]
   module_src_renderGeneratedSourceImports_ts[&quot;src/renderGeneratedSourceImports.ts&quot;]
   module_src_resolveExpoRuntimePlan_ts[&quot;src/resolveExpoRuntimePlan.ts&quot;]
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts[&quot;src/resolveGeneratedRuntimeManifestDependencies.ts&quot;]
   module_src_routeDelivery_ts[&quot;src/routeDelivery.ts&quot;]
   module_src_serializeUploadAssetInputAsync_ts[&quot;src/serializeUploadAssetInputAsync.ts&quot;]
   module_src_types_expoAuthoringRouteDelivery_ts[&quot;src/types/expoAuthoringRouteDelivery.ts&quot;]
@@ -4180,6 +4287,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_types_operationInvalidation_ts[&quot;src/types/operationInvalidation.ts&quot;]
   module_src_types_operationInvalidationSource_ts[&quot;src/types/operationInvalidationSource.ts&quot;]
   module_src_uploadAsset_ts[&quot;src/uploadAsset.ts&quot;]
+  module_src_utils_collectManifestNodes_ts[&quot;src/utils/collectManifestNodes.ts&quot;]
   module_src_createExpoRuntimeRegistry_tsx --&gt; module_src_componentRegistry_ts
   module_src_createExpoRuntimeRegistry_tsx --&gt; module_src_ExpoBarcodeScannerAdapter_tsx
   module_src_createGeneratedRuntimeAuthGuardFragments_ts --&gt; module_src_features_navigation_collectNavigatorGuardIds_ts
@@ -4208,6 +4316,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --&gt; module_src_features_apiOperations_resolveLocalHost_ts
   module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --&gt; module_src_types_operationInvalidationSource_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --&gt; module_src_uploadAsset_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts --&gt; module_src_utils_collectManifestNodes_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_platform_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --&gt; module_src_types_expoRuntimeCapability_ts
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts --&gt; module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
   module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts --&gt; module_src_generatedSourceValidation_ts
@@ -4237,10 +4348,10 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeShellSource_ts
-  module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_platform_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts --&gt; module_src_bundledMediaRegistrySource_ts
@@ -4250,12 +4361,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts --&gt; module_src_features_navigation_constants_generatedScreenNavigation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeShellBindingNames_ts
-  module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --&gt; module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppSources_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedExpoProjectSources_ts --&gt; module_src_platform_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeAuthenticatedOperationSource_ts --&gt; module_src_generatedAuthProvider_ts
@@ -4268,6 +4379,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
@@ -4279,12 +4391,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeStatePersistenceSource_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellCapabilities_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_generatedSourceValidation_ts
+  module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_utils_collectManifestNodes_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --&gt; module_src_platform_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts
@@ -4309,10 +4421,15 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_navigatorAppearance_ts --&gt; module_src_bundledMedia_index_ts
   module_src_oauthBrowserRuntime_ts --&gt; module_src_oauthBrowserRuntimeCore_ts
   module_src_plainExpoAppScaffold_ts --&gt; module_src_generatedExpoProjectSources_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_types_expoRuntimePlanning_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_types_expoRuntimePlanning_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_types_operationInvalidationSource_ts --&gt; module_src_types_operationInvalidation_ts
 </div>
@@ -4355,6 +4472,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_auth_createProtectedSessionSignUpSource_ts[&quot;src/features/auth/createProtectedSessionSignUpSource.ts&quot;]
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts[&quot;src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts&quot;]
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts[&quot;src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts&quot;]
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts[&quot;src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4421,10 +4541,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_planning_ts[&quot;src/planning.ts&quot;]
   module_src_platform_ts[&quot;src/platform.ts&quot;]
   module_src_readAuthenticatedMediaResponseAsync_ts[&quot;src/readAuthenticatedMediaResponseAsync.ts&quot;]
+  module_src_renderGeneratedRuntimeShellCapabilities_ts[&quot;src/renderGeneratedRuntimeShellCapabilities.ts&quot;]
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts[&quot;src/renderGeneratedRuntimeShellDeviceAuthentication.ts&quot;]
   module_src_renderGeneratedRuntimeStatePersistence_ts[&quot;src/renderGeneratedRuntimeStatePersistence.ts&quot;]
   module_src_renderGeneratedSourceImports_ts[&quot;src/renderGeneratedSourceImports.ts&quot;]
   module_src_resolveExpoRuntimePlan_ts[&quot;src/resolveExpoRuntimePlan.ts&quot;]
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts[&quot;src/resolveGeneratedRuntimeManifestDependencies.ts&quot;]
   module_src_routeDelivery_ts[&quot;src/routeDelivery.ts&quot;]
   module_src_serializeUploadAssetInputAsync_ts[&quot;src/serializeUploadAssetInputAsync.ts&quot;]
   module_src_types_expoAuthoringRouteDelivery_ts[&quot;src/types/expoAuthoringRouteDelivery.ts&quot;]
@@ -4436,6 +4558,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_types_operationInvalidation_ts[&quot;src/types/operationInvalidation.ts&quot;]
   module_src_types_operationInvalidationSource_ts[&quot;src/types/operationInvalidationSource.ts&quot;]
   module_src_uploadAsset_ts[&quot;src/uploadAsset.ts&quot;]
+  module_src_utils_collectManifestNodes_ts[&quot;src/utils/collectManifestNodes.ts&quot;]
   module_src_createExpoRuntimeRegistry_tsx --&gt; module_src_componentRegistry_ts
   module_src_createExpoRuntimeRegistry_tsx --&gt; module_src_ExpoBarcodeScannerAdapter_tsx
   module_src_createGeneratedRuntimeAuthGuardFragments_ts --&gt; module_src_features_navigation_collectNavigatorGuardIds_ts
@@ -4464,6 +4587,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --&gt; module_src_features_apiOperations_resolveLocalHost_ts
   module_src_features_apiOperations_createLocalRuntimeOperationInvalidationSource_ts --&gt; module_src_types_operationInvalidationSource_ts
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts --&gt; module_src_uploadAsset_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts --&gt; module_src_utils_collectManifestNodes_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --&gt; module_src_platform_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts --&gt; module_src_types_expoRuntimeCapability_ts
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts --&gt; module_src_features_deviceAuthentication_deviceAuthenticationRuntime_ts
   module_src_features_hostExtensions_resolveGeneratedRuntimeHostExtensions_ts --&gt; module_src_generatedSourceValidation_ts
@@ -4493,10 +4619,10 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeShellSource_ts
-  module_src_generatedAppScaffold_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_platform_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts --&gt; module_src_bundledMediaRegistrySource_ts
@@ -4506,12 +4632,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedAppSources_ts --&gt; module_src_features_navigation_constants_generatedScreenNavigation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeShellBindingNames_ts
-  module_src_generatedAppSources_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --&gt; module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --&gt; module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_generatedAppSources_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedAppSources_ts --&gt; module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppSources_ts --&gt; module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedExpoProjectSources_ts --&gt; module_src_platform_ts
   module_src_generatedRuntimeAuthenticatedHostSource_ts --&gt; module_src_generatedAuthProvider_ts
   module_src_generatedRuntimeAuthenticatedOperationSource_ts --&gt; module_src_generatedAuthProvider_ts
@@ -4524,6 +4650,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
@@ -4535,12 +4662,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeShellImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_generatedRuntimeStatePersistenceSource_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
-  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
+  module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedRuntimeShellCapabilities_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_renderGeneratedSourceImports_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --&gt; module_src_types_operationInvalidation_ts
   module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_generatedSourceValidation_ts
+  module_src_generatedZoraComponentRegistrySource_ts --&gt; module_src_utils_collectManifestNodes_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --&gt; module_src_platform_ts
   module_src_layoutIntegrationPlanning_ts --&gt; module_src_resolveExpoRuntimePlan_ts
   module_src_localOperationTransport_ts --&gt; module_src_features_apiOperations_resolveAuthenticatedInternalHost_ts
@@ -4565,10 +4692,15 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_navigatorAppearance_ts --&gt; module_src_bundledMedia_index_ts
   module_src_oauthBrowserRuntime_ts --&gt; module_src_oauthBrowserRuntimeCore_ts
   module_src_plainExpoAppScaffold_ts --&gt; module_src_generatedExpoProjectSources_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --&gt; module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --&gt; module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --&gt; module_src_types_expoRuntimePlanning_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --&gt; module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_types_expoRuntimePlanning_ts --&gt; module_src_expoRuntimePlanningMetadata_ts
   module_src_types_operationInvalidationSource_ts --&gt; module_src_types_operationInvalidation_ts
 </pre>
@@ -4613,6 +4745,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_auth_createProtectedSessionSignUpSource_ts[&quot;src/features/auth/createProtectedSessionSignUpSource.ts&quot;]
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts[&quot;src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts&quot;]
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts[&quot;src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts&quot;]
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts[&quot;src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4679,10 +4814,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_planning_ts[&quot;src/planning.ts&quot;]
   module_src_platform_ts[&quot;src/platform.ts&quot;]
   module_src_readAuthenticatedMediaResponseAsync_ts[&quot;src/readAuthenticatedMediaResponseAsync.ts&quot;]
+  module_src_renderGeneratedRuntimeShellCapabilities_ts[&quot;src/renderGeneratedRuntimeShellCapabilities.ts&quot;]
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts[&quot;src/renderGeneratedRuntimeShellDeviceAuthentication.ts&quot;]
   module_src_renderGeneratedRuntimeStatePersistence_ts[&quot;src/renderGeneratedRuntimeStatePersistence.ts&quot;]
   module_src_renderGeneratedSourceImports_ts[&quot;src/renderGeneratedSourceImports.ts&quot;]
   module_src_resolveExpoRuntimePlan_ts[&quot;src/resolveExpoRuntimePlan.ts&quot;]
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts[&quot;src/resolveGeneratedRuntimeManifestDependencies.ts&quot;]
   module_src_routeDelivery_ts[&quot;src/routeDelivery.ts&quot;]
   module_src_serializeUploadAssetInputAsync_ts[&quot;src/serializeUploadAssetInputAsync.ts&quot;]
   module_src_types_expoAuthoringRouteDelivery_ts[&quot;src/types/expoAuthoringRouteDelivery.ts&quot;]
@@ -4694,6 +4831,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_types_operationInvalidation_ts[&quot;src/types/operationInvalidation.ts&quot;]
   module_src_types_operationInvalidationSource_ts[&quot;src/types/operationInvalidationSource.ts&quot;]
   module_src_uploadAsset_ts[&quot;src/uploadAsset.ts&quot;]
+  module_src_utils_collectManifestNodes_ts[&quot;src/utils/collectManifestNodes.ts&quot;]
   export_BARCODE_SCANNER_TYPES[&quot;BARCODE_SCANNER_TYPES&quot;]
   module_src_barcodeScanRuntime_ts --&gt; export_BARCODE_SCANNER_TYPES
   export_ComponentRegistry[&quot;ComponentRegistry&quot;]
@@ -4927,6 +5065,9 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_features_apiOperations_resolveLocalOperationResultAsync_ts[&quot;src/features/apiOperations/resolveLocalOperationResultAsync.ts&quot;]
   module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts[&quot;src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts&quot;]
   module_src_features_auth_createProtectedSessionSignUpSource_ts[&quot;src/features/auth/createProtectedSessionSignUpSource.ts&quot;]
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts[&quot;src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts&quot;]
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts[&quot;src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts&quot;]
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts[&quot;src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts&quot;]
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts[&quot;src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts&quot;]
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts[&quot;src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts&quot;]
   module_src_features_deviceAuthentication_deviceAuthenticationCoordinator_ts[&quot;src/features/deviceAuthentication/deviceAuthenticationCoordinator.ts&quot;]
@@ -4993,10 +5134,12 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_planning_ts[&quot;src/planning.ts&quot;]
   module_src_platform_ts[&quot;src/platform.ts&quot;]
   module_src_readAuthenticatedMediaResponseAsync_ts[&quot;src/readAuthenticatedMediaResponseAsync.ts&quot;]
+  module_src_renderGeneratedRuntimeShellCapabilities_ts[&quot;src/renderGeneratedRuntimeShellCapabilities.ts&quot;]
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts[&quot;src/renderGeneratedRuntimeShellDeviceAuthentication.ts&quot;]
   module_src_renderGeneratedRuntimeStatePersistence_ts[&quot;src/renderGeneratedRuntimeStatePersistence.ts&quot;]
   module_src_renderGeneratedSourceImports_ts[&quot;src/renderGeneratedSourceImports.ts&quot;]
   module_src_resolveExpoRuntimePlan_ts[&quot;src/resolveExpoRuntimePlan.ts&quot;]
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts[&quot;src/resolveGeneratedRuntimeManifestDependencies.ts&quot;]
   module_src_routeDelivery_ts[&quot;src/routeDelivery.ts&quot;]
   module_src_serializeUploadAssetInputAsync_ts[&quot;src/serializeUploadAssetInputAsync.ts&quot;]
   module_src_types_expoAuthoringRouteDelivery_ts[&quot;src/types/expoAuthoringRouteDelivery.ts&quot;]
@@ -5008,6 +5151,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
   module_src_types_operationInvalidation_ts[&quot;src/types/operationInvalidation.ts&quot;]
   module_src_types_operationInvalidationSource_ts[&quot;src/types/operationInvalidationSource.ts&quot;]
   module_src_uploadAsset_ts[&quot;src/uploadAsset.ts&quot;]
+  module_src_utils_collectManifestNodes_ts[&quot;src/utils/collectManifestNodes.ts&quot;]
   export_BARCODE_SCANNER_TYPES[&quot;BARCODE_SCANNER_TYPES&quot;]
   module_src_barcodeScanRuntime_ts --&gt; export_BARCODE_SCANNER_TYPES
   export_ComponentRegistry[&quot;ComponentRegistry&quot;]
@@ -5915,6 +6059,37 @@ The body, host message and credentials of a failed response are never forwarded.
     <p>Reject signup until an active protected account has been safely cleared.</p>
 </article>
     </section>
+  </section><section id="view-src-features-bottomsheet-isgeneratedruntimebottomsheetrequired-ts" class="view" data-view="src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts" hidden>
+    <section class="panel">
+      <h2>src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts</h2>
+      <article class="item" data-search="isGeneratedRuntimeBottomSheetRequired src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts Detect a manifest composition that needs ZORA&#39;s optional bottom-sheet capability.">
+    <h3>isGeneratedRuntimeBottomSheetRequired</h3>
+    <p class="muted"><code>src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts:15:1</code></p>
+    <p>Detect a manifest composition that needs ZORA&#39;s optional bottom-sheet capability.</p>
+</article><article class="item" data-search="isBottomSheetNode src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts Match sheet-backed components; a Popover only mounts a sheet with its responsive presentation.">
+    <h3>isBottomSheetNode</h3>
+    <p class="muted"><code>src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts:22:1</code></p>
+    <p>Match sheet-backed components; a Popover only mounts a sheet with its responsive presentation.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-bottomsheet-rendergeneratedruntimebottomsheet-ts" class="view" data-view="src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts" hidden>
+    <section class="panel">
+      <h2>src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts</h2>
+      <article class="item" data-search="renderGeneratedRuntimeBottomSheet src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts Enable the ZORA bottom-sheet host beneath the gesture root its native sheets require.">
+    <h3>renderGeneratedRuntimeBottomSheet</h3>
+    <p class="muted"><code>src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts:2:1</code></p>
+    <p>Enable the ZORA bottom-sheet host beneath the gesture root its native sheets require.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-bottomsheet-resolvegeneratedruntimebottomsheetdependencies-ts" class="view" data-view="src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts" hidden>
+    <section class="panel">
+      <h2>src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts</h2>
+      <article class="item" data-search="resolveGeneratedRuntimeBottomSheetDependencies src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts Declare the native gesture and animation peers only when the bottom-sheet capability is enabled.">
+    <h3>resolveGeneratedRuntimeBottomSheetDependencies</h3>
+    <p class="muted"><code>src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts:8:1</code></p>
+    <p>Declare the native gesture and animation peers only when the bottom-sheet capability is enabled.</p>
+</article>
+    </section>
   </section><section id="view-src-features-capabilities-createexporuntimeeventcapabilityresolver-ts" class="view" data-view="src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts" hidden>
     <section class="panel">
       <h2>src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts</h2>
@@ -6533,7 +6708,7 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/generatedRuntimeShellBindingNames.ts</h2>
       <article class="item" data-search="createGeneratedRuntimeShellBindingNames src/generatedRuntimeShellBindingNames.ts List bindings emitted by the Runtime shell before composing application-owned component imports.">
     <h3>createGeneratedRuntimeShellBindingNames</h3>
-    <p class="muted"><code>src/generatedRuntimeShellBindingNames.ts:59:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellBindingNames.ts:60:1</code></p>
     <p>List bindings emitted by the Runtime shell before composing application-owned component imports.</p>
 </article>
     </section>
@@ -6604,11 +6779,11 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
     <p>Render the one standalone Runtime composition root used by generated Expo applications.</p>
 </article><article class="item" data-search="renderGeneratedRuntimeShellSource src/generatedRuntimeShellSource.ts Substitute the selected Runtime capability fragments into the stable generated shell template.">
     <h3>renderGeneratedRuntimeShellSource</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:105:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:106:1</code></p>
     <p>Substitute the selected Runtime capability fragments into the stable generated shell template.</p>
 </article><article class="item" data-search="createShellImports src/generatedRuntimeShellSource.ts Render only imports referenced by the selected generated shell capabilities.">
     <h3>createShellImports</h3>
-    <p class="muted"><code>src/generatedRuntimeShellSource.ts:157:1</code></p>
+    <p class="muted"><code>src/generatedRuntimeShellSource.ts:147:1</code></p>
     <p>Render only imports referenced by the selected generated shell capabilities.</p>
 </article>
     </section>
@@ -6657,27 +6832,19 @@ routes: unresolved `/ankh` routes remain the responsibility of their published o
       <h2>src/generatedZoraComponentRegistrySource.ts</h2>
       <article class="item" data-search="createGeneratedZoraComponentRegistrySource src/generatedZoraComponentRegistrySource.ts Render static ZORA entrypoint imports and a selected registry for every component reachable from an AppManifest.">
     <h3>createGeneratedZoraComponentRegistrySource</h3>
-    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:18:1</code></p>
+    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:19:1</code></p>
     <p>Render static ZORA entrypoint imports and a selected registry for every component reachable from an AppManifest.</p>
 </article><article class="item" data-search="assertStaticComponentRegistryEntries src/generatedZoraComponentRegistrySource.ts Refuse source-unsafe, duplicate, and ZORA-shadowing application registry entries.">
     <h3>assertStaticComponentRegistryEntries</h3>
-    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:62:1</code></p>
+    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:63:1</code></p>
     <p>Refuse source-unsafe, duplicate, and ZORA-shadowing application registry entries.</p>
-</article><article class="item" data-search="collectManifestComponentTypes src/generatedZoraComponentRegistrySource.ts Collect ZORA component types from every screen root, nested child, declared slot, and repeat-empty fallback.">
-    <h3>collectManifestComponentTypes</h3>
-    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:105:1</code></p>
-    <p>Collect ZORA component types from every screen root, nested child, declared slot, and repeat-empty fallback.</p>
-</article><article class="item" data-search="collectNodeTypes src/generatedZoraComponentRegistrySource.ts Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI.">
-    <h3>collectNodeTypes</h3>
-    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:114:1</code></p>
-    <p>Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI.</p>
 </article><article class="item" data-search="createComponentImports src/generatedZoraComponentRegistrySource.ts Render one deterministic named import per published ZORA component entrypoint.">
     <h3>createComponentImports</h3>
-    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:124:1</code></p>
+    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:106:1</code></p>
     <p>Render one deterministic named import per published ZORA component entrypoint.</p>
 </article><article class="item" data-search="createApplicationComponentImports src/generatedZoraComponentRegistrySource.ts Render deterministic static imports for application-owned components without dynamic module loading.">
     <h3>createApplicationComponentImports</h3>
-    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:138:1</code></p>
+    <p class="muted"><code>src/generatedZoraComponentRegistrySource.ts:120:1</code></p>
     <p>Render deterministic static imports for application-owned components without dynamic module loading.</p>
 </article>
     </section>
@@ -6981,6 +7148,15 @@ leave the origin and redirects are refused. The server keeps every authorization
     <p>Accept only one non-empty filename, never a path, URL, control-containing value, or reserved filename.</p>
 </article>
     </section>
+  </section><section id="view-src-rendergeneratedruntimeshellcapabilities-ts" class="view" data-view="src/renderGeneratedRuntimeShellCapabilities.ts" hidden>
+    <section class="panel">
+      <h2>src/renderGeneratedRuntimeShellCapabilities.ts</h2>
+      <article class="item" data-search="renderGeneratedRuntimeShellCapabilities src/renderGeneratedRuntimeShellCapabilities.ts Wrap the composed shell with its optional device-authentication, persistence, and sheet hosts.">
+    <h3>renderGeneratedRuntimeShellCapabilities</h3>
+    <p class="muted"><code>src/renderGeneratedRuntimeShellCapabilities.ts:6:1</code></p>
+    <p>Wrap the composed shell with its optional device-authentication, persistence, and sheet hosts.</p>
+</article>
+    </section>
   </section><section id="view-src-rendergeneratedruntimeshelldeviceauthentication-ts" class="view" data-view="src/renderGeneratedRuntimeShellDeviceAuthentication.ts" hidden>
     <section class="panel">
       <h2>src/renderGeneratedRuntimeShellDeviceAuthentication.ts</h2>
@@ -7085,6 +7261,15 @@ leave the origin and redirects are refused. The server keeps every authorization
     <p class="empty">No description available.</p>
 </article>
     </section>
+  </section><section id="view-src-resolvegeneratedruntimemanifestdependencies-ts" class="view" data-view="src/resolveGeneratedRuntimeManifestDependencies.ts" hidden>
+    <section class="panel">
+      <h2>src/resolveGeneratedRuntimeManifestDependencies.ts</h2>
+      <article class="item" data-search="resolveGeneratedRuntimeManifestDependencies src/resolveGeneratedRuntimeManifestDependencies.ts Select the generated-app dependencies that only specific manifest declarations require.">
+    <h3>resolveGeneratedRuntimeManifestDependencies</h3>
+    <p class="muted"><code>src/resolveGeneratedRuntimeManifestDependencies.ts:7:1</code></p>
+    <p>Select the generated-app dependencies that only specific manifest declarations require.</p>
+</article>
+    </section>
   </section><section id="view-src-serializeuploadassetinputasync-ts" class="view" data-view="src/serializeUploadAssetInputAsync.ts" hidden>
     <section class="panel">
       <h2>src/serializeUploadAssetInputAsync.ts</h2>
@@ -7148,6 +7333,19 @@ leave the origin and redirects are refused. The server keeps every authorization
     <h3>createBinaryString</h3>
     <p class="muted"><code>src/serializeUploadAssetInputAsync.ts:141:1</code></p>
     <p>Build a browser-compatible binary string in bounded chunks before native base64 encoding.</p>
+</article>
+    </section>
+  </section><section id="view-src-utils-collectmanifestnodes-ts" class="view" data-view="src/utils/collectManifestNodes.ts" hidden>
+    <section class="panel">
+      <h2>src/utils/collectManifestNodes.ts</h2>
+      <article class="item" data-search="collectManifestNodes src/utils/collectManifestNodes.ts Collect every screen root, nested child, declared slot, and repeat-empty fallback node.">
+    <h3>collectManifestNodes</h3>
+    <p class="muted"><code>src/utils/collectManifestNodes.ts:4:1</code></p>
+    <p>Collect every screen root, nested child, declared slot, and repeat-empty fallback node.</p>
+</article><article class="item" data-search="collectNodes src/utils/collectManifestNodes.ts Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI.">
+    <h3>collectNodes</h3>
+    <p class="muted"><code>src/utils/collectManifestNodes.ts:11:1</code></p>
+    <p>Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI.</p>
 </article>
     </section>
   </section>

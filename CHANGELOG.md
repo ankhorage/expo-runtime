@@ -1,5 +1,14 @@
 # @ankhorage/expo-runtime
 
+## 11.13.0
+
+### Minor Changes
+
+- 8400ebe: Enable ZORA's `bottomSheet` capability in the generated runtime shell when the manifest composes a
+  responsive `Popover` (also inside `AppBar` slots), `BottomSheet`, `Select`, `DatePicker`,
+  `TimePicker`, or `ColorPicker`. Such apps also get the gesture-handler root and the gesture-handler,
+  Reanimated, and Worklets dependencies.
+
 ## 11.12.0
 
 ### Minor Changes

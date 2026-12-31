@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.12.0",
+      "value": "v11.13.0",
       "color": "cb3837"
     },
     {
@@ -561,6 +561,35 @@
       ]
     },
     {
+      "path": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/utils/collectManifestNodes.ts"
+      ],
+      "exports": [
+        "isGeneratedRuntimeBottomSheetRequired"
+      ]
+    },
+    {
+      "path": "src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "renderGeneratedRuntimeBottomSheet"
+      ]
+    },
+    {
+      "path": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+        "src/platform.ts"
+      ],
+      "exports": [
+        "resolveGeneratedRuntimeBottomSheetDependencies"
+      ]
+    },
+    {
       "path": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",
       "isEntrypoint": false,
       "dependencies": [],
@@ -833,10 +862,10 @@
         "src/generatedRuntimeMapMarkerImagesSource.ts",
         "src/generatedRuntimeNavigatorGuardsSource.ts",
         "src/generatedRuntimeShellSource.ts",
-        "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/platform.ts",
         "src/resolveExpoRuntimePlan.ts",
+        "src/resolveGeneratedRuntimeManifestDependencies.ts",
         "src/types/generatedRuntimeHostExtensions.ts",
         "src/types/operationInvalidation.ts"
       ],
@@ -858,12 +887,12 @@
         "src/features/navigation/constants/generatedScreenNavigation.ts",
         "src/generatedAppOutput.ts",
         "src/generatedRuntimeShellBindingNames.ts",
-        "src/generatedRuntimeStatePersistenceDependencies.ts",
         "src/generatedSourceValidation.ts",
         "src/generatedZoraComponentRegistrySource.ts",
         "src/getGeneratedAppScreenSourceDependencies.ts",
         "src/renderGeneratedSourceImports.ts",
-        "src/resolveExpoRuntimePlan.ts"
+        "src/resolveExpoRuntimePlan.ts",
+        "src/resolveGeneratedRuntimeManifestDependencies.ts"
       ],
       "exports": [
         "ExpoRuntimeGeneratedAppSourceDiagnostic",
@@ -991,6 +1020,7 @@
         "src/createGeneratedRuntimeAuthGuardFragments.ts",
         "src/createGeneratedRuntimeComponentRegistryExpression.ts",
         "src/createGeneratedRuntimeInvalidation.ts",
+        "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
         "src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts",
         "src/features/hostExtensions/createGeneratedRuntimeOperationTransportSource.ts",
         "src/features/hostExtensions/renderGeneratedRuntimeHostExtensions.ts",
@@ -1002,8 +1032,7 @@
         "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
         "src/generatedRuntimeShellImports.ts",
         "src/generatedRuntimeStatePersistenceSource.ts",
-        "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
-        "src/renderGeneratedRuntimeStatePersistence.ts",
+        "src/renderGeneratedRuntimeShellCapabilities.ts",
         "src/renderGeneratedSourceImports.ts",
         "src/types/generatedRuntimeHostExtensions.ts",
         "src/types/operationInvalidation.ts"
@@ -1051,7 +1080,8 @@
       "path": "src/generatedZoraComponentRegistrySource.ts",
       "isEntrypoint": false,
       "dependencies": [
-        "src/generatedSourceValidation.ts"
+        "src/generatedSourceValidation.ts",
+        "src/utils/collectManifestNodes.ts"
       ],
       "exports": [
         "createGeneratedZoraComponentRegistrySource",
@@ -1412,6 +1442,18 @@
       ]
     },
     {
+      "path": "src/renderGeneratedRuntimeShellCapabilities.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts",
+        "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+        "src/renderGeneratedRuntimeStatePersistence.ts"
+      ],
+      "exports": [
+        "renderGeneratedRuntimeShellCapabilities"
+      ]
+    },
+    {
       "path": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1452,6 +1494,17 @@
         "ExpoRuntimePlanningScreen",
         "ExpoRuntimeProviderId",
         "resolveExpoRuntimePlan"
+      ]
+    },
+    {
+      "path": "src/resolveGeneratedRuntimeManifestDependencies.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts",
+        "src/generatedRuntimeStatePersistenceDependencies.ts"
+      ],
+      "exports": [
+        "resolveGeneratedRuntimeManifestDependencies"
       ]
     },
     {
@@ -1593,6 +1646,14 @@
       "exports": [
         "readAuthenticatedMediaResponseAsync",
         "serializeUploadAssetInputAsync"
+      ]
+    },
+    {
+      "path": "src/utils/collectManifestNodes.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "collectManifestNodes"
       ]
     }
   ],
@@ -5324,6 +5385,50 @@
       }
     },
     {
+      "name": "isGeneratedRuntimeBottomSheetRequired",
+      "description": "Detect a manifest composition that needs ZORA's optional bottom-sheet capability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "isBottomSheetNode",
+      "description": "Match sheet-backed components; a Popover only mounts a sheet with its responsive presentation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderGeneratedRuntimeBottomSheet",
+      "description": "Enable the ZORA bottom-sheet host beneath the gesture root its native sheets require.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts",
+        "line": 2,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveGeneratedRuntimeBottomSheetDependencies",
+      "description": "Declare the native gesture and animation peers only when the bottom-sheet capability is enabled.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
       "name": "createExpoRuntimeEventCapabilityResolver",
       "description": "Bind the Runtime event resolver to the supplied ZORA component metadata.",
       "see": [],
@@ -6573,7 +6678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellBindingNames.ts",
-        "line": 59,
+        "line": 60,
         "column": 1
       }
     },
@@ -6727,7 +6832,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 105,
+        "line": 106,
         "column": 1
       }
     },
@@ -6738,7 +6843,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellSource.ts",
-        "line": 157,
+        "line": 147,
         "column": 1
       }
     },
@@ -6804,7 +6909,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 18,
+        "line": 19,
         "column": 1
       }
     },
@@ -6815,29 +6920,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 62,
-        "column": 1
-      }
-    },
-    {
-      "name": "collectManifestComponentTypes",
-      "description": "Collect ZORA component types from every screen root, nested child, declared slot, and repeat-empty fallback.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 105,
-        "column": 1
-      }
-    },
-    {
-      "name": "collectNodeTypes",
-      "description": "Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 114,
+        "line": 63,
         "column": 1
       }
     },
@@ -6848,7 +6931,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 124,
+        "line": 106,
         "column": 1
       }
     },
@@ -6859,7 +6942,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedZoraComponentRegistrySource.ts",
-        "line": 138,
+        "line": 120,
         "column": 1
       }
     },
@@ -7425,6 +7508,17 @@
       }
     },
     {
+      "name": "renderGeneratedRuntimeShellCapabilities",
+      "description": "Wrap the composed shell with its optional device-authentication, persistence, and sheet hosts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/renderGeneratedRuntimeShellCapabilities.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
       "name": "renderGeneratedRuntimeShellDeviceAuthentication",
       "description": "Substitute generated device authentication host fragments into the Runtime shell.",
       "see": [],
@@ -7656,6 +7750,17 @@
       }
     },
     {
+      "name": "resolveGeneratedRuntimeManifestDependencies",
+      "description": "Select the generated-app dependencies that only specific manifest declarations require.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/resolveGeneratedRuntimeManifestDependencies.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
       "name": "serializeUploadAssetInputAsync",
       "description": "Serialize local ZORA upload assets to the broker's declared base64 input while leaving all other input for server validation.",
       "see": [],
@@ -7817,6 +7922,28 @@
       "sourceLocation": {
         "filePath": "src/serializeUploadAssetInputAsync.ts",
         "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectManifestNodes",
+      "description": "Collect every screen root, nested child, declared slot, and repeat-empty fallback node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/collectManifestNodes.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectNodes",
+      "description": "Traverse the serializable UiNode references Runtime can render without treating arbitrary props as executable UI.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/collectManifestNodes.ts",
+        "line": 11,
         "column": 1
       }
     }
@@ -8220,11 +8347,6 @@
       },
       {
         "fromPath": "src/generatedAppScaffold.ts",
-        "toPath": "src/generatedRuntimeStatePersistenceDependencies.ts",
-        "sourcePath": "src/generatedAppScaffold.ts"
-      },
-      {
-        "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/generatedZoraComponentRegistrySource.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
@@ -8236,6 +8358,11 @@
       {
         "fromPath": "src/generatedAppScaffold.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
+        "sourcePath": "src/generatedAppScaffold.ts"
+      },
+      {
+        "fromPath": "src/generatedAppScaffold.ts",
+        "toPath": "src/resolveGeneratedRuntimeManifestDependencies.ts",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
@@ -8285,11 +8412,6 @@
       },
       {
         "fromPath": "src/generatedAppSources.ts",
-        "toPath": "src/generatedRuntimeStatePersistenceDependencies.ts",
-        "sourcePath": "src/generatedAppSources.ts"
-      },
-      {
-        "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/generatedSourceValidation.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
@@ -8311,6 +8433,11 @@
       {
         "fromPath": "src/generatedAppSources.ts",
         "toPath": "src/resolveExpoRuntimePlan.ts",
+        "sourcePath": "src/generatedAppSources.ts"
+      },
+      {
+        "fromPath": "src/generatedAppSources.ts",
+        "toPath": "src/resolveGeneratedRuntimeManifestDependencies.ts",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -8375,6 +8502,11 @@
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
+        "toPath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromPath": "src/generatedRuntimeShellSource.ts",
         "toPath": "src/features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
@@ -8430,12 +8562,7 @@
       },
       {
         "fromPath": "src/generatedRuntimeShellSource.ts",
-        "toPath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromPath": "src/generatedRuntimeShellSource.ts",
-        "toPath": "src/renderGeneratedRuntimeStatePersistence.ts",
+        "toPath": "src/renderGeneratedRuntimeShellCapabilities.ts",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -8456,6 +8583,11 @@
       {
         "fromPath": "src/generatedZoraComponentRegistrySource.ts",
         "toPath": "src/generatedSourceValidation.ts",
+        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
+      },
+      {
+        "fromPath": "src/generatedZoraComponentRegistrySource.ts",
+        "toPath": "src/utils/collectManifestNodes.ts",
         "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
       },
       {
@@ -8644,6 +8776,21 @@
         "sourcePath": "src/planning.ts"
       },
       {
+        "fromPath": "src/renderGeneratedRuntimeShellCapabilities.ts",
+        "toPath": "src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts",
+        "sourcePath": "src/renderGeneratedRuntimeShellCapabilities.ts"
+      },
+      {
+        "fromPath": "src/renderGeneratedRuntimeShellCapabilities.ts",
+        "toPath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
+        "sourcePath": "src/renderGeneratedRuntimeShellCapabilities.ts"
+      },
+      {
+        "fromPath": "src/renderGeneratedRuntimeShellCapabilities.ts",
+        "toPath": "src/renderGeneratedRuntimeStatePersistence.ts",
+        "sourcePath": "src/renderGeneratedRuntimeShellCapabilities.ts"
+      },
+      {
         "fromPath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts",
         "toPath": "src/generatedRuntimeShellDeviceAuthenticationSource.ts",
         "sourcePath": "src/renderGeneratedRuntimeShellDeviceAuthentication.ts"
@@ -8662,6 +8809,16 @@
         "fromPath": "src/resolveExpoRuntimePlan.ts",
         "toPath": "src/types/expoRuntimePlanning.ts",
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
+      },
+      {
+        "fromPath": "src/resolveGeneratedRuntimeManifestDependencies.ts",
+        "toPath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts",
+        "sourcePath": "src/resolveGeneratedRuntimeManifestDependencies.ts"
+      },
+      {
+        "fromPath": "src/resolveGeneratedRuntimeManifestDependencies.ts",
+        "toPath": "src/generatedRuntimeStatePersistenceDependencies.ts",
+        "sourcePath": "src/resolveGeneratedRuntimeManifestDependencies.ts"
       },
       {
         "fromPath": "src/routeDelivery.ts",
@@ -8862,6 +9019,21 @@
         "fromPath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts",
         "toPath": "src/uploadAsset.ts",
         "sourcePath": "src/features/apiOperations/resolveLocalOperationResultAsync.ts"
+      },
+      {
+        "fromPath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+        "toPath": "src/utils/collectManifestNodes.ts",
+        "sourcePath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts"
+      },
+      {
+        "fromPath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts",
+        "toPath": "src/platform.ts",
+        "sourcePath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts"
+      },
+      {
+        "fromPath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts",
+        "toPath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts",
+        "sourcePath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts"
       },
       {
         "fromPath": "src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts",
@@ -9203,8 +9375,8 @@
       },
       {
         "fromSymbol": "createGeneratedAppScaffoldFiles",
-        "toSymbol": "resolveGeneratedRuntimeStatePersistenceDependencies",
-        "callExpression": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "toSymbol": "resolveGeneratedRuntimeManifestDependencies",
+        "callExpression": "resolveGeneratedRuntimeManifestDependencies",
         "sourcePath": "src/generatedAppScaffold.ts"
       },
       {
@@ -9317,8 +9489,8 @@
       },
       {
         "fromSymbol": "resolveExpoRuntimeGeneratedAppSources",
-        "toSymbol": "resolveGeneratedRuntimeStatePersistenceDependencies",
-        "callExpression": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "toSymbol": "resolveGeneratedRuntimeManifestDependencies",
+        "callExpression": "resolveGeneratedRuntimeManifestDependencies",
         "sourcePath": "src/generatedAppSources.ts"
       },
       {
@@ -9635,6 +9807,12 @@
       },
       {
         "fromSymbol": "createGeneratedRuntimeShellSource",
+        "toSymbol": "isGeneratedRuntimeBottomSheetRequired",
+        "callExpression": "isGeneratedRuntimeBottomSheetRequired",
+        "sourcePath": "src/generatedRuntimeShellSource.ts"
+      },
+      {
+        "fromSymbol": "createGeneratedRuntimeShellSource",
         "toSymbol": "createGeneratedRuntimeCapabilityExecutorSource",
         "callExpression": "createGeneratedRuntimeCapabilityExecutorSource",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
@@ -9677,14 +9855,8 @@
       },
       {
         "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "renderGeneratedRuntimeStatePersistence",
-        "callExpression": "renderGeneratedRuntimeStatePersistence",
-        "sourcePath": "src/generatedRuntimeShellSource.ts"
-      },
-      {
-        "fromSymbol": "renderGeneratedRuntimeShellSource",
-        "toSymbol": "renderGeneratedRuntimeShellDeviceAuthentication",
-        "callExpression": "renderGeneratedRuntimeShellDeviceAuthentication",
+        "toSymbol": "renderGeneratedRuntimeShellCapabilities",
+        "callExpression": "renderGeneratedRuntimeShellCapabilities",
         "sourcePath": "src/generatedRuntimeShellSource.ts"
       },
       {
@@ -9701,8 +9873,8 @@
       },
       {
         "fromSymbol": "createGeneratedZoraComponentRegistrySource",
-        "toSymbol": "collectManifestComponentTypes",
-        "callExpression": "collectManifestComponentTypes",
+        "toSymbol": "collectManifestNodes",
+        "callExpression": "collectManifestNodes",
         "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
       },
       {
@@ -9733,12 +9905,6 @@
         "fromSymbol": "assertStaticComponentRegistryEntries",
         "toSymbol": "isStaticModuleSpecifier",
         "callExpression": "isStaticModuleSpecifier",
-        "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
-      },
-      {
-        "fromSymbol": "src/generatedZoraComponentRegistrySource.ts",
-        "toSymbol": "collectNodeTypes",
-        "callExpression": "collectNodeTypes",
         "sourcePath": "src/generatedZoraComponentRegistrySource.ts"
       },
       {
@@ -10006,6 +10172,24 @@
         "sourcePath": "src/readAuthenticatedMediaResponseAsync.ts"
       },
       {
+        "fromSymbol": "renderGeneratedRuntimeShellCapabilities",
+        "toSymbol": "renderGeneratedRuntimeBottomSheet",
+        "callExpression": "renderGeneratedRuntimeBottomSheet",
+        "sourcePath": "src/renderGeneratedRuntimeShellCapabilities.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellCapabilities",
+        "toSymbol": "renderGeneratedRuntimeStatePersistence",
+        "callExpression": "renderGeneratedRuntimeStatePersistence",
+        "sourcePath": "src/renderGeneratedRuntimeShellCapabilities.ts"
+      },
+      {
+        "fromSymbol": "renderGeneratedRuntimeShellCapabilities",
+        "toSymbol": "renderGeneratedRuntimeShellDeviceAuthentication",
+        "callExpression": "renderGeneratedRuntimeShellDeviceAuthentication",
+        "sourcePath": "src/renderGeneratedRuntimeShellCapabilities.ts"
+      },
+      {
         "fromSymbol": "renderGeneratedRuntimeShellDeviceAuthentication",
         "toSymbol": "createDeviceAuthenticationHostSource",
         "callExpression": "createDeviceAuthenticationHostSource",
@@ -10198,6 +10382,18 @@
         "sourcePath": "src/resolveExpoRuntimePlan.ts"
       },
       {
+        "fromSymbol": "resolveGeneratedRuntimeManifestDependencies",
+        "toSymbol": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "callExpression": "resolveGeneratedRuntimeStatePersistenceDependencies",
+        "sourcePath": "src/resolveGeneratedRuntimeManifestDependencies.ts"
+      },
+      {
+        "fromSymbol": "resolveGeneratedRuntimeManifestDependencies",
+        "toSymbol": "resolveGeneratedRuntimeBottomSheetDependencies",
+        "callExpression": "resolveGeneratedRuntimeBottomSheetDependencies",
+        "sourcePath": "src/resolveGeneratedRuntimeManifestDependencies.ts"
+      },
+      {
         "fromSymbol": "serializeUploadAssetInputAsync",
         "toSymbol": "isLocalUploadAsset",
         "callExpression": "isLocalUploadAsset",
@@ -10370,6 +10566,12 @@
         "toSymbol": "arrayBuffer",
         "callExpression": "source.file.arrayBuffer",
         "sourcePath": "src/mediaPicker/readSelectedBytes.ts"
+      },
+      {
+        "fromSymbol": "src/utils/collectManifestNodes.ts",
+        "toSymbol": "collectNodes",
+        "callExpression": "collectNodes",
+        "sourcePath": "src/utils/collectManifestNodes.ts"
       },
       {
         "fromSymbol": "createAuthenticatedInternalRuntimeOperationInvalidationSource",
@@ -10736,6 +10938,18 @@
         "toSymbol": "readAuthIdentifier",
         "callExpression": "readAuthIdentifier",
         "sourcePath": "src/features/auth/createExpoRuntimeAuthCapabilityExecutor.ts"
+      },
+      {
+        "fromSymbol": "isGeneratedRuntimeBottomSheetRequired",
+        "toSymbol": "collectManifestNodes",
+        "callExpression": "collectManifestNodes",
+        "sourcePath": "src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts"
+      },
+      {
+        "fromSymbol": "resolveGeneratedRuntimeBottomSheetDependencies",
+        "toSymbol": "isGeneratedRuntimeBottomSheetRequired",
+        "callExpression": "isGeneratedRuntimeBottomSheetRequired",
+        "sourcePath": "src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts"
       },
       {
         "fromSymbol": "src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts",

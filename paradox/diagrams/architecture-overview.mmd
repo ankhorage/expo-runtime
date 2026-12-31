@@ -104,6 +104,15 @@ graph TD
   package__ankhorage_expo_runtime -.-> module_src_features_auth_createExpoRuntimeAuthCapabilityExecutor_ts
   module_src_features_auth_createProtectedSessionSignUpSource_ts["src/features/auth/createProtectedSessionSignUpSource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_auth_createProtectedSessionSignUpSource_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts["src/features/bottomSheet/isGeneratedRuntimeBottomSheetRequired.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts --> module_src_utils_collectManifestNodes_ts
+  module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts["src/features/bottomSheet/renderGeneratedRuntimeBottomSheet.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts["src/features/bottomSheet/resolveGeneratedRuntimeBottomSheetDependencies.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --> module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
+  module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts --> module_src_platform_ts
   module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts["src/features/capabilities/createExpoRuntimeEventCapabilityResolver.ts"]
   package__ankhorage_expo_runtime -.-> module_src_features_capabilities_createExpoRuntimeEventCapabilityResolver_ts
   module_src_features_capabilities_executeExpoRuntimeCapabilityAsync_ts["src/features/capabilities/executeExpoRuntimeCapabilityAsync.ts"]
@@ -183,10 +192,10 @@ graph TD
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeMapMarkerImagesSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeNavigatorGuardsSource_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeShellSource_ts
-  module_src_generatedAppScaffold_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppScaffold_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppScaffold_ts --> module_src_platform_ts
   module_src_generatedAppScaffold_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppScaffold_ts --> module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAppScaffold_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedAppScaffold_ts --> module_src_types_operationInvalidation_ts
   module_src_generatedAppSources_ts["src/generatedAppSources.ts"]
@@ -198,12 +207,12 @@ graph TD
   module_src_generatedAppSources_ts --> module_src_features_navigation_constants_generatedScreenNavigation_ts
   module_src_generatedAppSources_ts --> module_src_generatedAppOutput_ts
   module_src_generatedAppSources_ts --> module_src_generatedRuntimeShellBindingNames_ts
-  module_src_generatedAppSources_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_generatedAppSources_ts --> module_src_generatedSourceValidation_ts
   module_src_generatedAppSources_ts --> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedAppSources_ts --> module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_generatedAppSources_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedAppSources_ts --> module_src_resolveExpoRuntimePlan_ts
+  module_src_generatedAppSources_ts --> module_src_resolveGeneratedRuntimeManifestDependencies_ts
   module_src_generatedAuthProvider_ts["src/generatedAuthProvider.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedAuthProvider_ts
   module_src_generatedExpoProjectSources_ts["src/generatedExpoProjectSources.ts"]
@@ -240,6 +249,7 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeAuthGuardFragments_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeComponentRegistryExpression_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_createGeneratedRuntimeInvalidation_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_features_bottomSheet_isGeneratedRuntimeBottomSheetRequired_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_createGeneratedRuntimeCapabilityExecutorSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_createGeneratedRuntimeOperationTransportSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_features_hostExtensions_renderGeneratedRuntimeHostExtensions_ts
@@ -251,8 +261,7 @@ graph TD
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeShellImports_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_generatedRuntimeStatePersistenceSource_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
-  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
+  module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedRuntimeShellCapabilities_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_renderGeneratedSourceImports_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_types_generatedRuntimeHostExtensions_ts
   module_src_generatedRuntimeShellSource_ts --> module_src_types_operationInvalidation_ts
@@ -267,6 +276,7 @@ graph TD
   module_src_generatedZoraComponentRegistrySource_ts["src/generatedZoraComponentRegistrySource.ts"]
   package__ankhorage_expo_runtime -.-> module_src_generatedZoraComponentRegistrySource_ts
   module_src_generatedZoraComponentRegistrySource_ts --> module_src_generatedSourceValidation_ts
+  module_src_generatedZoraComponentRegistrySource_ts --> module_src_utils_collectManifestNodes_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts["src/getGeneratedAppScreenSourceDependencies.ts"]
   package__ankhorage_expo_runtime -.-> module_src_getGeneratedAppScreenSourceDependencies_ts
   module_src_getGeneratedAppScreenSourceDependencies_ts --> module_src_platform_ts
@@ -335,6 +345,11 @@ graph TD
   module_src_platform_ts["src/platform.ts"]
   module_src_readAuthenticatedMediaResponseAsync_ts["src/readAuthenticatedMediaResponseAsync.ts"]
   package__ankhorage_expo_runtime -.-> module_src_readAuthenticatedMediaResponseAsync_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts["src/renderGeneratedRuntimeShellCapabilities.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_renderGeneratedRuntimeShellCapabilities_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --> module_src_features_bottomSheet_renderGeneratedRuntimeBottomSheet_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
+  module_src_renderGeneratedRuntimeShellCapabilities_ts --> module_src_renderGeneratedRuntimeStatePersistence_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts["src/renderGeneratedRuntimeShellDeviceAuthentication.ts"]
   package__ankhorage_expo_runtime -.-> module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts
   module_src_renderGeneratedRuntimeShellDeviceAuthentication_ts --> module_src_generatedRuntimeShellDeviceAuthenticationSource_ts
@@ -347,6 +362,10 @@ graph TD
   module_src_resolveExpoRuntimePlan_ts --> module_src_collectExpoRuntimeManifestRequirements_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_expoRuntimePlanningMetadata_ts
   module_src_resolveExpoRuntimePlan_ts --> module_src_types_expoRuntimePlanning_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts["src/resolveGeneratedRuntimeManifestDependencies.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_resolveGeneratedRuntimeManifestDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --> module_src_features_bottomSheet_resolveGeneratedRuntimeBottomSheetDependencies_ts
+  module_src_resolveGeneratedRuntimeManifestDependencies_ts --> module_src_generatedRuntimeStatePersistenceDependencies_ts
   module_src_routeDelivery_ts["src/routeDelivery.ts"]
   package__ankhorage_expo_runtime -.-> module_src_routeDelivery_ts
   module_src_serializeUploadAssetInputAsync_ts["src/serializeUploadAssetInputAsync.ts"]
@@ -371,3 +390,5 @@ graph TD
   module_src_types_operationInvalidationSource_ts --> module_src_types_operationInvalidation_ts
   module_src_uploadAsset_ts["src/uploadAsset.ts"]
   package__ankhorage_expo_runtime -.-> module_src_uploadAsset_ts
+  module_src_utils_collectManifestNodes_ts["src/utils/collectManifestNodes.ts"]
+  package__ankhorage_expo_runtime -.-> module_src_utils_collectManifestNodes_ts
