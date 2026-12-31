@@ -13,10 +13,10 @@ import {
   createGeneratedRuntimeShellSource,
   resolveGeneratedProtectedSessionConfiguration,
 } from './generatedRuntimeShellSource';
-import { resolveGeneratedRuntimeStatePersistenceDependencies } from './generatedRuntimeStatePersistenceDependencies';
 import type { ExpoRuntimeGeneratedAppComponentRegistryEntry } from './generatedZoraComponentRegistrySource';
 import { EXPO_PLATFORM } from './platform';
 import type { ExpoRuntimePlan } from './resolveExpoRuntimePlan';
+import { resolveGeneratedRuntimeManifestDependencies } from './resolveGeneratedRuntimeManifestDependencies';
 import type { ExpoRuntimeGeneratedAppHostExtensions } from './types/generatedRuntimeHostExtensions';
 import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
 
@@ -92,7 +92,7 @@ function createGeneratedAppScaffoldFiles(
   const project = resolveExpoRuntimeExpoProjectSources(manifest.metadata, {
     ...output.dependencies,
     ...GENERATED_APP_SCREEN_SOURCE_DEPENDENCIES,
-    ...resolveGeneratedRuntimeStatePersistenceDependencies(manifest),
+    ...resolveGeneratedRuntimeManifestDependencies(manifest),
     ...resolveAuthDependencies(authProvider, protectedSession !== undefined),
     '@ankhorage/expo-runtime': GENERATED_RUNTIME_DEPENDENCY_VERSIONS['@ankhorage/expo-runtime'],
     'expo-status-bar': EXPO_PLATFORM.packages.statusBar.version,

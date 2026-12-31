@@ -9,6 +9,7 @@ import {
   createGeneratedRuntimeInvalidation,
   type GeneratedRuntimeInvalidation,
 } from './createGeneratedRuntimeInvalidation';
+import { isGeneratedRuntimeBottomSheetRequired } from './features/bottomSheet/isGeneratedRuntimeBottomSheetRequired';
 import { createGeneratedRuntimeCapabilityExecutorSource } from './features/hostExtensions/createGeneratedRuntimeCapabilityExecutorSource';
 import { createGeneratedRuntimeOperationTransportSource } from './features/hostExtensions/createGeneratedRuntimeOperationTransportSource';
 import { renderGeneratedRuntimeHostExtensions } from './features/hostExtensions/renderGeneratedRuntimeHostExtensions';
@@ -20,8 +21,7 @@ import { resolveGeneratedProtectedSessionConfiguration } from './generatedRuntim
 import { createProtectedSessionHostSource } from './generatedRuntimeShellDeviceAuthenticationSource';
 import { createGeneratedRuntimeShellImports } from './generatedRuntimeShellImports';
 import { createGeneratedRuntimeStatePersistenceSource } from './generatedRuntimeStatePersistenceSource';
-import { renderGeneratedRuntimeShellDeviceAuthentication } from './renderGeneratedRuntimeShellDeviceAuthentication';
-import { renderGeneratedRuntimeStatePersistence } from './renderGeneratedRuntimeStatePersistence';
+import { renderGeneratedRuntimeShellCapabilities } from './renderGeneratedRuntimeShellCapabilities';
 import { renderGeneratedSourceImports } from './renderGeneratedSourceImports';
 import type { ExpoRuntimeGeneratedAppHostExtensions } from './types/generatedRuntimeHostExtensions';
 import type { ExpoRuntimeOperationInvalidationTarget } from './types/operationInvalidation';
@@ -47,7 +47,6 @@ export function createGeneratedRuntimeShellSource(
   const authEnabled = authProvider !== undefined;
   const protectedSessionEnabled =
     resolveGeneratedProtectedSessionConfiguration(manifest, authProvider) !== undefined;
-  const barcodeScannerEnabled = runtimeAdapters.includes('ExpoBarcodeScannerAdapter');
   const deviceAuthenticationEnabled = providers.includes('deviceAuthentication');
   const statePersistenceEnabled =
     manifest.state?.persistence !== undefined && manifest.state.persistence !== false;
@@ -66,7 +65,8 @@ export function createGeneratedRuntimeShellSource(
     authGuard: createGeneratedRuntimeAuthGuardFragments(manifest, authEnabled, environment),
     authenticatedSources,
     authEnabled,
-    barcodeScannerEnabled,
+    barcodeScannerEnabled: runtimeAdapters.includes('ExpoBarcodeScannerAdapter'),
+    bottomSheetEnabled: isGeneratedRuntimeBottomSheetRequired(manifest),
     capabilityExecutor: createGeneratedRuntimeCapabilityExecutorSource(
       authEnabled ? invalidation.authExecutor : hostExtensions.applicationExecutor,
     ),
@@ -90,6 +90,7 @@ interface GeneratedRuntimeShellSourceOptions {
   readonly authenticatedSources: string;
   readonly authGuard: GeneratedRuntimeAuthGuardFragments;
   readonly barcodeScannerEnabled: boolean;
+  readonly bottomSheetEnabled: boolean;
   readonly capabilityExecutor: string;
   readonly deviceAuthenticationEnabled: boolean;
   readonly hostExtensions: ReturnType<typeof resolveGeneratedRuntimeHostExtensions>;
@@ -103,14 +104,7 @@ interface GeneratedRuntimeShellSourceOptions {
 
 /*** Substitute the selected Runtime capability fragments into the stable generated shell template. */
 function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceOptions): string {
-  const {
-    authenticatedSources,
-    barcodeScannerEnabled,
-    deviceAuthenticationEnabled,
-    protectedSessionEnabled,
-    statePersistenceEnabled,
-    statePersistenceSource,
-  } = options;
+  const { authenticatedSources, barcodeScannerEnabled, protectedSessionEnabled } = options;
   const template = renderGeneratedRuntimeHostExtensions(
     GENERATED_RUNTIME_SHELL_SOURCE,
     options.hostExtensions,
@@ -146,17 +140,13 @@ function renderGeneratedRuntimeShellSource(options: GeneratedRuntimeShellSourceO
     )
     .replace('__CAPABILITY_EXECUTOR__', options.capabilityExecutor)
     .replace('__PROVIDERS__', JSON.stringify(options.providers));
-  return renderGeneratedRuntimeStatePersistence(
-    renderGeneratedRuntimeShellDeviceAuthentication(source, deviceAuthenticationEnabled),
-    statePersistenceEnabled,
-    statePersistenceSource,
-  );
+  return renderGeneratedRuntimeShellCapabilities(source, options);
 }
 
 /*** Render only imports referenced by the selected generated shell capabilities. */
 function createShellImports(options: GeneratedRuntimeShellSourceOptions): string {
-  return renderGeneratedSourceImports(
-    createGeneratedRuntimeShellImports(
+  return renderGeneratedSourceImports([
+    ...createGeneratedRuntimeShellImports(
       options.authEnabled,
       options.barcodeScannerEnabled,
       options.deviceAuthenticationEnabled,
@@ -165,7 +155,10 @@ function createShellImports(options: GeneratedRuntimeShellSourceOptions): string
       options.invalidation.mode,
       options.hostExtensions,
     ),
-  );
+    ...(options.bottomSheetEnabled
+      ? ["import { GestureHandlerRootView } from 'react-native-gesture-handler';"]
+      : []),
+  ]);
 }
 
 const GENERATED_RUNTIME_SHELL_SOURCE = `__IMPORTS__

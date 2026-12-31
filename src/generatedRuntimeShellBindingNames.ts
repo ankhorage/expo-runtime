@@ -30,6 +30,7 @@ const GENERATED_RUNTIME_SHELL_BINDING_NAMES = [
   'RuntimeCapabilityExecutor',
   'RuntimeRendererConfigProvider',
   'ZoraProvider',
+  'GestureHandlerRootView',
   'ZORA_COMPONENT_META',
   'useGlobalSearchParams',
   'usePathname',
