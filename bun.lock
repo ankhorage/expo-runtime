@@ -49,9 +49,9 @@
         "typescript": "~6.0.3",
       },
       "peerDependencies": {
-        "@ankhorage/permissions": "^0.4.40",
-        "@ankhorage/runtime": "^6.15.6",
-        "@ankhorage/zora": "^36.15.2",
+        "@ankhorage/permissions": "^0.4.41",
+        "@ankhorage/runtime": "^6.15.9",
+        "@ankhorage/zora": "^36.17.1",
         "@react-native-vector-icons/fontawesome": "^13.1.4",
         "@react-native-vector-icons/fontawesome5": "^13.1.4",
         "@react-native-vector-icons/fontawesome6": "^13.1.4",
