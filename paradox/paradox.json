@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v11.13.2",
+      "value": "v11.13.3",
       "color": "cb3837"
     },
     {
@@ -6414,7 +6414,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 283,
+        "line": 284,
         "column": 1
       }
     },
@@ -6425,7 +6425,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedAppSources.ts",
-        "line": 301,
+        "line": 302,
         "column": 1
       }
     },
@@ -6678,7 +6678,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/generatedRuntimeShellBindingNames.ts",
-        "line": 60,
+        "line": 61,
         "column": 1
       }
     },

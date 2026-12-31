@@ -1,5 +1,11 @@
 # @ankhorage/expo-runtime
 
+## 11.13.3
+
+### Patch Changes
+
+- b3d0ad1: Compose the generated screen navigation executor per action so generated apps pass `react-hooks/refs`.
+
 ## 11.13.2
 
 ### Patch Changes
