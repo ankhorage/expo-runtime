@@ -9,6 +9,7 @@ import { getExpoBundledMediaRegistrySource } from './bundledMediaRegistrySource'
 import { createGeneratedRuntimeComponentRegistrySource } from './createGeneratedRuntimeComponentRegistrySource';
 import { collectNavigatorGuardIds } from './features/navigation/collectNavigatorGuardIds';
 import { collectNavigatorScreenIds } from './features/navigation/collectNavigatorScreenIds';
+import { GENERATED_SCREEN_NAVIGATION_SOURCE } from './features/navigation/constants/generatedScreenNavigation';
 import {
   type ExpoRuntimeGeneratedAppOutputPlan,
   resolveExpoRuntimeGeneratedAppOutput,
@@ -239,7 +240,18 @@ function createRuntimeManifestScreensSource(
     .join('\n');
   const imports = renderGeneratedSourceImports([
     "import type { AppManifest } from '@ankhorage/contracts';",
-    "import { RuntimeScreen } from '@ankhorage/runtime';",
+    `import {
+  createExpoRuntimeNavigationExecutor,
+  createExpoRuntimeRouterAdapter,
+} from '@ankhorage/expo-runtime/capability-bridge';`,
+    "import { useNavigatorBack } from '@ankhorage/navigator/master-detail';",
+    `import {
+  RuntimeRendererConfigProvider,
+  RuntimeScreen,
+  useRuntimeRendererConfig,
+} from '@ankhorage/runtime';`,
+    "import { useRouter } from 'expo-router';",
+    "import { type ReactNode, useLayoutEffect, useMemo, useRef } from 'react';",
     `import runtimeManifest from ${toSingleQuotedSourceLiteral(manifestModuleSpecifier)};`,
     "import { runtimeComponentRegistry } from './runtimeComponentRegistry';",
   ]);
@@ -253,9 +265,15 @@ function createManifestScreen(screenId: string) {
     throw new Error(\`Generated Runtime screen binding is missing manifest screen '\${screenId}'.\`);
   }
   return function ManifestScreen() {
-    return <RuntimeScreen manifest={manifest} registry={runtimeComponentRegistry} screen={screen} />;
+    return (
+      <GeneratedScreenNavigation>
+        <RuntimeScreen manifest={manifest} registry={runtimeComponentRegistry} screen={screen} />
+      </GeneratedScreenNavigation>
+    );
   };
 }
+
+${GENERATED_SCREEN_NAVIGATION_SOURCE}
 
 ${exports}
 `;
